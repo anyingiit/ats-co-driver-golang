@@ -40,6 +40,15 @@ func (s *Store) DataDir() string { return s.dataDir }
 
 func (s *Store) path(name string) string { return filepath.Join(s.dataDir, name) }
 
+// Test seams (P4-W6f-1 coverage): defaults are the os functions, so production
+// behavior is unchanged; tests inject failures for the atomic-write error paths.
+var (
+	createTemp = os.CreateTemp
+	writeTemp  = func(f *os.File, b []byte) (int, error) { return f.Write(b) }
+	syncTemp   = func(f *os.File) error { return f.Sync() }
+	closeTemp  = func(f *os.File) error { return f.Close() }
+)
+
 func (s *Store) readJSON(name string, out any) error {
 	b, err := os.ReadFile(s.path(name))
 	if err != nil {
@@ -60,21 +69,21 @@ func (s *Store) writeJSONAtomic(name string, v any) error {
 		return err
 	}
 	b = append(b, '\n')
-	tmp, err := os.CreateTemp(s.dataDir, "."+name+".tmp-*")
+	tmp, err := createTemp(s.dataDir, "."+name+".tmp-*")
 	if err != nil {
 		return err
 	}
 	tmpName := tmp.Name()
 	defer os.Remove(tmpName)
-	if _, err := tmp.Write(b); err != nil {
-		tmp.Close()
+	if _, err := writeTemp(tmp, b); err != nil {
+		_ = closeTemp(tmp)
 		return err
 	}
-	if err := tmp.Sync(); err != nil {
-		tmp.Close()
+	if err := syncTemp(tmp); err != nil {
+		_ = closeTemp(tmp)
 		return err
 	}
-	if err := tmp.Close(); err != nil {
+	if err := closeTemp(tmp); err != nil {
 		return err
 	}
 	return os.Rename(tmpName, s.path(name))

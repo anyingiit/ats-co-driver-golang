@@ -186,9 +186,13 @@ func (b *Bridge) Close() {
 	b.mu.Unlock()
 }
 
+// randRead is a test seam for the WebSocket nonce/mask randomness; the
+// production default is crypto/rand.Read.
+var randRead = rand.Read
+
 func clientHandshake(conn net.Conn, host, path string) (*bufio.Reader, error) {
 	keyBytes := make([]byte, 16)
-	if _, err := rand.Read(keyBytes); err != nil {
+	if _, err := randRead(keyBytes); err != nil {
 		return nil, err
 	}
 	key := base64.StdEncoding.EncodeToString(keyBytes)
@@ -220,7 +224,7 @@ func writeWSFrame(w io.Writer, opcode byte, payload []byte) error {
 	header := []byte{0x80 | opcode}
 	n := len(payload)
 	mask := make([]byte, 4)
-	if _, err := rand.Read(mask); err != nil {
+	if _, err := randRead(mask); err != nil {
 		return err
 	}
 	switch {

@@ -1,0 +1,136 @@
+package persistence
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+func TestDataDirAndEmptyJSON(t *testing.T) {
+	store := New(t.TempDir())
+	if store.DataDir() != filepath.Join(store.home, "data") {
+		t.Fatalf("data dir = %q", store.DataDir())
+	}
+	if err := os.MkdirAll(store.DataDir(), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(store.DataDir(), "settings.json"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := store.LoadSettings(); got["routeMode"] != "fastest" {
+		t.Fatalf("empty settings fallback = %v", got)
+	}
+}
+
+func TestWriteJSONAtomicSeamFailures(t *testing.T) {
+	origCreate, origWrite, origSync, origClose := createTemp, writeTemp, syncTemp, closeTemp
+	t.Cleanup(func() { createTemp, writeTemp, syncTemp, closeTemp = origCreate, origWrite, origSync, origClose })
+	store := New(t.TempDir())
+
+	createTemp = func(dir, pattern string) (*os.File, error) { return nil, errors.New("create failed") }
+	if err := store.writeJSONAtomic("x.json", map[string]any{}); err == nil {
+		t.Fatal("createTemp failure not propagated")
+	}
+	createTemp = origCreate
+
+	writeTemp = func(f *os.File, b []byte) (int, error) { return 0, errors.New("write failed") }
+	if err := store.writeJSONAtomic("x.json", map[string]any{}); err == nil {
+		t.Fatal("writeTemp failure not propagated")
+	}
+	writeTemp = origWrite
+
+	syncTemp = func(f *os.File) error { return errors.New("sync failed") }
+	if err := store.writeJSONAtomic("x.json", map[string]any{}); err == nil {
+		t.Fatal("syncTemp failure not propagated")
+	}
+	syncTemp = origSync
+
+	closeTemp = func(f *os.File) error { return errors.New("close failed") }
+	if err := store.writeJSONAtomic("x.json", map[string]any{}); err == nil {
+		t.Fatal("closeTemp failure not propagated")
+	}
+	closeTemp = origClose
+
+	if err := store.writeJSONAtomic("x.json", make(chan int)); err == nil {
+		t.Fatal("marshal failure not propagated")
+	}
+}
+
+func TestMkdirAllFailure(t *testing.T) {
+	homeFile := filepath.Join(t.TempDir(), "not-a-dir")
+	if err := os.WriteFile(homeFile, []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	store := New(homeFile)
+	if err := store.writeJSONAtomic("x.json", map[string]any{}); err == nil {
+		t.Fatal("MkdirAll failure not propagated")
+	}
+}
+
+func TestFavouritesNilAndDeleteBranches(t *testing.T) {
+	store := New(t.TempDir())
+	if err := os.MkdirAll(store.DataDir(), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(store.DataDir(), "favourites.json"), []byte("null"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := store.Favourites(); got == nil || len(got) != 0 {
+		t.Fatalf("null favourites = %v", got)
+	}
+	first, err := store.AddFavourite("Home", 1, 2)
+	if err != nil || first.ID != "fav-1" {
+		t.Fatalf("add favourite = %+v/%v", first, err)
+	}
+	second, err := store.AddFavourite("Work", 3, 4)
+	if err != nil || second.ID != "fav-2" {
+		t.Fatalf("second favourite = %+v/%v", second, err)
+	}
+	if ok, err := store.DeleteFavourite("missing"); ok || err != nil {
+		t.Fatalf("delete missing = %v/%v", ok, err)
+	}
+	if ok, err := store.DeleteFavourite(second.ID); !ok || err != nil {
+		t.Fatalf("delete existing = %v/%v", ok, err)
+	}
+	if got := store.Favourites(); len(got) != 1 || got[0].ID != first.ID {
+		t.Fatalf("favourites after delete = %v", got)
+	}
+	if got := store.JobWindows(); len(got) != 0 {
+		t.Fatalf("empty job windows = %v", got)
+	}
+	if err := store.SetJobWindow("job", 12); err != nil {
+		t.Fatalf("set job window: %v", err)
+	}
+	if got := store.JobWindows()["job"]; got != 12 {
+		t.Fatalf("job window = %v", got)
+	}
+}
+
+func TestWriteFailureBranches(t *testing.T) {
+	store := New(t.TempDir())
+	dataDir := store.DataDir()
+	if err := os.MkdirAll(dataDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dataDir, "favourites.json"), []byte("[{\"id\":\"fav-9\",\"name\":\"x\",\"lat\":1,\"lng\":2}]"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(dataDir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(dataDir, 0o755) })
+
+	if _, err := store.SaveSettings(map[string]any{"routeMode": "shortest"}); err == nil {
+		t.Fatal("SaveSettings write failure not propagated")
+	}
+	if _, err := store.AddFavourite("Nope", 0, 0); err == nil {
+		t.Fatal("AddFavourite write failure not propagated")
+	}
+	if ok, err := store.DeleteFavourite("fav-9"); ok || err == nil {
+		t.Fatalf("DeleteFavourite write failure = %v/%v", ok, err)
+	}
+	if err := store.SetJobWindow("job", 1); err == nil {
+		t.Fatal("SetJobWindow write failure not propagated")
+	}
+}
