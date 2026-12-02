@@ -16,13 +16,13 @@ func New[T any](items []T, pos func(T) (float64, float64)) *Index[T] {
 	return &Index[T]{items: append([]T(nil), items...), pos: pos}
 }
 
-type Options struct {
+type Options[T any] struct {
 	Radius     float64
 	MaxResults int
 	Predicate  func(T) bool
 }
 
-func (idx *Index[T]) FindAll(x, y float64, opts Options) []T {
+func (idx *Index[T]) FindAll(x, y float64, opts Options[T]) []T {
 	radius := opts.Radius
 	if radius == 0 {
 		radius = 1e300
@@ -65,7 +65,7 @@ func (idx *Index[T]) FindAll(x, y float64, opts Options) []T {
 }
 
 func (idx *Index[T]) FindClosest(x, y float64, predicate func(T) bool) (T, bool) {
-	got := idx.FindAll(x, y, Options{MaxResults: 1, Predicate: predicate})
+	got := idx.FindAll(x, y, Options[T]{MaxResults: 1, Predicate: predicate})
 	if len(got) == 0 {
 		var zero T
 		return zero, false
