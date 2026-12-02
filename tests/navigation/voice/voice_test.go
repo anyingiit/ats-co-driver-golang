@@ -2,8 +2,6 @@ package voice
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/navigation/internal/navtest"
 )
 
 // P3-WP3 navigation skeleton: Spoken phrases and voice scheduling (REQ-NAV-037..039)
@@ -15,7 +13,7 @@ import (
 // TBD: TBD-NAV-037a
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_037a(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-037a")
+	runCase(t, "TBD-NAV-037a")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-037
@@ -23,7 +21,7 @@ func TestGoTestNAV_037a(t *testing.T) {
 // TBD: TBD-NAV-037b
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_037b(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-037b")
+	runCase(t, "TBD-NAV-037b")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-037
@@ -31,7 +29,7 @@ func TestGoTestNAV_037b(t *testing.T) {
 // TBD: TBD-NAV-037c
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_037c(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-037c")
+	runCase(t, "TBD-NAV-037c")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-037
@@ -39,7 +37,7 @@ func TestGoTestNAV_037c(t *testing.T) {
 // TBD: TBD-NAV-037d
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_037d(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-037d")
+	runCase(t, "TBD-NAV-037d")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-038
@@ -47,7 +45,7 @@ func TestGoTestNAV_037d(t *testing.T) {
 // TBD: TBD-NAV-038a
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_038a(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-038a")
+	runCase(t, "TBD-NAV-038a")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-038
@@ -55,7 +53,7 @@ func TestGoTestNAV_038a(t *testing.T) {
 // TBD: TBD-NAV-038b
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_038b(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-038b")
+	runCase(t, "TBD-NAV-038b")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-038
@@ -63,7 +61,7 @@ func TestGoTestNAV_038b(t *testing.T) {
 // TBD: TBD-NAV-038c
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_038c(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-038c")
+	runCase(t, "TBD-NAV-038c")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-038
@@ -71,7 +69,7 @@ func TestGoTestNAV_038c(t *testing.T) {
 // TBD: TBD-NAV-038d
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_038d(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-038d")
+	runCase(t, "TBD-NAV-038d")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-038
@@ -79,7 +77,7 @@ func TestGoTestNAV_038d(t *testing.T) {
 // TBD: TBD-NAV-038e
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_038e(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-038e")
+	runCase(t, "TBD-NAV-038e")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-039
@@ -87,7 +85,7 @@ func TestGoTestNAV_038e(t *testing.T) {
 // TBD: TBD-NAV-039a
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_039a(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-039a")
+	runCase(t, "TBD-NAV-039a")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-039
@@ -95,7 +93,7 @@ func TestGoTestNAV_039a(t *testing.T) {
 // TBD: TBD-NAV-039b
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_039b(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-039b")
+	runCase(t, "TBD-NAV-039b")
 }
 
 // REQ: docs/04-requirements/REQ-NAV.md#REQ-NAV-039
@@ -103,5 +101,5 @@ func TestGoTestNAV_039b(t *testing.T) {
 // TBD: TBD-NAV-039c
 // GOLDEN: MISSING golden v1: spoken phrase vectors (imperial/metric; P3 follow-up)
 func TestGoTestNAV_039c(t *testing.T) {
-	navtest.RequireImpl(t, "TBD-NAV-039c")
+	runCase(t, "TBD-NAV-039c")
 }
