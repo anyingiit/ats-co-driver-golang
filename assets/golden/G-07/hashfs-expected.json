@@ -1,0 +1,142 @@
+{
+  "$schema": "golden/hashfs/v1",
+  "description": "Synthetic SCS hashfs v2 archives (builder from P1 T13) with expected parsed entries/reads; covers plain/zlib/directory/pma/pmg/tobj(78/91/88)/gdeflate/bad-gdeflate/compressed tables.",
+  "archives": {
+    "basic": {
+      "archive": "G-07/hashfs/basic.scs",
+      "valid": true,
+      "entries": [
+        {
+          "path": "def/a.txt",
+          "bytes": 5,
+          "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+          "text": "hello"
+        },
+        {
+          "path": "def/z.txt",
+          "bytes": 10,
+          "sha256": "5df3bac59bc24fddb48f489007e429f7811fadf92a427923674fc4f2fa712eb2",
+          "text": "zlib hello"
+        },
+        {
+          "path": "model/a.pma",
+          "bytes": 8,
+          "sha256": "d8a77332a2a67bb1f1514e775dd9b7001711b1bf88e619082f9ba2f00bdac92d",
+          "text": "pma-data"
+        },
+        {
+          "path": "model/a.pmg",
+          "bytes": 8,
+          "sha256": "e4d2a81314b35375e7746a648389dc7e888e8c6350d59bf744ad42b7b7d6d7bd",
+          "text": "pmg-data"
+        },
+        {
+          "path": "tex/dxt5.tobj",
+          "bytes": 144,
+          "sha256": "9aaa54226075a31158b4fce7cb7f4c0f8bafb3dbfbbaf8b922381d98dfce9945"
+        },
+        {
+          "path": "tex/bgra91.tobj",
+          "bytes": 192,
+          "sha256": "f299c48e136fb8513795ca3956fa963575caf25afef5bf864898fc675178048b"
+        },
+        {
+          "path": "tex/bgra88.tobj",
+          "bytes": 192,
+          "sha256": "dec309a81cb06960e1614bb91eebea112b5509f323466e38965b846831e67721"
+        },
+        {
+          "path": "comp/one-tile.bin",
+          "bytes": 65536,
+          "sha256": "5bb55a0606d13b8f827be08d8ebf0a24216b8764354c0fcf6dc868871c71f5f3"
+        },
+        {
+          "path": "comp/two-tiles.bin",
+          "bytes": 131072,
+          "sha256": "261f76ba0da4040a812b3b1a5725270414b0601fd205621befc7dca01744dbe6"
+        }
+      ],
+      "directory": {
+        "files": [
+          "a.txt",
+          "b.txt"
+        ],
+        "subdirectories": [
+          "nested",
+          "deeper"
+        ]
+      },
+      "badGdeflateError": "Error: gdeflate error: 1"
+    },
+    "compressed-tables": {
+      "archive": "G-07/hashfs/compressed-tables.scs",
+      "valid": true,
+      "entries": [
+        {
+          "path": "def/a.txt",
+          "bytes": 5,
+          "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+          "text": "hello"
+        },
+        {
+          "path": "def/z.txt",
+          "bytes": 10,
+          "sha256": "5df3bac59bc24fddb48f489007e429f7811fadf92a427923674fc4f2fa712eb2",
+          "text": "zlib hello"
+        },
+        {
+          "path": "model/a.pma",
+          "bytes": 8,
+          "sha256": "d8a77332a2a67bb1f1514e775dd9b7001711b1bf88e619082f9ba2f00bdac92d",
+          "text": "pma-data"
+        },
+        {
+          "path": "model/a.pmg",
+          "bytes": 8,
+          "sha256": "e4d2a81314b35375e7746a648389dc7e888e8c6350d59bf744ad42b7b7d6d7bd",
+          "text": "pmg-data"
+        },
+        {
+          "path": "tex/dxt5.tobj",
+          "bytes": 144,
+          "sha256": "9aaa54226075a31158b4fce7cb7f4c0f8bafb3dbfbbaf8b922381d98dfce9945"
+        },
+        {
+          "path": "tex/bgra91.tobj",
+          "bytes": 192,
+          "sha256": "f299c48e136fb8513795ca3956fa963575caf25afef5bf864898fc675178048b"
+        },
+        {
+          "path": "tex/bgra88.tobj",
+          "bytes": 192,
+          "sha256": "dec309a81cb06960e1614bb91eebea112b5509f323466e38965b846831e67721"
+        },
+        {
+          "path": "comp/one-tile.bin",
+          "bytes": 65536,
+          "sha256": "5bb55a0606d13b8f827be08d8ebf0a24216b8764354c0fcf6dc868871c71f5f3"
+        },
+        {
+          "path": "comp/two-tiles.bin",
+          "bytes": 131072,
+          "sha256": "261f76ba0da4040a812b3b1a5725270414b0601fd205621befc7dca01744dbe6"
+        }
+      ],
+      "directory": {
+        "files": [
+          "a.txt",
+          "b.txt"
+        ],
+        "subdirectories": [
+          "nested",
+          "deeper"
+        ]
+      },
+      "badGdeflateError": "Error: gdeflate error: 1"
+    }
+  },
+  "gdeflate": {
+    "payloadSha256": "4b5c2c7bc8b6c0668a6f9a5708e1dc01a71ca32fe1560853d9d35e7217ac25e2",
+    "payloadBytes": 35
+  }
+}

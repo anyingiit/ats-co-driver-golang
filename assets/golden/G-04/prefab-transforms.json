@@ -1,0 +1,300 @@
+{
+  "$schema": "golden/prefabs/v1",
+  "description": "toRoadStringsAndPolygons + toMapPosition over four small real prefab descriptions (data-derived, positions only; source usa-prefabDescriptions.json). Tolerance: 0 (bit-exact arithmetic, ULP review).",
+  "fixtures": [
+    {
+      "token": "03003",
+      "fixture": "G-04/prefabs/03003.desc.json",
+      "prefab": {
+        "uid": "4536940c51c70001",
+        "token": "03003",
+        "nodeUids": [
+          "4536940c83870000"
+        ],
+        "originNodeIndex": 0,
+        "x": -112567.1015625,
+        "y": -15531.63671875
+      },
+      "roadStringsAndPolygons": {
+        "roadStrings": [],
+        "polygons": []
+      },
+      "mapPosition": [
+        {
+          "local": [
+            0,
+            0
+          ],
+          "world": [
+            -112567.1015625,
+            -15531.63671875
+          ]
+        },
+        {
+          "local": [
+            1,
+            1
+          ],
+          "world": [
+            -112566.1015625,
+            -15530.63671875
+          ]
+        },
+        {
+          "local": [
+            -2.5,
+            3
+          ],
+          "world": [
+            -112569.6015625,
+            -15528.63671875
+          ]
+        }
+      ]
+    },
+    {
+      "token": "2o0ba",
+      "fixture": "G-04/prefabs/2o0ba.desc.json",
+      "prefab": {
+        "uid": "59d5f09859a20001",
+        "token": "2o0ba",
+        "nodeUids": [
+          "59d5e9ec14a20000",
+          "5b7d11e2c60500bf"
+        ],
+        "originNodeIndex": 0,
+        "x": -82387.2734375,
+        "y": 17938.7421875
+      },
+      "roadStringsAndPolygons": {
+        "roadStrings": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -2.5717582580799545e-15,
+                -3
+              ]
+            ],
+            "offset": 0,
+            "lanesLeft": -1,
+            "lanesRight": -1,
+            "snc": 1,
+            "enc": 1,
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                -2.5717582580799545e-15,
+                -3
+              ]
+            ],
+            "parallel": false
+          }
+        ],
+        "polygons": []
+      },
+      "mapPosition": [
+        {
+          "local": [
+            0,
+            0
+          ],
+          "world": [
+            -82387.2734375,
+            17938.7421875
+          ]
+        },
+        {
+          "local": [
+            1,
+            1
+          ],
+          "world": [
+            -82386.2734375,
+            17939.7421875
+          ]
+        },
+        {
+          "local": [
+            -2.5,
+            3
+          ],
+          "world": [
+            -82389.7734375,
+            17941.7421875
+          ]
+        }
+      ]
+    },
+    {
+      "token": "mt_1g002",
+      "fixture": "G-04/prefabs/mt_1g002.desc.json",
+      "prefab": {
+        "uid": "5241fe692481086b",
+        "token": "mt_1g002",
+        "nodeUids": [
+          "5241fe6a8c012077",
+          "526115c8178c0000"
+        ],
+        "originNodeIndex": 0,
+        "x": -32176.47265625,
+        "y": -18362.18359375
+      },
+      "roadStringsAndPolygons": {
+        "roadStrings": [
+          {
+            "points": [
+              [
+                2.30078125,
+                -22.5
+              ],
+              [
+                2.30078125,
+                22.5
+              ]
+            ],
+            "offset": 0,
+            "lanesLeft": -1,
+            "lanesRight": -1,
+            "snc": 1,
+            "enc": 1,
+            "coordinates": [
+              [
+                2.30078125,
+                -22.5
+              ],
+              [
+                2.30078125,
+                22.5
+              ]
+            ],
+            "parallel": false
+          }
+        ],
+        "polygons": []
+      },
+      "mapPosition": [
+        {
+          "local": [
+            0,
+            0
+          ],
+          "world": [
+            -32178.7734375,
+            -18339.68359375
+          ]
+        },
+        {
+          "local": [
+            1,
+            1
+          ],
+          "world": [
+            -32177.7734375,
+            -18338.68359375
+          ]
+        },
+        {
+          "local": [
+            -2.5,
+            3
+          ],
+          "world": [
+            -32181.2734375,
+            -18336.68359375
+          ]
+        }
+      ]
+    },
+    {
+      "token": "4j001",
+      "fixture": "G-04/prefabs/4j001.desc.json",
+      "prefab": {
+        "uid": "52b1f9230e9b0001",
+        "token": "4j001",
+        "nodeUids": [
+          "52b1f923f21b0000",
+          "52b1f922c09b0002"
+        ],
+        "originNodeIndex": 0,
+        "x": -94312.90625,
+        "y": -6126.44140625
+      },
+      "roadStringsAndPolygons": {
+        "roadStrings": [
+          {
+            "points": [
+              [
+                0,
+                21.296875
+              ],
+              [
+                0,
+                -10.703125
+              ]
+            ],
+            "offset": 0,
+            "lanesLeft": -1,
+            "lanesRight": -1,
+            "snc": 1,
+            "enc": 1,
+            "coordinates": [
+              [
+                0,
+                21.296875
+              ],
+              [
+                0,
+                -10.703125
+              ]
+            ],
+            "parallel": false
+          }
+        ],
+        "polygons": []
+      },
+      "mapPosition": [
+        {
+          "local": [
+            0,
+            0
+          ],
+          "world": [
+            -94312.90625,
+            -6147.73828125
+          ]
+        },
+        {
+          "local": [
+            1,
+            1
+          ],
+          "world": [
+            -94311.90625,
+            -6146.73828125
+          ]
+        },
+        {
+          "local": [
+            -2.5,
+            3
+          ],
+          "world": [
+            -94315.40625,
+            -6144.73828125
+          ]
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "coordinates": 0,
+    "note": "pure arithmetic; any ULP difference must be reviewed per-case (libs-map §13.1)"
+  }
+}

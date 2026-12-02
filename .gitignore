@@ -1,0 +1,7 @@
+# P3/P4 build output
+out/
+bin/
+*.exe
+*.test
+coverage/
+.DS_Store

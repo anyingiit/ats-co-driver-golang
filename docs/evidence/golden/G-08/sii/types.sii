@@ -1,0 +1,14 @@
+SiiNunit
+{
+unit_types : .types {
+  int: 42
+  float: 1.5
+  hex: &1234abcd
+  bool: true
+  arr: 3
+  arr[0]: 1
+  arr[1]: 2
+  arr[2]: 3
+  str: "a b c"
+}
+}

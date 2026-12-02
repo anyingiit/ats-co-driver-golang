@@ -1,0 +1,17 @@
+{
+  "$schema": "golden/io-bytes/v1",
+  "description": "Byte-level outputs of writeGraphFile/writeGeojsonFile for the mini synthetic map; P3 Go writers must reproduce these exact bytes.",
+  "files": [
+    {
+      "path": "G-05/graph-small.json",
+      "bytes": 2305,
+      "sha256": "60fccb60090f763ca0f6e82482e6287fe0cc089edae699fa65a145ea4fa288db"
+    },
+    {
+      "path": "G-05/geojson-small.geojson",
+      "bytes": 1719,
+      "sha256": "ff523275583ac29be81173a04e877b4eeab80d02923544621157b711ab14a90e"
+    }
+  ],
+  "generator": "io.writeGraphFile / io.writeGeojsonFile (legacy, P2)"
+}

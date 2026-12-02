@@ -1,0 +1,35 @@
+{
+  "schema": "cleanroom/v1",
+  "generatedBy": "src/scripts/setup-cleanroom.mjs",
+  "sourceRepository": "ats-co-driver (golang-rebuild)",
+  "docs": [
+    "docs/04-requirements",
+    "docs/05-interfaces",
+    "docs/ADR.md",
+    "docs/evidence",
+    "docs/06-go-design"
+  ],
+  "assetCategories": [
+    "generator-resources",
+    "golden-evidence",
+    "icons",
+    "maplibre",
+    "plugin-sdk",
+    "web"
+  ],
+  "generated": [
+    ".gitignore",
+    "assets/asset-manifest.json",
+    "docs/05-interfaces/COMPILE-BASELINE.md",
+    "docs/05-interfaces/interface-hashes.json",
+    "docs/05-interfaces/tsconfig.cleanroom.json",
+    "docs/P1-TEST-MAP.md",
+    "docs/evidence/p1-test-map.json"
+  ],
+  "rules": [
+    "no product source (sha256 deny list)",
+    "no P1 test source",
+    "no .ts outside docs/05-interfaces",
+    "assets are sealed by assets/asset-manifest.json"
+  ]
+}

@@ -1,0 +1,41 @@
+02:02:20.488 ATS Co-Driver plugin loaded
+02:02:20.488 telemetry init: ats 1.8 (American Truck Simulator 1.62.2.2s)
+02:02:20.488 server listening on port 25555
+02:02:20.488 input device register: 0
+02:02:20.488 config substances {"id":"static"}
+02:02:20.488 config job {}
+02:02:20.488 config bus_job {}
+02:02:20.488 config car_job {}
+02:02:20.488 config controls {}
+02:02:20.488 config hshifter {}
+02:02:20.488 config truck {}
+02:02:20.488 config trailer {}
+02:02:20.488 config trailer.0 {}
+02:02:20.488 config trailer.1 {}
+02:02:20.488 config trailer.2 {}
+02:02:20.488 config trailer.3 {}
+02:02:20.488 config trailer.4 {}
+02:02:20.488 config trailer.5 {}
+02:02:20.488 config trailer.6 {}
+02:02:20.488 config trailer.7 {}
+02:02:20.488 config trailer.8 {}
+02:02:20.488 config trailer.9 {}
+02:02:21.961 ws client connected
+02:16:56.926 config job {}
+02:16:56.926 config bus_job {}
+02:16:56.926 config car_job {}
+02:16:56.926 config controls {"shifter.type":"automatic"}
+02:16:56.926 config hshifter {"selector.count":2,"selector.count":2,"slot.gear":0,"slot.handle.position":0,"slot.selectors":0}
+02:16:56.926 config truck {"brand_id":"intnational","brand":"International","id":"vehicle.intnational.9900i","name":"9900i","fuel.capacity":757.1,"adblue.capacity":80,"rpm.limit":2000,"gears.forward":18,"gears.reverse":4,"differential.ratio":3.25,"retarder.steps":3,"forward.ratio":14.4,"reverse.ratio":-15.06,"cabin.position":[0,3,-2],"head.position":[-0.477,-0.604,1.196],"hook.position":[0,1,2.118],"fuel.warning.factor":0.15,"adblue.warning.factor":0.15,"brake.air.pressure.warning":59.16,"brake.air.pressure.emergency":29.58,"oil.pressure.warning":10.15,"water.temperature.warning":95,"battery.voltage.warning":11.88,"license.plate":"GP26368","license.plate.country.id":"california","license.plate.country":"加利福尼亚州","wheels.count":6,"wheel.position":[-0.988,0.5098,-3.006],"wheel.steerable":true,"wheel.simulated":true,"wheel.radius":0.5073,"wheel.powered":false}
+02:16:56.926 config trailer {}
+02:16:56.926 config trailer.0 {}
+02:16:56.926 config trailer.1 {}
+02:16:56.926 config trailer.2 {}
+02:16:56.926 config trailer.3 {}
+02:16:56.926 config trailer.4 {}
+02:16:56.926 config trailer.5 {}
+02:16:56.926 config trailer.6 {}
+02:16:56.926 config trailer.7 {}
+02:16:56.926 config trailer.8 {}
+02:16:56.926 config trailer.9 {}
+snap {"game":"ats 1.8","paused":false,"ch":{"game.time":22825,"local.scale":20,"rest.stop":822,"truck.world.placement":{"pos":[-111593.019,10.003,8948.749],"rot":[0.22064,-0.00065,-0.00001]},"truck.speed":8.599,"truck.engine.rpm":1198,"truck.engine.gear":11,"truck.displayed.gear":11,"truck.cruise_control":0,"truck.effective.throttle":1.401e-45,"truck.effective.brake":0,"truck.effective.steering":0.0001653,"truck.brake.parking":false,"truck.fuel.amount":755.1,"truck.fuel.warning":false,"truck.fuel.consumption.average":0.4032,"truck.fuel.range":1534,"truck.oil.temperature":83.62,"truck.water.temperature":57.66,"truck.battery.voltage":13.72,"truck.electric.enabled":true,"truck.engine.enabled":true,"truck.lblinker":false,"truck.rblinker":false,"truck.hazard.warning":false,"truck.light.parking":false,"truck.light.beam.low":false,"truck.light.beam.high":false,"truck.light.beacon":false,"truck.light.brake":false,"truck.light.reverse":false,"truck.wipers":false,"truck.dashboard.backlight":0.7519,"truck.wear.engine":0.002913,"truck.wear.transmission":0.001959,"truck.wear.cabin":0.05278,"truck.wear.chassis":0.06597,"truck.wear.wheels":0.2751,"truck.odometer":1.041e+05,"truck.navigation.distance":8.322e+05,"truck.navigation.time":3.641e+04,"truck.navigation.speed.limit":20.12,"job.cargo.damage":0.0001454}}

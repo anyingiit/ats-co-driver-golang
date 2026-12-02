@@ -1,0 +1,1 @@
+[{"uid":"01","forwardItemUid":"02","backwardItemUid":"03","x":110,"y":110},{"uid":"02","forwardItemUid":"01","backwardItemUid":"01","x":130,"y":130},{"uid":"03","forwardItemUid":"01","backwardItemUid":"01","x":140,"y":140},{"uid":"05","forwardItemUid":"01","backwardItemUid":"01","x":120,"y":120},{"uid":"04","forwardItemUid":"04","backwardItemUid":"04","x":5000,"y":5000}]

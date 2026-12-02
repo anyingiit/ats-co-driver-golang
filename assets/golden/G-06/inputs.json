@@ -1,0 +1,31 @@
+{
+  "pois": [
+    {
+      "type": "facility",
+      "icon": "gas_ico",
+      "x": 100,
+      "y": 100
+    },
+    {
+      "type": "facility",
+      "icon": "parking_ico",
+      "x": 110,
+      "y": 110,
+      "itemNodeUids": [
+        "01"
+      ]
+    },
+    {
+      "type": "facility",
+      "icon": "service_ico",
+      "x": 120,
+      "y": 120
+    }
+  ],
+  "icons": [
+    "gas_ico.png",
+    "parking_ico.png",
+    "service_ico.png"
+  ],
+  "note": "icons are sealed generator resources"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "golden/cityhash/v1",
+  "description": "CityHash64 (hashfs path hash) vectors via P1 native addon; P3 Go port must match exactly.",
+  "vectors": [
+    {
+      "input": "",
+      "city64": "9ae16a3b2f90404f"
+    },
+    {
+      "input": "a",
+      "city64": "2420662cd003acfa"
+    },
+    {
+      "input": "def/a.txt",
+      "city64": "ea36a718e794f64d"
+    },
+    {
+      "input": "model/a.pmg",
+      "city64": "44ae4c83dca78720"
+    },
+    {
+      "input": "tex/dxt5.tobj",
+      "city64": "1b44f7487e366518"
+    },
+    {
+      "input": "comp/two-tiles.bin",
+      "city64": "f4cfadfec7d784ac"
+    },
+    {
+      "input": "ümlaut/路径.txt",
+      "city64": "9e24efb0aaf22669"
+    }
+  ]
+}

@@ -1,0 +1,2300 @@
+{
+  "$schema": "p1-test-map/v1",
+  "generatedBy": "src/scripts/setup-cleanroom.mjs",
+  "description": "P1 test inventory (paths/titles/counts only; test source is not copied) — behaviour specs for P3.",
+  "testFiles": [
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/detect-route-events.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "throws on invalid indices",
+        "detects the correct road",
+        "detects the correct road",
+        "detects the correct road",
+        "does not repeatedly trigger segment complete events upon waypoint arrival",
+        "does not repeatedly generate the same route when truck has veered",
+        "handles veering to degenerate routes (start and end are the same)"
+      ],
+      "count": 7,
+      "size": 18510
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/generate-routes.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "combines single-segment routes",
+        "combines multi-segment routes",
+        "throws if routes cannot be combined",
+        "detects direction",
+        "2",
+        "3",
+        "detects direction on t-intersection",
+        "generates routes involving ferries",
+        "retries in another direction when inside certain prefabs",
+        "generates routes from prefab, when prefab node is not in graph",
+        "generates ferry routes from keys"
+      ],
+      "count": 11,
+      "size": 17086
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/preview-routes.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "calls generateRoutes with all 3 strategies",
+        "deduplicates routes with identical geometry",
+        "preserves routes with distinct geometry",
+        "returns results in reversed order",
+        "calls addWaypoint with auto strategy"
+      ],
+      "count": 5,
+      "size": 4021
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/route-step-builder.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "builds steps for route"
+      ],
+      "count": 1,
+      "size": 3304
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/score-line.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "returns a score of 1 for driving perfectly forward",
+        "returns a score of -1 for driving perfectly backward",
+        "returns a score near 0 for driving perpendicular to the road",
+        "returns a lower score when driving parallel but off the road",
+        "returns a very low score when far away from the road",
+        "returns a positive score for driving at a 45-degree angle",
+        "handles the second segment of a complex road",
+        "returns 0 for being beyond the end of a complex road",
+        "handles going backward on the second segment of a complex road",
+        "returns 0 if the path is 2 degenerate points",
+        "returns 0 if the path is 3 degenerate points"
+      ],
+      "count": 11,
+      "size": 3694
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/search.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "searches nearby POIs",
+        "searches along a route"
+      ],
+      "count": 2,
+      "size": 5579
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/wp3-detect-route-events.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "manages active routes and emits events",
+        "replaces previous listeners when a new route is set",
+        "throws for routes with unknown map segment keys",
+        "ignores telemetry when cancelled",
+        "ignores telemetry while the game is paused",
+        "ignores telemetry while route events are paused",
+        "treats unknown truck locations as on-route",
+        "advances expected items when the truck is on the next item",
+        "advances two expected items when the truck skips ahead",
+        "shifts dummy expected items for repeated nodes",
+        "extends the route index when reaching the end of a step",
+        "returns early when the current step is not the penultimate step",
+        "reads progress for penultimate steps and skips long distances",
+        "handles multi-segment routes",
+        "rings the veer branch with prefab expected items",
+        "skips rerouting when the truck position is unchanged",
+        "reroutes when the truck veers off the route",
+        "does not apply cancelled reroutes",
+        "swallows reroute failures",
+        "maps indices onto steps",
+        "handles degenerate arrival routes",
+        "skips departure steps for arrival/departure node indices",
+        "throws when the index is out of range",
+        "rejects negative indices and invalid segment indices",
+        "returns undefined when nothing is nearby",
+        "filters out items with an incompatible altitude",
+        "returns roads for lanes and plain lines",
+        "returns prefabs when the truck is on one",
+        "pauses route events once the factory reports segment completion",
+        "tracks company items as their prefabs",
+        "tracks ferry items as dummy expected items",
+        "scores roads with lanes on both sides",
+        "scores roads with lanes on one side only",
+        "returns the current step for non-first arrival/departure steps"
+      ],
+      "count": 34,
+      "size": 27283
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/wp3-generate-routes.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "builds a route with an arrive waypoint step",
+        "uses the destination company name as the arrive banner",
+        "falls back to service area text for arrive banners",
+        "uses a service area description for arrive banners",
+        "projects arrive positions for europe maps",
+        "throws when segment key maps do not match the context map",
+        "throws for malformed route keys",
+        "massages unknown start and end nodes to the closest graph nodes",
+        "ignores failed routes and throws when no route succeeds",
+        "warns and throws for inconsistent segment maps",
+        "warns and throws for discontinuous node lookups",
+        "throws for empty lookup node arrays",
+        "slices remaining segments into routes",
+        "rejects out-of-range slice indices",
+        "rejects an empty mode list",
+        "generates a route",
+        "retries in the opposite direction when the first attempt has 1 iteration",
+        "returns no routes when both attempts fail",
+        "returns no routes when a multi-iteration attempt fails",
+        "detects points in front of and behind the truck",
+        "normalizes negative truck headings",
+        "falls back to the nearest prefab node when no input lanes exist",
+        "uses lane branch scores to pick the input node and direction",
+        "returns a backward direction when the input node faces away",
+        "delegates ferry prefabs to the ferry prefab direction logic",
+        "uses the road the truck is on",
+        "falls back to the nearest road when the truck location is unknown",
+        "falls back to the nearest road when the truck is in a company prefab",
+        "rejects empty node lists",
+        "adds waypoints to the generated route",
+        "adds a waypoint to the last segment",
+        "adds a waypoint automatically",
+        "works with multiple active-route segments",
+        "reroutes from the current truck position",
+        "throws when no route to the next waypoint can be generated",
+        "supports europe road direction calculations",
+        "supports europe prefab direction calculations",
+        "returns backward from the nearest-node fallback when the node faces away",
+        "returns backward from the ferry prefab direction logic when behind",
+        "resolves a prefab location whose node is in the graph",
+        "retries from the closest graph node when the prefab node is not routed",
+        "recalculates direction from a road at the closest graph node",
+        "recalculates direction from a prefab at the closest graph node",
+        "throws for an unexpected whichSegment value",
+        "flips the start direction for one-way service areas",
+        "flips the end direction for one-way service areas",
+        "keeps the best-scoring insertion when processing multiple segments",
+        "retries in the opposite direction for prefab fallbacks",
+        "throws when no route to the endpoint can be generated",
+        "returns backward when the road direction score is negative",
+        "projects waypoint positions for europe maps",
+        "flips a forward start direction to backward for one-way service areas",
+        "flips a backward end direction to forward for one-way service areas"
+      ],
+      "count": 53,
+      "size": 45012
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/wp3-route-step-builder.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "merges consecutive roads into a single step",
+        "merges company items into the current step",
+        "throws for unexpected item types",
+        "throws when a prefab has no prefab description",
+        "classifies prefabs with no nav curves as mergeable",
+        "merges prefabs with two or fewer description nodes",
+        "merges v-junction prefabs",
+        "merges prefabs containing polygons",
+        "merges straight-through prefabs with a single input lane",
+        "merges straight-through prefabs when all lanes are through lanes",
+        "creates a step for turning prefabs and averages the join point",
+        "clears active branches and adds then hints for nearby steps",
+        "skips refinement when steps are far apart",
+        "does not add a then hint for through maneuvers",
+        "creates a ferry step between ferry nodes",
+        "merges a ferry step into the previous step when arriving at a ferry prefab",
+        "throws for unexpected ferry nodes",
+        "accumulates cycle nodes and flushes on exit",
+        "flushes a pending roundabout at build time",
+        "throws on out-of-range roundabout exit angles",
+        "projects geometry using europe projections",
+        "averages the join point when appending a ferry step after another step",
+        "averages the join point when flushing a roundabout after another step",
+        "uses a nearby exit sign as the maneuver banner",
+        "does not show exit banners for through maneuvers",
+        "uses a nearby road name sign as the maneuver banner",
+        "detects merge maneuvers",
+        "throws when no branch direction can be found",
+        "handles ferry-link prefabs as through maneuvers",
+        "throws on out-of-range branch angles",
+        "adds traffic light icons for semaphore branches",
+        "adds stop sign icons for stop traffic rules",
+        "throws from toStep for ferry items that node forward items no longer reference",
+        "throws from toStep for item types not handled by its switch"
+      ],
+      "count": 34,
+      "size": 35770
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/wp3-score-line-mocks.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "returns 0 when the point-to-line distance computation throws",
+        "uses the last line segment when turf reports an index at the end"
+      ],
+      "count": 2,
+      "size": 1371
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/wp3-search-sort.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "orders by score when scores differ",
+        "orders by city name when scores are equal",
+        "puts cities before POIs",
+        "throws for non-array tags",
+        "orders by result type priority",
+        "orders by label when types are equal",
+        "sorts results when fuse scores are missing",
+        "sorts results when one fuse score is missing",
+        "handles job results at index 0"
+      ],
+      "count": 9,
+      "size": 6816
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/wp3-search.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "throws when there is no telemetry",
+        "creates nearby requests",
+        "throws for route requests without an active route",
+        "creates route requests",
+        "throws for unexpected scopes",
+        "maps distances and bearings for usa",
+        "maps distances and bearings for europe",
+        "throws without telemetry",
+        "resolves country, containing city, and city distance",
+        "falls back to the nearest city",
+        "treats unknown countries as unknown",
+        "returns no results without a game context",
+        "returns fuse results with description labels",
+        "handles empty search strings",
+        "tokenizes quoted search strings",
+        "sorts only-truck results by score and distance",
+        "searches along an active route and applies the reducer",
+        "promotes the destination job result to the front",
+        "does not promote job results when already routing to the job",
+        "returns no results without a game context",
+        "searches for nearby companies sorted by distance",
+        "searches for nearby dealers",
+        "searches along a route",
+        "labels results with descriptions",
+        "throws for unexpected scopes",
+        "synthesizes results for usa",
+        "synthesizes results for europe",
+        "rejects search data entries without labels",
+        "searches using europe data",
+        "sorts results with differing fuse scores",
+        "searches nearby POIs using europe data",
+        "searches along routes using europe data",
+        "throws for unexpected poi types"
+      ],
+      "count": 33,
+      "size": 21130
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/actor/tests/wp3-small-units.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "identifies roundabout branch types",
+        "scores forward travel on a west-to-east line highly",
+        "scores reverse travel on a west-to-east line negatively",
+        "uses the first segment when the truck is before the start of the line",
+        "uses the last segment when the truck is past the end of the line",
+        "uses the middle segment when the truck is in the middle of the line",
+        "returns 0 for a zero-length line",
+        "returns 0 for a degenerate line that turf cannot measure",
+        "converts telemetry into game state",
+        "computes position and bearing for usa and europe",
+        "wraps negative headings in fromPosAndBearing",
+        "returns light at local noon in the usa",
+        "returns dark before dawn in the usa",
+        "returns dark after sunset in the usa",
+        "returns light at local noon in europe using ets2 projections",
+        "uses a secondary time zone when the truck is inside one",
+        "builds encoded steps for a simple route",
+        "skips repeated nodes",
+        "throws when neighbors is empty"
+      ],
+      "count": 19,
+      "size": 9580
+    },
+    {
+      "path": "src/packages/apis/navigation/domain/auth/tests/verify-reconnect.test.ts",
+      "package": "apis/navigation/domain",
+      "titles": [
+        "returns ok with public key when signature, timestamp, and key are all valid",
+        "accepts legacy base64url-encoded payload signatures (backward compat)"
+      ],
+      "count": 2,
+      "size": 5485
+    },
+    {
+      "path": "src/packages/apis/navigation/infra/actors/tests/with-stale-detection.test.ts",
+      "package": "apis/navigation/infra",
+      "titles": [
+        "yields source events through unchanged when telemetry is flowing",
+        "emits one staleBinding with phase=at_subscribe after the timeout when no telemetry has arrived",
+        "does not re-fire staleBinding within the same stale period",
+        "fires onResume and re-arms when telemetry returns; next stale fires phase=mid_session",
+        "fires onFirstPosition once with the latency from subscribe to first positionUpdate",
+        "passes non-positionUpdate events through without firing position callbacks",
+        "invokes onTick at the start of every internal iteration"
+      ],
+      "count": 7,
+      "size": 6146
+    },
+    {
+      "path": "src/packages/apis/navigation/infra/lookups/tests/wp3-graph-and-map.test.ts",
+      "package": "apis/navigation/infra",
+      "titles": [
+        "builds all lookups from parser JSON files",
+        "excludes non-road and special road-number pois from the poi tree",
+        "parses exit, name, and road number signs",
+        "falls back to empty roundabout data when the file is missing",
+        "skips sign token sets for europe",
+        "reads roundabout data when present"
+      ],
+      "count": 6,
+      "size": 13936
+    },
+    {
+      "path": "src/packages/apis/navigation/trpc/routers/tests/navigator-router-subscribe.test.ts",
+      "package": "apis/navigation/trpc",
+      "titles": [
+        "does not yield positionUpdate from cached telemetry at subscribe time"
+      ],
+      "count": 1,
+      "size": 3793
+    },
+    {
+      "path": "src/packages/apis/navigation/trpc/routers/tests/navigator-router.test.ts",
+      "package": "apis/navigation/trpc",
+      "titles": [
+        "throws NOT_FOUND when pairing code is unknown",
+        "throws CONFLICT when the actor for the redeemed code is at capacity",
+        "returns viewerId and telemetryId on success",
+        "returns true immediately when already authenticated",
+        "returns false when viewerId is not found in KV",
+        "throws CONFLICT when the actor for the viewerId is at capacity",
+        "returns false and clears viewerId mapping when binding is stale"
+      ],
+      "count": 7,
+      "size": 7622
+    },
+    {
+      "path": "src/packages/apis/navigation/trpc/routers/tests/telemetry-router.test.ts",
+      "package": "apis/navigation/trpc",
+      "titles": [
+        "marks challenge as used and transitions auth on success"
+      ],
+      "count": 1,
+      "size": 4830
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/launcher/launcher-flow.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "runs the five steps, serves the setup page and hands over to the server",
+        "uses an up-to-date map and an already downloaded voice without rebuilding",
+        "resumes a map build where it stopped",
+        "defaults to port 8080 when CODRIVER_PORT is not set",
+        "opens the connect page when Co-Driver is already running",
+        "reports a setup-page port conflict and survives an uncaught exception"
+      ],
+      "count": 6,
+      "size": 16233
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/launcher/launcher-map-voice.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "explains every kind of map failure and resumes on Try again",
+        "explains a map failure on Windows and retries into a successful build",
+        "rebuilds when the map files are incomplete or the progress file is corrupt",
+        "rebuilds when the stamp and progress belong to a different game version",
+        "warns when the voice download returns an error status",
+        "warns when the voice download has no body",
+        "warns with a non-Error download failure",
+        "warns when writing the voice file fails mid-download",
+        "warns when the download stream fails while being closed",
+        "downloads the voice with a progress percentage when the size is known",
+        "downloads the voice when the server sends no content length",
+        "logs a non-Error map failure through the fallback branch and recovers",
+        "renders a reason when the log has no last line at all (defensive ?? fallback)"
+      ],
+      "count": 13,
+      "size": 25992
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/launcher/launcher-plugin.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "copies the plugin and enables the dashboard buttons in every profile",
+        "keeps an up-to-date plugin and warns that the game is running",
+        "installs a fresh plugin on Windows with the Windows wording",
+        "warns when the plugin file is busy because the game is running",
+        "explains a macOS permission failure and still patches the profiles",
+        "installs through an elevated PowerShell copy on Windows",
+        "gives manual copy instructions when the elevated copy is declined",
+        "reports an unexpected copy error with its message",
+        "logs a broken controls check instead of failing the start"
+      ],
+      "count": 9,
+      "size": 15471
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/launcher/launcher-setup.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "waits for the player to pick a folder, validates it and stores it",
+        "serves the page for a request without a URL (defensive req.url fallback)"
+      ],
+      "count": 2,
+      "size": 7083
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/platform/platform-darwin.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "reports macOS",
+        "userDataDir prefers CODRIVER_HOME",
+        "userDataDir falls back to Application Support",
+        "documentsDir is ~/Documents",
+        "defaultGameDocs is the game folder in Application Support",
+        "steamGameDirGuesses is the macOS Steam library folder",
+        "rejects missing and incomplete folders",
+        "accepts a full macOS game folder",
+        "returns the saved folder when valid",
+        "uses the Steam library install when Steam finds it",
+        "ignores Steam results that are not a game folder",
+        "falls back to the well-known location and logs Steam failures",
+        "logs non-Error Steam failures and returns null when nothing is found",
+        "runs silently (noop default log) when nothing is found",
+        "uses the .app bundle plugins folder and dylib name",
+        "finalizePluginInstall clears quarantine and ad-hoc signs",
+        "finalizePluginInstall tolerates a missing quarantine attribute",
+        "finalizePluginInstall logs a failed codesign",
+        "finalizePluginInstall logs a non-Error codesign failure through the default log",
+        "is true when pgrep finds amtrucks",
+        "is false when pgrep fails",
+        "finds controls.sii and controls_osx.sii in local and Steam profiles",
+        "returns an empty list when the game docs folder has no profile folders",
+        "openBrowser opens a URL with open",
+        "openBrowser is disabled by CODRIVER_NO_BROWSER",
+        "openBrowser swallows spawn failures",
+        "openFolder reveals a folder with open",
+        "openFolder swallows spawn failures",
+        "honours CODRIVER_PIPER_EXE",
+        "defaults to the bundled piper binary"
+      ],
+      "count": 30,
+      "size": 11514
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/platform/platform-win32.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "reports Windows",
+        "userDataDir prefers CODRIVER_HOME",
+        "userDataDir uses %LOCALAPPDATA%",
+        "userDataDir falls back to the home folder when LOCALAPPDATA is unset",
+        "documentsDir asks the registry and expands environment variables",
+        "documentsDir replaces unknown variables with an empty string",
+        "documentsDir falls back when the registry line is missing",
+        "documentsDir falls back when reg fails",
+        "defaultGameDocs is Documents/American Truck Simulator",
+        "accepts a folder with base_map.scs and bin\\\\win_x64",
+        "rejects a folder without bin\\\\win_x64",
+        "rejects undefined",
+        "lists the two default Steam locations",
+        "returns a valid saved folder",
+        "uses the Steam install folder",
+        "skips the Steam lookup when not installed and scans the known folders",
+        "returns null when Steam fails and no known folder exists",
+        "uses bin\\\\win_x64\\\\plugins and the dll name",
+        "finalizePluginInstall does nothing on Windows",
+        "is true when tasklist lists amtrucks.exe",
+        "is false when tasklist does not list the game",
+        "is false when tasklist fails",
+        "only patches controls.sii",
+        "openBrowser uses cmd start",
+        "openBrowser is disabled by CODRIVER_NO_BROWSER",
+        "openBrowser swallows spawn failures",
+        "openFolder uses explorer",
+        "openFolder swallows spawn failures",
+        "honours CODRIVER_PIPER_EXE",
+        "defaults to piper.exe"
+      ],
+      "count": 30,
+      "size": 10008
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/platform/tts-mac.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "lists Piper models first, then the parsed system voices",
+        "refreshVoices picks up voices installed later",
+        "logs a failed say -v ? and keeps the Piper voices",
+        "logs non-Error say failures through the default noop log",
+        "has no Piper models when the piper executable is missing",
+        "has no Piper models when the voice folder cannot be read",
+        "spawns piper, plays the wav through afplay and scales the volume",
+        "clamps out-of-range volumes and wav samples",
+        "leaves the wav untouched at 100 % volume",
+        "handles wavs with extra chunks and with no data chunk",
+        "queues a second wav while one is playing and plays it later",
+        "urgent speech clears the queue and cuts in",
+        "drops a superseded non-urgent message when an urgent one arrives first",
+        "drops a wav when piper resolves with an empty path",
+        "reuses the piper process while model and rate stay the same",
+        "replaces a piper process that has already exited",
+        "parses wav paths split across stdout chunks",
+        "survives piper stdin errors and process failures",
+        "ignores an error from a piper process that was already replaced",
+        "works when piper has no stdin and no stdout streams",
+        "drops a wav path that arrives with no waiting caller",
+        "speaks with say and plays the recorded aiff through afplay",
+        "uses the selected system voice, clamps volume and retries a missing voice",
+        "reports an empty say stderr as ",
+        "truncates a long say error to 200 characters",
+        "handles a say process that cannot start or errors",
+        "handles a say process that emits error and one that exits with null",
+        "an urgent message kills the say process and skips the stale playback",
+        "tolerates a say process that is already gone when interrupted",
+        "stops the previous afplay when a new file starts",
+        "tolerates an afplay process that already finished",
+        "clears the player on afplay exit and error",
+        "ignores an afplay spawn failure",
+        "picks the first Piper voice for ",
+        "clears the current afplay player when it errors"
+      ],
+      "count": 35,
+      "size": 28859
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/platform/tts-win.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "spawns PowerShell and lists the installed system voices after the Piper voices",
+        "refreshVoices asks PowerShell again",
+        "speaks with a system voice through PowerShell",
+        "sends an urgent system-voice message marked urgent",
+        "falls back to the default voice (no explicit voice) when the choice is empty",
+        "uses the first Piper voice for ",
+        "speaks with a selected Piper model and plays the wav through PowerShell",
+        "reuses one PowerShell process for several messages",
+        "logs a PowerShell failure, drops the process and starts a fresh one",
+        "restarts PowerShell after it exits",
+        "swallows a PowerShell that cannot be spawned any more",
+        "works with a PowerShell process that has no stdin/stdout",
+        "has no Piper voices when the executable is missing"
+      ],
+      "count": 13,
+      "size": 9486
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/bootstrap-defaults.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "serves the web app from the default web folder and on the default port 8080"
+      ],
+      "count": 1,
+      "size": 2027
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/controls.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "switches the engine off, falling back to the electrics key",
+        "starts the engine: electrics, starter and the ignition fallback",
+        "toggles the engine when no target is given",
+        "refuels to full with held Enter presses and reports progress",
+        "stops refuelling when the driver taps again",
+        "stops refuelling when the truck drives off",
+        "stopped the engine with the electrics already off and logs it",
+        "refuels without a known tank capacity and stops when not filling",
+        "forwards raw dashboard button presses with the hold clamp"
+      ],
+      "count": 9,
+      "size": 11319
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/dlc-timers.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "ignores malformed plugin frames and keeps the last telemetry",
+        "detects the mounted map DLCs from the game log",
+        "re-reads the game log every 30 s and rebuilds when the mounted DLCs change",
+        "switches between ",
+        "gives up refuelling when the tank does not fill (6 s / 3.5 s grace)",
+        "stops refuelling after the 4 minute limit",
+        "reports job progress from the game GPS distance without a route"
+      ],
+      "count": 7,
+      "size": 8361
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/driving.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "reports the local game-clock zone, including split-zone areas",
+        "speaks an early highway call with the road sign and lane hint",
+        "reroutes after four seconds off the route and speaks",
+        "announces arrival at the destination and clears the route"
+      ],
+      "count": 4,
+      "size": 10932
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/game-docs-default.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "reads the game folder from the platform default when the env is missing"
+      ],
+      "count": 1,
+      "size": 1215
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/http-routes.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "serves /api/meta and /api/connect",
+        "serves the connect QR code and rejects injected targets",
+        "serves cities and search with favourites first",
+        "adds favourites with defaults (name clamp) and lists them",
+        "reads and deep-merges settings, rebuilds owned DLCs on mode change",
+        "lists voices and tests the voice",
+        "serves vector tiles, revalidates them and answers 204 for empty tiles",
+        "serves MapLibre, sprites and static web assets",
+        "rejects path traversal",
+        "answers the route/suggestion endpoints when there is no data yet",
+        "sends hello and 10 Hz state snapshots to dashboards",
+        "forwards dashboard presses to the plugin and clamps hold times",
+        "tolerates malformed request bodies and WebSocket frames",
+        "keeps the whole API alive after a write failure (500 path)"
+      ],
+      "count": 14,
+      "size": 17710
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/job-delivery.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "turns a job into the destination and reports it in the snapshot",
+        "computes delivery timing: game GPS ETA, guessed window, spare time and zones",
+        "plans stays at fuel / service / rest / point stops and reports the plan",
+        "learns the ETA calibration from the game GPS estimate",
+        "suggests a rest plan while driving a job route",
+        "plans waiting and resting at the last stop around the delivery window",
+        "counts a hand-picked destination at the job company as the delivery ETA",
+        "reports routing errors on the job endpoints when the truck position is gone",
+        "handles job updates: un-routable job, job cleared, job -> own destination"
+      ],
+      "count": 9,
+      "size": 23354
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/job-extra.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "reports missing delivery timing data without a route or window guess",
+        "uses the car_job market fallback and the worst damage part",
+        "counts a hand-picked destination at the job company as the delivery ETA",
+        "skips ETA calibration when off route and when the trip is under 5 minutes",
+        "announces arrival at a job destination and stops guiding",
+        "suggests a required rest stop and auto-accepts it, then suggests a wait"
+      ],
+      "count": 6,
+      "size": 14169
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/needs-extra.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "survives a router that cannot plan candidates (both best-stop catch arms)",
+        "names stations with their map description when one exists",
+        "applies the fuel/rest preference filters",
+        "does not suggest anything while standing on an action spot",
+        "does not double-suggest a rest stop that is already on the route",
+        "logs and skips a suggestion when there is no position to search from",
+        "speaks route-aware suggestion details and re-sends them in hello",
+        "finds a station action spot at a fuel station (station naming branches)",
+        "measures fuel/rest candidates on an active route with range and timer filters"
+      ],
+      "count": 9,
+      "size": 13361
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/network.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "falls back to localhost in the QR target when no LAN address exists",
+        "ranks real adapters above virtual ones and skips unhelpful entries"
+      ],
+      "count": 2,
+      "size": 2940
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/routing.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "feeds telemetry (position, fuel, damage, events) into the snapshot",
+        "plans a route over the real map and publishes it",
+        "speaks the final call for an upcoming turn",
+        "orders many waypoints and plans a multi-stop route",
+        "notices an intermediate stop being reached, speaks it and drops it",
+        "queues replans requested while a route calculation is running",
+        "reports an error when no leg of the route can be calculated",
+        "handles a destination at the current position (empty route geometry)",
+        "handles telemetry without a speed channel and stops already passed",
+        "removes a hand-picked final destination by id",
+        "handles route endpoints: GET null, stop delete, stop/job 404, job restore 404"
+      ],
+      "count": 11,
+      "size": 18901
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/suggestions.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "suggests a fuel stop when fuel is low and speaks it",
+        "auto-accepts a repair suggestion into the route when configured",
+        "suggests a rest stop without a route plan when the rest timer runs low",
+        "finds fuel / rest / mechanic stops on request, accepting one into the route",
+        "finds the best stop on a route (detour scoring)",
+        "detects the "
+      ],
+      "count": 6,
+      "size": 11730
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/synthetic-map.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "builds tiles from merged / filtered / fallback-width road pieces",
+        "overflows and clears the tile cache after 4000 tiles"
+      ],
+      "count": 2,
+      "size": 9187
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/server/voice-distances.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "speaks quarter / half / three-quarter mile final calls",
+        "speaks an early highway call"
+      ],
+      "count": 2,
+      "size": 7246
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/web/app-comms.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "handles every message type",
+        "reconnects after the socket closes",
+        "api reports an unreachable server",
+        "does nothing when speech synthesis is unavailable",
+        "speaks with voices, urgency, clamps and the device opt-out",
+        "falls back to a looping muted video without a wake lock",
+        "uses the Screen Wake Lock API on a secure page",
+        "loads when localStorage throws on read",
+        "survives localStorage throwing on write",
+        "confirm=false keeps the customized layout",
+        "junction chained branch with after direction 0 and missing next distance",
+        "stop markers and menus for a final non-job stop",
+        "search result without detail and unknown suggestion kinds",
+        "route line smoothing handles duplicate points",
+        "prompt with a picked name reuses it for the favourite",
+        "render with a position but no fix yet and paused badge",
+        "renderPlace with an unknown kind and no current state",
+        "theme cycling with a missing theme value and renderSettings without settings",
+        "window labels show the close side when open"
+      ],
+      "count": 19,
+      "size": 16975
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/web/app-edge.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "real api() handles bodies and body-less GETs",
+        "add button, navigate and replace handlers",
+        "tapping the final stop marker names the destination",
+        "render without channels, nav next or speed",
+        "renderPlace rest with engine running asks for engine off first",
+        "radio label follows the stored state",
+        "rest suggestions also work when a state exists",
+        "junction lead time fallbacks",
+        "smoothRouteLine survives a line that ends where it starts",
+        "settings step survives an output without a unit element"
+      ],
+      "count": 10,
+      "size": 6886
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/web/app-map.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "standard-sized sprites need no scaling and are applied to the style",
+        "misspelled sprites are scaled to a common visual size",
+        "fetch failures leave the dashboard usable",
+        "stored device settings shape the first screen",
+        "city labels show and hide by zoom and rank",
+        "reloadMapData refetches tiles and city labels, keeping the camera",
+        "stopFollow switches to north-up and keeps the button in sync",
+        "map events: drag/rotate stop following, pinch zoom marks a manual junction zoom",
+        "map buttons fold, panel, recenter, orient and theme",
+        "long press / movement / tap on the map",
+        "tap on the map with a running route offers ",
+        "routeToPicked posts the point with the right mode and surfaces errors",
+        "stop markers get pins/flags and hold/tap behaviour",
+        "camFix measures velocity and handles teleports and stale fixes",
+        "camFrame follows, eases and handles gestures/navigation",
+        "gestureEnd keeps the user zoom only while following",
+        "leaves the banner alone without a navigation",
+        "zooms in before a turn and shows the banner progress",
+        "does not zoom for plain continues, far junctions, off-route states or disabled auto-zoom",
+        "vibration respects speed, config and the time window",
+        "manual zoom and lane banner rules",
+        "smoothRouteLine simplifies and rounds the line",
+        "applyRouteLine updates the route source",
+        "showRoute toggles the navigating class, markers and banner",
+        "reloadMapData / theme switching keeps camera and updates meta colour",
+        "opens on reverse and closes when leaving it"
+      ],
+      "count": 26,
+      "size": 33651
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/web/app-pure.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "fmtSpeed / speedUnit / imperial react to the units setting",
+        "fmtDist handles null, imperial feet/miles and metric m/km",
+        "fmtDur / fmtDurShort / money",
+        "direction arrows and texts",
+        "branch paths for every branch type",
+        "laneSvg / renderLanes handle all hide/show branches",
+        "junctionInfo covers direction/lane/busy branches",
+        "geoMetres / bearingOf / speedZoom / angleDiff",
+        "iconSize and applyIconSizes",
+        "mapStyle builds a full style for day and night",
+        "clock formatting",
+        "restAllowance explains the rest budget",
+        "eventsHtml renders event names and money",
+        "isSpeeding respects tolerance, units and the enable switch",
+        "esc escapes HTML",
+        "get reads nested settings paths",
+        "store falls back when localStorage throws"
+      ],
+      "count": 17,
+      "size": 11674
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/web/app-ui.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "renders connection, job, place, widgets and navigation",
+        "navigates with ",
+        "speeding warning buzzes at most every 15 s",
+        "renderJob fills every timing variant",
+        "renderPlace shows the Enter helper, engine-off and refuel states",
+        "action helper buttons send the right game input",
+        "renders fuel/rest/service suggestions with detours",
+        "favourites rows: go, add to route, remove and widget list",
+        "favourite save dialog",
+        "debounces, renders result kinds and moves the map",
+        "toggleSearch shows/hides and focuses the input",
+        "renders every tab and reacts to every control type",
+        "voice tab: test button, device checkbox, voice list and PC select",
+        "settings applied while the sheet is open re-render it; editing skips the layout",
+        "settings sheet opens from the button and close buttons close sheets",
+        "fullscreen enter and exit",
+        "wiper state follows the reported state only after it settles",
+        "game controls press, hold and special behaviours",
+        "document-level gestures are blocked outside form fields",
+        "presses the parking camera button and uses data-press wiring",
+        "toast times out and can be replaced"
+      ],
+      "count": 21,
+      "size": 35209
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/web/demo.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "serves settings, favourites, cities and sprites",
+        "manages stops, routes and suggestions",
+        "removes every stop and recalculates from scratch",
+        "sends hello then periodic states",
+        "?drive adds a moving position",
+        "?here variants expose the action prompt places",
+        "?early shows an early arrival, ?theme picks the theme",
+        "reads saved demo layouts from localStorage",
+        "serves settings, routes and live state to app.js"
+      ],
+      "count": 9,
+      "size": 10792
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/web/smoke.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "loads widgets.js + app.js"
+      ],
+      "count": 1,
+      "size": 619
+    },
+    {
+      "path": "src/packages/apps/codriver/tests/web/widgets.test.ts",
+      "package": "apps/codriver/tests",
+      "titles": [
+        "creates every widget and renders its html",
+        "updates every widget from live state variants",
+        "trip card handles routes, stops and progress",
+        "delivery card covers statuses, timeline and cargo damage",
+        "other cards and gauges render their data",
+        "failing widget updates are contained",
+        "runs every stop/navigation/delivery button",
+        "taps every car control and updates their LEDs",
+        "layout keys follow screen size and orientation",
+        "default layout filters unknown buttons and currentLayout prefers saved layouts",
+        "mounting uses the saved layout, skips duplicates and resizes on orientation change",
+        "edit mode saves the layout and rebuilds the drawer",
+        "adds widgets from the drawer and marks the allowed zones",
+        "drag moves widgets between zones and restores dropped ones",
+        "pointer handling in customize mode: zone taps, widget drags and drawer cards",
+        "updates widgets when telemetry channels are missing",
+        "side-zone variants of clock and telltales",
+        "trip and delivery cards tolerate sparse data",
+        "events list handles sparse entries",
+        "speeding helper handles missing settings, tolerance and metric units",
+        "suggestion button errors are surfaced for fuel and service too",
+        "mountLayout tolerates a zone missing from the saved layout",
+        "saveLayout falls back when no layouts were stored yet",
+        "previews survive widgets that cannot render yet",
+        "drag branches: re-insertion, side ordering and restoring a removed placeholder",
+        "drawer card taps pick and unpick the same widget",
+        "trip arrival time shows the clock time zone",
+        "speeding tolerance falls back and works in metric",
+        "closing a drag reopens the drawer it started from",
+        "a pointercancel clears the pending card tap",
+        "evaluates the speed fallback when the limit is known",
+        "a pointerup far from the press point counts as movement"
+      ],
+      "count": 32,
+      "size": 50167
+    },
+    {
+      "path": "src/packages/clis/generator/geo-json/tests/extra-labels.test.ts",
+      "package": "clis/generator/geo-json",
+      "titles": [
+        "regular scenery town",
+        "large distance offset hidden by default",
+        "American abbreviation trailing",
+        "American abbreviation leading",
+        "break tag, all lowercase w/ unicode",
+        "other tag, all uppercase",
+        "American states",
+        "European countries",
+        "unreleased DLC",
+        "matched on default name",
+        "matched on variant name",
+        "matched on all-uppercase name",
+        "matched on abbreviated name",
+        "matched on ATS editor name",
+        "matched on ETS2 editor name",
+        "no match across state lines",
+        "junction name with route number",
+        "route number with city name",
+        "route number only",
+        "state line",
+        "country border",
+        "adjust existing label",
+        "make existing label invalid",
+        "add new label",
+        "add new label for invalid country",
+        "no new label for country in other region",
+        "empty metadata table is no-op",
+        "feature without coordinates dies",
+        "warn for unknown token in meta",
+        "dry run on no output dir",
+        "metadata in, geojson out",
+        "analysis out"
+      ],
+      "count": 32,
+      "size": 16546
+    },
+    {
+      "path": "src/packages/clis/generator/graph/tests/graph.test.ts",
+      "package": "clis/generator/graph",
+      "titles": [
+        "generates a graph for roads and road-y prefabs",
+        "generates a graph that has edges to company nodes (connected prefab)",
+        "generates a graph that has edges to company nodes (island prefab)"
+      ],
+      "count": 3,
+      "size": 14518
+    },
+    {
+      "path": "src/packages/clis/generator/roundabouts/tests/lane-info.test.ts",
+      "package": "clis/generator/roundabouts",
+      "titles": [
+        "calculates lane info"
+      ],
+      "count": 1,
+      "size": 3960
+    },
+    {
+      "path": "src/packages/clis/generator/tests/commands-extra-labels.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "writes valid GeoJSON labels with metadata",
+        "writes all labels (including invalid ones) with --all",
+        "writes raw metadata JSON with --json",
+        "does not use default metadata when --no-meta is given",
+        "warns when the default metadata file is missing",
+        "dumps debug info for a known mileage target token",
+        "reports unknown mileage target tokens",
+        "does a dry run without an output dir",
+        "produces ETS2 labels with ISO country codes",
+        "debug-logs when the default metadata file exists",
+        "builder check creates the output dir"
+      ],
+      "count": 11,
+      "size": 10297
+    },
+    {
+      "path": "src/packages/clis/generator/tests/commands-generators.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "each command exposes metadata and a runnable builder",
+        "writes achievements GeoJSON for the USA",
+        "performs a dry run without writing files",
+        "writes ETS2 achievements GeoJSON",
+        "writes contours GeoJSON and leaves no temp files",
+        "writes contours for the Europe map",
+        "does not write anything on a dry run",
+        "writes footprints GeoJSON",
+        "writes ETS2 footprints with a non-array type argument",
+        "writes prefab curves GeoJSON",
+        "supports city focus options",
+        "supports coordinate focus and rejects malformed coordinates",
+        "writes a subset of every parser JSON file and copies the version file",
+        "logs what would be written on a dry run",
+        "handles bad headers, unknown countries and note variants in the villages CSV",
+        "parses the villages CSV and writes GeoJSON"
+      ],
+      "count": 16,
+      "size": 18450
+    },
+    {
+      "path": "src/packages/clis/generator/tests/commands-map-graph.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "writes GeoJSON output",
+        "writes debug features and supports focus options",
+        "applies force-secret data overrides",
+        "generates pmtiles via tippecanoe",
+        "generates tiles from a temporary GeoJSON file and cleans it up",
+        "writes GeoJSON for the Europe map and mbtiles type",
+        "accepts a single (non-array) type argument",
+        "does not write anything on a dry run",
+        "writes a graph file",
+        "writes a demo graph file",
+        "writes debug GeoJSON for overview and detail types",
+        "runs the graph validity check",
+        "warns about inconsistent road links",
+        "does not write files on a dry run",
+        "writes debug files when requested",
+        "writes a roundabouts file",
+        "generates contour pmtiles and cleans up temp files",
+        "generates contour geojson and pmtiles together",
+        "generates footprint pmtiles",
+        "generates footprint geojson and mbtiles together",
+        "footprints ignores dryRun (documented product quirk)",
+        "runs each builder check with CLI-like args"
+      ],
+      "count": 22,
+      "size": 21330
+    },
+    {
+      "path": "src/packages/clis/generator/tests/commands-search.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "validates map and extraLabels arguments",
+        "creates search features for all poi types, cities and scenery towns",
+        "warns for unknown country ids and unknown cities",
+        "rejects non-US scenery countries",
+        "rejects unknown poi types",
+        "creates search features from the villages CSV"
+      ],
+      "count": 6,
+      "size": 11403
+    },
+    {
+      "path": "src/packages/clis/generator/tests/commands-spritesheet.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "packs sprites, preprocessing shrunk/bordered/cropped pngs",
+        "does not write files on a dry run",
+        "throws for missing icon pngs"
+      ],
+      "count": 3,
+      "size": 4943
+    },
+    {
+      "path": "src/packages/clis/generator/tests/composite-roundabouts.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "detects a roundabout from a ring road graph",
+        "handles directed-only collapsed clusters",
+        "prunes graph nodes belonging to roundabout prefabs",
+        "skips non-circular cycles",
+        "counts graph nodes missing from the map data",
+        "supports ETS2 maps",
+        "writes debug geojson files",
+        "keeps circular cycles and writes no debug files by default",
+        "rejects non-circular cycles",
+        "skips wonky cycles with adjacent duplicate nodes",
+        "writes cycle debug files",
+        "classifies clockwise and counter-clockwise cycles differently"
+      ],
+      "count": 12,
+      "size": 9296
+    },
+    {
+      "path": "src/packages/clis/generator/tests/extra-labels-branches.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "assigns metadata to labels without a token",
+        "warns when metadata for a valid label has no matching game target",
+        "exposes region and provider lookups",
+        "throws when serializing a label without coordinates",
+        "is produced via LabelProducer with optional metadata"
+      ],
+      "count": 5,
+      "size": 3185
+    },
+    {
+      "path": "src/packages/clis/generator/tests/geo-json-achievements.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "creates points for existing cities and country-wide data",
+        "throws when visitCityData has neither cities nor a country name",
+        "creates delivery points for city and country locations",
+        "creates special-transport points from routes and trajectories",
+        "rejects unknown delivery and location types",
+        "creates points for company achievements",
+        "creates points for trigger and cutscene achievements",
+        "creates points for all/ferry/train ferry achievements",
+        "creates points for cities linked by delivery achievement tokens",
+        "warns and returns no points for unknown cities",
+        "warns and falls back to guard 0 when no guard covers the states",
+        "throws for ATS base-map (guard-less) states",
+        "uses guard 0 for ETS2 maps",
+        "creates points for city and company locations",
+        "rejects unknown location types",
+        "creates points for ports and recruitment agencies",
+        "treats a ferry achievement without ferryType like ",
+        "calculates ATS special-transport guards for known countries",
+        "rejects unknown ferry types",
+        "uses guard 0 for special-transport achievements on ETS2 maps",
+        "rejects unknown achievement types",
+        "warns when a ferry DLC guard cannot be matched"
+      ],
+      "count": 22,
+      "size": 20469
+    },
+    {
+      "path": "src/packages/clis/generator/tests/geo-json-map-prefabs.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "ranks ATS cities by natural-earth feature class",
+        "ranks ETS2 cities at Admin-1 capitals",
+        "finds the narrowest guard containing both endpoints",
+        "sorts ferry endpoints that both resolve a country",
+        "warns and falls back when a prefab road type cannot be inferred",
+        "coalesces hidden roads regardless of their road type",
+        "does not coalesce roads whose hidden flags differ",
+        "does not coalesce roads with different road types",
+        "splits a maybe-divided road using its lane offset",
+        "logs an error when no adjacent roads can be found",
+        "fuses with the same road for both ends (v-junction fallback)",
+        "moves both one-way roads to their midpoint",
+        "moves only the one-way road when the other end is a two-way road",
+        "moves only the other road when the first end is two-way",
+        "keeps the prefab road when both ends are unmovable"
+      ],
+      "count": 15,
+      "size": 15711
+    },
+    {
+      "path": "src/packages/clis/generator/tests/geo-json-map-real.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "converts a focused slice of the real ATS map",
+        "converts with debug features and without coalescing"
+      ],
+      "count": 2,
+      "size": 2623
+    },
+    {
+      "path": "src/packages/clis/generator/tests/geo-json-map-synthetic.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "deduplicates ATS ferry connections, splits carriageways and handles DLC guards",
+        "resolves ETS2 ferry countries from cities and hardcoded name fallbacks",
+        "covers the remaining hardcoded ferry country fallbacks",
+        "rank cities using natural-earth data and warn for unknown countries",
+        "creates roadwork and rail crossing points for ATS",
+        "creates roadwork and rail crossing points for ETS2",
+        "detects exit signs from navigation sign text heuristics",
+        "rejects signs with more than one exit text item",
+        "does not create exit features for ETS2",
+        "leaves features without a dlc guard untouched when the index is empty",
+        "handles empty map data",
+        "keeps a pre-existing dlcGuard on poi features",
+        "adds dlcGuard to roads and map areas"
+      ],
+      "count": 13,
+      "size": 15705
+    },
+    {
+      "path": "src/packages/clis/generator/tests/geo-json-small.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "normalizes every supported geometry type",
+        "normalizes with fixed decimal points",
+        "rejects coordinates without exactly two values",
+        "rejects unsupported geometry types",
+        "converts models with model descriptions into footprints",
+        "throws when a model has no matching description",
+        "calculates masked contour features",
+        "handles points that produce a single flat level",
+        "converts nav curves from connected nav nodes and loose curves",
+        "throws if the prefab description is missing",
+        "maps game country codes to ISO A2 codes",
+        "rejects unknown game country codes",
+        "indexes ATS map items by dlcGuard",
+        "indexes ETS2 map items and ignores non-landmark pois",
+        "throws for an unreachable map value",
+        "formats bigint arguments in every log level",
+        "passes non-bigint arguments through unchanged",
+        "untildifies leading home directory markers",
+        "ensures output directories exist, except on dry runs",
+        "parses city focus options",
+        "parses coordinate focus options",
+        "rejects malformed coordinates",
+        "returns undefined without focus options"
+      ],
+      "count": 23,
+      "size": 12115
+    },
+    {
+      "path": "src/packages/clis/generator/tests/graph-real.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "generates a graph from a focused slice of the real ATS map",
+        "generates a graph from the full real ATS map (island/facility topology)"
+      ],
+      "count": 2,
+      "size": 1987
+    },
+    {
+      "path": "src/packages/clis/generator/tests/graph-support.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "converts a graph into the demo format",
+        "elides empty neighbor lists",
+        "throws when a company definition is missing",
+        "reports unrouteable trips for the usa map",
+        "handles the europe map and missing routes"
+      ],
+      "count": 5,
+      "size": 6748
+    },
+    {
+      "path": "src/packages/clis/generator/tests/graph-synthetic.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "drops prefabs and roads from unselectable ATS DLC content",
+        "drops roads from unselectable ETS2 DLC content",
+        "drops prefabs whose description is missing",
+        "adds ATS ferry edges to the graph",
+        "reuses existing ATS ferry graph nodes",
+        "adds ETS2 ferry edges with fallback exit nodes",
+        "falls back to arbitrary ETS2 ferry exit nodes when no candidate matches",
+        "adds the Lamar, CO company exit edge",
+        "throws when an island company prefab has no eligible nearby nodes",
+        "records uncontained parking POIs",
+        "handles parking POIs inside prefabs",
+        "falls back to localRoad speed limit for unknown lane classes",
+        "projects uncontained parking POIs on ETS2 maps",
+        "associates island facilities with containing prefabs",
+        "warns for duplicate containing prefabs on ETS2",
+        "returns no prefab edges for prefab nodes without lane connections"
+      ],
+      "count": 16,
+      "size": 17612
+    },
+    {
+      "path": "src/packages/clis/generator/tests/index-check.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "registers every command and completes for a single command",
+        "rejects multiple commands per invocation"
+      ],
+      "count": 2,
+      "size": 1831
+    },
+    {
+      "path": "src/packages/clis/generator/tests/index.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "wires up every command and parses the process argv"
+      ],
+      "count": 1,
+      "size": 649
+    },
+    {
+      "path": "src/packages/clis/generator/tests/path-helpers-empty-home.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "leaves tilde-prefixed paths untouched"
+      ],
+      "count": 1,
+      "size": 653
+    },
+    {
+      "path": "src/packages/clis/generator/tests/roundabouts.test.ts",
+      "package": "clis/generator/tests",
+      "titles": [
+        "scores circularity",
+        "scores turning consistency in all directions",
+        "scores aspect ratios symmetrically around 1",
+        "scores mean radius with a soft threshold",
+        "finds simple cycles",
+        "honors min and max cycle lengths",
+        "finds overlapping cycles and unblocks shared nodes",
+        "handles self loops and dangling references",
+        "maintains blocked-node bookkeeping (B sets) while backtracking",
+        "normalizes graphs by adding missing nodes",
+        "computes in/out degrees",
+        "collapses directed chains",
+        "collapses pure cycles into a representative self-loop",
+        "keeps self loops on non-chain nodes",
+        "converts Neighbors graph to adjacency list and extracts node uids",
+        "computes a roundabout description for a cycle",
+        "validates the cycle preconditions",
+        "detects roundabout prefab descriptions and rejects others",
+        "does not flag non-circular or poorly connected prefabs",
+        "keeps roundabout-looking prefabs whose path lacks ",
+        "evaluates mirrored roundabouts with a positive turning direction",
+        "rejects roundabout candidates whose lane path is too large",
+        "rejects roundabout candidates with a squashed aspect ratio",
+        "rejects prefabs whose entry nodes are not circular"
+      ],
+      "count": 24,
+      "size": 14932
+    },
+    {
+      "path": "src/packages/clis/navigator/tests/telemetry-id.test.ts",
+      "package": "clis/navigator/tests",
+      "titles": [
+        "verifies identity on first contact",
+        "verifies identity on reconnect"
+      ],
+      "count": 2,
+      "size": 3882
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/binary-parser-adapter-extra.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "throws when a struct contains a non-parser field",
+        "throws when an array is constructed with a non-parser item type",
+        "supports arrays whose length is computed by a function",
+        "reports sizes through the adapted parser"
+      ],
+      "count": 4,
+      "size": 1233
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/binary-parser-adapter.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "supports structs",
+        "supports size-prefixed struct arrays",
+        "supports size-prefixed primitive arrays",
+        "supports fixed-length struct arrays",
+        "supports fixed-length primitive arrays",
+        "supports reserved fields",
+        "supports optional primitives",
+        "supports optional structs",
+        "supports uint64 strings",
+        "supports tokens",
+        "supports versioned structs",
+        "supports arrays of versioned structs"
+      ],
+      "count": 12,
+      "size": 5672
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/binary-parser.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "exposes all adapter symbols",
+        "decodes float3/float4 through the re-exported helpers"
+      ],
+      "count": 2,
+      "size": 958
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/combined-entries.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "ignores invalid archives and warns",
+        "composites matching directories across archives",
+        "returns a single directorý entry unmodified",
+        "returns the most recent matching file and debug-logs duplicates",
+        "returns undefined when no archive has an entry"
+      ],
+      "count": 5,
+      "size": 3335
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/convert-sii-to-json.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "parses a plain .sii file and validates it against the schema",
+        "decrypts 3nk-encrypted .sii files",
+        "rejects truncated 3nk files",
+        "wraps localization.sui properties in a synthetic root object",
+        "wraps photoalbum.sui properties in a synthetic root object",
+        "throws when the sii file is missing",
+        "throws with line context on parse errors",
+        "throws with lex errors when no parse errors are present",
+        "throws when the parsed json does not match the schema"
+      ],
+      "count": 9,
+      "size": 4018
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/dds-parser.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "decodes uncompressed BGRA data, swapping R and B channels",
+        "smoothes SDF data when it is provided",
+        "decompresses DXT5 data",
+        "rejects files without the DDS magic",
+        "rejects headers with an invalid size",
+        "rejects unsupported pixel formats"
+      ],
+      "count": 6,
+      "size": 2989
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/def-parser.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "parses a rich ATS def tree",
+        "parses ETS2 defs and skips route parsing without oversize offers",
+        "throws when required def directories are missing",
+        "throws when an @include root file is missing or unparseable",
+        "throws when a parsed city/country file has multiple entries",
+        "throws when a def file matches the regex but no include-type prefix",
+        "throws when a def/world file matches the regex but no world-type prefix"
+      ],
+      "count": 7,
+      "size": 28812
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/map-files-parser.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "parses a full ATS map in all mode",
+        "parses defs-only mode (and skips dlc archives when includeDlc is false)",
+        "parses icons-only mode",
+        "parses a European map through the ETS2 dlc guard table",
+        "throws when the map dir does not contain exactly one .mbd file",
+        "throws on an unexpected sector file name",
+        "throws when locale data is missing",
+        "throws when there is no en_us locale",
+        "throws when a material icon collides with the stitched map4k png",
+        "throws when map pngs are not square",
+        "throws on unhandled sector item types",
+        "throws UnreachableError for a map outside usa/europe (forced)",
+        "throws UnreachableError for an unexpected point-of-interest item type (forced)",
+        "throws when a sector coordinate cannot be parsed"
+      ],
+      "count": 14,
+      "size": 32359
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/model-pmg-parser.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "extracts the x/z bounding box and height",
+        "rejects unknown versions",
+        "rejects files with an unexpected signature"
+      ],
+      "count": 3,
+      "size": 2124
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/prefab-ppd-parser.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "parses a fully populated v25 prefab",
+        "trims dummy base road points that follow map areas",
+        "handles empty prefabs",
+        "rejects unknown prefab versions"
+      ],
+      "count": 4,
+      "size": 13840
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/restructure-helpers.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "decodes float3 and float4",
+        "debugStruct logs its parent and decodes to an empty array",
+        "uint64le decodes little-endian uint64 and reports its size",
+        "MappedNumber applies its transform and delegates size",
+        "token64 decodes base-38 tokens, including the zero token",
+        "uint64String decodes empty and non-empty strings and reports sizes"
+      ],
+      "count": 6,
+      "size": 2903
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/scs-archive-native-dir.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "loads its native addons from CODRIVER_NATIVE_DIR when set"
+      ],
+      "count": 1,
+      "size": 1080
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/scs-archive.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "parses a hashfs v2 archive with files, directories and pmx entries",
+        "reads tobj entries: BC3 (format 78), BGRA (91/88) with pitch fudging",
+        "decompresses GDEFLATE entries (single and multi tile)",
+        "throws when a GDEFLATE page fails to decompress",
+        "parses archives whose entry table and metadata table are zlib-compressed",
+        "throws when reading a file after dispose",
+        "throws on unknown metadata types",
+        "throws on unknown compression values in metadata",
+        "throws when a tobj entry uses an unknown image format"
+      ],
+      "count": 9,
+      "size": 8735
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/sector-parser.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "parses every handled item type, nodes, and compound children",
+        "filters nodes whose uid is in ignoreNodeUids",
+        "parses empty sectors",
+        "warns once for unknown versions but still parses",
+        "rejects buffers with trailing bytes"
+      ],
+      "count": 5,
+      "size": 9251
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/sii-parser-extra.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "reports lex errors",
+        "reports parse errors",
+        "accepts an entirely empty input",
+        "generates a visitor interface declaration"
+      ],
+      "count": 4,
+      "size": 938
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/sii-parser.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "parses an empty sii file",
+        "parses a single-entry sui file",
+        "parses files with comments",
+        "parses @include directives",
+        "parses nested @include directives",
+        "parses object property values that start with a number",
+        "parses binary float numbers",
+        "parses country files",
+        "parses prefab files",
+        "parses mat files"
+      ],
+      "count": 10,
+      "size": 6055
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/sii-schemas.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "exports a configured ajv instance",
+        "validates bigint values through the dataType keyword",
+        "validates non-bigint dataType values via a compiled type schema",
+        "applies defaults and transforms through ajv-keywords"
+      ],
+      "count": 4,
+      "size": 1409
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/sii-visitors-extra.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "converts hex literals into numbers and bigints",
+        "converts mixed number tuples, preserving source order",
+        "ignores @include directives when converting",
+        "throws on an unknown property value shape",
+        "throws on unparseable numbers",
+        "throws on unparseable binary floats",
+        "collects relative and absolute include paths",
+        "throws when a non-include object is encountered"
+      ],
+      "count": 8,
+      "size": 2892
+    },
+    {
+      "path": "src/packages/clis/parser/game-files/tests/sii-visitors.test.ts",
+      "package": "clis/parser/game-files",
+      "titles": [
+        "parses escaped UTF-8",
+        "parses icon mat files with SDF data",
+        "parses mileage target se_malmo",
+        "parses mileage target ok_seiling"
+      ],
+      "count": 4,
+      "size": 3426
+    },
+    {
+      "path": "src/packages/clis/parser/tests/index-all.test.ts",
+      "package": "clis/parser/tests",
+      "titles": [
+        "creates the icons dir and writes map data and icons in all mode"
+      ],
+      "count": 1,
+      "size": 1410
+    },
+    {
+      "path": "src/packages/clis/parser/tests/index-defs.test.ts",
+      "package": "clis/parser/tests",
+      "titles": [
+        "creates the output dir and writes json payloads in defs mode"
+      ],
+      "count": 1,
+      "size": 1529
+    },
+    {
+      "path": "src/packages/clis/parser/tests/index-dry-run.test.ts",
+      "package": "clis/parser/tests",
+      "titles": [
+        "lists only .scs files, expands ~, and returns early on --dryRun"
+      ],
+      "count": 1,
+      "size": 1252
+    },
+    {
+      "path": "src/packages/clis/parser/tests/index-icons.test.ts",
+      "package": "clis/parser/tests",
+      "titles": [
+        "writes icons and a version file in icons mode when the icons dir exists"
+      ],
+      "count": 1,
+      "size": 1392
+    },
+    {
+      "path": "src/packages/clis/parser/tests/index-no-home.test.ts",
+      "package": "clis/parser/tests",
+      "titles": [
+        "leaves paths unexpanded when no home directory is available"
+      ],
+      "count": 1,
+      "size": 1140
+    },
+    {
+      "path": "src/packages/clis/parser/tests/index-unreachable.test.ts",
+      "package": "clis/parser/tests",
+      "titles": [
+        "throws on an impossible data mode"
+      ],
+      "count": 1,
+      "size": 1011
+    },
+    {
+      "path": "src/packages/clis/parser/tests/logger.test.ts",
+      "package": "clis/parser/tests",
+      "titles": [
+        "forwards warn messages through the compact yellow reporter",
+        "forwards error messages through the compact red reporter",
+        "forwards other log levels through the default reporter"
+      ],
+      "count": 3,
+      "size": 806
+    },
+    {
+      "path": "src/packages/libs/base/tests/array.test.ts",
+      "package": "libs/base/tests",
+      "titles": [
+        "returns a copy when count is 0",
+        "throws for a negative count",
+        "throws when count equals the array length",
+        "throws for an empty array",
+        "throws for a count greater than the array length",
+        "returns the same empty array reference",
+        "returns a new array (not the same reference)"
+      ],
+      "count": 7,
+      "size": 1739
+    },
+    {
+      "path": "src/packages/libs/base/tests/assert.test.ts",
+      "package": "libs/base/tests",
+      "titles": [
+        "returns a truthy value unchanged",
+        "returns falsy-but-not-nullish values unchanged",
+        "throws for null with the given message",
+        "throws for undefined",
+        "does not throw for a true condition",
+        "throws with a prefixed message for a false condition",
+        "throws with undefined in the message when no message is supplied",
+        "narrows the type after the assertion"
+      ],
+      "count": 8,
+      "size": 1480
+    },
+    {
+      "path": "src/packages/libs/base/tests/delay.test.ts",
+      "package": "libs/base/tests",
+      "titles": [],
+      "count": 0,
+      "size": 619
+    },
+    {
+      "path": "src/packages/libs/base/tests/equals.test.ts",
+      "package": "libs/base/tests",
+      "titles": [
+        "returns true for equal sets regardless of insertion order",
+        "returns true for two empty sets",
+        "returns false when the sizes differ",
+        "returns false when sizes match but elements differ",
+        "works with string sets"
+      ],
+      "count": 5,
+      "size": 877
+    },
+    {
+      "path": "src/packages/libs/base/tests/geom.test.ts",
+      "package": "libs/base/tests",
+      "titles": [
+        "translates a position by a delta",
+        "adds multiple positions together",
+        "throws when called without arguments",
+        "subtracts array positions",
+        "accepts object positions",
+        "accepts one array and one object position",
+        "throws for arrays with fewer than two entries",
+        "scales about the origin by default",
+        "scales about a given origin",
+        "non-uniformly scales about the origin by default",
+        "non-uniformly scales about a given origin",
+        "rotates about the origin by default",
+        "rotates about a given origin",
+        "is a no-op for theta = 0",
+        "computes distance between array positions",
+        "computes distance between object positions",
+        "computes magnitude relative to the origin",
+        "computes the midpoint of array positions",
+        "computes the midpoint of object positions",
+        "computes the center of an extent",
+        "computes the dot product",
+        "computes the centroid of array positions",
+        "computes the centroid of object positions",
+        "computes the centroid of mixed item shapes",
+        "returns NaN for an empty centroid input",
+        "returns PI/2 for perpendicular vectors",
+        "returns 0 for parallel vectors",
+        "returns the smaller angle regardless of orientation",
+        "returns 0 for identically directed vectors",
+        "returns PI/2 for a B pointing 90deg CCW relative to A",
+        "returns -PI/2 for a B pointing 90deg CW relative to A",
+        "ignores the start offsets of the vectors",
+        "uses a single step for a straight spline (default steps)",
+        "clamps the default step count to at most 8",
+        "honors an explicit step count",
+        "interpolates curved splines between the given endpoints",
+        "throws for zero steps",
+        "throws for negative steps",
+        "computes extent from array positions",
+        "computes extent from object positions",
+        "computes extent from mixed shapes",
+        "throws for empty input",
+        "returns true for a contained array position",
+        "returns true for boundary positions",
+        "returns false for out-of-bounds positions",
+        "accepts object positions",
+        "grows an extent by the given delta",
+        "throws for a negative delta",
+        "converts degrees to radians",
+        "converts radians to degrees"
+      ],
+      "count": 50,
+      "size": 9432
+    },
+    {
+      "path": "src/packages/libs/base/tests/map.test.ts",
+      "package": "libs/base/tests",
+      "titles": [
+        "inserts and returns the default value when the key is absent",
+        "returns the existing value when the key is present",
+        "replaces a null value with the default",
+        "replaces an undefined value with the default",
+        "works with bigint keys",
+        "maps every value, preserving keys",
+        "returns an empty map for an empty input",
+        "works with bigint keys and readonly maps"
+      ],
+      "count": 8,
+      "size": 1889
+    },
+    {
+      "path": "src/packages/libs/base/tests/precon.test.ts",
+      "package": "libs/base/tests",
+      "titles": [
+        "is an Error with a json-serialized value in the message",
+        "serializes object values",
+        "does not throw when the condition holds",
+        "throws when the condition fails",
+        "does not throw when the condition holds",
+        "throws when the condition fails",
+        "returns a non-null value unchanged",
+        "throws for nullish values"
+      ],
+      "count": 8,
+      "size": 1872
+    },
+    {
+      "path": "src/packages/libs/io/tests/file-source.test.ts",
+      "package": "libs/io/tests",
+      "titles": [
+        "resolves names inside a directory",
+        "reads utf-8 content (non-ascii included)",
+        "propagates errors when a file is missing",
+        "indexes zip entries by basename (root and nested)",
+        "skips directory entries",
+        "throws a descriptive error for missing entries"
+      ],
+      "count": 6,
+      "size": 2870
+    },
+    {
+      "path": "src/packages/libs/io/tests/graph-data.test.ts",
+      "package": "libs/io/tests",
+      "titles": [
+        "reads and revives graph data from a directory path",
+        "reads graph data from a FileSource",
+        "handles graph data whose keyed collections are not arrays",
+        "throws for a non-string uid",
+        "throws for a non-hex uid",
+        "reads graph data from a zip archive"
+      ],
+      "count": 6,
+      "size": 3729
+    },
+    {
+      "path": "src/packages/libs/io/tests/index.test.ts",
+      "package": "libs/io/tests",
+      "titles": [
+        "re-exports the public api",
+        "exposes a working fromDir implementation"
+      ],
+      "count": 2,
+      "size": 1284
+    },
+    {
+      "path": "src/packages/libs/io/tests/logger.test.ts",
+      "package": "libs/io/tests",
+      "titles": [
+        "formats bigint arguments in warnings as hex",
+        "compacts error output",
+        "passes log/info levels through to the default logger"
+      ],
+      "count": 3,
+      "size": 2395
+    },
+    {
+      "path": "src/packages/libs/io/tests/mapped-data.test.ts",
+      "package": "libs/io/tests",
+      "titles": [
+        "reads every supported map data key from a directory",
+        "keeps hidden roads and prefabs when includeHiddenRoadsAndPrefabs is set",
+        "focuses on a city matched by name",
+        "focuses on a city matched by token prefix",
+        "focuses on coordinates and filters every focused data type",
+        "exits with code 2 for an unknown focus city",
+        "throws for an unsupported focus type",
+        "applies forceSecret overrides from a JSON file",
+        "throws for an unsupported override type",
+        "exits with code 1 when requested JSON files are missing",
+        "throws when mapDataKeys is empty",
+        "throws for an unsupported map data key",
+        "drops companies whose prefab is absent (no prefabs requested)",
+        "prunes dangling companies when prefabs are requested without nodes",
+        "skips the company consistency pass when neither prefabs nor nodes are requested",
+        "skips node pruning when no nodes are referenced",
+        "reads map data from a FileSource",
+        "throws when a requested JSON file does not contain an array",
+        "reads europe map data (ets2 projection branch)",
+        "throws for an unsupported poi type",
+        "throws for an unsupported facility poi icon",
+        "throws for a non-string uid field",
+        "throws for a non-hex uid field",
+        "throws for a non-array *Uids field",
+        "reads map data from a zip archive"
+      ],
+      "count": 25,
+      "size": 11952
+    },
+    {
+      "path": "src/packages/libs/io/tests/roundabouts-data.test.ts",
+      "package": "libs/io/tests",
+      "titles": [
+        "reads and revives roundabout data from a directory path",
+        "reads roundabout data from a FileSource",
+        "passes through non-array prefabTokens and paths values",
+        "throws when cycleNodeUids is not an array",
+        "throws for a non-hex cycle node uid",
+        "reads roundabout data from a zip archive"
+      ],
+      "count": 6,
+      "size": 3688
+    },
+    {
+      "path": "src/packages/libs/io/tests/write.test.ts",
+      "package": "libs/io/tests",
+      "titles": [
+        "serializes bigints as hex strings",
+        "writes a pretty-printed JSON array",
+        "serializes bigint entries as hex strings",
+        "overwrites an existing file",
+        "serializes maps, sets, and rounds numeric distances",
+        "preserves distances that already have two decimals",
+        "serializes sets and nested maps into entries arrays",
+        "streams a feature collection, one feature per line",
+        "writes an empty feature collection",
+        "truncates an existing file"
+      ],
+      "count": 10,
+      "size": 5800
+    },
+    {
+      "path": "src/packages/libs/map/tests/constants.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "always includes guard 0 (base map / empty set)",
+        "includes guards whose DLCs are all selected",
+        "never includes guards that reference non-selectable DLCs",
+        "includes DashLink guards (58-69) as always-available empty sets",
+        "exposes human-readable names for every selectable DLC",
+        "maps country ids and scs sources to singleton dlc guards",
+        "always includes guard 0 (base map / empty set)",
+        "includes guards whose DLCs are all selected",
+        "exposes human-readable names for every selectable DLC",
+        "maps scs sources to dlc guards",
+        "round-trips every map area color",
+        "throws for unknown colors",
+        "round-trips every map overlay type",
+        "throws for unknown overlay types",
+        "maps every facility spawn point type to an icon",
+        "throws for non-facility spawn point types",
+        "lists exactly the facility spawn point types",
+        "accepts every lane speed class",
+        "rejects non-classes",
+        "accepts labeled poi types",
+        "rejects unlabeled poi types",
+        "exposes item type enum values used by the map data"
+      ],
+      "count": 22,
+      "size": 7127
+    },
+    {
+      "path": "src/packages/libs/map/tests/get-common-item.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "returns a shared road",
+        "returns a shared prefab",
+        "returns a shared company",
+        "returns a prefab when both nodes are the same (U-turn)",
+        "rotates prefab node uids by the origin node index",
+        "throws when equal nodes do not share a prefab",
+        "throws for an unknown prefab token",
+        "throws when the prefab does not contain a U-turn",
+        "returns a ferry item associated with the destination node",
+        "returns a ferry item associated with the origin node",
+        "throws when a ferry item exists but its uid does not match the first item",
+        "falls back to the first company when companies do not intersect",
+        "returns the interned company reachable from both nodes",
+        "returns a company when only the destination node has one",
+        "throws when there is no common item at all",
+        "throws when the shared uid resolves to nothing",
+        "throws when a node is missing from the map data"
+      ],
+      "count": 17,
+      "size": 9016
+    },
+    {
+      "path": "src/packages/libs/map/tests/labels.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "handles prefab-file paths",
+        "handles dealer-directory paths",
+        "title-cases the remaining dealer brands",
+        "throws for unknown dealers",
+        "requires a truck_dealer path segment",
+        "throws when the path matches the segment but not the regex",
+        "returns the branch suffix for every known company token",
+        "returns undefined for companies without known branch suffixes",
+        "returns undefined for unknown tokens"
+      ],
+      "count": 9,
+      "size": 5860
+    },
+    {
+      "path": "src/packages/libs/map/tests/linestring.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "requires at least two nodes",
+        "builds a road line string",
+        "reverses the road spline when traveling against the road direction",
+        "builds a curved road line string with differing rotations",
+        "offsets divided roads using laneOffset",
+        "offsets roads using the plain offset when not divided",
+        "builds a prefab line string from nav curves",
+        "throws when no prefab route geometry exists",
+        "draws ferry prefabs as straight lines",
+        "requires ferry prefab nodes to be referenced by the prefab",
+        "builds a straight ferry line between ferry nodes without intermediate points",
+        "splines ferry connections with intermediate points",
+        "special-cases travemunde port ferry rotation",
+        "skips the troublesome Plymouth ferry spline point",
+        "throws when the ferry connection is missing",
+        "draws a straight line for one-sided ferry steps",
+        "throws for unexpected ferry step items",
+        "connects company nodes with straight lines",
+        "throws for unhandled item types",
+        "accumulates points across multiple node pairs"
+      ],
+      "count": 20,
+      "size": 17095
+    },
+    {
+      "path": "src/packages/libs/map/tests/point-rbush.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "uses point bounding boxes",
+        "compares by min x and y",
+        "returns closest points first",
+        "honors maxResults",
+        "honors radius",
+        "honors predicate",
+        "combines all options",
+        "rejects non-positive radius",
+        "rejects non-positive maxResults",
+        "returns the closest point",
+        "supports a predicate",
+        "returns undefined when nothing is within the radius",
+        "returns undefined when no point matches the predicate",
+        "finds the closest within a radius"
+      ],
+      "count": 14,
+      "size": 3759
+    },
+    {
+      "path": "src/packages/libs/map/tests/prefabs-real-data.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "ships a non-empty corpus of distinct prefabs",
+        "produces road strings, polygons and connections for every prefab",
+        "produces lane info for every prefab node of every prefab",
+        "produces node connections for every prefab",
+        "matches the expected road-string topology for each fixture prefab",
+        "matches the expected lane info counts for each fixture prefab"
+      ],
+      "count": 6,
+      "size": 6213
+    },
+    {
+      "path": "src/packages/libs/map/tests/prefabs.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "handles roundabouts",
+        "handles non-roundabouts",
+        "translates and rotates prefab-space positions into map space",
+        "is a pure translation when rotations match",
+        "uses the origin node index",
+        "returns an entry for every prefab node",
+        "records semaphores and traffic rules encountered along lanes",
+        "returns no branches for lanes stuck in a cycle",
+        "rejects input lanes that are not starting curves",
+        "returns an empty map without nodes",
+        "deduplicates ending nodes reached by multiple lanes",
+        "handles a straight road between two nodes",
+        "treats auto lane counts as -1",
+        "handles a road cycle whose start segments are visited twice",
+        "handles parallelifiable road strings with an attribute change at the end",
+        "handles a T-junction whose projected extension misses the through-lanes",
+        "builds polygons from polygon map points",
+        "raises polygon z-index for roadOver polygons and sorts by z-index"
+      ],
+      "count": 18,
+      "size": 12378
+    },
+    {
+      "path": "src/packages/libs/map/tests/projections.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "converts game coords to longitude/latitude and back",
+        "converts UK game coords to longitude/latitude and back",
+        "converts longitude/latitude to non-UK game coords",
+        "treats the Calais sector as non-UK",
+        "treats sectors with sy > -2 as non-UK"
+      ],
+      "count": 5,
+      "size": 2591
+    },
+    {
+      "path": "src/packages/libs/map/tests/roads.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "defaults to local without lane info",
+        "detects freeway/motorway lanes",
+        "detects divided/expressway lanes",
+        "detects local-style lanes",
+        "detects tram and train lanes",
+        "returns unknown for unrecognized lane tokens",
+        "prioritizes freeway over other types",
+        "classifies every lane speed class",
+        "defaults to localRoad",
+        "considers both sides"
+      ],
+      "count": 10,
+      "size": 2284
+    },
+    {
+      "path": "src/packages/libs/map/tests/routing.test.ts",
+      "package": "libs/map/tests",
+      "titles": [
+        "returns true for valid route keys",
+        "returns false for invalid route keys",
+        "validates uid, direction and map components",
+        "allows uppercase hex uids",
+        "does not validate the mode component",
+        "exposes the supported routing modes",
+        "returns the key for valid keys",
+        "throws when components are missing",
+        "throws for invalid uids",
+        "throws for invalid directions",
+        "throws for invalid modes",
+        "throws for invalid maps",
+        "encodes uids as lowercase hex",
+        "produces keys that round-trip through assertRouteKey",
+        "finds the fastest route",
+        "finds the shortest route",
+        "finds a smallRoads route",
+        "routes backward when direction is backward",
+        "handles a route from a node to itself",
+        "returns failure when no route exists",
+        "skips neighbors behind closed DLC guards",
+        "follows neighbors whose DLC guard is enabled",
+        "continues when a reached node is absent from the graph",
+        "throws for unknown start or end nodes",
+        "throws for unsupported modes",
+        "improves a queued neighbor when a cheaper path is found later",
+        "parses a route key and finds the route",
+        "returns a failed route for routeless keys",
+        "validates the key"
+      ],
+      "count": 29,
+      "size": 12337
+    }
+  ],
+  "byPackage": {
+    "apis/navigation/domain": {
+      "files": 14,
+      "cases": 223
+    },
+    "apis/navigation/infra": {
+      "files": 2,
+      "cases": 13
+    },
+    "apis/navigation/trpc": {
+      "files": 3,
+      "cases": 9
+    },
+    "apps/codriver/tests": {
+      "files": 30,
+      "cases": 356
+    },
+    "clis/generator/geo-json": {
+      "files": 1,
+      "cases": 32
+    },
+    "clis/generator/graph": {
+      "files": 1,
+      "cases": 3
+    },
+    "clis/generator/roundabouts": {
+      "files": 1,
+      "cases": 1
+    },
+    "clis/generator/tests": {
+      "files": 19,
+      "cases": 201
+    },
+    "clis/navigator/tests": {
+      "files": 1,
+      "cases": 2
+    },
+    "clis/parser/game-files": {
+      "files": 19,
+      "cases": 117
+    },
+    "clis/parser/tests": {
+      "files": 7,
+      "cases": 9
+    },
+    "libs/base/tests": {
+      "files": 7,
+      "cases": 86
+    },
+    "libs/io/tests": {
+      "files": 7,
+      "cases": 58
+    },
+    "libs/map/tests": {
+      "files": 10,
+      "cases": 150
+    }
+  }
+}

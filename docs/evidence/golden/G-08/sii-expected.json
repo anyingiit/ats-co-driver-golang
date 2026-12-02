@@ -1,0 +1,49 @@
+{
+  "$schema": "golden/sii/v1",
+  "description": "SII lexer/parser → JSON conversion goldens (P1 sii-parser/sii-visitors); syntax coverage: units, types, hex, arrays, strings, comments, include directives.",
+  "cases": [
+    {
+      "name": "simple",
+      "file": "G-08/sii/simple.sii",
+      "expected": {
+        "unitTest": {
+          ".test": {
+            "value": 1,
+            "name": "hello"
+          }
+        }
+      }
+    },
+    {
+      "name": "types",
+      "file": "G-08/sii/types.sii",
+      "expected": {
+        "unitTypes": {
+          ".types": {
+            "int": 42,
+            "float": 1.5,
+            "hex": 5.700974598812309e-28,
+            "bool": "true",
+            "arr": [
+              1,
+              2,
+              3
+            ],
+            "str": "a b c"
+          }
+        }
+      }
+    },
+    {
+      "name": "comments-and-includes",
+      "file": "G-08/sii/comments-and-includes.sii",
+      "expected": {
+        "unitX": {
+          ".x": {
+            "a": "null"
+          }
+        }
+      }
+    }
+  ]
+}

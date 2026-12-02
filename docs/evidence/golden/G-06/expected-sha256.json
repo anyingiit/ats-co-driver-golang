@@ -1,0 +1,20 @@
+{
+  "$schema": "golden/spritesheet/v1",
+  "description": "Spritesheet coordinate table + PNG produced by generator spritesheet for 3 synthetic POIs; P3 Go spritesheet must match coordinates JSON bytes exactly (and PNG pixel content).",
+  "files": [
+    {
+      "path": "G-06/sprites-coordinates.json",
+      "bytes": 1028,
+      "sha256": "64a8042478471d355b63c8314a0903071d03e12afcb6cecf18eab558a7498abf"
+    },
+    {
+      "path": "G-06/sprites.png",
+      "bytes": 28030,
+      "sha256": "3a1f386af2eaf43fe2f4238c03042b11935f346ffc6c4929360ce9dfc99cfcb2"
+    }
+  ],
+  "tolerance": {
+    "coordinatesJson": "exact bytes",
+    "png": "pixel content exact (decode + compare RGBA)"
+  }
+}

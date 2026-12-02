@@ -1,0 +1,105 @@
+{
+  "token": "2o0ba",
+  "path": "prefab/corners/corner_kerb_shoulder_change.ppd",
+  "nodes": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotation": -1.5707963267948966,
+      "rotationDir": [
+        0,
+        0,
+        -1
+      ],
+      "inputLanes": [],
+      "outputLanes": []
+    },
+    {
+      "x": -2.5717582580799545e-15,
+      "y": -3,
+      "z": 0,
+      "rotation": 1.5707963267948968,
+      "rotationDir": [
+        -1.2246467202362698e-16,
+        0,
+        1
+      ],
+      "inputLanes": [],
+      "outputLanes": []
+    }
+  ],
+  "spawnPoints": [],
+  "mapPoints": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "neighbors": [
+        1
+      ],
+      "type": "road",
+      "navFlags": {
+        "isStart": true,
+        "isBase": true,
+        "isExit": false
+      },
+      "navNode": {
+        "node0": true,
+        "node1": false,
+        "node2": false,
+        "node3": false,
+        "node4": false,
+        "node5": false,
+        "node6": false,
+        "nodeCustom": false
+      },
+      "lanesLeft": "auto",
+      "lanesRight": "auto",
+      "offset": 0
+    },
+    {
+      "x": -2.5717582580799545e-15,
+      "y": -3,
+      "z": 0,
+      "neighbors": [
+        0
+      ],
+      "type": "road",
+      "navFlags": {
+        "isStart": true,
+        "isBase": true,
+        "isExit": false
+      },
+      "navNode": {
+        "node0": false,
+        "node1": true,
+        "node2": false,
+        "node3": false,
+        "node4": false,
+        "node5": false,
+        "node6": false,
+        "nodeCustom": false
+      },
+      "lanesLeft": "auto",
+      "lanesRight": "auto",
+      "offset": 0
+    }
+  ],
+  "triggerPoints": [],
+  "navCurves": [],
+  "navNodes": [
+    {
+      "type": "physical",
+      "endIndex": 0,
+      "connections": []
+    },
+    {
+      "type": "physical",
+      "endIndex": 1,
+      "connections": []
+    }
+  ],
+  "signs": [],
+  "semaphores": []
+}

@@ -1,0 +1,38 @@
+{
+  "token": "03003",
+  "path": "model/panorama/ca_sacramento/ca_49_truck_service.ppd",
+  "nodes": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rotation": -1.5707963267948966,
+      "rotationDir": [
+        0,
+        0,
+        -1
+      ],
+      "inputLanes": [],
+      "outputLanes": []
+    }
+  ],
+  "spawnPoints": [
+    {
+      "type": 4,
+      "x": -36.60015106201172,
+      "y": -6.846367359161377
+    }
+  ],
+  "mapPoints": [],
+  "triggerPoints": [],
+  "navCurves": [],
+  "navNodes": [
+    {
+      "type": "physical",
+      "endIndex": 0,
+      "connections": []
+    }
+  ],
+  "signs": [],
+  "semaphores": []
+}

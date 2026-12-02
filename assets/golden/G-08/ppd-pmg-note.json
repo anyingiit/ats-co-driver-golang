@@ -1,0 +1,15 @@
+{
+  "$schema": "golden/binary-samples/v1",
+  "description": "Opaque synthetic PMG/PMA byte samples from the hashfs builder (archive-level read golden). Real PPD/PMG parser-level goldens require a real game archive and are deferred to local/P5 generation (data-encoding §6 policy).",
+  "real_data_required": true,
+  "samples": [
+    {
+      "path": "G-08/pmg/synthetic-pmg.bin",
+      "sha256": "e4d2a81314b35375e7746a648389dc7e888e8c6350d59bf744ad42b7b7d6d7bd"
+    },
+    {
+      "path": "G-08/ppd/synthetic-pma.bin",
+      "sha256": "d8a77332a2a67bb1f1514e775dd9b7001711b1bf88e619082f9ba2f00bdac92d"
+    }
+  ]
+}
