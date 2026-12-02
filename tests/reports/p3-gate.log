@@ -1,8 +1,11 @@
 [G0] clean-room sync/check (setup-cleanroom --check)
-CLEANROOM CHECK: FAIL (17 problem(s))
+CLEANROOM CHECK: FAIL (20 problem(s))
   - doc drift (sha256 differs from main repo): docs/04-requirements/REQ-SUG.md
   - doc drift (sha256 differs from main repo): docs/04-requirements/REQ-UIAPI.md
   - doc drift (sha256 differs from main repo): docs/04-requirements/REQ-WEB.md
+  - doc drift (sha256 differs from main repo): docs/04-requirements/TRACEABILITY-SUG.md
+  - doc drift (sha256 differs from main repo): docs/04-requirements/TRACEABILITY-UIAPI.md
+  - doc drift (sha256 differs from main repo): docs/04-requirements/TRACEABILITY-WEB.md
   - doc drift (sha256 differs from main repo): docs/05-interfaces/INTERFACE-MAP-LAUNCH.md
   - doc drift (sha256 differs from main repo): docs/05-interfaces/INTERFACE-MAP-PLAT.md
   - doc drift (sha256 differs from main repo): docs/05-interfaces/launcher.ts
