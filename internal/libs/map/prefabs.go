@@ -361,10 +361,10 @@ func walkCurves(desc *mapdata.PrefabDescription, inputLane int, ending map[int]i
 	return paths
 }
 
+// angleBetweenVectors returns the angle between the first segment of first and
+// the last segment of last. CalculateLaneInfo always feeds it spline output, so
+// both slices hold at least two points.
 func angleBetweenVectors(first, last [][2]float64) float64 {
-	if len(first) < 2 || len(last) < 2 {
-		return 0
-	}
 	return base.AngleBetweenVectors(
 		[2]base.Position{{first[0][0], first[0][1]}, {first[1][0], first[1][1]}},
 		[2]base.Position{{last[len(last)-2][0], last[len(last)-2][1]}, {last[len(last)-1][0], last[len(last)-1][1]}},

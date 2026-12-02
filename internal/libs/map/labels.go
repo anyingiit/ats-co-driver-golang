@@ -36,12 +36,9 @@ func ToDealerLabel(prefabPath string) (string, error) {
 }
 
 // GetBranchSuffix returns the company branch suffix for a company token, if any.
+// The generated branchNoSuffix table is currently empty; tokens without a
+// suffix (and unknown tokens) both resolve to "", false.
 func GetBranchSuffix(companyToken string) (string, bool) {
-	if s, ok := branchSuffixes[companyToken]; ok {
-		return s, true
-	}
-	if _, ok := branchNoSuffix[companyToken]; ok {
-		return "", false
-	}
-	return "", false
+	s, ok := branchSuffixes[companyToken]
+	return s, ok
 }

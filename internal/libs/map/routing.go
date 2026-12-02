@@ -184,19 +184,17 @@ func (q *routeQueue) Pop() any {
 }
 
 func edgeCost(mode Mode, to *mapdata.Neighbor) float64 {
-	switch mode {
-	case ModeFastest:
+	if mode == ModeFastest {
 		return to.Duration
-	case ModeShortest:
-		return to.Distance
-	case ModeSmallRoads:
-		if to.IsOneLaneRoad {
-			return to.Distance
-		}
-		return to.Distance * 10
-	default:
-		return math.Inf(1)
 	}
+	if mode == ModeShortest {
+		return to.Distance
+	}
+	// ModeSmallRoads (modes are validated by the key codec before search).
+	if to.IsOneLaneRoad {
+		return to.Distance
+	}
+	return to.Distance * 10
 }
 
 func heuristic(mode Mode, ctx RoutingContext, fromUID, goalUID uint64) float64 {
