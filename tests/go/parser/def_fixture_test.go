@@ -18,16 +18,22 @@ type defDirListing struct {
 // defFixture is an in-memory def Entries fixture: ordered directory listings
 // plus logical file contents (no real game data is required).
 type defFixture struct {
-	contents map[string]string
+	contents map[string][]byte
 	listings map[string]defDirListing
 }
 
 func newDefFixture() *defFixture {
-	return &defFixture{contents: map[string]string{}, listings: map[string]defDirListing{}}
+	return &defFixture{contents: map[string][]byte{}, listings: map[string]defDirListing{}}
 }
 
 // file registers a logical file.
 func (f *defFixture) file(path, content string) *defFixture {
+	f.contents[path] = []byte(content)
+	return f
+}
+
+// fileBytes registers a binary logical file (PPD/PMG payloads).
+func (f *defFixture) fileBytes(path string, content []byte) *defFixture {
 	f.contents[path] = content
 	return f
 }
@@ -59,7 +65,7 @@ func (f *defFixture) merge(other *defFixture) *defFixture {
 
 // defEntries is the def.Entries implementation backed by defFixture.
 type defEntries struct {
-	contents map[string]string
+	contents map[string][]byte
 	listings map[string]defDirListing
 }
 
@@ -69,7 +75,7 @@ func (f *defFixture) entries() *defEntries {
 
 func (e *defEntries) Read(path string) ([]byte, error) {
 	if c, ok := e.contents[path]; ok {
-		return []byte(c), nil
+		return append([]byte(nil), c...), nil
 	}
 	return nil, fmt.Errorf("%s does not exist", path)
 }

@@ -354,6 +354,14 @@ func (p *siiParser) parseBody() (*jsonObject, error) {
 	obj := newJSONObject()
 	arrays := map[string][]any{}
 	var arrayOrder []string
+	// reserveArrayPosition records the first indexed occurrence so the JSON key
+	// keeps its source position while elements keep appending (REQ-PARSER-SII-008).
+	reserveArrayPosition := func(key string) {
+		if _, ok := arrays[key]; !ok {
+			arrayOrder = append(arrayOrder, key)
+			obj.Set(key, []any{})
+		}
+	}
 	for {
 		t := p.peek()
 		if t.kind == tokInclude {
@@ -409,9 +417,7 @@ func (p *siiParser) parseBody() (*jsonObject, error) {
 			return nil, err
 		}
 		if indexed {
-			if _, ok := arrays[key]; !ok {
-				arrayOrder = append(arrayOrder, key)
-			}
+			reserveArrayPosition(key)
 			arrays[key] = append(arrays[key], value)
 		} else {
 			obj.Set(key, value)
