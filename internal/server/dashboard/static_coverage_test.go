@@ -47,9 +47,10 @@ func TestNewStaticDirOverrides(t *testing.T) {
 
 func TestStaticHandlerBranches(t *testing.T) {
 	webFS := fstest.MapFS{
-		"index.html": &fstest.MapFile{Data: []byte("<html>idx</html>")},
-		"app.js":     &fstest.MapFile{Data: []byte("js")},
-		"setup.html": &fstest.MapFile{Data: []byte("setup")},
+		"index.html":   &fstest.MapFile{Data: []byte("<html>idx</html>")},
+		"app.js":       &fstest.MapFile{Data: []byte("js")},
+		"setup.html":   &fstest.MapFile{Data: []byte("setup")},
+		"connect.html": &fstest.MapFile{Data: []byte("connect")},
 	}
 	mapFS := fstest.MapFS{"maplibre-gl.js": &fstest.MapFile{Data: []byte("map")}}
 	h := NewStatic(StaticConfig{WebFS: webFS, MaplibreFS: mapFS})

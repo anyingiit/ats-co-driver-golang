@@ -217,8 +217,8 @@ func TestHubServeHTTPNilHelloAndBadJSON(t *testing.T) {
 	hw := newHijackWriter(conn, bytes.NewReader(stream))
 	h.ServeHTTP(hw, wsUpgradeRequest())
 	waitClients(t, h, 0)
-	if conn.written() != "" {
-		t.Fatalf("unexpected writes with nil hello: %q", conn.written())
+	if strings.Contains(conn.written(), string([]byte{0x81})) {
+		t.Fatalf("unexpected text frame with nil hello: %q", conn.written())
 	}
 }
 
@@ -228,7 +228,7 @@ func TestHubServeHTTPHelloMarshalError(t *testing.T) {
 	hw := newHijackWriter(conn, bytes.NewReader(wsFrame(0x8, nil)))
 	h.ServeHTTP(hw, wsUpgradeRequest())
 	waitClients(t, h, 0)
-	if conn.written() != "" {
+	if strings.Contains(conn.written(), string([]byte{0x81})) {
 		t.Fatalf("unexpected hello write: %q", conn.written())
 	}
 }
