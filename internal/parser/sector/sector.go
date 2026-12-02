@@ -92,6 +92,15 @@ func token64(v uint64) string {
 	return string(out)
 }
 func (r *reader) token() string { return token64(r.u64()) }
+func (r *reader) u64String() string {
+	n := r.u64()
+	if n > uint64(len(r.b)-r.pos) {
+		panic(readError{fmt.Sprintf("uint64String length %d out of range", n)})
+	}
+	s := string(r.b[r.pos : r.pos+int(n)])
+	r.pos += int(n)
+	return s
+}
 
 type hdr struct {
 	UID   uint64
@@ -116,7 +125,7 @@ func baseItem(h hdr, typ int) map[string]any {
 func ParseSector(b []byte, ignore map[uint64]bool) (res *Result, err error) {
 	defer func() {
 		if p := recover(); p != nil {
-			err = p.(readError)
+			err = p.(error)
 			res = nil
 		}
 	}()
@@ -223,6 +232,108 @@ func parseVariant(r *reader, typ int, h hdr) (map[string]any, *compoundItem) {
 		return parseTrajectory(r, h), nil
 	case 40:
 		return nil, parseCompound(r, h)
+	case 1:
+		parseTerrain(r)
+		return nil, nil
+	case 2:
+		return parseBuilding(r, h), nil
+	case 42:
+		return parseMapArea(r, h), nil
+	case 34:
+		return parseTrigger(r, h), nil
+	case 36:
+		return parseSign(r, h), nil
+	case 46:
+		return parseCutscene(r, h), nil
+	case 44:
+		return parseCurve(r, h), nil
+	case 7:
+		r.u64()
+		r.u64()
+		skipCountU64(r)
+		return nil, nil
+	case 8:
+		skipCountU64(r)
+		return nil, nil
+	case 9:
+		skipTags(r)
+		r.token()
+		r.token()
+		r.token()
+		r.f32()
+		r.f32()
+		r.f32()
+		r.u32()
+		skipF32Count(r)
+		skipCountU64(r)
+		return nil, nil
+	case 11:
+		r.skip(4 + 4 + 4 + 16)
+		r.u64()
+		return nil, nil
+	case 13:
+		r.token()
+		r.token()
+		r.u64()
+		r.f32()
+		r.f32()
+		return nil, nil
+	case 21:
+		return nil, nil
+	case 22:
+		r.token()
+		r.u32()
+		r.u64()
+		r.u64()
+		skipCountU64(r)
+		return nil, nil
+	case 23:
+		skipTags(r)
+		r.u64()
+		return nil, nil
+	case 35:
+		r.u64()
+		r.u64()
+		skipCountU64(r)
+		return nil, nil
+	case 37:
+		r.token()
+		r.u64()
+		r.u64()
+		return nil, nil
+	case 38:
+		skipTags(r)
+		skipCountU64(r)
+		r.token()
+		r.f32()
+		return nil, nil
+	case 39:
+		skipBezier(r)
+		return nil, nil
+	case 43:
+		skipFarModel(r)
+		return nil, nil
+	case 45:
+		skipCameraPath(r)
+		return nil, nil
+	case 47:
+		r.u64String()
+		r.u64()
+		return nil, nil
+	case 48:
+		r.u64()
+		r.f32()
+		r.f32()
+		skipCountU64(r)
+		return nil, nil
+	case 49:
+		r.token()
+		skipCountU64(r)
+		for i := 0; i < 2; i++ {
+			r.u64String()
+			r.i32()
+		}
+		return nil, nil
 	default:
 		panic(readError{fmt.Sprintf("unsupported sector item type %d", typ)})
 	}
@@ -430,6 +541,391 @@ func parseCompound(r *reader, h hdr) *compoundItem {
 		c.nodes = append(c.nodes, parseNode(r))
 	}
 	return c
+}
+
+func skipCountU64(r *reader) {
+	n := r.count()
+	for i := 0; i < n; i++ {
+		r.u64()
+	}
+}
+func skipF32Count(r *reader) {
+	n := r.count()
+	for i := 0; i < n; i++ {
+		r.f32()
+	}
+}
+func skipTags(r *reader) {
+	n := r.count()
+	for i := 0; i < n; i++ {
+		r.token()
+	}
+}
+func parseMapArea(r *reader, h hdr) map[string]any {
+	n := r.count()
+	nodeUids := make([]uint64, n)
+	for i := range nodeUids {
+		nodeUids[i] = r.u64()
+	}
+	color := r.u32()
+	if color > 8 {
+		panic(readError{fmt.Sprintf("unknown MapAreaColor: %d", color)})
+	}
+	item := baseItem(h, 42)
+	item["dlcGuard"] = int((h.Flags >> 8) & 0xff)
+	item["drawOver"] = h.Flags&0x01 != 0
+	item["secret"] = h.Flags&0x10000010 != 0
+	item["nodeUids"] = nodeUids
+	item["color"] = int(color)
+	return item
+}
+func parseBuilding(r *reader, h hdr) map[string]any {
+	scheme := r.token()
+	r.token()
+	start := r.u64()
+	end := r.u64()
+	r.f32()
+	r.u32()
+	r.f32()
+	n := r.count()
+	for i := 0; i < n; i++ {
+		r.f32()
+	}
+	if scheme != "scheme20" {
+		return nil
+	}
+	item := baseItem(h, 2)
+	item["scheme"] = scheme
+	item["startNodeUid"] = start
+	item["endNodeUid"] = end
+	return item
+}
+func parseCurve(r *reader, h hdr) map[string]any {
+	start := r.u64()
+	end := r.u64()
+	r.u64()
+	r.u64()
+	r.f32()
+	mask := r.u32()
+	count := popcount(mask)
+	if count < 1 {
+		panic(readError{"assertion failed: curve has no subcurves"})
+	}
+	type sub struct {
+		model string
+		look  string
+		build int
+	}
+	subs := make([]sub, 0, count)
+	has := false
+	for i := 0; i < count; i++ {
+		var sc sub
+		sc.model = r.token()
+		r.u32()
+		r.u32()
+		r.f32()
+		r.f32()
+		r.f32()
+		r.token()
+		r.u32()
+		r.f32()
+		r.token()
+		r.token()
+		r.token()
+		sc.look = r.token()
+		hb := r.count()
+		for j := 0; j < hb; j++ {
+			r.f32()
+		}
+		sc.build = hb
+		r.f32()
+		r.f32()
+		r.f32()
+		r.f32()
+		r.f32()
+		if sc.model == "0i03a" || sc.model == "0i03b" {
+			has = true
+		}
+		subs = append(subs, sc)
+	}
+	if !has {
+		return nil
+	}
+	item := baseItem(h, 44)
+	item["startNodeUid"] = start
+	item["endNodeUid"] = end
+	out := make([]map[string]any, 0, len(subs))
+	for _, sc := range subs {
+		out = append(out, map[string]any{"model": sc.model, "look": sc.look, "numBuildings": sc.build})
+	}
+	item["subcurves"] = out
+	return item
+}
+func popcount(v uint32) int {
+	n := 0
+	for ; v != 0; v &= v - 1 {
+		n++
+	}
+	return n
+}
+func parseTrigger(r *reader, h hdr) map[string]any {
+	skipTags(r)
+	n := r.count()
+	nodeUids := make([]uint64, n)
+	for i := range nodeUids {
+		nodeUids[i] = r.u64()
+	}
+	act := r.count()
+	actions := map[string][]uint32{}
+	order := []string{}
+	for i := 0; i < act; i++ {
+		action := r.token()
+		has := int(r.i32())
+		var params []uint32
+		if has > 0 {
+			params = make([]uint32, 0, has)
+			for j := 0; j < has; j++ {
+				params = append(params, r.u32())
+			}
+		}
+		if has >= 0 {
+			pc := r.count()
+			for j := 0; j < pc; j++ {
+				r.u64String()
+			}
+			tc := r.count()
+			for j := 0; j < tc; j++ {
+				r.u64()
+			}
+			r.f32()
+			r.u32()
+		}
+		if _, ok := actions[action]; !ok {
+			order = append(order, action)
+		}
+		actions[action] = params
+	}
+	if n == 1 {
+		r.f32()
+	}
+	item := baseItem(h, 34)
+	item["dlcGuard"] = int((h.Flags >> 8) & 0xff)
+	item["secret"] = h.Flags&0x00040000 != 0
+	outActions := make([]any, 0, len(order))
+	for _, a := range order {
+		outActions = append(outActions, []any{a, actions[a]})
+	}
+	item["actions"] = outActions
+	item["nodeUids"] = nodeUids
+	return item
+}
+func parseSign(r *reader, h hdr) map[string]any {
+	token := r.token()
+	node := r.u64()
+	r.token()
+	r.token()
+	boards := int(r.u8())
+	for i := 0; i < boards; i++ {
+		r.token()
+		r.token()
+		r.token()
+	}
+	template := r.u64String()
+	var text []string
+	if template != "" {
+		b := r.count()
+		for i := 0; i < b; i++ {
+			r.token()
+			flags := r.u8()
+			if flags&1 != 0 {
+				r.u8()
+				r.u8()
+			}
+			if flags&2 != 0 {
+				r.token()
+			}
+		}
+		items := r.count()
+		for i := 0; i < items; i++ {
+			r.u32()
+			r.token()
+			attrs := r.count()
+			for j := 0; j < attrs; j++ {
+				ver := r.u16()
+				r.u32()
+				switch ver {
+				case 1:
+					r.u8()
+				case 2:
+					r.u32()
+				case 3:
+					r.u32()
+				case 4:
+					r.f32()
+				case 5:
+					text = append(text, r.u64String())
+				case 6:
+					r.u64()
+				default:
+					panic(readError{fmt.Sprintf("unknown sign attribute version %d", ver)})
+				}
+			}
+		}
+	}
+	if len(text) == 0 {
+		return nil
+	}
+	item := baseItem(h, 36)
+	item["token"] = token
+	item["nodeUid"] = node
+	item["textItems"] = text
+	return item
+}
+func parseCutscene(r *reader, h hdr) map[string]any {
+	skipTags(r)
+	node := r.u64()
+	n := r.count()
+	var stringsOut []string
+	for i := 0; i < n; i++ {
+		pc := r.count()
+		for j := 0; j < pc; j++ {
+			r.u32()
+		}
+		sc := r.count()
+		for j := 0; j < sc; j++ {
+			stringsOut = append(stringsOut, r.u64String())
+		}
+		tc := r.count()
+		for j := 0; j < tc; j++ {
+			r.u64()
+		}
+		r.f32()
+		r.u32()
+	}
+	item := baseItem(h, 46)
+	item["dlcGuard"] = int((h.Flags >> 8) & 0xff)
+	item["secret"] = h.Flags&0x10000000 != 0
+	item["flags"] = int(h.Flags)
+	item["nodeUid"] = node
+	item["actionStringParams"] = stringsOut
+	return item
+}
+func skipVegSpheres(r *reader) {
+	n := r.count()
+	for i := 0; i < n; i++ {
+		r.f3()
+		r.f32()
+		r.u32()
+	}
+}
+func skipQuadInfo(r *reader) {
+	m := int(r.u16())
+	for i := 0; i < m; i++ {
+		r.token()
+		r.u16()
+	}
+	c := int(r.u16())
+	for i := 0; i < c; i++ {
+		r.u32()
+	}
+	r.u16()
+	r.u16()
+	st := r.count()
+	for i := 0; i < st; i++ {
+		r.u32()
+	}
+	of := r.count()
+	for i := 0; i < of; i++ {
+		r.u16()
+		r.u16()
+		r.f3()
+	}
+	nf := r.count()
+	for i := 0; i < nf; i++ {
+		r.u16()
+		r.u16()
+		r.f3()
+	}
+}
+func parseTerrain(r *reader) {
+	r.u64()
+	r.u64()
+	r.f3()
+	r.f3()
+	r.f32()
+	r.f32()
+	r.u32()
+	for i := 0; i < 3; i++ {
+		r.token()
+		r.u16()
+	}
+	for k := 0; k < 2; k++ {
+		r.u16()
+		r.token()
+		r.f32()
+		r.token()
+		r.f32()
+		for v := 0; v < 3; v++ {
+			r.token()
+			r.u16()
+			r.u8()
+			r.u8()
+			r.u16()
+			r.u16()
+		}
+		r.u16()
+		r.u16()
+	}
+	skipVegSpheres(r)
+	skipQuadInfo(r)
+	skipQuadInfo(r)
+	r.token()
+	r.token()
+	r.token()
+	r.token()
+}
+func skipBezier(r *reader) {
+	for i := 0; i < 16; i++ {
+		r.f3()
+	}
+	r.u16()
+	r.u16()
+	r.u64()
+	r.u32()
+	for i := 0; i < 3; i++ {
+		r.token()
+		r.u16()
+		r.u8()
+	}
+	skipVegSpheres(r)
+	skipQuadInfo(r)
+}
+func skipFarModel(r *reader) {
+	r.f32()
+	r.f32()
+	n := r.count()
+	for i := 0; i < n; i++ {
+		r.token()
+		r.f3()
+	}
+	skipCountU64(r)
+	skipCountU64(r)
+}
+func skipCameraPath(r *reader) {
+	skipTags(r)
+	skipCountU64(r)
+	skipCountU64(r)
+	skipCountU64(r)
+	n := r.count()
+	for i := 0; i < n; i++ {
+		r.i32()
+		r.i32()
+		r.f32()
+		r.f32()
+		r.f3()
+		r.f3()
+	}
+	r.f32()
 }
 
 // Parse is the top-level compatibility API (item count).
