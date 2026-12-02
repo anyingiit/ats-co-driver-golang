@@ -1,186 +1,163 @@
-// Package loader reads parser JSON output into model.MappedData (REQ-GEN-008..013).
+// Package loader adapts internal/mapdata to the generator pipeline.
+// The canonical parsed data types are internal/mapdata; generator-only raw
+// layers (mapAreas/signs/models/achievements/...) are lifted from mapdata.Raw.
 package loader
 
 import (
-	"encoding/json"
 	"fmt"
-	"os"
-	"path/filepath"
 	"strings"
 
-	"ats-co-driver/internal/generator/model"
+	"ats-co-driver/internal/libs/ioutil"
+	"ats-co-driver/internal/mapdata"
 )
 
-// Options controls required keys and focus filtering (subset of REQ-GEN-005..013).
+// MapArea is a raw mapAreas layer entry (not modelled by internal/mapdata yet).
+type MapArea struct {
+	UID      uint64
+	NodeUIDs []uint64
+	X, Y     float64
+	Color    int
+}
+type Sign struct {
+	UID, NodeUID uint64
+	X, Y         float64
+}
+type Model struct {
+	UID, NodeUID uint64
+	X, Y         float64
+}
+type Vec2 struct{ X, Y float64 }
+type ModelDescription struct {
+	Token              string
+	Center, Start, End Vec2
+	Height             float64
+}
+type Achievement struct{ Token string }
+type MileageTarget struct {
+	Token   string
+	NodeUID uint64
+}
+type CompanyDef struct {
+	Token      string
+	CityTokens []string
+}
+
+// Data is the mapdata.MappedData plus generator-only raw layers.
+type Data struct {
+	*mapdata.MappedData
+	MapAreas          []MapArea
+	Signs             []Sign
+	Models            []Model
+	ModelDescriptions map[string]*ModelDescription
+	Achievements      []Achievement
+	MileageTargets    []MileageTarget
+	CompanyDefs       []CompanyDef
+}
+
+// Options controls the mapdata loader plus extra raw layers.
 type Options struct {
-	Keys        []string
-	FocusX      float64
-	FocusY      float64
-	FocusRadius float64
-	HasFocus    bool
+	Keys          []string // additional raw keys (mapAreas/signs/models/...)
+	IncludeHidden bool
+	Focus         *mapdata.FocusOptions
 }
 
-// Load reads <map>-<key>.json files from dir. Cities and companies are always loaded.
-func Load(dir, mapName string, opts Options) (*model.MappedData, error) {
-	keys := append([]string{"cities", "companies"}, opts.Keys...)
-	seen := map[string]bool{}
-	md := model.New()
-	md.Map = mapName
-	var missing []string
-	for _, key := range keys {
-		if seen[key] {
-			continue
-		}
-		seen[key] = true
-		name := fmt.Sprintf("%s-%s.json", mapName, key)
-		path := filepath.Join(dir, name)
-		b, err := os.ReadFile(path)
-		if err != nil {
-			missing = append(missing, name)
-			continue
-		}
-		if err := decode(md, key, b); err != nil {
-			return nil, fmt.Errorf("read %s: %w", name, err)
-		}
-		md.Raw[key] = json.RawMessage(append([]byte(nil), b...))
-	}
-	if len(missing) > 0 {
-		return nil, fmt.Errorf("missing JSON files in %s: %s", dir, strings.Join(missing, ", "))
-	}
-	if opts.HasFocus && opts.FocusRadius > 0 {
-		FilterFocus(md, opts.FocusX, opts.FocusY, opts.FocusRadius)
-	}
-	return md, nil
+var coreKeys = []string{
+	"nodes", "roads", "prefabs", "companies", "cities", "countries", "ferries",
+	"pois", "elevation", "roadLooks", "prefabDescriptions",
 }
 
-func decode(md *model.MappedData, key string, b []byte) error {
-	plain := func(dst any) error { return json.Unmarshal(b, dst) }
-	switch key {
-	case "nodes":
-		var xs []*model.Node
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.Nodes[x.UID.UID()] = x
-		}
-	case "roads":
-		var xs []*model.Road
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.Roads[x.UID.UID()] = x
-		}
-	case "prefabs":
-		var xs []*model.Prefab
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.Prefabs[x.UID.UID()] = x
-		}
-	case "companies":
-		var xs []*model.Company
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.Companies[x.UID.UID()] = x
-		}
-	case "companyDefs":
-		return plain(&md.CompanyDefs)
-	case "cities":
-		var xs []*model.City
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.Cities[x.Token] = x
-		}
-	case "countries":
-		var xs []*model.Country
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.Countries[x.Token] = x
-		}
-	case "ferries":
-		var xs []*model.Ferry
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.Ferries[x.Token] = x
-		}
-	case "mapAreas":
-		var xs []*model.MapArea
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.MapAreas[x.UID.UID()] = x
-		}
-	case "pois":
-		return plain(&md.Pois)
-	case "signs":
-		var xs []*model.Sign
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.Signs[x.UID.UID()] = x
-		}
-	case "models":
-		var xs []*model.Model
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.Models[x.UID.UID()] = x
-		}
-	case "modelDescriptions":
-		var xs []*model.ModelDescription
-		if err := plain(&xs); err != nil {
-			return err
-		}
-		for _, x := range xs {
-			md.ModelDescriptions[x.Token] = x
-		}
-	case "achievements":
-		return plain(&md.Achievements)
-	case "cargoes":
-		return plain(&md.Cargoes)
-	case "mileageTargets":
-		return plain(&md.MileageTargets)
-	case "elevation":
-		return plain(&md.Elevation)
-	default:
-		return nil // file present but not modelled yet (cutscenes/dividers/triggers/...)
+// Load reads parser JSON from dir through internal/mapdata.ReadMapData.
+func Load(dir, mapName string, opts Options) (*Data, error) {
+	keys := append(append([]string{}, coreKeys...), opts.Keys...)
+	md, err := mapdata.ReadMapData(ioutil.FromDir(dir), mapName, mapdata.Options{
+		Keys: keys, IncludeHiddenRoadsAndPrefabs: opts.IncludeHidden, Focus: opts.Focus,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("mapdata: %w", err)
 	}
-	return nil
+	d := &Data{MappedData: md, ModelDescriptions: map[string]*ModelDescription{}}
+	d.liftRaw()
+	return d, nil
 }
 
-// FilterFocus drops nodes/areas outside the focus radius plus padding (REQ-GEN-010).
-func FilterFocus(md *model.MappedData, x, y, radius float64) {
-	keep := func(px, py, extra float64) bool {
-		dx, dy := px-x, py-y
-		return dx*dx+dy*dy <= (radius+extra)*(radius+extra)
+func str(v any) string           { s, _ := v.(string); return s }
+func num(v any) float64          { f, _ := v.(float64); return f }
+func asMap(v any) map[string]any { m, _ := v.(map[string]any); return m }
+func asList(v any) []any         { l, _ := v.([]any); return l }
+func hexUID(v any) uint64 {
+	s := strings.TrimPrefix(str(v), "0x")
+	if s == "" {
+		return 0
 	}
-	for uid, n := range md.Nodes {
-		if !keep(n.X, n.Y, 1000) {
-			delete(md.Nodes, uid)
+	var u uint64
+	for _, c := range s {
+		u <<= 4
+		switch {
+		case c >= '0' && c <= '9':
+			u |= uint64(c - '0')
+		case c >= 'a' && c <= 'f':
+			u |= uint64(c-'a') + 10
+		case c >= 'A' && c <= 'F':
+			u |= uint64(c-'A') + 10
 		}
 	}
-	for uid, a := range md.MapAreas {
-		if !keep(a.X, a.Y, 200) {
-			delete(md.MapAreas, uid)
+	return u
+}
+func uids(v any) []uint64 {
+	out := []uint64{}
+	for _, x := range asList(v) {
+		out = append(out, hexUID(x))
+	}
+	return out
+}
+
+func (d *Data) liftRaw() {
+	if raw, ok := d.Raw["mapAreas"]; ok {
+		for _, v := range raw {
+			m := asMap(v)
+			d.MapAreas = append(d.MapAreas, MapArea{UID: hexUID(m["uid"]), NodeUIDs: uids(m["nodeUids"]), X: num(m["x"]), Y: num(m["y"]), Color: int(num(m["color"]))})
 		}
 	}
-	for uid, r := range md.Roads {
-		if !keep(r.X, r.Y, 0) {
-			delete(md.Roads, uid)
+	if raw, ok := d.Raw["signs"]; ok {
+		for _, v := range raw {
+			m := asMap(v)
+			d.Signs = append(d.Signs, Sign{UID: hexUID(m["uid"]), NodeUID: hexUID(m["nodeUid"]), X: num(m["x"]), Y: num(m["y"])})
+		}
+	}
+	if raw, ok := d.Raw["models"]; ok {
+		for _, v := range raw {
+			m := asMap(v)
+			d.Models = append(d.Models, Model{UID: hexUID(m["uid"]), NodeUID: hexUID(m["nodeUid"]), X: num(m["x"]), Y: num(m["y"])})
+		}
+	}
+	if raw, ok := d.Raw["modelDescriptions"]; ok {
+		for _, v := range raw {
+			m := asMap(v)
+			tok := str(m["token"])
+			d.ModelDescriptions[tok] = &ModelDescription{Token: tok, Center: vec(m["center"]), Start: vec(m["start"]), End: vec(m["end"]), Height: num(m["height"])}
+		}
+	}
+	if raw, ok := d.Raw["achievements"]; ok {
+		for _, v := range raw {
+			d.Achievements = append(d.Achievements, Achievement{Token: str(asMap(v)["token"])})
+		}
+	}
+	if raw, ok := d.Raw["mileageTargets"]; ok {
+		for _, v := range raw {
+			m := asMap(v)
+			d.MileageTargets = append(d.MileageTargets, MileageTarget{Token: str(m["token"]), NodeUID: hexUID(m["nodeUid"])})
+		}
+	}
+	if raw, ok := d.Raw["companyDefs"]; ok {
+		for _, v := range raw {
+			m := asMap(v)
+			cd := CompanyDef{Token: str(m["token"])}
+			for _, t := range asList(m["cityTokens"]) {
+				cd.CityTokens = append(cd.CityTokens, str(t))
+			}
+			d.CompanyDefs = append(d.CompanyDefs, cd)
 		}
 	}
 }
+
+func vec(v any) Vec2 { m := asMap(v); return Vec2{X: num(m["x"]), Y: num(m["y"])} }

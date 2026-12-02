@@ -6,14 +6,15 @@ import (
 	"math"
 	"sort"
 
-	"ats-co-driver/internal/generator/model"
+	"ats-co-driver/internal/generator/loader"
+	"ats-co-driver/internal/mapdata"
 )
 
 // Neighbor is a graph edge (REQ-MAP-017).
 type Neighbor struct {
 	NodeUID       uint64  `json:"nodeUid"`
-	Distance      float64 `json:"distance"` // game unit
-	Duration      float64 `json:"duration"` // P1 formula: distance / (mph*0.44704)
+	Distance      float64 `json:"distance"`
+	Duration      float64 `json:"duration"`
 	Direction     string  `json:"direction"`
 	DlcGuard      int     `json:"dlcGuard"`
 	IsOneLaneRoad bool    `json:"isOneLaneRoad,omitempty"`
@@ -34,7 +35,7 @@ type ServiceArea struct {
 	Description string   `json:"description"`
 }
 
-// Warnings are per-build counters (P1 global counters fixed to per-call).
+// Warnings are per-build counters.
 type Warnings struct {
 	InconsistentRoadLinks int
 	UnknownNodeUids       int
@@ -63,65 +64,52 @@ const defaultSpeedMph = 30.0
 
 func duration(distance float64) float64 { return distance / (defaultSpeedMph * mphToMps) }
 
-func distance(a, b *model.Node) float64 {
+func distance(a, b *mapdata.Node) float64 {
 	dx, dy := b.X-a.X, b.Y-a.Y
 	return math.Sqrt(dx*dx + dy*dy)
 }
 
 type itemRef struct {
-	kind    string // road|prefab|company
-	road    *model.Road
-	prefab  *model.Prefab
-	company *model.Company
+	kind    string
+	road    *mapdata.Road
+	prefab  *mapdata.Prefab
+	company *mapdata.Company
 }
 
-func lookup(md *model.MappedData, uid uint64) (itemRef, bool) {
-	if r, ok := md.Roads[uid]; ok {
+func lookup(d *loader.Data, uid uint64) (itemRef, bool) {
+	if r, ok := d.Roads[uid]; ok {
 		return itemRef{kind: "road", road: r}, true
 	}
-	if p, ok := md.Prefabs[uid]; ok {
+	if p, ok := d.Prefabs[uid]; ok {
 		return itemRef{kind: "prefab", prefab: p}, true
 	}
-	if c, ok := md.Companies[uid]; ok {
+	if c, ok := d.Companies[uid]; ok {
 		return itemRef{kind: "company", company: c}, true
 	}
 	return itemRef{}, false
 }
 
-func guard(md *model.MappedData, ref itemRef) int {
-	switch ref.kind {
-	case "road":
-		return ref.road.DlcGuard
-	case "prefab":
-		return ref.prefab.DlcGuard
-	}
-	return 0
-}
-
-func edge(md *model.MappedData, from, to uint64, dir string, ref itemRef, ferries map[uint64]bool) (Neighbor, bool) {
-	n := md.Nodes[to]
-	if n == nil {
+func edge(d *loader.Data, from, to uint64, dir string, ref itemRef, ferryNodes map[uint64]bool) (Neighbor, bool) {
+	n := d.Nodes[to]
+	fromNode := d.Nodes[from]
+	if n == nil || fromNode == nil {
 		return Neighbor{}, false
 	}
-	fromNode := md.Nodes[from]
-	if fromNode == nil {
-		return Neighbor{}, false
+	dist := distance(fromNode, n)
+	if ref.kind == "road" && !math.IsNaN(ref.road.Offset) && ref.road.Offset > 0 {
+		dist = ref.road.Offset
 	}
-	d := distance(fromNode, n)
-	if ref.kind == "road" && ref.road.Length > 0 {
-		d = ref.road.Length
-	}
-	return Neighbor{
-		NodeUID: to, Distance: d, Duration: duration(d), Direction: dir,
-		DlcGuard: guard(md, ref), IsFerry: ferries[from] || ferries[to],
-	}, true
+	return Neighbor{NodeUID: to, Distance: dist, Duration: duration(dist), Direction: dir, IsFerry: ferryNodes[from] || ferryNodes[to]}, true
 }
 
-// Build generates the graph, service areas and debug features from MappedData.
-func Build(md *model.MappedData) (*Result, error) {
+// Build generates graph/serviceAreas/debug features from the mapdata view.
+func Build(d *loader.Data) (*Result, error) {
+	if d == nil || d.MappedData == nil {
+		return nil, fmt.Errorf("nil mapped data")
+	}
 	res := &Result{Graph: map[uint64]*Neighbors{}, ServiceAreas: map[uint64]*ServiceArea{}}
-	uids := make([]uint64, 0, len(md.Nodes))
-	for uid := range md.Nodes {
+	uids := make([]uint64, 0, len(d.Nodes))
+	for uid := range d.Nodes {
 		uids = append(uids, uid)
 	}
 	sort.Slice(uids, func(i, j int) bool { return uids[i] < uids[j] })
@@ -129,48 +117,46 @@ func Build(md *model.MappedData) (*Result, error) {
 		res.Graph[uid] = &Neighbors{}
 	}
 	ferryNodes := map[uint64]bool{}
-	for _, f := range md.Ferries {
-		ferryNodes[f.NodeUID.UID()] = true
+	for _, f := range d.Ferries {
+		ferryNodes[f.NodeUID] = true
 		for _, c := range f.Connections {
-			ferryNodes[c.NodeUID.UID()] = true
+			ferryNodes[c.NodeUID] = true
 		}
 	}
-	// Build adjacency from each node's forward/backward item references.
 	for _, uid := range uids {
-		n := md.Nodes[uid]
+		n := d.Nodes[uid]
 		add := func(itemUID uint64, dir string) {
 			if itemUID == 0 {
 				return
 			}
-			ref, ok := lookup(md, itemUID)
+			ref, ok := lookup(d, itemUID)
 			if !ok {
-				// P1 skips unknown neighbor items (hidden roads not present after filtering).
 				res.Warnings.InconsistentRoadLinks++
 				return
 			}
 			var others []uint64
 			switch ref.kind {
 			case "road":
-				if ref.road.StartNodeUID.UID() == uid {
-					others = []uint64{ref.road.EndNodeUID.UID()}
-				} else if ref.road.EndNodeUID.UID() == uid {
-					others = []uint64{ref.road.StartNodeUID.UID()}
+				if ref.road.StartNodeUID == uid {
+					others = []uint64{ref.road.EndNodeUID}
+				} else if ref.road.EndNodeUID == uid {
+					others = []uint64{ref.road.StartNodeUID}
 				}
 			case "prefab":
-				for _, nu := range ref.prefab.NodeUids {
-					if nu.UID() != uid {
-						others = append(others, nu.UID())
+				for _, nu := range ref.prefab.NodeUIDs {
+					if nu != uid {
+						others = append(others, nu)
 					}
 				}
 			case "company":
-				others = []uint64{ref.company.NodeUID.UID()}
+				others = []uint64{ref.company.NodeUID}
 			}
 			for _, to := range others {
-				if _, ok := md.Nodes[to]; !ok {
+				if _, ok := d.Nodes[to]; !ok {
 					res.Warnings.UnknownNodeUids++
 					continue
 				}
-				e, ok := edge(md, uid, to, dir, ref, ferryNodes)
+				e, ok := edge(d, uid, to, dir, ref, ferryNodes)
 				if !ok {
 					continue
 				}
@@ -181,40 +167,43 @@ func Build(md *model.MappedData) (*Result, error) {
 				}
 			}
 		}
-		add(n.ForwardItemUID.UID(), "forward")
-		add(n.BackwardItemUID.UID(), "backward")
+		add(n.ForwardItemUID, "forward")
+		add(n.BackwardItemUID, "backward")
 	}
-	// Ferry edges: connect ferry node to its connection nodes.
-	for _, f := range md.Ferries {
-		from := f.NodeUID.UID()
-		if _, ok := md.Nodes[from]; !ok {
+	for _, f := range d.Ferries {
+		from := f.NodeUID
+		if _, ok := d.Nodes[from]; !ok {
 			continue
 		}
 		for _, c := range f.Connections {
-			to := c.NodeUID.UID()
-			if _, ok := md.Nodes[to]; !ok {
+			to := c.NodeUID
+			if _, ok := d.Nodes[to]; !ok {
 				continue
 			}
-			if _, ok := res.Graph[from]; !ok {
-				continue
+			dist := c.Distance
+			if math.IsNaN(dist) || dist == 0 {
+				dist = distance(d.Nodes[from], d.Nodes[to])
 			}
-			res.Graph[from].Forward = append(res.Graph[from].Forward, Neighbor{NodeUID: to, Distance: c.Distance * 100, Duration: duration(c.Distance * 100), Direction: "forward", DlcGuard: c.DlcGuard, IsFerry: true})
+			res.Graph[from].Forward = append(res.Graph[from].Forward, Neighbor{NodeUID: to, Distance: dist, Duration: duration(dist), Direction: "forward", IsFerry: true})
 		}
 	}
-	// Service areas: map area node coverage + facilities from POIs at/inside the area.
-	for _, area := range md.MapAreas {
+	// Service areas: every facility POI whose node (or item nodes) belongs to the
+	// area, grouped by area node; itemType follows the owning map item (2=prefab,
+	// 3=company) and description lists the facility kinds (REQ-MAP-018).
+	for _, area := range d.MapAreas {
+		nodeSet := map[uint64]bool{}
+		for _, nu := range area.NodeUIDs {
+			nodeSet[nu] = true
+		}
 		facilities := map[string]bool{}
-		for _, poi := range md.Pois {
-			if poi.Icon == "" {
-				continue
-			}
-			inArea := false
-			for _, nu := range area.NodeUids {
-				if nu.UID() == poi.NodeUID.UID() {
-					inArea = true
+		for _, poi := range d.Pois {
+			hit := nodeSet[poi.NodeUID]
+			for _, nu := range poi.ItemNodeUIDs {
+				if nodeSet[nu] {
+					hit = true
 				}
 			}
-			if inArea {
+			if hit && poi.Icon != "" {
 				facilities[poi.Icon] = true
 			}
 		}
@@ -227,28 +216,67 @@ func Build(md *model.MappedData) (*Result, error) {
 		}
 		sort.Strings(fac)
 		target := uint64(0)
-		if len(area.NodeUids) > 0 {
-			target = area.NodeUids[0].UID()
+		if len(area.NodeUIDs) > 0 {
+			target = area.NodeUIDs[0]
 		}
-		res.ServiceAreas[target] = &ServiceArea{Facilities: fac, ItemUID: area.UID.UID(), ItemType: 2, Description: "service area"}
+		kinds := make([]string, 0, len(fac))
+		for _, f := range fac {
+			kinds = append(kinds, facilityKind(f))
+		}
+		res.ServiceAreas[target] = &ServiceArea{Facilities: fac, ItemUID: area.UID, ItemType: areaItemType(fac), Description: areaDescription(kinds)}
 	}
-	// Debug features: one Point per graph node.
 	for _, uid := range uids {
-		n := md.Nodes[uid]
-		res.Debug = append(res.Debug, DebugFeature{
-			Type: "Feature", Geometry: map[string]any{"type": "Point", "coordinates": []float64{n.X, n.Y}},
-			Properties: map[string]any{"debugType": "detail", "tag": "graphNode", "nodeUid": fmt.Sprintf("%x", uid)},
-		})
+		n := d.Nodes[uid]
+		res.Debug = append(res.Debug, DebugFeature{Type: "Feature", Geometry: map[string]any{"type": "Point", "coordinates": []float64{n.X, n.Y}}, Properties: map[string]any{"debugType": "detail", "tag": "graphNode", "nodeUid": fmt.Sprintf("%x", uid)}})
 	}
 	return res, nil
 }
 
-// Check runs the lightweight graph self-check (REQ-GEN-051): it counts nodes without
-// incoming edges and returns unrouteable pairs only for nodes with no edges at all.
+func facilityKind(icon string) string {
+	switch icon {
+	case "gas_ico":
+		return "fuel"
+	case "parking_ico":
+		return "parking"
+	case "service_ico":
+		return "service"
+	case "weigh_station_ico":
+		return "weigh station"
+	case "dealer_ico":
+		return "dealer"
+	case "garage_large_ico":
+		return "garage"
+	case "recruitment_ico":
+		return "recruitment"
+	}
+	return icon
+}
+func areaItemType(facilities []string) int {
+	for _, f := range facilities {
+		if f == "dealer_ico" || f == "garage_large_ico" {
+			return 3
+		}
+	}
+	return 2
+}
+func areaDescription(kinds []string) string {
+	if len(kinds) == 0 {
+		return "service area"
+	}
+	out := "service area: "
+	for i, k := range kinds {
+		if i > 0 {
+			out += ", "
+		}
+		out += k
+	}
+	return out
+}
+
+// Check runs the lightweight graph self-check (REQ-GEN-051).
 func Check(res *Result) (checked int, unrouteable int) {
-	for uid, n := range res.Graph {
+	for _, n := range res.Graph {
 		checked++
-		_ = uid
 		if len(n.Forward) == 0 && len(n.Backward) == 0 {
 			unrouteable++
 		}
@@ -257,15 +285,15 @@ func Check(res *Result) (checked int, unrouteable int) {
 }
 
 // Demo converts a graph result into the demo graph JSON (REQ-GEN-052).
-func Demo(md *model.MappedData, res *Result) map[string]any {
+func Demo(d *loader.Data, res *Result) map[string]any {
 	nodes := [][]any{}
 	uids := make([]uint64, 0, len(res.Graph))
 	for uid := range res.Graph {
 		uids = append(uids, uid)
 	}
-	sort.Slice(uids, func(i, j int) bool { return uids[i] > uids[j] }) // deterministic descending
+	sort.Slice(uids, func(i, j int) bool { return uids[i] > uids[j] })
 	for _, uid := range uids {
-		n := md.Nodes[uid]
+		n := d.Nodes[uid]
 		if n == nil {
 			continue
 		}

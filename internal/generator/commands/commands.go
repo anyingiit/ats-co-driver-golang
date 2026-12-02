@@ -12,7 +12,6 @@ import (
 	"ats-co-driver/internal/generator/geojson"
 	"ats-co-driver/internal/generator/graph"
 	"ats-co-driver/internal/generator/loader"
-	"ats-co-driver/internal/generator/model"
 	"ats-co-driver/internal/generator/roundabouts"
 	"ats-co-driver/internal/generator/serialize"
 	"ats-co-driver/internal/generator/spritesheet"
@@ -33,6 +32,10 @@ type Spec struct {
 	Run         func(Args) error
 }
 
+// Input/OutDir expose normalized flags for tests and callers.
+func (a Args) Input() string  { return a.input() }
+func (a Args) OutDir() string { return a.outDir() }
+
 func (a Args) flag(name, def string) string {
 	if v, ok := a.Flags[name]; ok {
 		return v
@@ -48,12 +51,14 @@ func (a Args) outDir() string {
 }
 func (a Args) mapName() string { return a.flag("map", "usa") }
 
-func loadInput(a Args) (*model.MappedData, error) {
+var extraKeys = []string{"mapAreas", "signs", "models", "modelDescriptions", "achievements", "mileageTargets", "companyDefs", "cargoes"}
+
+func loadInput(a Args) (*loader.Data, error) {
 	in := a.input()
 	if in == "" {
 		return nil, fmt.Errorf("--input is required")
 	}
-	return loader.Load(in, a.mapName(), loader.Options{})
+	return loader.Load(in, a.mapName(), loader.Options{Keys: extraKeys, IncludeHidden: true})
 }
 
 func writeFeatures(a Args, file string, features []map[string]any) error {
@@ -64,22 +69,22 @@ func writeFeatures(a Args, file string, features []map[string]any) error {
 }
 
 func runMap(a Args) error {
-	md, err := loadInput(a)
+	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	features, err := geojson.MapFeatureCollection(md)
+	features, err := geojson.MapFeatureCollection(d)
 	if err != nil {
 		return err
 	}
 	return writeFeatures(a, "map.geojson", features)
 }
 func runGraph(a Args) error {
-	md, err := loadInput(a)
+	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	res, err := graph.Build(md)
+	res, err := graph.Build(d)
 	if err != nil {
 		return err
 	}
@@ -108,17 +113,17 @@ func runSpritesheet(a Args) error {
 	return spritesheet.Write(a.outDir(), res)
 }
 func runRoundabouts(a Args) error {
-	md, err := loadInput(a)
+	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	res := roundabouts.Analyze(md)
+	res := roundabouts.Analyze(d)
 	if a.DryRun {
 		return nil
 	}
 	tokens := []string{}
-	for _, p := range md.Prefabs {
-		tokens = append(tokens, fmt.Sprintf("%x", p.UID.UID()))
+	for _, p := range d.Prefabs {
+		tokens = append(tokens, fmt.Sprintf("%x", p.UID))
 	}
 	sort.Strings(tokens)
 	descs := []map[string]any{}
@@ -128,46 +133,46 @@ func runRoundabouts(a Args) error {
 	return serialize.WriteRoundaboutsFile(filepath.Join(a.outDir(), "roundabouts.json"), tokens, descs)
 }
 func runAchievements(a Args) error {
-	md, err := loadInput(a)
+	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "achievements.geojson", geojson.Achievements(md, md.Achievements))
+	return writeFeatures(a, "achievements.geojson", geojson.Achievements(d, d.Achievements))
 }
 func runExtraLabels(a Args) error {
-	md, err := loadInput(a)
+	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "extra-labels.geojson", geojson.ExtraLabels(md))
+	return writeFeatures(a, "extra-labels.geojson", geojson.ExtraLabels(d))
 }
 func runFootprints(a Args) error {
-	md, err := loadInput(a)
+	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "footprints.geojson", geojson.Footprints(md))
+	return writeFeatures(a, "footprints.geojson", geojson.Footprints(d))
 }
 func runContours(a Args) error {
-	md, err := loadInput(a)
+	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "contours.geojson", geojson.Contours(md))
+	return writeFeatures(a, "contours.geojson", geojson.Contours(d))
 }
 func runSearch(a Args) error {
-	md, err := loadInput(a)
+	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "search.geojson", geojson.Search(md))
+	return writeFeatures(a, "search.geojson", geojson.Search(d))
 }
 func runPrefabCurves(a Args) error {
-	md, err := loadInput(a)
+	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "prefab-curves.geojson", geojson.PrefabCurves(md))
+	return writeFeatures(a, "prefab-curves.geojson", geojson.PrefabCurves(d))
 }
 func runDataSubset(a Args) error {
 	in := a.input()

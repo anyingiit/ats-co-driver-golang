@@ -4,7 +4,6 @@ package cli
 import (
 	"fmt"
 	"io"
-	"os"
 
 	"ats-co-driver/internal/generator/commands"
 )
@@ -61,6 +60,3 @@ func (r *Runner) Run(args []string) int {
 	}
 	return 0
 }
-
-// Main runs the CLI with os.Args and exits with its code.
-func Main() { os.Exit(New(os.Stdout, os.Stderr).Run(os.Args[1:])) }

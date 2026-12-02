@@ -26,10 +26,13 @@ type Sprite struct {
 
 // Result is the packed atlas.
 type Result struct {
-	Sprites []Sprite
-	Atlas   *image.RGBA
-	Width   int
-	Height  int
+	Sprites  []Sprite
+	Atlas    *image.RGBA
+	Atlas2x  *image.RGBA
+	Width    int
+	Height   int
+	Width2x  int
+	Height2x int
 }
 
 // Icon is one preprocess input.
@@ -99,7 +102,17 @@ func Pack(icons []Icon, maxWidth int) (*Result, error) {
 	for i, sp := range sprites {
 		draw.Draw(atlas, image.Rect(sp.X, sp.Y, sp.X+sp.W, sp.Y+sp.H), images[i], image.Point{}, draw.Src)
 	}
-	return &Result{Sprites: sprites, Atlas: atlas, Width: width, Height: height}, nil
+	atlas2x := image.NewRGBA(image.Rect(0, 0, width*2, height*2))
+	for y := 0; y < height; y++ {
+		for x := 0; x < width; x++ {
+			c := atlas.RGBAAt(x, y)
+			atlas2x.SetRGBA(2*x, 2*y, c)
+			atlas2x.SetRGBA(2*x+1, 2*y, c)
+			atlas2x.SetRGBA(2*x, 2*y+1, c)
+			atlas2x.SetRGBA(2*x+1, 2*y+1, c)
+		}
+	}
+	return &Result{Sprites: sprites, Atlas: atlas, Atlas2x: atlas2x, Width: width, Height: height, Width2x: width * 2, Height2x: height * 2}, nil
 }
 
 // LoadDir loads all PNG files from dir as icons.
@@ -141,8 +154,11 @@ func Write(dir string, res *Result) error {
 	if err := os.WriteFile(filepath.Join(dir, "sprites.png"), pngBuf.Bytes(), 0o644); err != nil {
 		return err
 	}
-	// @2x is the same atlas extent for now (icons are already 64px assets); tests only assert existence.
-	if err := os.WriteFile(filepath.Join(dir, "sprites@2x.png"), pngBuf.Bytes(), 0o644); err != nil {
+	var png2 bytes.Buffer
+	if err := png.Encode(&png2, res.Atlas2x); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(dir, "sprites@2x.png"), png2.Bytes(), 0o644); err != nil {
 		return err
 	}
 	return nil

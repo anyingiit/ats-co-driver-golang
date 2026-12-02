@@ -1,0 +1,95 @@
+package commands
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+func fixtureDir() string {
+	return "/Users/user_laptop/Workspace/ats-co-driver-golang/assets/golden/fixtures/mini-map/parser"
+}
+func resourcesDir() string {
+	return "/Users/user_laptop/Workspace/ats-co-driver-golang/assets/generator-resources"
+}
+
+func TestInternalCommandsCoverage(t *testing.T) {
+	for _, s := range All() {
+		if err := s.Run(Args{Flags: map[string]string{}}); err == nil {
+			t.Fatalf("%s missing input", s.Name)
+		}
+	}
+	if _, ok := Find("nope"); ok {
+		t.Fatalf("find unknown")
+	}
+	// error paths: bad input for every loader-based command.
+	for _, name := range []string{"map", "graph", "roundabouts", "extra-labels", "footprints", "contours", "achievements", "search", "prefab-curves"} {
+		spec, _ := Find(name)
+		if err := spec.Run(Args{Flags: map[string]string{"input": filepath.Join(t.TempDir(), "missing"), "output": t.TempDir()}}); err == nil {
+			t.Fatalf("%s bad input", name)
+		}
+	}
+	// output path invalid (parent is a file).
+	block := filepath.Join(t.TempDir(), "blocked")
+	os.WriteFile(block, []byte("x"), 0o644)
+	for _, name := range []string{"map", "graph", "roundabouts", "extra-labels", "footprints", "contours", "achievements", "search", "prefab-curves"} {
+		spec, _ := Find(name)
+		if err := spec.Run(Args{Flags: map[string]string{"input": fixtureDir(), "output": block}}); err == nil {
+			t.Fatalf("%s write error expected", name)
+		}
+	}
+	// spritesheet error paths.
+	sp, _ := Find("spritesheet")
+	if err := sp.Run(Args{Flags: map[string]string{"input": filepath.Join(t.TempDir(), "missing")}}); err == nil {
+		t.Fatalf("bad icon dir")
+	}
+	empty := t.TempDir()
+	if err := sp.Run(Args{Flags: map[string]string{"input": empty, "output": t.TempDir()}}); err == nil {
+		t.Fatalf("empty icon dir must error")
+	}
+	bad := t.TempDir()
+	os.WriteFile(filepath.Join(bad, "x.png"), []byte("not-png"), 0o644)
+	if err := sp.Run(Args{Flags: map[string]string{"input": bad, "output": t.TempDir()}}); err == nil {
+		t.Fatalf("bad png")
+	}
+	// ets2/errors.
+	ev, _ := Find("ets2-villages")
+	if err := ev.Run(Args{Flags: map[string]string{"input": filepath.Join(t.TempDir(), "missing")}}); err == nil {
+		t.Fatalf("missing csv")
+	}
+	badcsv := filepath.Join(t.TempDir(), "v.csv")
+	os.WriteFile(badcsv, []byte("h;h;h;h;h\na;b;bad;0;0;x\n"), 0o644)
+	if err := ev.Run(Args{Flags: map[string]string{"input": badcsv, "output": t.TempDir()}}); err == nil {
+		t.Fatalf("bad csv row")
+	}
+	// data-subset error.
+	ds, _ := Find("data-subset")
+	if err := ds.Run(Args{Flags: map[string]string{"input": filepath.Join(t.TempDir(), "missing")}}); err == nil {
+		t.Fatalf("missing subset input")
+	}
+	blockInput := filepath.Join(t.TempDir(), "f")
+	os.WriteFile(blockInput, []byte("x"), 0o644)
+	if err := ds.Run(Args{Flags: map[string]string{"input": blockInput}}); err == nil {
+		t.Fatalf("subset input file error")
+	}
+	// graphMaps service areas + empty.
+	g, s := graphMaps(nil)
+	if len(g) != 0 || len(s) != 0 {
+		t.Fatalf("nil graph maps")
+	}
+	// Args helpers / Parse edge cases.
+	a := Args{Flags: map[string]string{"output": "o"}}
+	if a.outDir() != "o" || a.OutDir() != "o" || a.Input() != "" {
+		t.Fatalf("args helpers")
+	}
+	if a.flag("x", "d") != "d" || a.mapName() != "usa" {
+		t.Fatalf("flag helpers")
+	}
+	if _, err := Parse([]string{"--input"}); err != nil {
+		t.Fatalf("parse err=%v", err)
+	}
+	p, _ := Parse([]string{"--flag=1", "--force", "pos", "--input", "i"})
+	if p.Flags["flag"] != "1" || !p.Force || len(p.Positional) != 1 {
+		t.Fatalf("parse=%+v", p)
+	}
+}

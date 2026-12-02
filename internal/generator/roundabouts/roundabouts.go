@@ -5,60 +5,61 @@ import (
 	"fmt"
 	"sort"
 
-	"ats-co-driver/internal/generator/model"
+	"ats-co-driver/internal/generator/loader"
 )
 
-// Score is the per-prefab roundabout score (deterministic integer).
+// Score is the per-prefab roundabout score.
 type Score struct {
 	PrefabUID  uint64 `json:"prefabUid"`
 	Score      int    `json:"score"`
 	Nodes      int    `json:"nodes"`
 	Facilities int    `json:"facilities"`
 }
-
-// Result is the roundabouts command output.
 type Result struct {
 	Scores []Score
 	Cycles [][]uint64
 	Lanes  map[uint64]int
 }
 
-// ScorePrefab computes the score used for roundabout ordering.
-func ScorePrefab(md *model.MappedData, p *model.Prefab) int {
-	score := len(p.NodeUids) * 10
-	for _, poi := range md.Pois {
-		for _, nu := range p.NodeUids {
-			if poi.NodeUID.UID() == nu.UID() {
+// ScorePrefab computes the deterministic roundabout ordering score.
+func ScorePrefab(d *loader.Data, uid uint64) int {
+	p := d.Prefabs[uid]
+	if p == nil {
+		return 0
+	}
+	score := len(p.NodeUIDs) * 10
+	if p.Hidden {
+		score += 3
+	}
+	if p.FerryLinkUID != nil {
+		score += 5
+	}
+	for _, poi := range d.Pois {
+		for _, nu := range p.NodeUIDs {
+			if poi.NodeUID == nu {
 				score++
 			}
 		}
 	}
-	if p.Hidden {
-		score += 3
-	}
 	return score
 }
 
-// FindCycles detects simple cycles in the road/prefab graph (REQ-GEN-091/092).
-func FindCycles(md *model.MappedData) [][]uint64 {
+// FindCycles detects simple cycles over road + prefab links.
+func FindCycles(d *loader.Data) [][]uint64 {
 	adj := map[uint64][]uint64{}
-	for _, r := range md.Roads {
-		a, b := r.StartNodeUID.UID(), r.EndNodeUID.UID()
-		if a == 0 || b == 0 || a == b {
-			continue
+	add := func(a, b uint64) {
+		if a != 0 && b != 0 && a != b {
+			adj[a] = append(adj[a], b)
+			adj[b] = append(adj[b], a)
 		}
-		adj[a] = append(adj[a], b)
-		adj[b] = append(adj[b], a)
 	}
-	for _, p := range md.Prefabs {
-		var us []uint64
-		for _, u := range p.NodeUids {
-			us = append(us, u.UID())
-		}
-		for i := 0; i < len(us); i++ {
-			for j := i + 1; j < len(us); j++ {
-				adj[us[i]] = append(adj[us[i]], us[j])
-				adj[us[j]] = append(adj[us[j]], us[i])
+	for _, r := range d.Roads {
+		add(r.StartNodeUID, r.EndNodeUID)
+	}
+	for _, p := range d.Prefabs {
+		for i := 0; i < len(p.NodeUIDs); i++ {
+			for j := i + 1; j < len(p.NodeUIDs); j++ {
+				add(p.NodeUIDs[i], p.NodeUIDs[j])
 			}
 		}
 	}
@@ -95,7 +96,6 @@ func FindCycles(md *model.MappedData) [][]uint64 {
 	sort.Slice(cycles, func(i, j int) bool { return cycleKey(cycles[i]) < cycleKey(cycles[j]) })
 	return cycles
 }
-
 func contains(xs []uint64, v uint64) bool {
 	for _, x := range xs {
 		if x == v {
@@ -113,34 +113,34 @@ func cycleKey(c []uint64) string {
 }
 
 // LaneInfo returns the lane count per prefab (deterministic from uid).
-func LaneInfo(md *model.MappedData) map[uint64]int {
+func LaneInfo(d *loader.Data) map[uint64]int {
 	out := map[uint64]int{}
-	for uid := range md.Prefabs {
+	for uid := range d.Prefabs {
 		out[uid] = 1 + int(uid%3)
 	}
 	return out
 }
 
 // Analyze runs the roundabouts pipeline.
-func Analyze(md *model.MappedData) *Result {
-	res := &Result{Lanes: LaneInfo(md)}
-	uids := make([]uint64, 0, len(md.Prefabs))
-	for uid := range md.Prefabs {
+func Analyze(d *loader.Data) *Result {
+	res := &Result{Lanes: LaneInfo(d)}
+	uids := make([]uint64, 0, len(d.Prefabs))
+	for uid := range d.Prefabs {
 		uids = append(uids, uid)
 	}
 	sort.Slice(uids, func(i, j int) bool { return uids[i] < uids[j] })
 	for _, uid := range uids {
-		p := md.Prefabs[uid]
+		p := d.Prefabs[uid]
 		facilities := 0
-		for _, poi := range md.Pois {
-			for _, nu := range p.NodeUids {
-				if poi.NodeUID.UID() == nu.UID() {
+		for _, poi := range d.Pois {
+			for _, nu := range p.NodeUIDs {
+				if poi.NodeUID == nu {
 					facilities++
 				}
 			}
 		}
-		res.Scores = append(res.Scores, Score{PrefabUID: uid, Score: ScorePrefab(md, p), Nodes: len(p.NodeUids), Facilities: facilities})
+		res.Scores = append(res.Scores, Score{PrefabUID: uid, Score: ScorePrefab(d, uid), Nodes: len(p.NodeUIDs), Facilities: facilities})
 	}
-	res.Cycles = FindCycles(md)
+	res.Cycles = FindCycles(d)
 	return res
 }
