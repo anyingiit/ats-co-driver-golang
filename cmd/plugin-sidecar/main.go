@@ -58,6 +58,10 @@ func main() {
 	}
 	if *home != "" {
 		os.MkdirAll(*home, 0o755)
+		if f, err := os.OpenFile(*home+"/plugin.log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644); err == nil {
+			fmt.Fprintln(f, "plugin-sidecar starting")
+			f.Close()
+		}
 	}
 	fmt.Fprintln(os.Stderr, "plugin-sidecar listening", *ipcAddr)
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)

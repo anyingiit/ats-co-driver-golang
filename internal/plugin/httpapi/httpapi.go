@@ -199,7 +199,7 @@ func decodeFrame(b []byte) ([]byte, bool) {
 
 func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	upath := r.URL.Path
-	if strings.Contains(upath, "..") {
+	if strings.Contains(r.RequestURI, "..") || strings.Contains(upath, "..") {
 		http.Error(w, "forbidden", http.StatusForbidden)
 		return
 	}
