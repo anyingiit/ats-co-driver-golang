@@ -19,6 +19,7 @@ import (
 
 var (
 	reqRe    = regexp.MustCompile("REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d{2,3}")
+	defReqRe = regexp.MustCompile("^\\s*(?:#{1,5}\\s*(?:\\S+\\s*)?|[-*]\\s*\\*\\*)?(REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d+)\\b")
 	tbdRe    = regexp.MustCompile("TBD-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d{1,3}[a-z]*")
 	funcRe   = regexp.MustCompile("^func (Test\\w+)\\(")
 	ifaceRe  = regexp.MustCompile("(?:docs/)?05-interfaces/([A-Za-z0-9_.-]+\\.ts)#([A-Za-z0-9_$]+)")
@@ -207,18 +208,9 @@ func main() {
 		dom := strings.TrimSuffix(strings.TrimPrefix(base, "REQ-"), ".md")
 		prefix := "REQ-" + dom + "-"
 		for _, ln := range readLines(f) {
-			for _, id := range reqRe.FindAllString(ln, -1) {
-				if !strings.HasPrefix(id, prefix) {
-					continue
-				}
-				parts := strings.Split(id, "-")
-				categorized := false
-				for _, seg := range parts[2 : len(parts)-1] {
-					if seg == "CLEANUP" || seg == "OPEN" || seg == "CAND" || strings.HasPrefix(seg, "CAND") {
-						categorized = true
-					}
-				}
-				if !categorized {
+			for _, m := range defReqRe.FindAllStringSubmatch(ln, -1) {
+				id := m[1]
+				if strings.HasPrefix(id, prefix) {
 					reqSet[id] = true
 				}
 			}
@@ -606,7 +598,15 @@ func main() {
 		d := reqDomain(id)
 		dm := matrix.Domains[d]
 		dm.Total++
-		if len(uniqSorted(reqTests[id])) > 0 {
+		if special := classifySpecialMatrix(id); special == "P5" {
+			dm.P5++
+			matrix.P5++
+			matrix.P5List = append(matrix.P5List, id)
+		} else if special == "NA" {
+			dm.NA++
+			matrix.NA++
+			matrix.NAList = append(matrix.NAList, id)
+		} else if len(uniqSorted(reqTests[id])) > 0 {
 			dm.Covered++
 			matrix.Covered++
 		} else if phases := tbdPhasesByReq[id]; len(phases) > 0 {
@@ -694,7 +694,7 @@ func main() {
 			}
 			parts := strings.Split(r, "-")
 			category := false
-			for _, seg := range parts[2:] {
+			for _, seg := range parts[1:] {
 				if seg == "CLEANUP" || seg == "OPEN" || seg == "CAND" || strings.HasPrefix(seg, "CAND") {
 					category = true
 				}
@@ -753,13 +753,31 @@ func classifyTBDOnly(id string) string {
 }
 
 func isApprovedNA(id string) bool {
-	if strings.Contains(id, "BUG") {
-		return true
-	}
 	if id == "REQ-GEN-106" {
 		return true
 	}
 	return false
+}
+
+// classifySpecialMatrix applies lead-audit decisions that are independent of
+// test evidence: BUG-1/2 are P5-deferred (user item 2 fixes after refactor),
+// PLUG CLEANUP-01..08 are deferred/cleanup (P5), other CLEANUP/CAND/OPEN ids
+// are non-product (NA). This keeps the matrix at the current 1309 REQ count.
+func classifySpecialMatrix(id string) string {
+	dom := reqDomain(id)
+	if id == "REQ-BUG-1" || id == "REQ-BUG-2" {
+		return "P5"
+	}
+	if dom == "BUG" {
+		return "NA"
+	}
+	if strings.Contains(id, "CLEANUP") || strings.Contains(id, "CAND") || strings.Contains(id, "OPEN") {
+		if dom == "PLUG" && strings.Contains(id, "CLEANUP") {
+			return "P5"
+		}
+		return "NA"
+	}
+	return ""
 }
 
 func fmtPhase(m map[string]int) string {

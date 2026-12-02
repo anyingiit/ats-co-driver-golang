@@ -1,21 +1,21 @@
 {
   "Root": "/Users/user_laptop/Workspace/ats-co-driver-golang",
-  "ReqTotal": 1266,
-  "ReqCovered": 1001,
+  "ReqTotal": 1309,
+  "ReqCovered": 995,
   "ReqTBD": 0,
   "ReqP3Missing": 0,
-  "ReqP5": 217,
+  "ReqP5": 227,
   "ReqP6": 29,
-  "ReqMissing": 0,
-  "ReqNA": 19,
+  "ReqMissing": 2,
+  "ReqNA": 56,
   "ReqDomains": {
     "BUG": {
-      "Total": 16,
+      "Total": 18,
       "Covered": 0,
       "P3Missing": 0,
-      "P5": 1,
+      "P5": 2,
       "P6": 0,
-      "NA": 0,
+      "NA": 16,
       "Missing": 0
     },
     "BUILD": {
@@ -28,7 +28,7 @@
       "Missing": 0
     },
     "GEN": {
-      "Total": 106,
+      "Total": 105,
       "Covered": 105,
       "P3Missing": 0,
       "P5": 0,
@@ -47,18 +47,18 @@
     },
     "LIB": {
       "Total": 79,
-      "Covered": 79,
+      "Covered": 77,
       "P3Missing": 0,
       "P5": 0,
       "P6": 0,
       "NA": 0,
-      "Missing": 0
+      "Missing": 2
     },
     "MAP": {
       "Total": 52,
-      "Covered": 40,
+      "Covered": 37,
       "P3Missing": 0,
-      "P5": 10,
+      "P5": 13,
       "P6": 2,
       "NA": 0,
       "Missing": 0
@@ -82,48 +82,48 @@
       "Missing": 0
     },
     "PARSER": {
-      "Total": 255,
+      "Total": 273,
       "Covered": 255,
       "P3Missing": 0,
       "P5": 0,
       "P6": 0,
-      "NA": 0,
+      "NA": 18,
       "Missing": 0
     },
     "PLAT": {
-      "Total": 69,
+      "Total": 72,
       "Covered": 69,
       "P3Missing": 0,
       "P5": 0,
       "P6": 0,
-      "NA": 0,
+      "NA": 3,
       "Missing": 0
     },
     "PLUG": {
-      "Total": 54,
+      "Total": 62,
       "Covered": 54,
       "P3Missing": 0,
-      "P5": 0,
+      "P5": 8,
       "P6": 0,
       "NA": 0,
       "Missing": 0
     },
     "SUG": {
-      "Total": 62,
+      "Total": 70,
       "Covered": 62,
       "P3Missing": 0,
       "P5": 0,
       "P6": 0,
-      "NA": 0,
+      "NA": 8,
       "Missing": 0
     },
     "TEL": {
-      "Total": 61,
-      "Covered": 61,
+      "Total": 68,
+      "Covered": 60,
       "P3Missing": 0,
       "P5": 0,
       "P6": 0,
-      "NA": 0,
+      "NA": 8,
       "Missing": 0
     },
     "UIAPI": {
@@ -136,32 +136,38 @@
       "Missing": 0
     },
     "WEB": {
-      "Total": 90,
+      "Total": 88,
       "Covered": 13,
       "P3Missing": 0,
-      "P5": 75,
+      "P5": 73,
       "P6": 0,
       "NA": 2,
       "Missing": 0
     }
   },
   "IfacesTotal": 1876,
-  "IfacesCovered": 215,
-  "IfacesMissing": 1661,
+  "IfacesCovered": 200,
+  "IfacesMissing": 1676,
   "TBDTotal": 1951,
   "TBDByPhase": {
-    "P3": 1807,
-    "P5": 101,
+    "P3": 1804,
+    "P5": 104,
     "P6": 35,
     "decision": 8
   },
   "TBDUnclassified": [],
-  "ExpectedMapTests": 1323,
-  "ScannedTests": 1347,
-  "UnmappedTests": 24,
+  "ExpectedMapTests": 1324,
+  "ScannedTests": 1448,
+  "UnmappedTests": 124,
   "UnmappedByDir": {
-    "tests/go/generator": 1,
-    "tests/go/parser": 1,
+    "tests/app/server": 13,
+    "tests/go/generator": 17,
+    "tests/go/parser": 27,
+    "tests/integration/generator": 4,
+    "tests/libs/base": 5,
+    "tests/libs/io": 5,
+    "tests/libs/map": 14,
+    "tests/navigation/navcover": 17,
     "tests/testutil/apptest": 1,
     "tests/web": 21
   },
@@ -169,9 +175,19 @@
   "DerivedMaps": 0,
   "DecisionTBDs": null,
   "BlockedTBDs": null,
-  "MissingMapDirs": [],
+  "MissingMapDirs": [
+    "tests/integration/generator",
+    "tests/navigation/navcover"
+  ],
   "DuplicateMapTests": [],
   "MapMissingInCode": [],
-  "DanglingReqs": [],
-  "StructuralOK": true
+  "DanglingReqs": [
+    "TestGoTestServer_TEL_080 -\u003e REQ-TEL-083",
+    "TestGoTestServer_TEL_081 -\u003e REQ-TEL-083",
+    "TestGoTestServer_TEL_082 -\u003e REQ-TEL-083",
+    "TestGoTestServer_TEL_083 -\u003e REQ-TEL-083",
+    "TestGoTestServer_TEL_084 -\u003e REQ-TEL-083",
+    "TestGoTestServer_TEL_085 -\u003e REQ-TEL-083"
+  ],
+  "StructuralOK": false
 }

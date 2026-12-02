@@ -1,28 +1,53 @@
 {
-  "schema": "p4-audit-summary/v1",
+  "schema": "p4-audit-summary/v2",
   "generated": "2026-12-03",
   "reqs": {
     "defined": 1309,
-    "taskCardCount": 1312,
-    "deltaNote": "clean-room current requirements 1309; task card 1312 main-repo snapshot",
     "categories": {
-      "NA": 18,
-      "P5": 215,
-      "partial": 8,
-      "implementedTested": 976,
+      "P5": 227,
+      "NA": 56,
+      "implemented+tested": 995,
       "P6": 29,
-      "contract": 61,
-      "notImpl": 2
-    }
+      "not-implemented": 2
+    },
+    "note": "matrix-aligned; P5 includes BUG P5-deferred+PLUG CLEANUP; NA includes cleanup/candidate IDs; not-implemented 2 LIB"
   },
-  "matrixSnapshot": {
-    "total": 1266,
-    "covered": 1001,
-    "p5": 217,
-    "p6": 29,
-    "na": 19,
-    "missing": 0,
-    "note": "stale vs current docs 1309"
+  "matrix": {
+    "new": {
+      "Total": 1309,
+      "Covered": 995,
+      "P5": 227,
+      "P6": 29,
+      "NA": 56,
+      "Missing": 2
+    },
+    "old": {
+      "Total": 1266,
+      "Covered": 1001,
+      "P5": 217,
+      "P6": 29,
+      "NA": 19,
+      "Missing": 0
+    },
+    "diff": {
+      "Total": 43,
+      "Covered": -6,
+      "P5": 10,
+      "P6": 0,
+      "NA": 37,
+      "Missing": 2
+    },
+    "missingList": [
+      "REQ-LIB-036",
+      "REQ-LIB-063"
+    ],
+    "structural": {
+      "dangling6": "REQ-TEL-083 referenced by 6 TEL tests but not in matrix definitions",
+      "missingMapDirs": [
+        "tests/integration/generator",
+        "tests/navigation/navcover"
+      ]
+    }
   },
   "tests": {
     "topPass": 1472,
@@ -31,25 +56,21 @@
     "subPass": 3390,
     "subFail": 0,
     "p3RedMarkers": 0,
-    "productTests": 4863,
     "skipTest": "TestParserRealArchiveStreaming"
   },
-  "interface": {
+  "interfacePolicy": {
     "total": 1876,
+    "implementable": 215,
     "mapped": 159,
-    "missing": 1717,
-    "mappingRate": 8.48,
-    "byReason": {
-      "type-only (structural; Go layout may differ)": 1041,
-      "philosophy (data/constant lives in mapdata/appendix tables)": 249,
-      "not-implemented (no matching Go export)": 64,
-      "platform-specific": 13,
-      "plugin ABI/C shim (ADR-015 B2; not Go exported symbol)": 157,
-      "asset/browser (P5 static web, not a Go library)": 193
-    },
-    "staleG6": {
-      "mapped": 41,
-      "missing": 1835
+    "missing": 56,
+    "coveragePct": 73.95,
+    "designOnly": 1661,
+    "missingByOwner": {
+      "build": 3,
+      "launcher": 1,
+      "libs": 49,
+      "mapdata": 1,
+      "platform": 2
     }
   },
   "gate": {
@@ -65,29 +86,16 @@
     },
     "strictOk": false,
     "coverage": {
-      "statements": {
-        "total": 8035,
-        "covered": 6804,
-        "exempt": 0,
-        "effective_pct": 84.68
-      },
-      "blocks": {
-        "total": 5309,
-        "covered": 4312,
-        "exempt": 0,
-        "effective_pct": 81.22
-      },
-      "issues": [
-        "statements/lines 84.68% < 100%",
-        "functions 0.00% < 100% (uncovered 0)",
-        "blocks 81.22% < 95%",
-        "packages with gaps: 43"
-      ],
-      "packageGaps": 43
+      "total": 8035,
+      "covered": 6804,
+      "exempt": 0,
+      "effective_pct": 84.68
     },
-    "interface": {
-      "mapped": 159,
-      "missing": 1717
+    "blocks": {
+      "total": 5309,
+      "covered": 4312,
+      "exempt": 0,
+      "effective_pct": 81.22
     },
     "handoff": {
       "binary": true,
@@ -99,5 +107,5 @@
       "ok": true
     }
   },
-  "conclusion": "NO-GO for 100% implementation/interface claim; functional tests green but G1/G2/G4/G6/G7 not strict-pass; 10 REQ partial/not-implemented, 61 contract-only, 1717 interface declarations unmapped (with reasons)."
+  "conclusion": "HOLD: REQ dimension matrix-aligned (Covered995, P5 227, P6 29, NA56, Missing2); P4-scope implemented+tested 995/995 covered; gate strict false due interface implementable 159/215=73.95%, G4 84.68%, G1/G2/G7; matrix has 2 missing + 6 dangling TEL annotations."
 }

@@ -1,6 +1,6 @@
 {
   "duplicate_tests": [],
-  "expected_tests": 1323,
+  "expected_tests": 1324,
   "map_missing_in_code": [],
   "maps": [
     {
@@ -7564,7 +7564,7 @@
     {
       "Path": "derived/annotations",
       "Format": "derived",
-      "Count": 514,
+      "Count": 515,
       "Entries": [
         {
           "Test": "TestGen_001",
@@ -11409,6 +11409,7 @@
         {
           "Test": "TestGoTestLibs_IO_Focus_UnknownCityExit2",
           "TBD": [
+            "TBD-LIB-013",
             "TBD-LIB-018"
           ],
           "Req": "REQ-LIB-035",
@@ -11418,31 +11419,29 @@
         {
           "Test": "TestGoTestLibs_IO_Format_JsonNumberFormat",
           "TBD": [
-            "TBD-LIB-005",
-            "TBD-LIB-006"
+            "TBD-LIB-006",
+            "TBD-LIB-024"
           ],
-          "Req": "REQ-LIB-007",
+          "Req": "REQ-LIB-008",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/numeric_format_test.go"
         },
         {
           "Test": "TestGoTestLibs_IO_Format_ToFixedGolden",
           "TBD": [
-            "TBD-LIB-005",
+            "TBD-LIB-015",
             "TBD-LIB-024"
           ],
-          "Req": "REQ-LIB-007",
+          "Req": "REQ-LIB-067",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/numeric_format_test.go"
         },
         {
           "Test": "TestGoTestLibs_IO_Format_TwoDecimalPreserve",
           "TBD": [
-            "TBD-LIB-005",
-            "TBD-LIB-006",
-            "TBD-LIB-024"
+            "TBD-LIB-015"
           ],
-          "Req": "REQ-LIB-007",
+          "Req": "REQ-LIB-067",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/numeric_format_test.go"
         },
@@ -11497,36 +11496,36 @@
         {
           "Test": "TestGoTestLibs_IO_Logger_Formatting",
           "TBD": [
-            "TBD-LIB-014"
+            "TBD-LIB-010"
           ],
-          "Req": "REQ-LIB-036",
+          "Req": "REQ-LIB-037",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/logger_test.go"
         },
         {
           "Test": "TestGoTestLibs_IO_Logger_Levels",
           "TBD": [
-            "TBD-LIB-014"
+            "TBD-LIB-010"
           ],
-          "Req": "REQ-LIB-036",
+          "Req": "REQ-LIB-037",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/logger_test.go"
         },
         {
           "Test": "TestGoTestLibs_IO_Logger_OutputTarget",
           "TBD": [
-            "TBD-LIB-014"
+            "TBD-LIB-010"
           ],
-          "Req": "REQ-LIB-036",
+          "Req": "REQ-LIB-037",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/logger_test.go"
         },
         {
           "Test": "TestGoTestLibs_IO_Logger_PublicAPI",
           "TBD": [
-            "TBD-LIB-014"
+            "TBD-LIB-010"
           ],
-          "Req": "REQ-LIB-036",
+          "Req": "REQ-LIB-037",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/logger_test.go"
         },
@@ -11542,7 +11541,7 @@
         {
           "Test": "TestGoTestLibs_IO_MapData_AlwaysReadAndRequestedValidation",
           "TBD": [
-            "TBD-LIB-013",
+            "TBD-LIB-009",
             "TBD-LIB-017"
           ],
           "Req": "REQ-LIB-052",
@@ -11552,8 +11551,7 @@
         {
           "Test": "TestGoTestLibs_IO_MapData_LogContract",
           "TBD": [
-            "TBD-LIB-017",
-            "TBD-LIB-021"
+            "TBD-LIB-014"
           ],
           "Req": "REQ-LIB-052",
           "Pkg": "tests/libs/io",
@@ -11562,8 +11560,7 @@
         {
           "Test": "TestGoTestLibs_IO_MapData_MissingFilesExit",
           "TBD": [
-            "TBD-LIB-013",
-            "TBD-LIB-017",
+            "TBD-LIB-009",
             "TBD-LIB-021"
           ],
           "Req": "REQ-LIB-052",
@@ -11573,7 +11570,6 @@
         {
           "Test": "TestGoTestLibs_IO_MapData_ShapeAndOrder",
           "TBD": [
-            "TBD-LIB-017",
             "TBD-LIB-021",
             "TBD-LIB-022"
           ],
@@ -11584,8 +11580,7 @@
         {
           "Test": "TestGoTestLibs_IO_MapData_SourceAndEurope",
           "TBD": [
-            "TBD-LIB-017",
-            "TBD-LIB-021",
+            "TBD-LIB-014",
             "TBD-LIB-022"
           ],
           "Req": "REQ-LIB-052",
@@ -11595,6 +11590,7 @@
         {
           "Test": "TestGoTestLibs_IO_Overrides_ForceSecret",
           "TBD": [
+            "TBD-LIB-013",
             "TBD-LIB-018",
             "TBD-LIB-019"
           ],
@@ -11617,7 +11613,7 @@
           "TBD": [
             "TBD-LIB-016"
           ],
-          "Req": "REQ-LIB-049",
+          "Req": "REQ-LIB-051",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/roundabouts_data_test.go"
         },
@@ -11635,7 +11631,7 @@
           "TBD": [
             "TBD-LIB-016"
           ],
-          "Req": "REQ-LIB-049",
+          "Req": "REQ-LIB-050",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/roundabouts_data_test.go"
         },
@@ -11682,17 +11678,16 @@
             "TBD-LIB-002",
             "TBD-LIB-003"
           ],
-          "Req": "REQ-LIB-003",
+          "Req": "REQ-LIB-055",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/uid_codec_test.go"
         },
         {
           "Test": "TestGoTestLibs_IO_UID_ReviverNestedFields",
           "TBD": [
-            "TBD-LIB-002",
             "TBD-LIB-003"
           ],
-          "Req": "REQ-LIB-003",
+          "Req": "REQ-LIB-004",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/uid_codec_test.go"
         },
@@ -11701,7 +11696,7 @@
           "TBD": [
             "TBD-LIB-002"
           ],
-          "Req": "REQ-LIB-003",
+          "Req": "REQ-LIB-070",
           "Pkg": "tests/libs/io",
           "File": "tests/libs/io/uid_codec_test.go"
         },
@@ -11717,6 +11712,7 @@
         {
           "Test": "TestGoTestLibs_IO_Write_DeterminismOverwrite",
           "TBD": [
+            "TBD-LIB-016",
             "TBD-LIB-023",
             "TBD-LIB-025"
           ],
@@ -11727,6 +11723,7 @@
         {
           "Test": "TestGoTestLibs_IO_Write_EncodingNewlines",
           "TBD": [
+            "TBD-LIB-016",
             "TBD-LIB-023"
           ],
           "Req": "REQ-LIB-066",
@@ -11764,8 +11761,7 @@
         {
           "Test": "TestGoTestLibs_Map_CommonItem_Dispatch",
           "TBD": [
-            "TBD-MAP-006a",
-            "TBD-NAV-011a"
+            "TBD-MAP-006a"
           ],
           "Req": "REQ-MAP-006",
           "Pkg": "tests/libs/map",
@@ -11774,8 +11770,7 @@
         {
           "Test": "TestGoTestLibs_Map_CommonItem_Fallbacks",
           "TBD": [
-            "TBD-MAP-006a",
-            "TBD-NAV-011a"
+            "TBD-MAP-006a"
           ],
           "Req": "REQ-MAP-006",
           "Pkg": "tests/libs/map",
@@ -11784,42 +11779,39 @@
         {
           "Test": "TestGoTestLibs_Map_Constants_AtsDlcGuards",
           "TBD": [
-            "TBD-MAP-015a"
+            "TBD-MAP-005a"
           ],
-          "Req": "REQ-MAP-015",
+          "Req": "REQ-MAP-005",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/constants_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Constants_ColorsAndItemTypes",
           "TBD": [
-            "TBD-MAP-015a",
-            "TBD-MAP-018a",
-            "TBD-MAP-047",
-            "TBD-MAP-050a"
+            "TBD-MAP-005a",
+            "TBD-MAP-006a"
           ],
-          "Req": "REQ-MAP-015",
+          "Req": "REQ-MAP-005",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/constants_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Constants_Ets2DlcGuards",
           "TBD": [
-            "TBD-MAP-015a",
-            "TBD-MAP-050a"
+            "TBD-MAP-005a",
+            "TBD-MAP-006a"
           ],
-          "Req": "REQ-MAP-015",
+          "Req": "REQ-MAP-005",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/constants_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Constants_FacilityAndLaneClasses",
           "TBD": [
-            "TBD-MAP-015a",
-            "TBD-MAP-018a",
-            "TBD-MAP-047"
+            "TBD-MAP-005a",
+            "TBD-MAP-006a"
           ],
-          "Req": "REQ-MAP-015",
+          "Req": "REQ-MAP-005",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/constants_test.go"
         },
@@ -11839,60 +11831,45 @@
         {
           "Test": "TestGoTestLibs_Map_Labels_BranchSuffix",
           "TBD": [
-            "TBD-MAP-010a",
-            "TBD-MAP-018a"
+            "TBD-MAP-006a"
           ],
-          "Req": "REQ-MAP-010",
+          "Req": "REQ-MAP-006",
           "Pkg": "tests/libs/map",
-          "File": "tests/libs/map/labels_test.go"
+          "File": "tests/libs/map/labels_roads_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Labels_DealerLabel",
           "TBD": [
-            "TBD-MAP-010a",
-            "TBD-MAP-018a"
+            "TBD-MAP-006a"
           ],
-          "Req": "REQ-MAP-010",
+          "Req": "REQ-MAP-006",
           "Pkg": "tests/libs/map",
-          "File": "tests/libs/map/labels_test.go"
+          "File": "tests/libs/map/labels_roads_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_LineString_CompanyBranch",
-          "TBD": [
-            "TBD-MAP-006a",
-            "TBD-NAV-011a"
-          ],
+          "TBD": [],
           "Req": "REQ-MAP-006",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/linestring_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_LineString_FerrySpecialCases",
-          "TBD": [
-            "TBD-MAP-006a",
-            "TBD-NAV-011a"
-          ],
-          "Req": "REQ-MAP-006",
+          "TBD": [],
+          "Req": "REQ-CLEANUP-MAP-006",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/linestring_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_LineString_Prefab",
-          "TBD": [
-            "TBD-MAP-005a",
-            "TBD-MAP-006a",
-            "TBD-NAV-011a"
-          ],
-          "Req": "REQ-MAP-006",
+          "TBD": [],
+          "Req": "REQ-CLEANUP-MAP-006",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/linestring_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_LineString_Road",
-          "TBD": [
-            "TBD-MAP-005a",
-            "TBD-MAP-006a"
-          ],
+          "TBD": [],
           "Req": "REQ-MAP-006",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/linestring_test.go"
@@ -11900,36 +11877,35 @@
         {
           "Test": "TestGoTestLibs_Map_PointRBush_DeterministicOrder",
           "TBD": [
-            "TBD-MAP-015a",
             "TBD-MAP-026a"
           ],
-          "Req": "REQ-MAP-015",
+          "Req": "REQ-MAP-026",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/point_rbush_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_PointRBush_FindAllRadiusMaxPredicate",
           "TBD": [
-            "TBD-MAP-015a",
             "TBD-MAP-026a"
           ],
-          "Req": "REQ-MAP-015",
+          "Req": "REQ-MAP-026",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/point_rbush_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_PointRBush_FindClosest",
           "TBD": [
-            "TBD-MAP-015a"
+            "TBD-MAP-026a"
           ],
-          "Req": "REQ-MAP-015",
+          "Req": "REQ-MAP-026",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/point_rbush_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Prefabs_LaneInfo",
           "TBD": [
-            "TBD-MAP-005a"
+            "TBD-MAP-005a",
+            "TBD-MAP-006a"
           ],
           "Req": "REQ-MAP-005",
           "Pkg": "tests/libs/map",
@@ -11958,7 +11934,8 @@
         {
           "Test": "TestGoTestLibs_Map_Prefabs_ToMapPosition",
           "TBD": [
-            "TBD-MAP-005a"
+            "TBD-MAP-005a",
+            "TBD-MAP-006a"
           ],
           "Req": "REQ-MAP-005",
           "Pkg": "tests/libs/map",
@@ -11977,40 +11954,36 @@
         {
           "Test": "TestGoTestLibs_Map_Projections_AtsForwardInverse",
           "TBD": [
-            "TBD-MAP-046a",
             "TBD-MAP-050a"
           ],
-          "Req": "REQ-MAP-046",
+          "Req": "REQ-MAP-050",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/projections_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Projections_Ets2ForwardInverse",
           "TBD": [
-            "TBD-MAP-046a",
             "TBD-MAP-050a"
           ],
-          "Req": "REQ-MAP-046",
+          "Req": "REQ-MAP-050",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/projections_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Projections_LccParamsAndConvergence",
           "TBD": [
-            "TBD-MAP-046a",
             "TBD-MAP-050a"
           ],
-          "Req": "REQ-MAP-046",
+          "Req": "REQ-MAP-050",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/projections_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Projections_UkSectorBoundary",
           "TBD": [
-            "TBD-MAP-046a",
             "TBD-MAP-050a"
           ],
-          "Req": "REQ-MAP-046",
+          "Req": "REQ-MAP-050",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/projections_test.go"
         },
@@ -12018,70 +11991,53 @@
           "Test": "TestGoTestLibs_Map_Roads_GetRoadType",
           "TBD": [
             "TBD-MAP-006a",
-            "TBD-MAP-017a",
             "TBD-MAP-047"
           ],
           "Req": "REQ-MAP-006",
           "Pkg": "tests/libs/map",
-          "File": "tests/libs/map/roads_test.go"
+          "File": "tests/libs/map/labels_roads_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Roads_LaneSpeedClass",
           "TBD": [
             "TBD-MAP-006a",
-            "TBD-MAP-017a",
             "TBD-MAP-047"
           ],
           "Req": "REQ-MAP-006",
           "Pkg": "tests/libs/map",
-          "File": "tests/libs/map/roads_test.go"
+          "File": "tests/libs/map/labels_roads_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Routing_DlcGuardFilter",
-          "TBD": [
-            "TBD-MAP-016a",
-            "TBD-MAP-017a",
-            "TBD-MAP-026a"
-          ],
-          "Req": "REQ-MAP-016",
+          "TBD": [],
+          "Req": "REQ-NAV-002",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/routing_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Routing_FindRouteModes",
-          "TBD": [
-            "TBD-MAP-016a",
-            "TBD-MAP-017a",
-            "TBD-MAP-026a"
-          ],
-          "Req": "REQ-MAP-016",
+          "TBD": [],
+          "Req": "REQ-NAV-002",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/routing_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Routing_RouteKeyCodec",
-          "TBD": [
-            "TBD-MAP-016a",
-            "TBD-MAP-017a"
-          ],
-          "Req": "REQ-MAP-016",
+          "TBD": [],
+          "Req": "REQ-NAV-001",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/routing_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Routing_SmallRoadsWeight",
-          "TBD": [
-            "TBD-MAP-016a",
-            "TBD-MAP-017a"
-          ],
-          "Req": "REQ-MAP-016",
+          "TBD": [],
+          "Req": "REQ-NAV-002",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/routing_test.go"
         },
         {
           "Test": "TestGoTestLibs_Map_Serialization_GeojsonTopLevel",
           "TBD": [
-            "TBD-GEN-015a",
             "TBD-MAP-003a",
             "TBD-MAP-016a"
           ],
@@ -12092,10 +12048,9 @@
         {
           "Test": "TestGoTestLibs_Map_Serialization_GeojsonWriterLines",
           "TBD": [
-            "TBD-GEN-014a",
             "TBD-MAP-003a"
           ],
-          "Req": "REQ-GEN-014",
+          "Req": "REQ-MAP-003",
           "Pkg": "tests/libs/map",
           "File": "tests/libs/map/serialization_contract_test.go"
         },
@@ -12103,8 +12058,6 @@
           "Test": "TestGoTestLibs_Map_Serialization_GraphJson",
           "TBD": [
             "TBD-GEN-009a",
-            "TBD-GEN-013a",
-            "TBD-GEN-015a",
             "TBD-MAP-003a",
             "TBD-MAP-016a"
           ],
@@ -12116,8 +12069,6 @@
           "Test": "TestGoTestLibs_Map_Serialization_MappedDataConsumerShape",
           "TBD": [
             "TBD-GEN-009a",
-            "TBD-GEN-013a",
-            "TBD-GEN-014a",
             "TBD-MAP-003a"
           ],
           "Req": "REQ-GEN-009",
@@ -12126,32 +12077,21 @@
         },
         {
           "Test": "TestGoTestPLAT_WindowsNative_PluginFinalize",
-          "TBD": [
-            "TBD-PLAT-PLUG-004",
-            "TBD-PLAT-PROC-001",
-            "TBD-PLAT-WIN-002"
-          ],
+          "TBD": [],
           "Req": "REQ-PLAT-PLUG-004",
           "Pkg": "tests/app/platform",
           "File": "tests/app/platform/platform_windows_test.go"
         },
         {
           "Test": "TestGoTestPLAT_WindowsNative_PowerShellVoice",
-          "TBD": [
-            "TBD-PLAT-PLUG-004",
-            "TBD-PLAT-PROC-001",
-            "TBD-PLAT-WIN-002"
-          ],
+          "TBD": [],
           "Req": "REQ-PLAT-PLUG-004",
           "Pkg": "tests/app/platform",
           "File": "tests/app/platform/platform_windows_test.go"
         },
         {
           "Test": "TestGoTestPLAT_WindowsNative_ProcessProbe",
-          "TBD": [
-            "TBD-PLAT-PROC-001",
-            "TBD-PLAT-WIN-002"
-          ],
+          "TBD": [],
           "Req": "REQ-PLAT-PROC-001",
           "Pkg": "tests/app/platform",
           "File": "tests/app/platform/platform_windows_test.go"
@@ -20242,17 +20182,33 @@
           "Req": "REQ-PARSER-SII-001",
           "Pkg": "tests/go/parser",
           "File": "tests/go/parser/sii_parser_test.go"
+        },
+        {
+          "Test": "TestParserW1eMapDataTypedOutput",
+          "TBD": [],
+          "Req": "REQ-LIB-046",
+          "Pkg": "tests/go/parser",
+          "File": "tests/go/parser/p4_mapdata_test.go"
         }
       ]
     }
   ],
-  "missing_map_dirs": [],
-  "scanned_tests": 1347,
+  "missing_map_dirs": [
+    "tests/integration/generator",
+    "tests/navigation/navcover"
+  ],
+  "scanned_tests": 1448,
   "unmapped_by_dir": {
-    "tests/go/generator": 1,
-    "tests/go/parser": 1,
+    "tests/app/server": 13,
+    "tests/go/generator": 17,
+    "tests/go/parser": 27,
+    "tests/integration/generator": 4,
+    "tests/libs/base": 5,
+    "tests/libs/io": 5,
+    "tests/libs/map": 14,
+    "tests/navigation/navcover": 17,
     "tests/testutil/apptest": 1,
     "tests/web": 21
   },
-  "unmapped_tests": 24
+  "unmapped_tests": 124
 }

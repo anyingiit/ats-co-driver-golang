@@ -1,7 +1,7 @@
 {
   "by_phase": {
-    "P3": 1807,
-    "P5": 101,
+    "P3": 1804,
+    "P5": 104,
     "P6": 35,
     "decision": 8
   },
@@ -285,23 +285,11 @@
       "Reqs": [
         "REQ-BUILD-ART-001",
         "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-ART-003"
       ],
       "Tests": [
         "TestGoTestBuild_001",
-        "TestGoTestBuild_002",
-        "TestGoTestBuild_003"
+        "TestGoTestBuild_002"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -317,22 +305,11 @@
         "REQ-BUILD-ART-001",
         "REQ-BUILD-ART-002",
         "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-ART-004"
       ],
       "Tests": [
         "TestGoTestBuild_002",
-        "TestGoTestBuild_003",
-        "TestGoTestBuild_004"
+        "TestGoTestBuild_003"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -346,24 +323,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
         "REQ-BUILD-ART-003",
         "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-ART-005"
       ],
       "Tests": [
         "TestGoTestBuild_003",
-        "TestGoTestBuild_004",
-        "TestGoTestBuild_005"
+        "TestGoTestBuild_004"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -377,24 +343,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
         "REQ-BUILD-ART-004",
         "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-ART-006"
       ],
       "Tests": [
         "TestGoTestBuild_004",
-        "TestGoTestBuild_005",
-        "TestGoTestBuild_006"
+        "TestGoTestBuild_005"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -408,24 +363,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
         "REQ-BUILD-ART-005",
         "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-ART-007"
       ],
       "Tests": [
         "TestGoTestBuild_005",
-        "TestGoTestBuild_006",
-        "TestGoTestBuild_007"
+        "TestGoTestBuild_006"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -439,24 +383,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
         "REQ-BUILD-ART-006",
         "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-ART-008"
       ],
       "Tests": [
         "TestGoTestBuild_006",
-        "TestGoTestBuild_007",
-        "TestGoTestBuild_008"
+        "TestGoTestBuild_007"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -470,24 +403,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
         "REQ-BUILD-ART-007",
         "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-ART-014"
       ],
       "Tests": [
         "TestGoTestBuild_007",
-        "TestGoTestBuild_008",
-        "TestGoTestBuild_009"
+        "TestGoTestBuild_008"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -551,24 +473,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
         "REQ-BUILD-ART-008",
         "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-ART-015"
       ],
       "Tests": [
         "TestGoTestBuild_008",
-        "TestGoTestBuild_009",
-        "TestGoTestBuild_010"
+        "TestGoTestBuild_009"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -582,24 +493,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
         "REQ-BUILD-ART-014",
         "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-ART-016"
       ],
       "Tests": [
         "TestGoTestBuild_009",
-        "TestGoTestBuild_010",
-        "TestGoTestBuild_011"
+        "TestGoTestBuild_010"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -623,24 +523,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
         "REQ-BUILD-ART-015",
         "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-AST-009"
       ],
       "Tests": [
         "TestGoTestBuild_010",
-        "TestGoTestBuild_011",
-        "TestGoTestBuild_012"
+        "TestGoTestBuild_011"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -744,24 +633,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
         "REQ-BUILD-ART-016",
         "REQ-BUILD-AST-009",
-        "REQ-BUILD-AST-010",
-        "REQ-BUILD-AST-011"
+        "REQ-BUILD-AST-010"
       ],
       "Tests": [
         "TestGoTestBuild_011",
-        "TestGoTestBuild_012",
-        "TestGoTestBuild_013"
+        "TestGoTestBuild_012"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -775,24 +653,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
         "REQ-BUILD-AST-009",
         "REQ-BUILD-AST-010",
         "REQ-BUILD-AST-011"
       ],
       "Tests": [
         "TestGoTestBuild_012",
-        "TestGoTestBuild_013",
-        "TestGoTestBuild_014"
+        "TestGoTestBuild_013"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -806,17 +673,6 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-ART-001",
-        "REQ-BUILD-ART-002",
-        "REQ-BUILD-ART-003",
-        "REQ-BUILD-ART-004",
-        "REQ-BUILD-ART-005",
-        "REQ-BUILD-ART-006",
-        "REQ-BUILD-ART-007",
-        "REQ-BUILD-ART-008",
-        "REQ-BUILD-ART-014",
-        "REQ-BUILD-ART-015",
-        "REQ-BUILD-ART-016",
-        "REQ-BUILD-AST-009",
         "REQ-BUILD-AST-010",
         "REQ-BUILD-AST-011"
       ],
@@ -1027,18 +883,12 @@
       "Reqs": [
         "REQ-BUILD-CI-001",
         "REQ-BUILD-CI-005",
-        "REQ-BUILD-CI-007",
-        "REQ-BUILD-CI-009",
         "REQ-BUILD-RT-006",
-        "REQ-BUILD-RT-010",
-        "REQ-BUILD-RT-012",
-        "REQ-BUILD-SEC-001",
-        "REQ-BUILD-SEC-005"
+        "REQ-BUILD-RT-012"
       ],
       "Tests": [
         "TestGoTestBuild_050",
-        "TestGoTestBuild_051",
-        "TestGoTestBuild_052"
+        "TestGoTestBuild_051"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1084,17 +934,11 @@
         "REQ-BUILD-CI-001",
         "REQ-BUILD-CI-005",
         "REQ-BUILD-CI-007",
-        "REQ-BUILD-CI-009",
-        "REQ-BUILD-RT-006",
-        "REQ-BUILD-RT-010",
-        "REQ-BUILD-RT-012",
-        "REQ-BUILD-SEC-001",
-        "REQ-BUILD-SEC-005"
+        "REQ-BUILD-RT-006"
       ],
       "Tests": [
         "TestGoTestBuild_051",
-        "TestGoTestBuild_052",
-        "TestGoTestBuild_053"
+        "TestGoTestBuild_052"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1117,20 +961,14 @@
       "Phase": "P3",
       "Owner": "build-scripts",
       "Reqs": [
-        "REQ-BUILD-CI-001",
         "REQ-BUILD-CI-005",
         "REQ-BUILD-CI-007",
         "REQ-BUILD-CI-009",
-        "REQ-BUILD-RT-006",
-        "REQ-BUILD-RT-010",
-        "REQ-BUILD-RT-012",
-        "REQ-BUILD-SEC-001",
-        "REQ-BUILD-SEC-005"
+        "REQ-BUILD-RT-006"
       ],
       "Tests": [
         "TestGoTestBuild_052",
-        "TestGoTestBuild_053",
-        "TestGoTestBuild_054"
+        "TestGoTestBuild_053"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1153,20 +991,14 @@
       "Phase": "P3",
       "Owner": "build-scripts",
       "Reqs": [
-        "REQ-BUILD-CI-001",
-        "REQ-BUILD-CI-005",
         "REQ-BUILD-CI-007",
         "REQ-BUILD-CI-009",
         "REQ-BUILD-RT-006",
-        "REQ-BUILD-RT-010",
-        "REQ-BUILD-RT-012",
-        "REQ-BUILD-SEC-001",
-        "REQ-BUILD-SEC-005"
+        "REQ-BUILD-SEC-001"
       ],
       "Tests": [
         "TestGoTestBuild_053",
-        "TestGoTestBuild_054",
-        "TestGoTestBuild_055"
+        "TestGoTestBuild_054"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1535,19 +1367,11 @@
       "Reqs": [
         "REQ-BUILD-LIC-001",
         "REQ-BUILD-LIC-002",
-        "REQ-BUILD-LIC-003",
-        "REQ-BUILD-LIC-004",
-        "REQ-BUILD-LIC-005",
-        "REQ-BUILD-LIC-006",
-        "REQ-BUILD-LIC-007",
-        "REQ-BUILD-LIC-008",
-        "REQ-BUILD-LIC-009",
-        "REQ-BUILD-LIC-010"
+        "REQ-BUILD-LIC-003"
       ],
       "Tests": [
         "TestGoTestBuild_015",
-        "TestGoTestBuild_016",
-        "TestGoTestBuild_017"
+        "TestGoTestBuild_016"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1563,18 +1387,11 @@
         "REQ-BUILD-LIC-001",
         "REQ-BUILD-LIC-002",
         "REQ-BUILD-LIC-003",
-        "REQ-BUILD-LIC-004",
-        "REQ-BUILD-LIC-005",
-        "REQ-BUILD-LIC-006",
-        "REQ-BUILD-LIC-007",
-        "REQ-BUILD-LIC-008",
-        "REQ-BUILD-LIC-009",
-        "REQ-BUILD-LIC-010"
+        "REQ-BUILD-LIC-004"
       ],
       "Tests": [
         "TestGoTestBuild_016",
-        "TestGoTestBuild_017",
-        "TestGoTestBuild_018"
+        "TestGoTestBuild_017"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1588,20 +1405,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-LIC-001",
-        "REQ-BUILD-LIC-002",
         "REQ-BUILD-LIC-003",
         "REQ-BUILD-LIC-004",
-        "REQ-BUILD-LIC-005",
-        "REQ-BUILD-LIC-006",
-        "REQ-BUILD-LIC-007",
-        "REQ-BUILD-LIC-008",
-        "REQ-BUILD-LIC-009",
-        "REQ-BUILD-LIC-010"
+        "REQ-BUILD-LIC-005"
       ],
       "Tests": [
         "TestGoTestBuild_017",
-        "TestGoTestBuild_018",
-        "TestGoTestBuild_019"
+        "TestGoTestBuild_018"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1615,20 +1425,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-LIC-001",
-        "REQ-BUILD-LIC-002",
-        "REQ-BUILD-LIC-003",
         "REQ-BUILD-LIC-004",
         "REQ-BUILD-LIC-005",
-        "REQ-BUILD-LIC-006",
-        "REQ-BUILD-LIC-007",
-        "REQ-BUILD-LIC-008",
-        "REQ-BUILD-LIC-009",
-        "REQ-BUILD-LIC-010"
+        "REQ-BUILD-LIC-006"
       ],
       "Tests": [
         "TestGoTestBuild_018",
-        "TestGoTestBuild_019",
-        "TestGoTestBuild_020"
+        "TestGoTestBuild_019"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1642,20 +1445,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-LIC-001",
-        "REQ-BUILD-LIC-002",
-        "REQ-BUILD-LIC-003",
-        "REQ-BUILD-LIC-004",
         "REQ-BUILD-LIC-005",
         "REQ-BUILD-LIC-006",
-        "REQ-BUILD-LIC-007",
-        "REQ-BUILD-LIC-008",
-        "REQ-BUILD-LIC-009",
-        "REQ-BUILD-LIC-010"
+        "REQ-BUILD-LIC-007"
       ],
       "Tests": [
         "TestGoTestBuild_019",
-        "TestGoTestBuild_020",
-        "TestGoTestBuild_021"
+        "TestGoTestBuild_020"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1669,20 +1465,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-LIC-001",
-        "REQ-BUILD-LIC-002",
-        "REQ-BUILD-LIC-003",
-        "REQ-BUILD-LIC-004",
-        "REQ-BUILD-LIC-005",
         "REQ-BUILD-LIC-006",
         "REQ-BUILD-LIC-007",
-        "REQ-BUILD-LIC-008",
-        "REQ-BUILD-LIC-009",
-        "REQ-BUILD-LIC-010"
+        "REQ-BUILD-LIC-008"
       ],
       "Tests": [
         "TestGoTestBuild_020",
-        "TestGoTestBuild_021",
-        "TestGoTestBuild_022"
+        "TestGoTestBuild_021"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1696,20 +1485,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-LIC-001",
-        "REQ-BUILD-LIC-002",
-        "REQ-BUILD-LIC-003",
-        "REQ-BUILD-LIC-004",
-        "REQ-BUILD-LIC-005",
-        "REQ-BUILD-LIC-006",
         "REQ-BUILD-LIC-007",
         "REQ-BUILD-LIC-008",
-        "REQ-BUILD-LIC-009",
-        "REQ-BUILD-LIC-010"
+        "REQ-BUILD-LIC-009"
       ],
       "Tests": [
         "TestGoTestBuild_021",
-        "TestGoTestBuild_022",
-        "TestGoTestBuild_023"
+        "TestGoTestBuild_022"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1723,20 +1505,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-LIC-001",
-        "REQ-BUILD-LIC-002",
-        "REQ-BUILD-LIC-003",
-        "REQ-BUILD-LIC-004",
-        "REQ-BUILD-LIC-005",
-        "REQ-BUILD-LIC-006",
-        "REQ-BUILD-LIC-007",
         "REQ-BUILD-LIC-008",
         "REQ-BUILD-LIC-009",
         "REQ-BUILD-LIC-010"
       ],
       "Tests": [
         "TestGoTestBuild_022",
-        "TestGoTestBuild_023",
-        "TestGoTestBuild_024"
+        "TestGoTestBuild_023"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1760,13 +1535,6 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-LIC-001",
-        "REQ-BUILD-LIC-002",
-        "REQ-BUILD-LIC-003",
-        "REQ-BUILD-LIC-004",
-        "REQ-BUILD-LIC-005",
-        "REQ-BUILD-LIC-006",
-        "REQ-BUILD-LIC-007",
-        "REQ-BUILD-LIC-008",
         "REQ-BUILD-LIC-009",
         "REQ-BUILD-LIC-010"
       ],
@@ -1839,23 +1607,11 @@
       "Reqs": [
         "REQ-BUILD-PIPE-001",
         "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-003"
       ],
       "Tests": [
         "TestGoTestBuild_034",
-        "TestGoTestBuild_035",
-        "TestGoTestBuild_036"
+        "TestGoTestBuild_035"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1871,22 +1627,11 @@
         "REQ-BUILD-PIPE-001",
         "REQ-BUILD-PIPE-002",
         "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-005"
       ],
       "Tests": [
         "TestGoTestBuild_035",
-        "TestGoTestBuild_036",
-        "TestGoTestBuild_037"
+        "TestGoTestBuild_036"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1910,24 +1655,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
         "REQ-BUILD-PIPE-003",
         "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-006"
       ],
       "Tests": [
         "TestGoTestBuild_036",
-        "TestGoTestBuild_037",
-        "TestGoTestBuild_038"
+        "TestGoTestBuild_037"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1941,24 +1675,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
         "REQ-BUILD-PIPE-005",
         "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-007"
       ],
       "Tests": [
         "TestGoTestBuild_037",
-        "TestGoTestBuild_038",
-        "TestGoTestBuild_039"
+        "TestGoTestBuild_038"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -1972,19 +1695,10 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
         "REQ-BUILD-PIPE-006",
         "REQ-BUILD-PIPE-007",
         "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-009"
       ],
       "Tests": [
         "TestGoTestBuild_038",
@@ -2003,19 +1717,10 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
         "REQ-BUILD-PIPE-007",
         "REQ-BUILD-PIPE-008",
         "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-010"
       ],
       "Tests": [
         "TestGoTestBuild_039",
@@ -2034,19 +1739,10 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
         "REQ-BUILD-PIPE-008",
         "REQ-BUILD-PIPE-009",
         "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-011"
       ],
       "Tests": [
         "TestGoTestBuild_040",
@@ -2065,24 +1761,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
         "REQ-BUILD-PIPE-009",
         "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-011"
       ],
       "Tests": [
         "TestGoTestBuild_041",
-        "TestGoTestBuild_042",
-        "TestGoTestBuild_043"
+        "TestGoTestBuild_042"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2096,24 +1781,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
         "REQ-BUILD-PIPE-010",
         "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-012"
       ],
       "Tests": [
         "TestGoTestBuild_042",
-        "TestGoTestBuild_043",
-        "TestGoTestBuild_044"
+        "TestGoTestBuild_043"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2127,24 +1801,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
         "REQ-BUILD-PIPE-011",
         "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-013"
       ],
       "Tests": [
         "TestGoTestBuild_043",
-        "TestGoTestBuild_044",
-        "TestGoTestBuild_045"
+        "TestGoTestBuild_044"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2158,24 +1821,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
         "REQ-BUILD-PIPE-012",
         "REQ-BUILD-PIPE-013",
-        "REQ-BUILD-PIPE-014",
-        "REQ-BUILD-PIPE-015"
+        "REQ-BUILD-PIPE-014"
       ],
       "Tests": [
         "TestGoTestBuild_044",
-        "TestGoTestBuild_045",
-        "TestGoTestBuild_046"
+        "TestGoTestBuild_045"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2189,24 +1841,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
         "REQ-BUILD-PIPE-013",
         "REQ-BUILD-PIPE-014",
         "REQ-BUILD-PIPE-015"
       ],
       "Tests": [
         "TestGoTestBuild_045",
-        "TestGoTestBuild_046",
-        "TestGoTestBuild_047"
+        "TestGoTestBuild_046"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2230,17 +1871,6 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-PIPE-001",
-        "REQ-BUILD-PIPE-002",
-        "REQ-BUILD-PIPE-003",
-        "REQ-BUILD-PIPE-005",
-        "REQ-BUILD-PIPE-006",
-        "REQ-BUILD-PIPE-007",
-        "REQ-BUILD-PIPE-008",
-        "REQ-BUILD-PIPE-009",
-        "REQ-BUILD-PIPE-010",
-        "REQ-BUILD-PIPE-011",
-        "REQ-BUILD-PIPE-012",
-        "REQ-BUILD-PIPE-013",
         "REQ-BUILD-PIPE-014",
         "REQ-BUILD-PIPE-015"
       ],
@@ -2381,20 +2011,13 @@
       "Phase": "P3",
       "Owner": "build-scripts",
       "Reqs": [
-        "REQ-BUILD-CI-001",
-        "REQ-BUILD-CI-005",
-        "REQ-BUILD-CI-007",
-        "REQ-BUILD-CI-009",
         "REQ-BUILD-RT-006",
         "REQ-BUILD-RT-010",
-        "REQ-BUILD-RT-012",
-        "REQ-BUILD-SEC-001",
-        "REQ-BUILD-SEC-005"
+        "REQ-BUILD-RT-012"
       ],
       "Tests": [
         "TestGoTestBuild_048",
-        "TestGoTestBuild_049",
-        "TestGoTestBuild_050"
+        "TestGoTestBuild_049"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2428,19 +2051,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-CI-001",
-        "REQ-BUILD-CI-005",
-        "REQ-BUILD-CI-007",
-        "REQ-BUILD-CI-009",
         "REQ-BUILD-RT-006",
         "REQ-BUILD-RT-010",
-        "REQ-BUILD-RT-012",
-        "REQ-BUILD-SEC-001",
-        "REQ-BUILD-SEC-005"
+        "REQ-BUILD-RT-012"
       ],
       "Tests": [
         "TestGoTestBuild_049",
-        "TestGoTestBuild_050",
-        "TestGoTestBuild_051"
+        "TestGoTestBuild_050"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2463,20 +2080,14 @@
       "Phase": "P3",
       "Owner": "build-scripts",
       "Reqs": [
-        "REQ-BUILD-CI-001",
-        "REQ-BUILD-CI-005",
-        "REQ-BUILD-CI-007",
         "REQ-BUILD-CI-009",
         "REQ-BUILD-RT-006",
-        "REQ-BUILD-RT-010",
-        "REQ-BUILD-RT-012",
         "REQ-BUILD-SEC-001",
         "REQ-BUILD-SEC-005"
       ],
       "Tests": [
         "TestGoTestBuild_054",
-        "TestGoTestBuild_055",
-        "TestGoTestBuild_056"
+        "TestGoTestBuild_055"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2529,13 +2140,7 @@
       "Phase": "P3",
       "Owner": "build-scripts",
       "Reqs": [
-        "REQ-BUILD-CI-001",
-        "REQ-BUILD-CI-005",
-        "REQ-BUILD-CI-007",
-        "REQ-BUILD-CI-009",
         "REQ-BUILD-RT-006",
-        "REQ-BUILD-RT-010",
-        "REQ-BUILD-RT-012",
         "REQ-BUILD-SEC-001",
         "REQ-BUILD-SEC-005"
       ],
@@ -2598,18 +2203,11 @@
       "Reqs": [
         "REQ-BUILD-VER-001",
         "REQ-BUILD-VER-002",
-        "REQ-BUILD-VER-003",
-        "REQ-BUILD-VER-004",
-        "REQ-BUILD-VER-005",
-        "REQ-BUILD-VER-006",
-        "REQ-BUILD-VER-007",
-        "REQ-BUILD-VER-008",
-        "REQ-BUILD-VER-009"
+        "REQ-BUILD-VER-003"
       ],
       "Tests": [
         "TestGoTestBuild_025",
-        "TestGoTestBuild_026",
-        "TestGoTestBuild_027"
+        "TestGoTestBuild_026"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2625,17 +2223,11 @@
         "REQ-BUILD-VER-001",
         "REQ-BUILD-VER-002",
         "REQ-BUILD-VER-003",
-        "REQ-BUILD-VER-004",
-        "REQ-BUILD-VER-005",
-        "REQ-BUILD-VER-006",
-        "REQ-BUILD-VER-007",
-        "REQ-BUILD-VER-008",
-        "REQ-BUILD-VER-009"
+        "REQ-BUILD-VER-004"
       ],
       "Tests": [
         "TestGoTestBuild_026",
-        "TestGoTestBuild_027",
-        "TestGoTestBuild_028"
+        "TestGoTestBuild_027"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2649,19 +2241,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-VER-001",
-        "REQ-BUILD-VER-002",
         "REQ-BUILD-VER-003",
         "REQ-BUILD-VER-004",
-        "REQ-BUILD-VER-005",
-        "REQ-BUILD-VER-006",
-        "REQ-BUILD-VER-007",
-        "REQ-BUILD-VER-008",
-        "REQ-BUILD-VER-009"
+        "REQ-BUILD-VER-005"
       ],
       "Tests": [
         "TestGoTestBuild_027",
-        "TestGoTestBuild_028",
-        "TestGoTestBuild_029"
+        "TestGoTestBuild_028"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2675,19 +2261,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-VER-001",
-        "REQ-BUILD-VER-002",
-        "REQ-BUILD-VER-003",
         "REQ-BUILD-VER-004",
         "REQ-BUILD-VER-005",
-        "REQ-BUILD-VER-006",
-        "REQ-BUILD-VER-007",
-        "REQ-BUILD-VER-008",
-        "REQ-BUILD-VER-009"
+        "REQ-BUILD-VER-006"
       ],
       "Tests": [
         "TestGoTestBuild_028",
-        "TestGoTestBuild_029",
-        "TestGoTestBuild_030"
+        "TestGoTestBuild_029"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2701,19 +2281,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-VER-001",
-        "REQ-BUILD-VER-002",
-        "REQ-BUILD-VER-003",
-        "REQ-BUILD-VER-004",
         "REQ-BUILD-VER-005",
         "REQ-BUILD-VER-006",
-        "REQ-BUILD-VER-007",
-        "REQ-BUILD-VER-008",
-        "REQ-BUILD-VER-009"
+        "REQ-BUILD-VER-007"
       ],
       "Tests": [
         "TestGoTestBuild_029",
-        "TestGoTestBuild_030",
-        "TestGoTestBuild_031"
+        "TestGoTestBuild_030"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2727,19 +2301,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-VER-001",
-        "REQ-BUILD-VER-002",
-        "REQ-BUILD-VER-003",
-        "REQ-BUILD-VER-004",
-        "REQ-BUILD-VER-005",
         "REQ-BUILD-VER-006",
         "REQ-BUILD-VER-007",
-        "REQ-BUILD-VER-008",
-        "REQ-BUILD-VER-009"
+        "REQ-BUILD-VER-008"
       ],
       "Tests": [
         "TestGoTestBuild_030",
-        "TestGoTestBuild_031",
-        "TestGoTestBuild_032"
+        "TestGoTestBuild_031"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2753,19 +2321,13 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-VER-001",
-        "REQ-BUILD-VER-002",
-        "REQ-BUILD-VER-003",
-        "REQ-BUILD-VER-004",
-        "REQ-BUILD-VER-005",
-        "REQ-BUILD-VER-006",
         "REQ-BUILD-VER-007",
         "REQ-BUILD-VER-008",
         "REQ-BUILD-VER-009"
       ],
       "Tests": [
         "TestGoTestBuild_031",
-        "TestGoTestBuild_032",
-        "TestGoTestBuild_033"
+        "TestGoTestBuild_032"
       ],
       "Source": [
         "docs/04-requirements/TRACEABILITY-BUILD.md",
@@ -2789,12 +2351,6 @@
       "Owner": "build-scripts",
       "Reqs": [
         "REQ-BUILD-VER-001",
-        "REQ-BUILD-VER-002",
-        "REQ-BUILD-VER-003",
-        "REQ-BUILD-VER-004",
-        "REQ-BUILD-VER-005",
-        "REQ-BUILD-VER-006",
-        "REQ-BUILD-VER-007",
         "REQ-BUILD-VER-008",
         "REQ-BUILD-VER-009"
       ],
@@ -3048,7 +2604,6 @@
         "REQ-GEN-011",
         "REQ-GEN-012",
         "REQ-GEN-013",
-        "REQ-GEN-014",
         "REQ-GEN-015",
         "REQ-MAP-003",
         "REQ-MAP-016"
@@ -3158,11 +2713,7 @@
         "REQ-GEN-010",
         "REQ-GEN-011",
         "REQ-GEN-012",
-        "REQ-GEN-013",
-        "REQ-GEN-014",
-        "REQ-GEN-015",
-        "REQ-MAP-003",
-        "REQ-MAP-016"
+        "REQ-GEN-013"
       ],
       "Tests": [
         "TestGen_008",
@@ -3170,15 +2721,12 @@
         "TestGen_010",
         "TestGen_011",
         "TestGen_012",
-        "TestGen_013",
-        "TestGoTestLibs_Map_Serialization_GraphJson",
-        "TestGoTestLibs_Map_Serialization_MappedDataConsumerShape"
+        "TestGen_013"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-GEN.md",
-        "tests/go/generator/loader_mappeddata_test.go",
-        "tests/libs/map/serialization_contract_test.go"
+        "tests/go/generator/loader_mappeddata_test.go"
       ]
     },
     {
@@ -3186,25 +2734,19 @@
       "Phase": "P3",
       "Owner": "generator",
       "Reqs": [
-        "REQ-GEN-009",
-        "REQ-GEN-013",
         "REQ-GEN-014",
         "REQ-GEN-015",
-        "REQ-GEN-016",
-        "REQ-MAP-003"
+        "REQ-GEN-016"
       ],
       "Tests": [
         "TestGen_014",
         "TestGen_015",
-        "TestGen_016",
-        "TestGoTestLibs_Map_Serialization_GeojsonWriterLines",
-        "TestGoTestLibs_Map_Serialization_MappedDataConsumerShape"
+        "TestGen_016"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-GEN.md",
-        "tests/go/generator/serialize_test.go",
-        "tests/libs/map/serialization_contract_test.go"
+        "tests/go/generator/serialize_test.go"
       ]
     },
     {
@@ -3212,26 +2754,19 @@
       "Phase": "P3",
       "Owner": "generator",
       "Reqs": [
-        "REQ-GEN-009",
-        "REQ-GEN-013",
         "REQ-GEN-014",
         "REQ-GEN-015",
-        "REQ-GEN-016",
-        "REQ-MAP-003",
-        "REQ-MAP-016"
+        "REQ-GEN-016"
       ],
       "Tests": [
         "TestGen_014",
         "TestGen_015",
-        "TestGen_016",
-        "TestGoTestLibs_Map_Serialization_GeojsonTopLevel",
-        "TestGoTestLibs_Map_Serialization_GraphJson"
+        "TestGen_016"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-GEN.md",
-        "tests/go/generator/serialize_test.go",
-        "tests/libs/map/serialization_contract_test.go"
+        "tests/go/generator/serialize_test.go"
       ]
     },
     {
@@ -33763,7 +33298,6 @@
       "Reqs": [
         "REQ-LIB-003",
         "REQ-LIB-004",
-        "REQ-LIB-006",
         "REQ-LIB-046",
         "REQ-LIB-052",
         "REQ-LIB-055",
@@ -33774,7 +33308,6 @@
         "TestGoTestLibs_IO_GoldenSealed_Available",
         "TestGoTestLibs_IO_UID_HexPatternRoundtrip",
         "TestGoTestLibs_IO_UID_InvalidValuesError",
-        "TestGoTestLibs_IO_UID_ReviverNestedFields",
         "TestGoTestLibs_IO_UID_WriteBigintHex"
       ],
       "Source": [
@@ -33791,7 +33324,6 @@
       "Reqs": [
         "REQ-LIB-003",
         "REQ-LIB-004",
-        "REQ-LIB-006",
         "REQ-LIB-055",
         "REQ-LIB-070"
       ],
@@ -33830,20 +33362,10 @@
       "ID": "TBD-LIB-005",
       "Phase": "P3",
       "Owner": "libs-base-io",
-      "Reqs": [
-        "REQ-LIB-007",
-        "REQ-LIB-008",
-        "REQ-LIB-071"
-      ],
-      "Tests": [
-        "TestGoTestLibs_IO_Format_JsonNumberFormat",
-        "TestGoTestLibs_IO_Format_ToFixedGolden",
-        "TestGoTestLibs_IO_Format_TwoDecimalPreserve"
-      ],
+      "Reqs": [],
+      "Tests": [],
       "Source": [
-        "derived/annotations",
-        "docs/04-requirements/TRACEABILITY-LIB.md",
-        "tests/libs/io/numeric_format_test.go"
+        "docs/04-requirements/TRACEABILITY-LIB.md"
       ]
     },
     {
@@ -33851,13 +33373,11 @@
       "Phase": "P3",
       "Owner": "libs-base-io",
       "Reqs": [
-        "REQ-LIB-007",
         "REQ-LIB-008",
         "REQ-LIB-071"
       ],
       "Tests": [
-        "TestGoTestLibs_IO_Format_JsonNumberFormat",
-        "TestGoTestLibs_IO_Format_TwoDecimalPreserve"
+        "TestGoTestLibs_IO_Format_JsonNumberFormat"
       ],
       "Source": [
         "derived/annotations",
@@ -33922,18 +33442,25 @@
         "REQ-LIB-016",
         "REQ-LIB-017",
         "REQ-LIB-021",
-        "REQ-LIB-022"
+        "REQ-LIB-022",
+        "REQ-LIB-052",
+        "REQ-LIB-053",
+        "REQ-LIB-054",
+        "REQ-LIB-062"
       ],
       "Tests": [
         "TestGoTestLibs_Base_Geom_AngleBetweenPoints",
         "TestGoTestLibs_Base_Geom_AngleBetweenVectors",
         "TestGoTestLibs_Base_Geom_NormalizeRadians",
-        "TestGoTestLibs_Base_Geom_ToRadiansToDegrees"
+        "TestGoTestLibs_Base_Geom_ToRadiansToDegrees",
+        "TestGoTestLibs_IO_MapData_AlwaysReadAndRequestedValidation",
+        "TestGoTestLibs_IO_MapData_MissingFilesExit"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-LIB.md",
-        "tests/libs/base/geom_angle_test.go"
+        "tests/libs/base/geom_angle_test.go",
+        "tests/libs/io/mapped_data_test.go"
       ]
     },
     {
@@ -33946,19 +33473,28 @@
         "REQ-LIB-009",
         "REQ-LIB-018",
         "REQ-LIB-019",
-        "REQ-LIB-020"
+        "REQ-LIB-020",
+        "REQ-LIB-037",
+        "REQ-LIB-038",
+        "REQ-LIB-039",
+        "REQ-LIB-040"
       ],
       "Tests": [
         "TestGoTestLibs_Base_Geom_ContainsGrow",
         "TestGoTestLibs_Base_Geom_GetExtent",
         "TestGoTestLibs_Base_Geom_ToSplinePoints",
-        "TestGoTestLibs_Base_GoldenSealed_Available"
+        "TestGoTestLibs_Base_GoldenSealed_Available",
+        "TestGoTestLibs_IO_Logger_Formatting",
+        "TestGoTestLibs_IO_Logger_Levels",
+        "TestGoTestLibs_IO_Logger_OutputTarget",
+        "TestGoTestLibs_IO_Logger_PublicAPI"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-LIB.md",
         "tests/libs/base/geom_spline_extent_test.go",
-        "tests/libs/base/golden_status_test.go"
+        "tests/libs/base/golden_status_test.go",
+        "tests/libs/io/logger_test.go"
       ]
     },
     {
@@ -34022,24 +33558,21 @@
         "REQ-LIB-030",
         "REQ-LIB-034",
         "REQ-LIB-035",
-        "REQ-LIB-052",
-        "REQ-LIB-053",
-        "REQ-LIB-054",
-        "REQ-LIB-062",
-        "REQ-LIB-063",
+        "REQ-LIB-056",
+        "REQ-LIB-059",
         "REQ-LIB-078"
       ],
       "Tests": [
         "TestGoTestLibs_Base_Errors_ExitCodeClassification",
         "TestGoTestLibs_Base_Errors_MessageGold",
-        "TestGoTestLibs_IO_MapData_AlwaysReadAndRequestedValidation",
-        "TestGoTestLibs_IO_MapData_MissingFilesExit"
+        "TestGoTestLibs_IO_Focus_UnknownCityExit2",
+        "TestGoTestLibs_IO_Overrides_ForceSecret"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-LIB.md",
         "tests/libs/base/assert_precon_test.go",
-        "tests/libs/io/mapped_data_test.go"
+        "tests/libs/io/focus_overrides_test.go"
       ]
     },
     {
@@ -34047,22 +33580,18 @@
       "Phase": "P3",
       "Owner": "libs-base-io",
       "Reqs": [
-        "REQ-LIB-036",
-        "REQ-LIB-037",
-        "REQ-LIB-038",
-        "REQ-LIB-039",
-        "REQ-LIB-040"
+        "REQ-LIB-052",
+        "REQ-LIB-064",
+        "REQ-LIB-065"
       ],
       "Tests": [
-        "TestGoTestLibs_IO_Logger_Formatting",
-        "TestGoTestLibs_IO_Logger_Levels",
-        "TestGoTestLibs_IO_Logger_OutputTarget",
-        "TestGoTestLibs_IO_Logger_PublicAPI"
+        "TestGoTestLibs_IO_MapData_LogContract",
+        "TestGoTestLibs_IO_MapData_SourceAndEurope"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-LIB.md",
-        "tests/libs/io/logger_test.go"
+        "tests/libs/io/mapped_data_test.go"
       ]
     },
     {
@@ -34074,19 +33603,24 @@
         "REQ-LIB-042",
         "REQ-LIB-043",
         "REQ-LIB-044",
-        "REQ-LIB-045"
+        "REQ-LIB-045",
+        "REQ-LIB-067",
+        "REQ-LIB-071"
       ],
       "Tests": [
         "TestGoTestLibs_IO_FileSource_FromDir",
         "TestGoTestLibs_IO_FileSource_FromZip",
         "TestGoTestLibs_IO_FileSource_InterfaceContract",
         "TestGoTestLibs_IO_FileSource_MissingEntryErrors",
-        "TestGoTestLibs_IO_FileSource_PathSemantics"
+        "TestGoTestLibs_IO_FileSource_PathSemantics",
+        "TestGoTestLibs_IO_Format_ToFixedGolden",
+        "TestGoTestLibs_IO_Format_TwoDecimalPreserve"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-LIB.md",
-        "tests/libs/io/file_source_test.go"
+        "tests/libs/io/file_source_test.go",
+        "tests/libs/io/numeric_format_test.go"
       ]
     },
     {
@@ -34102,7 +33636,9 @@
         "REQ-LIB-050",
         "REQ-LIB-051",
         "REQ-LIB-052",
-        "REQ-LIB-066"
+        "REQ-LIB-066",
+        "REQ-LIB-072",
+        "REQ-LIB-073"
       ],
       "Tests": [
         "TestGoTestLibs_IO_GoldenSealed_Available",
@@ -34111,14 +33647,17 @@
         "TestGoTestLibs_IO_Graph_ReadGraphData",
         "TestGoTestLibs_IO_Roundabouts_FromZip",
         "TestGoTestLibs_IO_Roundabouts_ReadRoundaboutsData",
-        "TestGoTestLibs_IO_Roundabouts_ReviverAndDescsIndex"
+        "TestGoTestLibs_IO_Roundabouts_ReviverAndDescsIndex",
+        "TestGoTestLibs_IO_Write_DeterminismOverwrite",
+        "TestGoTestLibs_IO_Write_EncodingNewlines"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-LIB.md",
         "tests/libs/io/golden_status_test.go",
         "tests/libs/io/graph_data_test.go",
-        "tests/libs/io/roundabouts_data_test.go"
+        "tests/libs/io/roundabouts_data_test.go",
+        "tests/libs/io/write_test.go"
       ]
     },
     {
@@ -34132,10 +33671,6 @@
         "REQ-LIB-052",
         "REQ-LIB-053",
         "REQ-LIB-054",
-        "REQ-LIB-062",
-        "REQ-LIB-063",
-        "REQ-LIB-064",
-        "REQ-LIB-065",
         "REQ-LIB-066",
         "REQ-LIB-075",
         "REQ-LIB-076",
@@ -34146,11 +33681,7 @@
         "TestGoTestLibs_Base_Timing_DelayThrottleSemantics",
         "TestGoTestLibs_IO_GoldenSealed_Available",
         "TestGoTestLibs_IO_MapData_AllKeysShape",
-        "TestGoTestLibs_IO_MapData_AlwaysReadAndRequestedValidation",
-        "TestGoTestLibs_IO_MapData_LogContract",
-        "TestGoTestLibs_IO_MapData_MissingFilesExit",
-        "TestGoTestLibs_IO_MapData_ShapeAndOrder",
-        "TestGoTestLibs_IO_MapData_SourceAndEurope"
+        "TestGoTestLibs_IO_MapData_AlwaysReadAndRequestedValidation"
       ],
       "Source": [
         "derived/annotations",
@@ -34232,15 +33763,11 @@
         "REQ-LIB-052",
         "REQ-LIB-054",
         "REQ-LIB-062",
-        "REQ-LIB-063",
-        "REQ-LIB-064",
-        "REQ-LIB-065"
+        "REQ-LIB-064"
       ],
       "Tests": [
-        "TestGoTestLibs_IO_MapData_LogContract",
         "TestGoTestLibs_IO_MapData_MissingFilesExit",
-        "TestGoTestLibs_IO_MapData_ShapeAndOrder",
-        "TestGoTestLibs_IO_MapData_SourceAndEurope"
+        "TestGoTestLibs_IO_MapData_ShapeAndOrder"
       ],
       "Source": [
         "derived/annotations",
@@ -34255,7 +33782,6 @@
       "Reqs": [
         "REQ-LIB-052",
         "REQ-LIB-062",
-        "REQ-LIB-063",
         "REQ-LIB-064",
         "REQ-LIB-065"
       ],
@@ -34305,13 +33831,13 @@
       "Phase": "P3",
       "Owner": "libs-base-io",
       "Reqs": [
-        "REQ-LIB-007",
         "REQ-LIB-008",
+        "REQ-LIB-067",
         "REQ-LIB-071"
       ],
       "Tests": [
-        "TestGoTestLibs_IO_Format_ToFixedGolden",
-        "TestGoTestLibs_IO_Format_TwoDecimalPreserve"
+        "TestGoTestLibs_IO_Format_JsonNumberFormat",
+        "TestGoTestLibs_IO_Format_ToFixedGolden"
       ],
       "Source": [
         "derived/annotations",
@@ -34394,7 +33920,6 @@
       "Reqs": [
         "REQ-GEN-009",
         "REQ-GEN-013",
-        "REQ-GEN-014",
         "REQ-GEN-015",
         "REQ-MAP-003",
         "REQ-MAP-016"
@@ -34430,13 +33955,14 @@
         "REQ-MAP-006",
         "REQ-MAP-016",
         "REQ-MAP-017",
-        "REQ-MAP-050",
-        "REQ-NAV-011"
+        "REQ-MAP-050"
       ],
       "Tests": [
+        "TestGoTestLibs_Map_Constants_AtsDlcGuards",
+        "TestGoTestLibs_Map_Constants_ColorsAndItemTypes",
+        "TestGoTestLibs_Map_Constants_Ets2DlcGuards",
+        "TestGoTestLibs_Map_Constants_FacilityAndLaneClasses",
         "TestGoTestLibs_Map_GoldenSealed_Available",
-        "TestGoTestLibs_Map_LineString_Prefab",
-        "TestGoTestLibs_Map_LineString_Road",
         "TestGoTestLibs_Map_Prefabs_LaneInfo",
         "TestGoTestLibs_Map_Prefabs_NodeConnections",
         "TestGoTestLibs_Map_Prefabs_RoadStringsAndPolygons",
@@ -34446,8 +33972,8 @@
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/libs/map/constants_test.go",
         "tests/libs/map/golden_status_test.go",
-        "tests/libs/map/linestring_test.go",
         "tests/libs/map/prefabs_test.go"
       ]
     },
@@ -34471,19 +33997,21 @@
         "REQ-MAP-016",
         "REQ-MAP-017",
         "REQ-MAP-047",
-        "REQ-MAP-050",
-        "REQ-NAV-011"
+        "REQ-MAP-050"
       ],
       "Tests": [
         "TestGoTestLibs_Map_CommonItem_Dispatch",
         "TestGoTestLibs_Map_CommonItem_Fallbacks",
+        "TestGoTestLibs_Map_Constants_ColorsAndItemTypes",
+        "TestGoTestLibs_Map_Constants_Ets2DlcGuards",
+        "TestGoTestLibs_Map_Constants_FacilityAndLaneClasses",
         "TestGoTestLibs_Map_GoldenSealed_Available",
-        "TestGoTestLibs_Map_LineString_CompanyBranch",
-        "TestGoTestLibs_Map_LineString_FerrySpecialCases",
-        "TestGoTestLibs_Map_LineString_Prefab",
-        "TestGoTestLibs_Map_LineString_Road",
+        "TestGoTestLibs_Map_Labels_BranchSuffix",
+        "TestGoTestLibs_Map_Labels_DealerLabel",
+        "TestGoTestLibs_Map_Prefabs_LaneInfo",
         "TestGoTestLibs_Map_Prefabs_NodeConnections",
         "TestGoTestLibs_Map_Prefabs_RoadStringsAndPolygons",
+        "TestGoTestLibs_Map_Prefabs_ToMapPosition",
         "TestGoTestLibs_Map_Prefabs_VJunctionAndParallel",
         "TestGoTestLibs_Map_Roads_GetRoadType",
         "TestGoTestLibs_Map_Roads_LaneSpeedClass"
@@ -34491,11 +34019,11 @@
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/libs/map/constants_test.go",
         "tests/libs/map/get_common_item_test.go",
         "tests/libs/map/golden_status_test.go",
-        "tests/libs/map/linestring_test.go",
-        "tests/libs/map/prefabs_test.go",
-        "tests/libs/map/roads_test.go"
+        "tests/libs/map/labels_roads_test.go",
+        "tests/libs/map/prefabs_test.go"
       ]
     },
     {
@@ -34530,20 +34058,12 @@
     },
     {
       "ID": "TBD-MAP-010a",
-      "Phase": "P3",
+      "Phase": "P5",
       "Owner": "libs-map",
-      "Reqs": [
-        "REQ-MAP-010",
-        "REQ-MAP-018"
-      ],
-      "Tests": [
-        "TestGoTestLibs_Map_Labels_BranchSuffix",
-        "TestGoTestLibs_Map_Labels_DealerLabel"
-      ],
+      "Reqs": [],
+      "Tests": [],
       "Source": [
-        "derived/annotations",
-        "docs/04-requirements/TRACEABILITY-MAP.md",
-        "tests/libs/map/labels_test.go"
+        "docs/04-requirements/TRACEABILITY-MAP.md"
       ]
     },
     {
@@ -34588,29 +34108,12 @@
     },
     {
       "ID": "TBD-MAP-015a",
-      "Phase": "P3",
+      "Phase": "P5",
       "Owner": "libs-map",
-      "Reqs": [
-        "REQ-MAP-015",
-        "REQ-MAP-018",
-        "REQ-MAP-026",
-        "REQ-MAP-047",
-        "REQ-MAP-050"
-      ],
-      "Tests": [
-        "TestGoTestLibs_Map_Constants_AtsDlcGuards",
-        "TestGoTestLibs_Map_Constants_ColorsAndItemTypes",
-        "TestGoTestLibs_Map_Constants_Ets2DlcGuards",
-        "TestGoTestLibs_Map_Constants_FacilityAndLaneClasses",
-        "TestGoTestLibs_Map_PointRBush_DeterministicOrder",
-        "TestGoTestLibs_Map_PointRBush_FindAllRadiusMaxPredicate",
-        "TestGoTestLibs_Map_PointRBush_FindClosest"
-      ],
+      "Reqs": [],
+      "Tests": [],
       "Source": [
-        "derived/annotations",
-        "docs/04-requirements/TRACEABILITY-MAP.md",
-        "tests/libs/map/constants_test.go",
-        "tests/libs/map/point_rbush_test.go"
+        "docs/04-requirements/TRACEABILITY-MAP.md"
       ]
     },
     {
@@ -34626,15 +34129,10 @@
         "REQ-MAP-006",
         "REQ-MAP-016",
         "REQ-MAP-017",
-        "REQ-MAP-026",
         "REQ-MAP-050"
       ],
       "Tests": [
         "TestGoTestLibs_Map_GoldenSealed_Available",
-        "TestGoTestLibs_Map_Routing_DlcGuardFilter",
-        "TestGoTestLibs_Map_Routing_FindRouteModes",
-        "TestGoTestLibs_Map_Routing_RouteKeyCodec",
-        "TestGoTestLibs_Map_Routing_SmallRoadsWeight",
         "TestGoTestLibs_Map_Serialization_GeojsonTopLevel",
         "TestGoTestLibs_Map_Serialization_GraphJson"
       ],
@@ -34642,7 +34140,6 @@
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-MAP.md",
         "tests/libs/map/golden_status_test.go",
-        "tests/libs/map/routing_test.go",
         "tests/libs/map/serialization_contract_test.go"
       ]
     },
@@ -34655,49 +34152,25 @@
         "REQ-MAP-006",
         "REQ-MAP-016",
         "REQ-MAP-017",
-        "REQ-MAP-026",
-        "REQ-MAP-047",
         "REQ-MAP-050"
       ],
       "Tests": [
-        "TestGoTestLibs_Map_GoldenSealed_Available",
-        "TestGoTestLibs_Map_Roads_GetRoadType",
-        "TestGoTestLibs_Map_Roads_LaneSpeedClass",
-        "TestGoTestLibs_Map_Routing_DlcGuardFilter",
-        "TestGoTestLibs_Map_Routing_FindRouteModes",
-        "TestGoTestLibs_Map_Routing_RouteKeyCodec",
-        "TestGoTestLibs_Map_Routing_SmallRoadsWeight"
+        "TestGoTestLibs_Map_GoldenSealed_Available"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-MAP.md",
-        "tests/libs/map/golden_status_test.go",
-        "tests/libs/map/roads_test.go",
-        "tests/libs/map/routing_test.go"
+        "tests/libs/map/golden_status_test.go"
       ]
     },
     {
       "ID": "TBD-MAP-018a",
-      "Phase": "P3",
+      "Phase": "P5",
       "Owner": "libs-map",
-      "Reqs": [
-        "REQ-MAP-010",
-        "REQ-MAP-015",
-        "REQ-MAP-018",
-        "REQ-MAP-047",
-        "REQ-MAP-050"
-      ],
-      "Tests": [
-        "TestGoTestLibs_Map_Constants_ColorsAndItemTypes",
-        "TestGoTestLibs_Map_Constants_FacilityAndLaneClasses",
-        "TestGoTestLibs_Map_Labels_BranchSuffix",
-        "TestGoTestLibs_Map_Labels_DealerLabel"
-      ],
+      "Reqs": [],
+      "Tests": [],
       "Source": [
-        "derived/annotations",
-        "docs/04-requirements/TRACEABILITY-MAP.md",
-        "tests/libs/map/constants_test.go",
-        "tests/libs/map/labels_test.go"
+        "docs/04-requirements/TRACEABILITY-MAP.md"
       ]
     },
     {
@@ -34853,9 +34326,6 @@
       "Phase": "P3",
       "Owner": "libs-map",
       "Reqs": [
-        "REQ-MAP-015",
-        "REQ-MAP-016",
-        "REQ-MAP-017",
         "REQ-MAP-022",
         "REQ-MAP-023",
         "REQ-MAP-026",
@@ -34865,8 +34335,7 @@
       "Tests": [
         "TestGoTestLibs_Map_PointRBush_DeterministicOrder",
         "TestGoTestLibs_Map_PointRBush_FindAllRadiusMaxPredicate",
-        "TestGoTestLibs_Map_Routing_DlcGuardFilter",
-        "TestGoTestLibs_Map_Routing_FindRouteModes",
+        "TestGoTestLibs_Map_PointRBush_FindClosest",
         "TestGoTestNAV_MAP_023ab",
         "TestGoTestNAV_MAP_026ac",
         "TestGoTestNAV_MAP_027ad"
@@ -34875,7 +34344,6 @@
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-MAP.md",
         "tests/libs/map/point_rbush_test.go",
-        "tests/libs/map/routing_test.go",
         "tests/navigation/mapconsume/mapconsume_test.go",
         "tests/navigation/testdata/nav-test-id-map.json"
       ]
@@ -35351,22 +34819,15 @@
         "REQ-MAP-027",
         "REQ-MAP-046",
         "REQ-MAP-047",
-        "REQ-MAP-048",
-        "REQ-MAP-050"
+        "REQ-MAP-048"
       ],
       "Tests": [
-        "TestGoTestLibs_Map_Projections_AtsForwardInverse",
-        "TestGoTestLibs_Map_Projections_Ets2ForwardInverse",
-        "TestGoTestLibs_Map_Projections_LccParamsAndConvergence",
-        "TestGoTestLibs_Map_Projections_UkSectorBoundary",
         "TestGoTestNAV_MAP_027ad",
         "TestGoTestNAV_MAP_046ae",
         "TestGoTestNAV_MAP_047af"
       ],
       "Source": [
-        "derived/annotations",
         "docs/04-requirements/TRACEABILITY-MAP.md",
-        "tests/libs/map/projections_test.go",
         "tests/navigation/mapconsume/mapconsume_test.go",
         "tests/navigation/testdata/nav-test-id-map.json"
       ]
@@ -35388,23 +34849,16 @@
       "Owner": "libs-map",
       "Reqs": [
         "REQ-MAP-006",
-        "REQ-MAP-015",
-        "REQ-MAP-017",
-        "REQ-MAP-018",
-        "REQ-MAP-047",
-        "REQ-MAP-050"
+        "REQ-MAP-047"
       ],
       "Tests": [
-        "TestGoTestLibs_Map_Constants_ColorsAndItemTypes",
-        "TestGoTestLibs_Map_Constants_FacilityAndLaneClasses",
         "TestGoTestLibs_Map_Roads_GetRoadType",
         "TestGoTestLibs_Map_Roads_LaneSpeedClass"
       ],
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-MAP.md",
-        "tests/libs/map/constants_test.go",
-        "tests/libs/map/roads_test.go"
+        "tests/libs/map/labels_roads_test.go"
       ]
     },
     {
@@ -35492,20 +34946,14 @@
       "Reqs": [
         "REQ-MAP-005",
         "REQ-MAP-006",
-        "REQ-MAP-015",
         "REQ-MAP-016",
         "REQ-MAP-017",
-        "REQ-MAP-018",
         "REQ-MAP-022",
-        "REQ-MAP-046",
-        "REQ-MAP-047",
         "REQ-MAP-048",
         "REQ-MAP-049",
         "REQ-MAP-050"
       ],
       "Tests": [
-        "TestGoTestLibs_Map_Constants_ColorsAndItemTypes",
-        "TestGoTestLibs_Map_Constants_Ets2DlcGuards",
         "TestGoTestLibs_Map_GoldenSealed_Available",
         "TestGoTestLibs_Map_Projections_AtsForwardInverse",
         "TestGoTestLibs_Map_Projections_Ets2ForwardInverse",
@@ -35517,7 +34965,6 @@
       "Source": [
         "derived/annotations",
         "docs/04-requirements/TRACEABILITY-MAP.md",
-        "tests/libs/map/constants_test.go",
         "tests/libs/map/golden_status_test.go",
         "tests/libs/map/projections_test.go",
         "tests/navigation/mapconsume/mapconsume_test.go",
@@ -36412,7 +35859,6 @@
       "Phase": "P3",
       "Owner": "nav",
       "Reqs": [
-        "REQ-MAP-006",
         "REQ-NAV-011",
         "REQ-NAV-013",
         "REQ-NAV-014",
@@ -36421,11 +35867,6 @@
         "REQ-NAV-017"
       ],
       "Tests": [
-        "TestGoTestLibs_Map_CommonItem_Dispatch",
-        "TestGoTestLibs_Map_CommonItem_Fallbacks",
-        "TestGoTestLibs_Map_LineString_CompanyBranch",
-        "TestGoTestLibs_Map_LineString_FerrySpecialCases",
-        "TestGoTestLibs_Map_LineString_Prefab",
         "TestGoTestNAV_011a",
         "TestGoTestNAV_011b",
         "TestGoTestNAV_011c",
@@ -36449,10 +35890,7 @@
         "TestGoTestNAV_017f"
       ],
       "Source": [
-        "derived/annotations",
         "docs/04-requirements/TRACEABILITY-NAV.md",
-        "tests/libs/map/get_common_item_test.go",
-        "tests/libs/map/linestring_test.go",
         "tests/navigation/startdirection/startdirection_test.go",
         "tests/navigation/testdata/nav-test-id-map.json"
       ]
@@ -43224,9 +42662,7 @@
         "REQ-PLAT-PLUG-003",
         "REQ-PLAT-PLUG-004",
         "REQ-PLAT-PLUG-005",
-        "REQ-PLAT-PLUG-006",
-        "REQ-PLAT-PROC-001",
-        "REQ-PLAT-WIN-002"
+        "REQ-PLAT-PLUG-006"
       ],
       "Tests": [
         "TestGoTestPLAT_PLUG_001",
@@ -43234,15 +42670,11 @@
         "TestGoTestPLAT_PLUG_003",
         "TestGoTestPLAT_PLUG_004",
         "TestGoTestPLAT_PLUG_005",
-        "TestGoTestPLAT_PLUG_006",
-        "TestGoTestPLAT_WindowsNative_PluginFinalize",
-        "TestGoTestPLAT_WindowsNative_PowerShellVoice"
+        "TestGoTestPLAT_PLUG_006"
       ],
       "Source": [
-        "derived/annotations",
         "docs/04-requirements/TRACEABILITY-PLAT.md",
         "tests/app/platform/platform_plugin_test.go",
-        "tests/app/platform/platform_windows_test.go",
         "tests/app/testdata/test-id-map.json"
       ]
     },
@@ -43303,21 +42735,14 @@
       "Phase": "P3",
       "Owner": "app-platform",
       "Reqs": [
-        "REQ-PLAT-PLUG-004",
-        "REQ-PLAT-PROC-001",
-        "REQ-PLAT-WIN-002"
+        "REQ-PLAT-PROC-001"
       ],
       "Tests": [
-        "TestGoTestPLAT_PROC_001",
-        "TestGoTestPLAT_WindowsNative_PluginFinalize",
-        "TestGoTestPLAT_WindowsNative_PowerShellVoice",
-        "TestGoTestPLAT_WindowsNative_ProcessProbe"
+        "TestGoTestPLAT_PROC_001"
       ],
       "Source": [
-        "derived/annotations",
         "docs/04-requirements/TRACEABILITY-PLAT.md",
         "tests/app/platform/platform_process_test.go",
-        "tests/app/platform/platform_windows_test.go",
         "tests/app/testdata/test-id-map.json"
       ]
     },
@@ -43638,8 +43063,6 @@
       "Phase": "P3",
       "Owner": "app-platform",
       "Reqs": [
-        "REQ-PLAT-PLUG-004",
-        "REQ-PLAT-PROC-001",
         "REQ-PLAT-WIN-001",
         "REQ-PLAT-WIN-002",
         "REQ-PLAT-WIN-003",
@@ -43657,16 +43080,11 @@
         "TestGoTestPLAT_WIN_005",
         "TestGoTestPLAT_WIN_006",
         "TestGoTestPLAT_WIN_007",
-        "TestGoTestPLAT_WIN_008",
-        "TestGoTestPLAT_WindowsNative_PluginFinalize",
-        "TestGoTestPLAT_WindowsNative_PowerShellVoice",
-        "TestGoTestPLAT_WindowsNative_ProcessProbe"
+        "TestGoTestPLAT_WIN_008"
       ],
       "Source": [
-        "derived/annotations",
         "docs/04-requirements/TRACEABILITY-PLAT.md",
         "tests/app/platform/platform_voice_win_test.go",
-        "tests/app/platform/platform_windows_test.go",
         "tests/app/testdata/test-id-map.json"
       ]
     },
