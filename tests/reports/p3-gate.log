@@ -1,0 +1,32 @@
+[G0] clean-room sync/check (setup-cleanroom --check)
+CLEANROOM CHECK: FAIL (17 problem(s))
+  - doc drift (sha256 differs from main repo): docs/04-requirements/REQ-SUG.md
+  - doc drift (sha256 differs from main repo): docs/04-requirements/REQ-UIAPI.md
+  - doc drift (sha256 differs from main repo): docs/04-requirements/REQ-WEB.md
+  - doc drift (sha256 differs from main repo): docs/05-interfaces/INTERFACE-MAP-LAUNCH.md
+  - doc drift (sha256 differs from main repo): docs/05-interfaces/INTERFACE-MAP-PLAT.md
+  - doc drift (sha256 differs from main repo): docs/05-interfaces/launcher.ts
+  - doc drift (sha256 differs from main repo): docs/05-interfaces/platform.ts
+  - generated interface hashes are stale vs docs/refactor/05-interfaces: docs/05-interfaces/interface-hashes.json
+  - forbidden top-level path: go.mod
+  - forbidden path segment: tests/build/artifacts_test.go
+  - forbidden path segment: tests/build/helpers_test.go
+  - forbidden path segment: tests/build/notices_test.go
+  - forbidden path segment: tests/build/pipeline_test.go
+  - forbidden path segment: tests/build/README.md
+  - forbidden path segment: tests/build/runtime_ci_test.go
+  - forbidden path segment: tests/build/testdata/test-id-map.json
+  - forbidden path segment: tests/build/version_test.go
+  WARN: clean-room docs/assets drift (non-fatal; use --strict-sync to fail)
+[G1] go build/vet
+  build PASS
+  vet PASS
+[G2] red baseline (mapped WP tests must fail; scope=auto)
+  packages: ./tests/build/...
+  PASS (all expected tests red)
+[G3] trace matrix (// REQ markers valid; build tests need REQ-id context)
+  PASS
+[G4] golden/assets integrity
+  PASS (assets sha256 + required docs)
+[G5] summary
+P3 gate: PASS (red baseline expected)

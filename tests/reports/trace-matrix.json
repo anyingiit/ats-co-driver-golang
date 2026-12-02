@@ -1,0 +1,21 @@
+{
+  "gate": "p3-trace",
+  "test_files": 22,
+  "test_funcs": 97,
+  "req_covered": 87,
+  "domains": {
+    "OTHER": 31,
+    "PIPE": 14,
+    "LIC": 10,
+    "ART": 11,
+    "AST": 3,
+    "VER": 9,
+    "CI": 4,
+    "RT": 3,
+    "SEC": 2
+  },
+  "unknown_req_ids": [],
+  "tests_without_req_ctx": [],
+  "tests_without_req_ctx_informational": 0,
+  "ok": true
+}
