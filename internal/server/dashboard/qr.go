@@ -110,7 +110,7 @@ func QRMatrix(payload []byte) ([][]bool, error) {
 	m := newMatrix(p.size)
 	drawFunctionPatterns(m, p)
 	placeCodewords(m, all, p.size)
-	mask0(m)
+	mask0(m, p)
 	placeFormat(m, p.size)
 	return m, nil
 }
@@ -221,10 +221,13 @@ func placeCodewords(m [][]bool, data []byte, n int) {
 	}
 }
 
-func mask0(m [][]bool) {
+func mask0(m [][]bool, p qrParams) {
 	n := len(m)
 	for r := 0; r < n; r++ {
 		for c := 0; c < n; c++ {
+			if isFunction(m, p, r, c) {
+				continue
+			}
 			if (r+c)%2 == 0 {
 				m[r][c] = !m[r][c]
 			}
