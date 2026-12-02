@@ -206,7 +206,7 @@ func TestDefRichATSTree(t *testing.T) {
 func TestDefPrefabDescriptions(t *testing.T) {
 	log := defLogger()
 	result := mustRichParse(t, richDefFixture(), def.ATS, log)
-	if got := strings.Join(result.Prefabs.Keys(), ","); got != "p1,p2,p4" {
+	if got := strings.Join(result.Prefabs.Keys(), ","); got != "p1,p2,p4,p6" {
 		t.Fatalf("prefab order = %s", got)
 	}
 	p1, _ := result.Prefabs.Get("p1")
@@ -220,7 +220,7 @@ func TestDefPrefabDescriptions(t *testing.T) {
 		t.Fatalf("p1 output lanes = %v", p1.Nodes[0].OutputLanes)
 	}
 	approxEqual(t, p1.Nodes[0].Rotation, math.Atan2(2, 1))
-	if len(p1.MapPoints) != 4 {
+	if len(p1.MapPoints) != 5 {
 		t.Fatalf("p1 mapPoints = %+v", p1.MapPoints)
 	}
 	polygon := p1.MapPoints[0]
@@ -238,6 +238,9 @@ func TestDefPrefabDescriptions(t *testing.T) {
 	}
 	if unknownSize := p1.MapPoints[3]; unknownSize.LanesLeft != 0.0 || unknownSize.LanesRight != 1.0 {
 		t.Fatalf("unknown size point = %+v", unknownSize)
+	}
+	if green := p1.MapPoints[4]; green.Type != "polygon" || green.Color != 3 || green.RoadOver {
+		t.Fatalf("green polygon = %+v", green)
 	}
 	if len(p1.NavCurves) != 1 {
 		t.Fatalf("p1 navCurves = %+v", p1.NavCurves)
@@ -517,7 +520,7 @@ func TestDefRoutes(t *testing.T) {
 func TestDefMileageTargets(t *testing.T) {
 	log := defLogger()
 	result := mustRichParse(t, richDefFixture(), def.ATS, log)
-	if got := strings.Join(result.MileageTargets.Keys(), ","); got != "m1,m2" {
+	if got := strings.Join(result.MileageTargets.Keys(), ","); got != "m1,m2,m4" {
 		t.Fatalf("mileage order = %s", got)
 	}
 	m1, _ := result.MileageTargets.Get("m1")
@@ -536,6 +539,10 @@ func TestDefMileageTargets(t *testing.T) {
 	}
 	if strings.Join(m2.NameVariants, ",") != "Two North" || m2.SearchRadius == nil || *m2.SearchRadius != 100 {
 		t.Fatalf("m2 variants/radius = %+v", m2)
+	}
+	m4, _ := result.MileageTargets.Get("m4")
+	if m4.NodeUID == nil || *m4.NodeUID != 1234 {
+		t.Fatalf("m4 = %+v", m4)
 	}
 	if !hasLogLine(log, "skipping mileage target (no position, nor uid) m3") {
 		t.Fatalf("missing m3 debug: %v", log.Lines)
@@ -642,12 +649,12 @@ func TestDefLogging(t *testing.T) {
 		"parsed 6 companies",
 		"parsed 2 cargoes",
 		"parsed 1 ferry/train terminals",
-		"parsed 3 prefab defs",
+		"parsed 4 prefab defs",
 		"parsed 4 road looks",
 		"parsed 2 editable sign defs",
 		"parsed 3 building models",
 		"parsed 2 vegetation models",
-		"parsed 2 mileage targets",
+		"parsed 3 mileage targets",
 		"parsed 3 viewpoints and photo trophies",
 		"parsed 17 achievements",
 		"parsed 2 special transport routes",

@@ -131,9 +131,6 @@ func (p *pipeline) parseSpeedLimits(path string, country *Country) error {
 		return fmt.Errorf("speed limits %s: missing truck limits", path)
 	}
 	truck := asObject(truckValue)
-	if truck == nil {
-		return fmt.Errorf("speed limits %s: invalid truck limits", path)
-	}
 	classes := asStringList(rootGet(truck, "laneSpeedClass"))
 	limit := asFloatList(rootGet(truck, "limit"))
 	maxLimit := asFloatList(rootGet(truck, "maxLimit"))

@@ -110,17 +110,6 @@ func dirExists(entries Entries, dir string) bool {
 	return true
 }
 
-// filesOnly filters names ending with suffix.
-func filesOnly(names []string, suffix string) []string {
-	out := make([]string, 0, len(names))
-	for _, n := range names {
-		if len(n) > len(suffix) && n[len(n)-len(suffix):] == suffix {
-			out = append(out, n)
-		}
-	}
-	return out
-}
-
 // fileExists reports whether the logical file exists.
 func fileExists(entries Entries, p string) bool {
 	_, err := entries.Read(p)

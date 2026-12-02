@@ -4,7 +4,6 @@ package parser
 import (
 	"fmt"
 	"sort"
-	"strings"
 
 	"ats-co-driver/internal/parser/def"
 )
@@ -124,19 +123,6 @@ func orderedJSONKeys(result *def.Result) []string {
 	return keys
 }
 
-func containsAll(haystack []string, needles ...string) bool {
-	set := map[string]bool{}
-	for _, s := range haystack {
-		set[s] = true
-	}
-	for _, n := range needles {
-		if !set[n] {
-			return false
-		}
-	}
-	return true
-}
-
 func tokensOf(result *def.Result, key string) []string {
 	var tokens []string
 	switch key {
@@ -169,5 +155,3 @@ func tokensOf(result *def.Result, key string) []string {
 	}
 	return tokens
 }
-
-func joinTokens(tokens []string) string { return strings.Join(tokens, ",") }

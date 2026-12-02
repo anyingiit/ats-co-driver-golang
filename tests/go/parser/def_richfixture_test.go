@@ -252,8 +252,9 @@ cargo_def : .alu_profile {
 	f.dir("def/ferry", []string{"portland.sui"}, []string{"connection"})
 	f.dir("def/ferry/connection", []string{
 		"conn.dlc_arizona.sii", "conn.dlc_grece.sii", "conn.dlc_unknown.sii",
-		"conn.nodlc.sii", "conn.mismatch.sii",
+		"conn.nodlc.sii", "conn.mismatch.sii", "conn.empty.sii",
 	}, nil)
+	f.file("def/ferry/connection/conn.empty.sii", "SiiNunit\n{\n}\n")
 	f.file("def/ferry/portland.sui", `ferry_data : ferry.portland
 {
 	ferry_name: "Portland"
@@ -334,6 +335,7 @@ ferry_connection : conn.portland.olympia
 		"prefab_model : prefab.p2\n{\n\tname: \"p2\"\n\tmodel_desc: \"/prefab/p2.pmd\"\n\tprefab_desc: \"/prefab/p2.ppd\"\n}\n" +
 		"prefab_model : prefab.p3\n{\n\tname: \"p3\"\n\tmodel_desc: \"/prefab/p3.pmd\"\n\tprefab_desc: \"/prefab/p3.ppd\"\n}\n" +
 		"prefab_model : prefab.p4\n{\n\tname: \"p4\"\n\tmodel_desc: \"/prefab/p4.pmd\"\n\tprefab_desc: \"/prefab/p4_trigger.ppd\"\n}\n" +
+		"prefab_model : prefab.p6\n{\n\tname: \"p6\"\n\tmodel_desc: \"/prefab/p6.pmd\"\n\tprefab_desc: \"/prefab/p6.ppd\"\n}\n" +
 		"}\n"
 	f.file("def/world/prefab.sii", prefabSII)
 	modelSII := "SiiNunit\n{\n" +
@@ -380,6 +382,7 @@ ferry_connection : conn.portland.olympia
 			{pos: [3]float32{4, 5, 6}, sizeAndOffset: 0x0e, paint: 0x01},
 			{pos: [3]float32{7, 8, 9}, sizeAndOffset: 3 | (2 << 4), control: 0x01},
 			{pos: [3]float32{9, 8, 7}, sizeAndOffset: 9},
+			{pos: [3]float32{5, 0, 5}, sizeAndOffset: 13, paint: 0x08},
 		},
 		triggers: []ppdTriggerSpec{{action: "trigger_a", pos: [3]float32{1, 2, 3}}},
 		navNodes: []ppdNavNodeSpec{
@@ -404,6 +407,21 @@ ferry_connection : conn.portland.olympia
 			{pos: [3]float32{3, 0, 3}, sizeAndOffset: 0x0e, control: 0x02},
 		},
 	}))
+	// p6 exercises truncation/fallback branches: over-long nav line counts and
+	// nav node connections, unknown nav node type and unknown road offset nibble.
+	p6 := buildPPD(ppdSpec{
+		curves: []ppdCurveSpec{{
+			nextLines: [4]int32{1, 2, 3, 4}, countNext: 9,
+			prevLines: [4]int32{5, 6, 7, 8}, countPrev: 9,
+		}},
+		mapPoints: []ppdMapPointSpec{{pos: [3]float32{1, 0, 1}, sizeAndOffset: 0x83}},
+		navNodes: []ppdNavNodeSpec{{typ: 2, index: 3, connections: []ppdNavNodeConnSpec{
+			{target: 1, curves: []uint16{1, 2, 3, 4, 5, 6, 7, 8}},
+			{target: 2}, {target: 3}, {target: 4}, {target: 5}, {target: 6}, {target: 7}, {target: 8}, {target: 9},
+		}}},
+	})
+	p6 = setPPDNavNodeConnectionCount(p6, 9)
+	f.fileBytes("prefab/p6.ppd", p6)
 	f.fileBytes("prefab/p1.pmg", buildPMG(21, "gmP", [3]float32{1, 2, 3}, [3]float32{-1, 0, -2}, [3]float32{1, 4, 2}))
 	f.fileBytes("model/building/v1.pmg", buildPMG(21, "gmP", [3]float32{0.5, 1, -1.5}, [3]float32{-4, 0, -12}, [3]float32{4, 7, 6}))
 	f.fileBytes("model/panorama/city/building_v3.pmg", buildPMG(21, "gmP", [3]float32{0, 0, 0}, [3]float32{-1, 0, -1}, [3]float32{1, 2, 1}))
@@ -467,10 +485,12 @@ ferry_connection : conn.portland.olympia
 		"mileage_target : mileage.m1\n{\n\teditor_name: \"M One\"\n\tdefault_name: \"One\"\n\tnames: 0\n\tdistance_offset: 0\n\tposition: (&c7a5de1b, &42d4ee00, &45d23d50)\n\tsearch_radius: -1\n}\n"+
 		"mileage_target : mileage.m2\n{\n\teditor_name: \"M Two\"\n\tdefault_name: \"Two\"\n\tnames[]: \"Two North\"\n\tdistance_offset: 2\n\tnode_uid: 0x24a4ef1c35480000\n\tposition: (&7f7fffff, &7f7fffff, &7f7fffff)\n\tsearch_radius: 100\n}\n"+
 		"mileage_target : mileage.m3\n{\n\teditor_name: \"M Three\"\n\tdefault_name: \"Three\"\n\tdistance_offset: 0\n}\n"+
+		"mileage_target : mileage.m4\n{\n\teditor_name: \"M Four\"\n\tdefault_name: \"Four\"\n\tdistance_offset: 0\n\tnode_uid: 1234\n}\n"+
 		"}\n")
 
 	// ---- photo album viewpoints (DEF-030 viewpoints) -----------------------
-	f.dir("def/photo_album", []string{"cities.sui", "photo_album.sii", "landmarks.sui"}, nil)
+	f.dir("def/photo_album", []string{"cities.sui", "photo_album.sii", "landmarks.sui", "readme.txt"}, nil)
+	f.file("def/photo_album/readme.txt", "not a photo album unit")
 	f.file("def/photo_album/cities.sui", "photo_album_item : album.cities.austin\n{\n\tname: \"@@austin@@\"\n\tobjects_uid[]: 0x57AFB0841BAC0000\n}\n"+
 		"photo_album_item : album.cities.beta\n{\n\tname: \"@@beta@@\"\n\tobjects_uid[]: 0x57AFB0841BAC0001\n}\n")
 	f.file("def/photo_album/landmarks.sui", "photo_album_item : album.landmarks.land\n{\n\tname: \"@@landmark_land@@\"\n\tobjects_uid[]: 0x57AFB0841BAC0002\n}\n")

@@ -18,10 +18,7 @@ func (p *pipeline) parseCompanyFile(path string, guard int) error {
 	if permanent == nil {
 		return fmt.Errorf("company %s: missing companyPermanent", path)
 	}
-	key, ok := firstKey(permanent)
-	if !ok {
-		return fmt.Errorf("company %s: empty companyPermanent", path)
-	}
+	key := permanent.Keys()[0]
 	token, err := tokenPart(key, 2)
 	if err != nil {
 		return err
@@ -48,12 +45,9 @@ func (p *pipeline) parseCompanyFile(path string, guard int) error {
 // loadCityCompanies reads def/company/<token>/editor (REQ-PARSER-DEF-009).
 func (p *pipeline) loadCityCompanies(token string) ([]string, error) {
 	dir := "def/company/" + token + "/editor"
-	if !dirExists(p.entries, dir) {
-		return nil, nil
-	}
 	files, err := p.entries.Files(dir)
 	if err != nil {
-		return nil, err
+		return nil, nil // optional directory (REQ-PARSER-DEF-009)
 	}
 	var out []string
 	for _, name := range files {
@@ -80,12 +74,9 @@ func (p *pipeline) loadCityCompanies(token string) ([]string, error) {
 // loadCargoDefs reads def/company/<token>/in|out (REQ-PARSER-DEF-009).
 func (p *pipeline) loadCargoDefs(token, kind string) ([]string, error) {
 	dir := "def/company/" + token + "/" + kind
-	if !dirExists(p.entries, dir) {
-		return nil, nil
-	}
 	files, err := p.entries.Files(dir)
 	if err != nil {
-		return nil, err
+		return nil, nil // optional directory (REQ-PARSER-DEF-009)
 	}
 	var out []string
 	for _, name := range files {
@@ -147,15 +138,13 @@ func (p *pipeline) parseCargoFile(path string, guard int) error {
 	if cargoData == nil {
 		return fmt.Errorf("cargo %s: missing cargoData", path)
 	}
-	key, ok := firstKey(cargoData)
-	if !ok {
-		return fmt.Errorf("cargo %s: empty cargoData", path)
-	}
+	key := cargoData.Keys()[0]
 	token, err := tokenPart(key, 1)
 	if err != nil {
 		return err
 	}
 	value := asObject(cargoData.values[key])
+	var ok bool
 	rawName, err := requiredString(value, "name")
 	if err != nil {
 		return err

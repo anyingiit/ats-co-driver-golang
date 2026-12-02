@@ -285,10 +285,16 @@ func buildPPD(spec ppdSpec) []byte {
 			binary.LittleEndian.PutUint16(nn[1:], n.index)
 			nn[3] = byte(len(n.connections))
 			for ci, c := range n.connections {
+				if ci >= 8 {
+					break
+				}
 				off := 4 + ci*23
 				binary.LittleEndian.PutUint16(nn[off:], c.target)
 				nn[off+6] = byte(len(c.curves))
 				for k, v := range c.curves {
+					if k >= 8 {
+						break
+					}
 					binary.LittleEndian.PutUint16(nn[off+7+k*2:], v)
 				}
 			}

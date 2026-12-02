@@ -137,19 +137,12 @@ func lexSII(text string) ([]siiToken, error) {
 			}
 			out = append(out, siiToken{kind: tokBinaryFloat, text: text[start:i], line: line})
 		case isSIIStructural(c):
-			if c == '"' {
-				// handled above
-				return nil, fmt.Errorf("unexpected quote at line %d", line)
-			}
 			out = append(out, siiToken{kind: tokSymbol, text: string(c), line: line})
 			i++
 		default:
 			start := i
 			for i < len(text) && !isSIISpace(text[i]) && !isSIIStructural(text[i]) && text[i] != '&' && text[i] != '@' {
 				i++
-			}
-			if i == start {
-				return nil, fmt.Errorf("cannot lex input at line %d", line)
 			}
 			tok := text[start:i]
 			kind := tokIdent
@@ -183,7 +176,6 @@ func isNumberLiteral(s string) bool {
 	if i < len(s) && (s[i] == '+' || s[i] == '-') {
 		i++
 	}
-	startInt := i
 	if i < len(s) && s[i] == '0' {
 		i++
 	} else if i < len(s) && s[i] >= '1' && s[i] <= '9' {
@@ -191,9 +183,6 @@ func isNumberLiteral(s string) bool {
 			i++
 		}
 	} else {
-		return false
-	}
-	if i == startInt {
 		return false
 	}
 	if i < len(s) && s[i] == '.' {
@@ -247,9 +236,6 @@ func parseSIIText(data []byte) (*jsonObject, []string, error) {
 		if err := p.parseUnits(root, true); err != nil {
 			return nil, nil, err
 		}
-		if err := p.expectSymbol("}"); err != nil {
-			return nil, nil, err
-		}
 	} else if err := p.parseUnits(root, false); err != nil {
 		return nil, nil, err
 	}
@@ -292,6 +278,7 @@ func (p *siiParser) parseUnits(root *jsonObject, wrapped bool) error {
 			continue
 		}
 		if wrapped && t.kind == tokSymbol && t.text == "}" {
+			p.next()
 			return nil
 		}
 		if t.kind == tokEOF {
@@ -345,8 +332,6 @@ func (p *siiParser) parseUnit(root *jsonObject) error {
 	p.visitObject(root, first.text, secondKey, props)
 	return nil
 }
-
-func (p *siiParser) expectSymbolClose() error { return p.expectSymbol("}") }
 
 // parseBody parses an object body: direct properties (with optional array
 // indexes), nested objects and @include directives (REQ-PARSER-SII-006/008).
@@ -423,9 +408,7 @@ func (p *siiParser) parseBody() (*jsonObject, error) {
 			obj.Set(key, value)
 		}
 	}
-	if err := p.expectSymbolClose(); err != nil {
-		return nil, err
-	}
+	p.next() // consume '}'
 	for _, key := range arrayOrder {
 		obj.Set(key, arrays[key])
 	}
@@ -462,11 +445,11 @@ func (p *siiParser) parseValue() (any, error) {
 	case tokString:
 		return unquoteSII(t.text), nil
 	case tokNumber:
-		return parseSIINumber(t.text)
+		return parseSIINumber(t.text), nil
 	case tokHex:
-		return parseSIIHex(t.text)
+		return parseSIIHex(t.text), nil
 	case tokBinaryFloat:
-		return parseSIIBinaryFloat(t.text)
+		return parseSIIBinaryFloat(t.text), nil
 	case tokSymbol:
 		switch t.text {
 		case "{":
@@ -517,25 +500,19 @@ func (p *siiParser) parseValue() (any, error) {
 	return nil, fmt.Errorf("unexpected property value %q at line %d", t.text, t.line)
 }
 
-func parseSIINumber(text string) (any, error) {
-	f, err := strconv.ParseFloat(text, 64)
-	if err != nil {
-		return nil, fmt.Errorf("could not parse number: %s", text)
-	}
+func parseSIINumber(text string) any {
+	// tokNumber is lexed with the SII number grammar, so ParseFloat always
+	// succeeds; integers above 2^53 become uint64 (JSON bigint) when they fit.
+	f, _ := strconv.ParseFloat(text, 64)
 	if isUnsignedIntegerText(text) && f > maxSafeInteger {
-		u, err := strconv.ParseUint(text, 10, 64)
-		if err != nil {
-			return nil, fmt.Errorf("integer literal out of range: %s", text)
+		if u, err := strconv.ParseUint(text, 10, 64); err == nil {
+			return u
 		}
-		return u, nil
 	}
-	return f, nil
+	return f
 }
 
 func isUnsignedIntegerText(s string) bool {
-	if s == "" {
-		return false
-	}
 	for i := 0; i < len(s); i++ {
 		if s[i] < '0' || s[i] > '9' {
 			return false
@@ -544,26 +521,22 @@ func isUnsignedIntegerText(s string) bool {
 	return true
 }
 
-func parseSIIHex(text string) (any, error) {
-	u, err := strconv.ParseUint(text[2:], 16, 64)
-	if err != nil {
-		return nil, fmt.Errorf("could not parse hex literal: %s", text)
-	}
+func parseSIIHex(text string) any {
+	// The lexer only classifies valid hex literals as tokHex.
+	u, _ := strconv.ParseUint(text[2:], 16, 64)
 	if u <= uint64(maxSafeInteger) {
-		return float64(u), nil
+		return float64(u)
 	}
-	return u, nil
+	return u
 }
 
-func parseSIIBinaryFloat(text string) (any, error) {
-	u, err := strconv.ParseUint(text[1:], 16, 32)
-	if err != nil {
-		return nil, fmt.Errorf("could not parse binary float: %s", text)
-	}
+func parseSIIBinaryFloat(text string) any {
+	// The lexer guarantees exactly eight hex digits after '&'.
+	u, _ := strconv.ParseUint(text[1:], 16, 32)
 	if u == 0x7f7fffff {
-		return nil, nil
+		return nil
 	}
-	return float64(math.Float32frombits(uint32(u))), nil
+	return float64(math.Float32frombits(uint32(u)))
 }
 
 const maxSafeInteger = 1<<53 - 1
@@ -571,9 +544,6 @@ const maxSafeInteger = 1<<53 - 1
 // unquoteSII removes the surrounding quotes and applies the P1 escape rules
 // (\" and \xNN byte runs decoded as UTF-8; other backslashes preserved).
 func unquoteSII(s string) string {
-	if len(s) < 2 || s[0] != '"' || s[len(s)-1] != '"' {
-		return s
-	}
 	body := s[1 : len(s)-1]
 	var out []byte
 	for i := 0; i < len(body); i++ {

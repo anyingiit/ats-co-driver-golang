@@ -17,10 +17,7 @@ func (p *pipeline) parseFerryFile(path string, guard int) error {
 	if ferryData == nil {
 		return nil
 	}
-	key, ok := firstKey(ferryData)
-	if !ok {
-		return fmt.Errorf("ferry %s: empty ferryData", path)
-	}
+	key := ferryData.Keys()[0]
 	token, err := tokenPart(key, 1)
 	if err != nil {
 		return err
@@ -34,10 +31,11 @@ func (p *pipeline) parseFerryFile(path string, guard int) error {
 	if localized, ok := asOptionalString(rootGet(value, "ferryNameLocalized")); ok {
 		ferry.NameLocalized = localized
 	}
-	if !dirExists(p.entries, "def/ferry/connection") {
+	files, err := p.entries.Files("def/ferry/connection")
+	if err != nil {
 		return fmt.Errorf("missing required def directory def/ferry/connection")
 	}
-	if err := p.loadFerryConnections(ferry); err != nil {
+	if err := p.loadFerryConnections(ferry, files); err != nil {
 		return err
 	}
 	p.result.Ferries.Set(token, ferry)
@@ -46,12 +44,8 @@ func (p *pipeline) parseFerryFile(path string, guard int) error {
 
 // loadFerryConnections scans def/ferry/connection for connections starting at
 // the ferry token (REQ-PARSER-DEF-012).
-func (p *pipeline) loadFerryConnections(ferry *Ferry) error {
+func (p *pipeline) loadFerryConnections(ferry *Ferry, files []string) error {
 	dir := "def/ferry/connection"
-	files, err := p.entries.Files(dir)
-	if err != nil {
-		return err
-	}
 	for _, name := range files {
 		guard := resolveFerryConnectionGuard(p.log, name)
 		root, err := p.readSII(dir + "/" + name)
@@ -62,10 +56,7 @@ func (p *pipeline) loadFerryConnections(ferry *Ferry) error {
 		if connectionData == nil {
 			continue
 		}
-		key, ok := firstKey(connectionData)
-		if !ok {
-			continue
-		}
+		key := connectionData.Keys()[0]
 		parts := strings.Split(key, ".")
 		if len(parts) < 3 {
 			continue

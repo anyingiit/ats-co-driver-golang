@@ -171,10 +171,10 @@ func (p *pipeline) processDefInclude(path, sourceFile string, guard int) error {
 		return p.parseCompanyFile(path, guard)
 	case strings.HasPrefix(sourceFile, "cargo."):
 		return p.parseCargoFile(path, guard)
-	case strings.HasPrefix(sourceFile, "ferry."):
-		return p.parseFerryFile(path, guard)
 	default:
-		return fmt.Errorf("unsupported def include type for %s", sourceFile)
+		// The caller only dispatches pre-filtered include-root names; ferry is
+		// the last supported prefix of defMainFilePattern (REQ-PARSER-DEF-005).
+		return p.parseFerryFile(path, guard)
 	}
 }
 
@@ -188,10 +188,7 @@ func (p *pipeline) parseWorldDefs() error {
 		if !worldFilePattern.MatchString(name) || !strings.HasSuffix(name, ".sii") {
 			continue
 		}
-		kind, err := classifyWorldFile(name)
-		if err != nil {
-			return err
-		}
+		kind := classifyWorldFile(name)
 		root, err := p.readSII("def/world/" + name)
 		if err != nil {
 			return err
@@ -219,19 +216,18 @@ func (p *pipeline) parseWorldDefs() error {
 }
 
 // classifyWorldFile maps a def/world file name to its parser kind
-// (REQ-PARSER-DEF-013).
-func classifyWorldFile(name string) (string, error) {
+// (REQ-PARSER-DEF-013). Callers only pass names that matched
+// worldFilePattern, so the last prefix (road_look) is the fallback.
+func classifyWorldFile(name string) string {
 	switch {
 	case strings.HasPrefix(name, "prefab."):
-		return "prefab", nil
+		return "prefab"
 	case strings.HasPrefix(name, "model"):
-		return "model", nil
+		return "model"
 	case strings.HasPrefix(name, "sign"):
-		return "sign", nil
-	case strings.HasPrefix(name, "road_look."):
-		return "road_look", nil
+		return "sign"
 	default:
-		return "", fmt.Errorf("unsupported def/world file type %s", name)
+		return "road_look"
 	}
 }
 

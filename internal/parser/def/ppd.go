@@ -19,96 +19,35 @@ const (
 	ppdSignSize         = 52
 	ppdSemaphoreSize    = 84
 	ppdSpawnSize        = 36
-	ppdVariantSize      = 8
 	ppdMapPointSize     = 48
 	ppdTriggerSize      = 48
 	ppdIntersectionSize = 16
 	ppdNavNodeSize      = 188
 )
 
-type ppdReader struct {
-	b []byte
+func u8At(b []byte, off int) uint8 { return b[off] }
+
+func u16At(b []byte, off int) uint16 { return binary.LittleEndian.Uint16(b[off:]) }
+
+func u32At(b []byte, off int) uint32 { return binary.LittleEndian.Uint32(b[off:]) }
+
+func i32At(b []byte, off int) int32 { return int32(u32At(b, off)) }
+
+func u64At(b []byte, off int) uint64 { return binary.LittleEndian.Uint64(b[off:]) }
+
+func f32At(b []byte, off int) float64 {
+	return float64(math.Float32frombits(u32At(b, off)))
 }
 
-func (r *ppdReader) need(off, size int) error {
-	if off < 0 || size < 0 || off+size > len(r.b) {
-		return fmt.Errorf("ppd read out of range: offset %d size %d (len %d)", off, size, len(r.b))
-	}
-	return nil
+func float3At(b []byte, off int) [3]float64 {
+	return [3]float64{f32At(b, off), f32At(b, off+4), f32At(b, off+8)}
 }
 
-func (r *ppdReader) u8(off int) (uint8, error) {
-	if err := r.need(off, 1); err != nil {
-		return 0, err
-	}
-	return r.b[off], nil
+func float4At(b []byte, off int) [4]float64 {
+	return [4]float64{f32At(b, off), f32At(b, off+4), f32At(b, off+8), f32At(b, off+12)}
 }
 
-func (r *ppdReader) u16(off int) (uint16, error) {
-	if err := r.need(off, 2); err != nil {
-		return 0, err
-	}
-	return binary.LittleEndian.Uint16(r.b[off:]), nil
-}
-
-func (r *ppdReader) u32(off int) (uint32, error) {
-	if err := r.need(off, 4); err != nil {
-		return 0, err
-	}
-	return binary.LittleEndian.Uint32(r.b[off:]), nil
-}
-
-func (r *ppdReader) i32(off int) (int32, error) {
-	v, err := r.u32(off)
-	return int32(v), err
-}
-
-func (r *ppdReader) u64(off int) (uint64, error) {
-	if err := r.need(off, 8); err != nil {
-		return 0, err
-	}
-	return binary.LittleEndian.Uint64(r.b[off:]), nil
-}
-
-func (r *ppdReader) f32(off int) (float64, error) {
-	v, err := r.u32(off)
-	if err != nil {
-		return 0, err
-	}
-	return float64(math.Float32frombits(v)), nil
-}
-
-func (r *ppdReader) float3(off int) ([3]float64, error) {
-	var out [3]float64
-	for i := 0; i < 3; i++ {
-		f, err := r.f32(off + 4*i)
-		if err != nil {
-			return out, err
-		}
-		out[i] = f
-	}
-	return out, nil
-}
-
-func (r *ppdReader) float4(off int) ([4]float64, error) {
-	var out [4]float64
-	for i := 0; i < 4; i++ {
-		f, err := r.f32(off + 4*i)
-		if err != nil {
-			return out, err
-		}
-		out[i] = f
-	}
-	return out, nil
-}
-
-func (r *ppdReader) token(off int) (string, error) {
-	v, err := r.u64(off)
-	if err != nil {
-		return "", err
-	}
-	return decodeToken64(v), nil
-}
+func tokenAt(b []byte, off int) string { return decodeToken64(u64At(b, off)) }
 
 // decodeToken64 decodes a binary token64 using the base-38 alphabet
 // NUL + 0-9a-z_ (REQ-PARSER 附录 B; restructure-helpers token64).
@@ -128,6 +67,20 @@ func decodeToken64(n uint64) string {
 	return string(out)
 }
 
+// ppdArray validates one variable-length PPD array and returns its slice.
+func ppdArray(b []byte, ptr, count, elemSize int) ([]byte, error) {
+	if count == 0 {
+		return nil, nil
+	}
+	if ptr == 0 {
+		return nil, fmt.Errorf("null ppd array pointer for %d elements", count)
+	}
+	if ptr < 0 || ptr+count*elemSize > len(b) {
+		return nil, fmt.Errorf("ppd array out of range: offset %d count %d", ptr, count)
+	}
+	return b[ptr : ptr+count*elemSize], nil
+}
+
 type ppdCounts struct {
 	nodes, navCurves, signs, semaphores, spawnPoints uint32
 	terrainPoints, terrainVariants, mapPoints        uint32
@@ -140,136 +93,104 @@ type ppdPointers struct {
 	mapPoints, triggerPoints, intersections, navNodes uint32
 }
 
-func (r *ppdReader) counts(off int) (ppdCounts, error) {
-	var c ppdCounts
-	fields := []*uint32{&c.nodes, &c.navCurves, &c.signs, &c.semaphores, &c.spawnPoints,
-		&c.terrainPoints, &c.terrainVariants, &c.mapPoints, &c.triggerPoints, &c.intersections, &c.navNodes}
-	for i, dst := range fields {
-		v, err := r.u32(off + 4*i)
-		if err != nil {
-			return c, err
-		}
-		*dst = v
+func readPPDCounts(b []byte) ppdCounts {
+	return ppdCounts{
+		nodes:           u32At(b, 4),
+		navCurves:       u32At(b, 8),
+		signs:           u32At(b, 12),
+		semaphores:      u32At(b, 16),
+		spawnPoints:     u32At(b, 20),
+		terrainPoints:   u32At(b, 24),
+		terrainVariants: u32At(b, 28),
+		mapPoints:       u32At(b, 32),
+		triggerPoints:   u32At(b, 36),
+		intersections:   u32At(b, 40),
+		navNodes:        u32At(b, 44),
 	}
-	return c, nil
 }
 
-func (r *ppdReader) pointers(off int) (ppdPointers, error) {
-	var p ppdPointers
-	fields := []*uint32{&p.nodes, &p.navCurves, &p.signs, &p.semaphores, &p.spawnPoints,
-		&p.terrainPositions, &p.terrainNormals, &p.terrainVariants, &p.mapPoints,
-		&p.triggerPoints, &p.intersections, &p.navNodes}
-	for i, dst := range fields {
-		v, err := r.u32(off + 4*i)
-		if err != nil {
-			return p, err
-		}
-		*dst = v
+func readPPDPointers(b []byte) ppdPointers {
+	base := 4 + 11*4
+	return ppdPointers{
+		nodes:            u32At(b, base),
+		navCurves:        u32At(b, base+4),
+		signs:            u32At(b, base+8),
+		semaphores:       u32At(b, base+12),
+		spawnPoints:      u32At(b, base+16),
+		terrainPositions: u32At(b, base+20),
+		terrainNormals:   u32At(b, base+24),
+		terrainVariants:  u32At(b, base+28),
+		mapPoints:        u32At(b, base+32),
+		triggerPoints:    u32At(b, base+36),
+		intersections:    u32At(b, base+40),
+		navNodes:         u32At(b, base+44),
 	}
-	return p, nil
 }
 
 // ParsePPD parses a v25 prefab description buffer (REQ-PARSER-BIN-003..016).
 func ParsePPD(b []byte) (*PrefabDescription, error) {
-	r := &ppdReader{b: b}
-	if err := r.need(0, 4); err != nil {
+	if len(b) < 4 {
 		return nil, fmt.Errorf("ppd too short")
 	}
-	version, err := r.u32(0)
-	if err != nil {
-		return nil, err
-	}
-	if version != ppdVersion {
+	if version := u32At(b, 0); version != ppdVersion {
 		return nil, fmt.Errorf("unknown .ppd file version %d", version)
 	}
-	if err := r.need(0, ppdHeaderSize); err != nil {
-		return nil, err
+	if len(b) < ppdHeaderSize {
+		return nil, fmt.Errorf("ppd header out of range")
 	}
-	counts, err := r.counts(4)
-	if err != nil {
-		return nil, err
-	}
-	pointers, err := r.pointers(4 + 11*4)
-	if err != nil {
-		return nil, err
-	}
+	counts := readPPDCounts(b)
+	pointers := readPPDPointers(b)
 	desc := &PrefabDescription{}
-	if desc.Nodes, err = parsePPDNodes(r, int(pointers.nodes), int(counts.nodes)); err != nil {
+	var err error
+	if desc.Nodes, err = parsePPDNodes(b, int(pointers.nodes), int(counts.nodes)); err != nil {
 		return nil, err
 	}
-	if desc.NavCurves, err = parsePPDNavCurves(r, int(pointers.navCurves), int(counts.navCurves)); err != nil {
+	if desc.NavCurves, err = parsePPDNavCurves(b, int(pointers.navCurves), int(counts.navCurves)); err != nil {
 		return nil, err
 	}
-	if desc.Signs, err = parsePPDSigns(r, int(pointers.signs), int(counts.signs)); err != nil {
+	if desc.Signs, err = parsePPDSigns(b, int(pointers.signs), int(counts.signs)); err != nil {
 		return nil, err
 	}
-	if desc.Semaphores, err = parsePPDSemaphores(r, int(pointers.semaphores), int(counts.semaphores)); err != nil {
+	if desc.Semaphores, err = parsePPDSemaphores(b, int(pointers.semaphores), int(counts.semaphores)); err != nil {
 		return nil, err
 	}
-	if desc.SpawnPoints, err = parsePPDSpawnPoints(r, int(pointers.spawnPoints), int(counts.spawnPoints)); err != nil {
+	if desc.SpawnPoints, err = parsePPDSpawnPoints(b, int(pointers.spawnPoints), int(counts.spawnPoints)); err != nil {
 		return nil, err
 	}
-	if desc.TriggerPoints, err = parsePPDTriggerPoints(r, int(pointers.triggerPoints), int(counts.triggerPoints)); err != nil {
+	if desc.TriggerPoints, err = parsePPDTriggerPoints(b, int(pointers.triggerPoints), int(counts.triggerPoints)); err != nil {
 		return nil, err
 	}
-	if desc.NavNodes, err = parsePPDNavNodes(r, int(pointers.navNodes), int(counts.navNodes)); err != nil {
+	if desc.NavNodes, err = parsePPDNavNodes(b, int(pointers.navNodes), int(counts.navNodes)); err != nil {
 		return nil, err
 	}
-	if desc.MapPoints, err = parsePPDMapPoints(r, int(pointers.mapPoints), int(counts.mapPoints), len(desc.Nodes)); err != nil {
+	if desc.MapPoints, err = parsePPDMapPoints(b, int(pointers.mapPoints), int(counts.mapPoints), len(desc.Nodes)); err != nil {
 		return nil, err
 	}
 	return desc, nil
 }
 
-func arrayStart(ptr, count int, elemSize int, b []byte) (int, error) {
-	if count == 0 {
-		return 0, nil
-	}
-	if ptr == 0 {
-		return 0, fmt.Errorf("null ppd array pointer for %d elements", count)
-	}
-	if ptr < 0 || ptr+count*elemSize > len(b) {
-		return 0, fmt.Errorf("ppd array out of range: offset %d count %d", ptr, count)
-	}
-	return ptr, nil
-}
-
-func parsePPDNodes(r *ppdReader, ptr, count int) ([]PrefabNode, error) {
-	start, err := arrayStart(ptr, count, ppdNodeSize, r.b)
+func parsePPDNodes(b []byte, ptr, count int) ([]PrefabNode, error) {
+	arr, err := ppdArray(b, ptr, count, ppdNodeSize)
 	if err != nil {
 		return nil, err
 	}
 	out := make([]PrefabNode, 0, count)
 	for i := 0; i < count; i++ {
-		off := start + i*ppdNodeSize
-		pos, err := r.float3(off + 16)
-		if err != nil {
-			return nil, err
-		}
-		rot, err := r.float3(off + 28)
-		if err != nil {
-			return nil, err
-		}
+		off := i * ppdNodeSize
+		pos := float3At(arr, off+16)
+		rot := float3At(arr, off+28)
 		node := PrefabNode{
 			X: pos[0], Y: pos[2], Z: pos[1],
 			Rotation:    math.Atan2(rot[2], rot[0]),
 			RotationDir: rot,
 		}
 		for lane := 0; lane < 8; lane++ {
-			v, err := r.i32(off + 40 + lane*4)
-			if err != nil {
-				return nil, err
-			}
-			if v != -1 {
+			if v := i32At(arr, off+40+lane*4); v != -1 {
 				node.InputLanes = append(node.InputLanes, int(v))
 			}
 		}
 		for lane := 0; lane < 8; lane++ {
-			v, err := r.i32(off + 72 + lane*4)
-			if err != nil {
-				return nil, err
-			}
-			if v != -1 {
+			if v := i32At(arr, off+72+lane*4); v != -1 {
 				node.OutputLanes = append(node.OutputLanes, int(v))
 			}
 		}
@@ -287,68 +208,32 @@ func normalizeRadians(a float64) float64 {
 	return a
 }
 
-func parsePPDNavCurves(r *ppdReader, ptr, count int) ([]NavCurve, error) {
-	start, err := arrayStart(ptr, count, ppdNavCurveSize, r.b)
+func parsePPDNavCurves(b []byte, ptr, count int) ([]NavCurve, error) {
+	arr, err := ppdArray(b, ptr, count, ppdNavCurveSize)
 	if err != nil {
 		return nil, err
 	}
 	out := make([]NavCurve, 0, count)
 	for i := 0; i < count; i++ {
-		off := start + i*ppdNavCurveSize
-		startPos, err := r.float3(off + 16)
-		if err != nil {
-			return nil, err
-		}
-		endPos, err := r.float3(off + 28)
-		if err != nil {
-			return nil, err
-		}
-		startRot, err := r.float4(off + 40)
-		if err != nil {
-			return nil, err
-		}
-		endRot, err := r.float4(off + 56)
-		if err != nil {
-			return nil, err
-		}
-		countNext, err := r.u32(off + 108)
-		if err != nil {
-			return nil, err
-		}
-		countPrev, err := r.u32(off + 112)
-		if err != nil {
-			return nil, err
-		}
-		semaphoreID, err := r.i32(off + 116)
-		if err != nil {
-			return nil, err
-		}
-		trafficRule, err := r.token(off + 120)
-		if err != nil {
-			return nil, err
-		}
-		navNodeIndex, err := r.u32(off + 128)
-		if err != nil {
-			return nil, err
-		}
+		off := i * ppdNavCurveSize
+		startPos := float3At(arr, off+16)
+		endPos := float3At(arr, off+28)
+		startRot := float4At(arr, off+40)
+		endRot := float4At(arr, off+56)
+		countNext := int(u32At(arr, off+108))
+		countPrev := int(u32At(arr, off+112))
+		semaphoreID := i32At(arr, off+116)
+		trafficRule := tokenAt(arr, off+120)
 		curve := NavCurve{
-			NavNodeIndex: float64(navNodeIndex),
+			NavNodeIndex: float64(u32At(arr, off+128)),
 			Start:        xyzRotation(startPos, startRot),
 			End:          xyzRotation(endPos, endRot),
 		}
-		for j := 0; j < int(countNext) && j < 4; j++ {
-			v, err := r.i32(off + 76 + j*4)
-			if err != nil {
-				return nil, err
-			}
-			curve.NextLines = append(curve.NextLines, int(v))
+		for j := 0; j < countNext && j < 4; j++ {
+			curve.NextLines = append(curve.NextLines, int(i32At(arr, off+76+j*4)))
 		}
-		for j := 0; j < int(countPrev) && j < 4; j++ {
-			v, err := r.i32(off + 92 + j*4)
-			if err != nil {
-				return nil, err
-			}
-			curve.PrevLines = append(curve.PrevLines, int(v))
+		for j := 0; j < countPrev && j < 4; j++ {
+			curve.PrevLines = append(curve.PrevLines, int(i32At(arr, off+92+j*4)))
 		}
 		if semaphoreID != -1 {
 			v := float64(semaphoreID)
@@ -371,169 +256,101 @@ func xyzRotation(pos [3]float64, quat [4]float64) XYZRotation {
 	}
 }
 
-func parsePPDSigns(r *ppdReader, ptr, count int) ([]SignNode, error) {
-	start, err := arrayStart(ptr, count, ppdSignSize, r.b)
+func parsePPDSigns(b []byte, ptr, count int) ([]SignNode, error) {
+	arr, err := ppdArray(b, ptr, count, ppdSignSize)
 	if err != nil {
 		return nil, err
 	}
 	out := make([]SignNode, 0, count)
 	for i := 0; i < count; i++ {
-		off := start + i*ppdSignSize
-		name, err := r.token(off)
-		if err != nil {
-			return nil, err
-		}
-		pos, err := r.float3(off + 8)
-		if err != nil {
-			return nil, err
-		}
-		rot, err := r.float4(off + 20)
-		if err != nil {
-			return nil, err
-		}
-		model, err := r.token(off + 36)
-		if err != nil {
-			return nil, err
-		}
-		part, err := r.token(off + 44)
-		if err != nil {
-			return nil, err
-		}
-		_ = name
+		off := i * ppdSignSize
+		pos := float3At(arr, off+8)
+		rot := float4At(arr, off+20)
 		out = append(out, SignNode{
 			X: pos[0], Y: pos[2], Z: pos[1],
 			Rotation:     normalizeRadians(math.Atan2(-rot[2], rot[0])*2 - math.Pi/2),
-			RotationQuat: rot, Model: model, Part: part,
+			RotationQuat: rot,
+			Model:        tokenAt(arr, off+36),
+			Part:         tokenAt(arr, off+44),
 		})
 	}
 	return out, nil
 }
 
-func parsePPDSemaphores(r *ppdReader, ptr, count int) ([]SemaphoreNode, error) {
-	start, err := arrayStart(ptr, count, ppdSemaphoreSize, r.b)
+func parsePPDSemaphores(b []byte, ptr, count int) ([]SemaphoreNode, error) {
+	arr, err := ppdArray(b, ptr, count, ppdSemaphoreSize)
 	if err != nil {
 		return nil, err
 	}
 	out := make([]SemaphoreNode, 0, count)
 	for i := 0; i < count; i++ {
-		off := start + i*ppdSemaphoreSize
-		pos, err := r.float3(off)
-		if err != nil {
-			return nil, err
-		}
-		rot, err := r.float4(off + 12)
-		if err != nil {
-			return nil, err
-		}
-		typ, err := r.u32(off + 28)
-		if err != nil {
-			return nil, err
-		}
-		intervals, err := r.float4(off + 36)
-		if err != nil {
-			return nil, err
-		}
-		cycle, err := r.f32(off + 52)
-		if err != nil {
-			return nil, err
-		}
-		profile, err := r.token(off + 56)
-		if err != nil {
-			return nil, err
-		}
+		off := i * ppdSemaphoreSize
+		pos := float3At(arr, off)
+		rot := float4At(arr, off+12)
 		out = append(out, SemaphoreNode{
 			X: pos[0], Y: pos[2], Z: pos[1],
 			Rotation:     normalizeRadians(math.Atan2(-rot[2], rot[0])*2 - math.Pi/2),
-			RotationQuat: rot, Type: float64(typ), Intervals: intervals, Cycle: cycle, Profile: profile,
+			RotationQuat: rot,
+			Type:         float64(u32At(arr, off+28)),
+			Intervals:    float4At(arr, off+36),
+			Cycle:        f32At(arr, off+52),
+			Profile:      tokenAt(arr, off+56),
 		})
 	}
 	return out, nil
 }
 
-func parsePPDSpawnPoints(r *ppdReader, ptr, count int) ([]SpawnPoint, error) {
-	start, err := arrayStart(ptr, count, ppdSpawnSize, r.b)
+func parsePPDSpawnPoints(b []byte, ptr, count int) ([]SpawnPoint, error) {
+	arr, err := ppdArray(b, ptr, count, ppdSpawnSize)
 	if err != nil {
 		return nil, err
 	}
 	out := make([]SpawnPoint, 0, count)
 	for i := 0; i < count; i++ {
-		off := start + i*ppdSpawnSize
-		pos, err := r.float3(off)
-		if err != nil {
-			return nil, err
-		}
-		typ, err := r.u32(off + 28)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, SpawnPoint{Type: float64(typ), X: pos[0], Y: pos[2]})
+		off := i * ppdSpawnSize
+		pos := float3At(arr, off)
+		out = append(out, SpawnPoint{Type: float64(u32At(arr, off+28)), X: pos[0], Y: pos[2]})
 	}
 	return out, nil
 }
 
-func parsePPDTriggerPoints(r *ppdReader, ptr, count int) ([]TriggerPoint, error) {
-	start, err := arrayStart(ptr, count, ppdTriggerSize, r.b)
+func parsePPDTriggerPoints(b []byte, ptr, count int) ([]TriggerPoint, error) {
+	arr, err := ppdArray(b, ptr, count, ppdTriggerSize)
 	if err != nil {
 		return nil, err
 	}
 	out := make([]TriggerPoint, 0, count)
 	for i := 0; i < count; i++ {
-		off := start + i*ppdTriggerSize
-		action, err := r.token(off + 4)
-		if err != nil {
-			return nil, err
-		}
-		pos, err := r.float3(off + 28)
-		if err != nil {
-			return nil, err
-		}
-		out = append(out, TriggerPoint{X: pos[0], Y: pos[2], Action: action})
+		off := i * ppdTriggerSize
+		pos := float3At(arr, off+28)
+		out = append(out, TriggerPoint{X: pos[0], Y: pos[2], Action: tokenAt(arr, off+4)})
 	}
 	return out, nil
 }
 
-func parsePPDNavNodes(r *ppdReader, ptr, count int) ([]PrefabNavNode, error) {
-	start, err := arrayStart(ptr, count, ppdNavNodeSize, r.b)
+func parsePPDNavNodes(b []byte, ptr, count int) ([]PrefabNavNode, error) {
+	arr, err := ppdArray(b, ptr, count, ppdNavNodeSize)
 	if err != nil {
 		return nil, err
 	}
 	out := make([]PrefabNavNode, 0, count)
 	for i := 0; i < count; i++ {
-		off := start + i*ppdNavNodeSize
-		typ, err := r.u8(off)
-		if err != nil {
-			return nil, err
+		off := i * ppdNavNodeSize
+		typ := u8At(arr, off)
+		node := PrefabNavNode{
+			Type:     "physical",
+			EndIndex: float64(u16At(arr, off+1)),
 		}
-		index, err := r.u16(off + 1)
-		if err != nil {
-			return nil, err
-		}
-		connCount, err := r.u8(off + 3)
-		if err != nil {
-			return nil, err
-		}
-		typeName := "physical"
 		if typ == 1 {
-			typeName = "ai"
+			node.Type = "ai"
 		}
-		node := PrefabNavNode{Type: typeName, EndIndex: float64(index)}
-		for c := 0; c < int(connCount) && c < 8; c++ {
+		connCount := int(u8At(arr, off+3))
+		for c := 0; c < connCount && c < 8; c++ {
 			connOff := off + 4 + c*23
-			target, err := r.u16(connOff)
-			if err != nil {
-				return nil, err
-			}
-			curveCount, err := r.u8(connOff + 6)
-			if err != nil {
-				return nil, err
-			}
-			conn := NavConnection{TargetNavNodeIndex: float64(target)}
-			for k := 0; k < int(curveCount) && k < 8; k++ {
-				curve, err := r.u16(connOff + 7 + k*2)
-				if err != nil {
-					return nil, err
-				}
-				conn.CurveIndices = append(conn.CurveIndices, int(curve))
+			conn := NavConnection{TargetNavNodeIndex: float64(u16At(arr, connOff))}
+			curveCount := int(u8At(arr, connOff+6))
+			for k := 0; k < curveCount && k < 8; k++ {
+				conn.CurveIndices = append(conn.CurveIndices, int(u16At(arr, connOff+7+k*2)))
 			}
 			node.Connections = append(node.Connections, conn)
 		}
@@ -542,7 +359,7 @@ func parsePPDNavNodes(r *ppdReader, ptr, count int) ([]PrefabNavNode, error) {
 	return out, nil
 }
 
-// road size and offset tables (REQ-PARSER-BIN-012).
+// roadSizeEntry is one entry of the REQ-PARSER-BIN-012 road size table.
 type roadSizeEntry struct {
 	lanesLeft  any
 	lanesRight any
@@ -555,8 +372,8 @@ var ppdRoadSizes = map[uint8]roadSizeEntry{
 
 var ppdRoadOffsets = map[uint8]float64{0: 0, 1: 1, 2: 2, 3: 5, 4: 10, 5: 15, 6: 20, 7: 25}
 
-func parsePPDMapPoints(r *ppdReader, ptr, count, nodeCount int) ([]MapPoint, error) {
-	start, err := arrayStart(ptr, count, ppdMapPointSize, r.b)
+func parsePPDMapPoints(b []byte, ptr, count, nodeCount int) ([]MapPoint, error) {
+	arr, err := ppdArray(b, ptr, count, ppdMapPointSize)
 	if err != nil {
 		return nil, err
 	}
@@ -564,40 +381,17 @@ func parsePPDMapPoints(r *ppdReader, ptr, count, nodeCount int) ([]MapPoint, err
 	seenDummy := false
 	out := make([]MapPoint, 0, count)
 	for i := 0; i < count; i++ {
-		off := start + i*ppdMapPointSize
-		sizeAndOffset, err := r.u8(off + 1)
-		if err != nil {
-			return nil, err
-		}
-		paint, err := r.u8(off + 2)
-		if err != nil {
-			return nil, err
-		}
-		navNodeBits, err := r.u8(off + 4)
-		if err != nil {
-			return nil, err
-		}
-		control, err := r.u8(off + 5)
-		if err != nil {
-			return nil, err
-		}
-		pos, err := r.float3(off + 8)
-		if err != nil {
-			return nil, err
-		}
-		var neighbors []int
+		off := i * ppdMapPointSize
+		sizeAndOffset := u8At(arr, off+1)
+		paint := u8At(arr, off+2)
+		navNodeBits := u8At(arr, off+4)
+		control := u8At(arr, off+5)
+		pos := float3At(arr, off+8)
+		neighbors := make([]int, 0, 6)
 		for k := 0; k < 6; k++ {
-			v, err := r.i32(off + 20 + k*4)
-			if err != nil {
-				return nil, err
-			}
-			neighbors = append(neighbors, int(v))
+			neighbors = append(neighbors, int(i32At(arr, off+20+k*4)))
 		}
-		neighborCount, err := r.u32(off + 44)
-		if err != nil {
-			return nil, err
-		}
-		if int(neighborCount) < len(neighbors) {
+		if neighborCount := int(u32At(arr, off+44)); neighborCount < len(neighbors) {
 			neighbors = neighbors[:neighborCount]
 		}
 		point := MapPoint{X: pos[0], Y: pos[2], Z: pos[1], Neighbors: neighbors}
@@ -632,13 +426,11 @@ func parsePPDMapPoints(r *ppdReader, ptr, count, nodeCount int) ([]MapPoint, err
 		if seenDummy {
 			return nil, fmt.Errorf("ppd road map point after dummy base road")
 		}
-		roadSize := sizeAndOffset & 0x0f
-		entry, ok := ppdRoadSizes[roadSize]
+		entry, ok := ppdRoadSizes[sizeAndOffset&0x0f]
 		if !ok {
 			entry = roadSizeEntry{0.0, 1.0}
 		}
-		offsetNibble := (sizeAndOffset & 0xf0) >> 4
-		offset, ok := ppdRoadOffsets[offsetNibble]
+		offset, ok := ppdRoadOffsets[(sizeAndOffset&0xf0)>>4]
 		if !ok {
 			offset = 0
 		}
@@ -669,12 +461,9 @@ func ParsePMG(b []byte) (*ModelDescription, error) {
 	if string(b[1:4]) != "gmP" {
 		return nil, fmt.Errorf("unexpected pmg signature %q", string(b[1:4]))
 	}
-	f32 := func(off int) float64 {
-		return float64(math.Float32frombits(binary.LittleEndian.Uint32(b[off:])))
-	}
-	center := [3]float64{f32(32), f32(36), f32(40)}
-	start := [3]float64{f32(48), f32(52), f32(56)}
-	end := [3]float64{f32(60), f32(64), f32(68)}
+	center := float3At(b, 32)
+	start := float3At(b, 48)
+	end := float3At(b, 60)
 	return &ModelDescription{
 		Center: [2]float64{center[0], center[2]},
 		Start:  [2]float64{start[0], start[2]},

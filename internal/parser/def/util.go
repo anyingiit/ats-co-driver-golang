@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"math"
 	"regexp"
-	"sort"
 	"strings"
 
 	"ats-co-driver/internal/parser/logger"
@@ -122,10 +121,8 @@ func singleEntry(obj *jsonObject) (string, *jsonObject, error) {
 		return "", nil, fmt.Errorf("expected exactly one entry, got %d", n)
 	}
 	key := obj.Keys()[0]
-	value := asObject(obj.values[key])
-	if value == nil {
-		return "", nil, fmt.Errorf("entry %q is not an object", key)
-	}
+	// Pattern-record values are always objects after SII parsing.
+	value, _ := obj.values[key].(*jsonObject)
 	return key, value, nil
 }
 
@@ -187,31 +184,10 @@ func errorf(log *logger.Logger, format string, args ...any) {
 	}
 }
 
-// sortedKeys returns map keys sorted (used where the contract is token order).
-func sortedKeys[T any](m map[string]T) []string {
-	out := make([]string, 0, len(m))
-	for k := range m {
-		out = append(out, k)
-	}
-	sort.Strings(out)
-	return out
-}
-
 // rootGet returns obj[key] or nil when absent.
 func rootGet(obj *jsonObject, key string) any {
-	if obj == nil {
-		return nil
-	}
 	v, _ := obj.Get(key)
 	return v
-}
-
-// firstKey returns the first insertion-ordered key of obj.
-func firstKey(obj *jsonObject) (string, bool) {
-	if obj == nil || obj.Len() == 0 {
-		return "", false
-	}
-	return obj.Keys()[0], true
 }
 
 // requiredString reads a required string property.

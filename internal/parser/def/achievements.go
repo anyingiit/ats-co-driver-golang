@@ -66,9 +66,6 @@ func eachRecord(root *jsonObject, key string, fn func(name string, value *jsonOb
 	}
 	for _, entryKey := range record.Keys() {
 		value := asObject(record.values[entryKey])
-		if value == nil {
-			continue
-		}
 		if err := fn(entryKey, value); err != nil {
 			return err
 		}
@@ -155,9 +152,6 @@ func (p *pipeline) processDeliveryCompanies(root *jsonObject) error {
 				continue
 			}
 			dc := asObject(deliveryCompany.values[companyKey])
-			if dc == nil {
-				continue
-			}
 			cityName := asString(rootGet(dc, "cityName"))
 			countryName := asString(rootGet(dc, "countryName"))
 			if cityName == "" && countryName == "" {
