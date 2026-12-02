@@ -317,6 +317,41 @@ func Rounds(t *testing.T, n int) string {
 	return string(out)
 }
 
+func (s *Sidecar) StartHostRun(secs int) (*exec.Cmd, *bytes.Buffer) {
+	s.T.Helper()
+	buf := &bytes.Buffer{}
+	cmd := exec.Command(fakehostBin(s.T, "host_run"), shimPath(s.T), "--run", fmt.Sprintf("%d", secs))
+	cmd.Env = append(os.Environ(), "CODRIVER_PLUGIN_IPC=unix:"+s.IPC)
+	cmd.Stdout = buf
+	cmd.Stderr = buf
+	if err := cmd.Start(); err != nil {
+		s.T.Fatalf("host_run start: %v", err)
+	}
+	s.T.Cleanup(func() { _ = cmd.Process.Kill(); _, _ = cmd.Process.Wait() })
+	return cmd, buf
+}
+
+func (s *Sidecar) HostRun(secs int) string {
+	s.T.Helper()
+	cmd, buf := s.StartHostRun(secs)
+	if err := cmd.Wait(); err != nil {
+		s.T.Fatalf("host_run: %v: %s", err, buf.String())
+	}
+	return buf.String()
+}
+
+func waitContains(t *testing.T, buf *bytes.Buffer, want string, timeout time.Duration) bool {
+	t.Helper()
+	deadline := time.Now().Add(timeout)
+	for time.Now().Before(deadline) {
+		if strings.Contains(buf.String(), want) {
+			return true
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	return strings.Contains(buf.String(), want)
+}
+
 func StaticHome(t *testing.T, s *Sidecar) {
 	t.Helper()
 	web := filepath.Join(s.Home, "web")
@@ -345,47 +380,113 @@ func AssertTBD(t *testing.T, id string) {
 		}
 	case id >= "TBD-PLUG-020a" && id <= "TBD-PLUG-029a":
 		s := Start(t)
-		s.SendTelemetry(Telemetry(`,"ch":{"truck.speed":22.5,"truck.engine.rpm":1450.5,"truck.brake.parking":true}`))
-		time.Sleep(60 * time.Millisecond)
+		s.HostRun(2)
 		code, _, b := s.Get("/state")
-		if code != 200 || !bytes.Contains(b, []byte("truck.speed")) || !bytes.Contains(b, []byte("22.5")) {
-			t.Fatalf("state: %d %s", code, b)
+		if code != 200 {
+			t.Fatalf("state status %d", code)
 		}
-		if st := s.Stats(); st["received"].(float64) < 1 {
-			t.Fatalf("stats received: %v", st)
+		var st map[string]any
+		if err := json.Unmarshal(b, &st); err != nil {
+			t.Fatalf("state json: %v: %s", err, b)
+		}
+		ch, _ := st["ch"].(map[string]any)
+		if len(ch) != 43 {
+			t.Fatalf("channels=%d want 43", len(ch))
+		}
+		for _, want := range []struct {
+			k string
+			v float64
+		}{{"truck.speed", 22.5}, {"truck.navigation.speed.limit", 29.06}, {"job.cargo.damage", 0.05}} {
+			if got, ok := ch[want.k].(float64); !ok || got != want.v {
+				t.Fatalf("ch %s=%v want %v", want.k, ch[want.k], want.v)
+			}
+		}
+		if rpm, ok := ch["truck.engine.rpm"].(float64); !ok || rpm != 1450 {
+			t.Fatalf("rpm format %v", ch["truck.engine.rpm"])
+		}
+		pl, _ := ch["truck.world.placement"].(map[string]any)
+		if pos, ok := pl["pos"].([]any); !ok || len(pos) != 3 || pos[0].(float64) != 1000.5 {
+			t.Fatalf("placement %v", pl)
+		}
+		cfg, _ := st["cfg"].([]any)
+		if len(cfg) == 0 {
+			t.Fatalf("cfg empty: %s", b)
+		}
+		cm, _ := cfg[0].(map[string]any)
+		attrs, _ := cm["attrs"].(map[string]any)
+		if attrs["brand"] != "Kenworth" {
+			t.Fatalf("cfg brand %v", attrs["brand"])
+		}
+		ev, _ := st["events"].([]any)
+		if len(ev) < 2 {
+			t.Fatalf("events=%d want >=2", len(ev))
+		}
+		stats := s.Stats()
+		if stats["configs"].(float64) < 1 || stats["events"].(float64) < 2 {
+			t.Fatalf("stats %v", stats)
 		}
 	case id >= "TBD-PLUG-030a" && id <= "TBD-PLUG-035a":
 		s := Start(t)
 		c, r := s.WS()
 		defer c.Close()
-		s.SendTelemetry(Telemetry(""))
+		hello := ReadText(c, r)
+		if !bytes.Contains(hello, []byte("hello")) {
+			t.Fatalf("first ws frame not hello: %s", hello)
+		}
+		s.HostRun(1)
 		f := ReadText(c, r)
 		if !bytes.Contains(f, []byte("ats 1.8")) {
-			t.Fatalf("ws frame: %s", f)
+			t.Fatalf("state frame: %s", f)
 		}
 	case id >= "TBD-PLUG-036a" && id <= "TBD-PLUG-039a", id == "TBD-PLUG-092a":
 		s := Start(t)
 		StaticHome(t, s)
-		if code, hdr, _ := s.Get("/"); code != 200 || !strings.Contains(hdr.Get("Content-Type"), "text/html") {
+		code, hdr, _ := s.Get("/")
+		if code != 200 || !strings.Contains(hdr.Get("Content-Type"), "text/html") {
 			t.Fatalf("root: %d %s", code, hdr.Get("Content-Type"))
 		}
-		if code, _, _ := s.Get("/app.js"); code != 200 {
-			t.Fatalf("app.js %d", code)
+		etag := hdr.Get("ETag")
+		if etag == "" || hdr.Get("Cache-Control") == "" {
+			t.Fatalf("etag/cache headers missing: %v", hdr)
 		}
-		if code, _, _ := s.Get("/missing.js"); code != 404 {
-			t.Fatalf("missing %d", code)
+		if c, _, _ := s.Get("/app.js"); c != 200 {
+			t.Fatalf("app.js %d", c)
+		}
+		if c, _, _ := s.Get("/missing.js"); c != 404 {
+			t.Fatalf("missing %d", c)
+		}
+		req, _ := http.NewRequest("GET", "http://"+s.HTTP+"/", nil)
+		req.Header.Set("If-None-Match", etag)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != http.StatusNotModified {
+			t.Fatalf("304 expected, got %d", resp.StatusCode)
 		}
 	case id >= "TBD-PLUG-040a" && id <= "TBD-PLUG-043a":
 		s := Start(t)
+		cmd, out := s.StartHostRun(5)
+		time.Sleep(500 * time.Millisecond)
 		s.SendPressWS("light", 200)
-		st := s.Stats()
-		if st["presses"].(float64) < 1 {
+		ok := waitContains(t, out, "PRESS 2", 3*time.Second)
+		s.T.Helper()
+		_ = cmd
+		if !ok {
+			t.Fatalf("press loopback not observed: %s", out.String())
+		}
+		if st := s.Stats(); st["presses"].(float64) < 1 {
 			t.Fatalf("press not counted: %v", st)
 		}
 	case id >= "TBD-PLUG-050a" && id <= "TBD-PLUG-053a":
 		s := Start(t)
+		out := s.HostRun(1)
 		if _, err := os.Stat(filepath.Join(s.Home, "plugin.log")); err != nil {
 			t.Fatalf("plugin.log: %v", err)
+		}
+		if !strings.Contains(out, "telemetry ready") {
+			t.Fatalf("ready log missing: %s", out)
 		}
 	case id >= "TBD-PLUG-060a" && id <= "TBD-PLUG-063a":
 		if runtime.GOOS != "darwin" {
