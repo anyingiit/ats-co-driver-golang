@@ -1,0 +1,11 @@
+# Third-party Go module allowlist (ADR-022 D-P4-04 / ADR-019).
+# The Go standard library is implicitly allowed and never listed here.
+# Format: one module path per line; fields after the path are comments.
+# A module may only be added with an ADR reference and lead approval.
+#
+# ADR-019 approved ports are VENDORED under third_party/ (not Go modules):
+#   third_party/cityhash   MIT, vendored source + NOTICE
+#   third_party/gdeflate   Apache-2.0, vendored source + NOTICE
+#
+# Approved third-party modules (none yet; add lines like):
+#   example.com/module/path   ADR-0xx (approved by lead on YYYY-MM-DD)
