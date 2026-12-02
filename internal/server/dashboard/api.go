@@ -68,6 +68,7 @@ type Server struct {
 	Routes    *routing.Manager
 	Suggest   *suggest.Orchestrator
 	Tiles     *tiles.Cache
+	TileGen   *tiles.Generator
 	Voice     *voice.Director
 	Hub       *Hub
 	cities    []City
