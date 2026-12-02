@@ -1,30 +1,29 @@
 package base
 
 import (
+	. "ats-co-driver/internal/libs/base"
+	"math"
 	"testing"
-
-	"ats-co-driver/tests/testutil"
 )
 
 // REQ: REQ-LIB-016
 // IFACE: docs/05-interfaces/libs.ts#angleBetweenPoints
 // TBD: TBD-LIB-009
 func TestGoTestLibs_Base_Geom_AngleBetweenPoints(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
 	cases := []struct {
 		name string
+		a, b Position
+		want float64
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", Position{1, 0}, Position{0, 1}, math.Pi / 2},
+		{"positive-values", Position{1, 0}, Position{1, 0}, 0},
+		{"negative-values", Position{1, 0}, Position{-1, 0}, math.Pi},
+		{"zero", Position{0, 1}, Position{0, 1}, 0},
+		{"empty-input", Position{0, 0}, Position{0, 1}, math.NaN()},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-009")
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.AngleBetweenPoints", golden)
+			approx(t, AngleBetweenPoints(tc.a, tc.b), tc.want, 1e-12, "angleBetweenPoints")
 		})
 	}
 }
@@ -33,21 +32,23 @@ func TestGoTestLibs_Base_Geom_AngleBetweenPoints(t *testing.T) {
 // IFACE: docs/05-interfaces/libs.ts#angleBetweenVectors
 // TBD: TBD-LIB-009
 func TestGoTestLibs_Base_Geom_AngleBetweenVectors(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
+	east := [2]Position{{0, 0}, {1, 0}}
+	north := [2]Position{{0, 0}, {0, 1}}
+	west := [2]Position{{0, 0}, {-1, 0}}
 	cases := []struct {
 		name string
+		a, b [2]Position
+		want float64
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", east, north, math.Pi / 2},
+		{"positive-values", east, east, 0},
+		{"negative-values", east, west, math.Pi},
+		{"zero", east, [2]Position{{1, 1}, {2, 1}}, 0},
+		{"empty-input", [2]Position{{0, 0}, {0, 0}}, north, math.Pi / 2},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-009")
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.AngleBetweenVectors", golden)
+			approx(t, AngleBetweenVectors(tc.a, tc.b), tc.want, 1e-12, "angleBetweenVectors")
 		})
 	}
 }
@@ -56,21 +57,19 @@ func TestGoTestLibs_Base_Geom_AngleBetweenVectors(t *testing.T) {
 // IFACE: docs/05-interfaces/libs.ts#normalizeRadians
 // TBD: TBD-LIB-009
 func TestGoTestLibs_Base_Geom_NormalizeRadians(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
 	cases := []struct {
-		name string
+		name     string
+		in, want float64
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", 0, 0},
+		{"positive-values", 3 * math.Pi / 2, -math.Pi / 2},
+		{"negative-values", -3 * math.Pi / 2, math.Pi / 2},
+		{"zero", 2 * math.Pi, 0},
+		{"empty-input", -math.Pi, math.Pi},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-009")
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.NormalizeRadians", golden)
+			approx(t, NormalizeRadians(tc.in), tc.want, 1e-12, "normalizeRadians")
 		})
 	}
 }
@@ -79,21 +78,20 @@ func TestGoTestLibs_Base_Geom_NormalizeRadians(t *testing.T) {
 // IFACE: docs/05-interfaces/libs.ts#toRadians, docs/05-interfaces/libs.ts#toDegrees
 // TBD: TBD-LIB-009
 func TestGoTestLibs_Base_Geom_ToRadiansToDegrees(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
-	cases := []struct {
-		name string
+	radCases := []struct {
+		name      string
+		deg, want float64
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", 180, math.Pi},
+		{"positive-values", 90, math.Pi / 2},
+		{"negative-values", -90, -math.Pi / 2},
+		{"zero", 0, 0},
+		{"empty-input", 360, 0},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-009")
-	for _, tc := range cases {
+	for _, tc := range radCases {
 		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.ToRadians/ToDegrees", golden)
+			approx(t, float64(ToRadians(tc.deg)), tc.want, 1e-12, "toRadians")
+			approx(t, float64(ToDegrees(tc.want)), NormalizeRadians(tc.deg*math.Pi/180)*180/math.Pi, 1e-12, "toDegrees")
 		})
 	}
 }

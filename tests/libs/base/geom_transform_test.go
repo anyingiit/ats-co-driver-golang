@@ -1,31 +1,27 @@
 package base
 
 import (
+	. "ats-co-driver/internal/libs/base"
+	"math"
 	"testing"
-
-	"ats-co-driver/tests/testutil"
 )
 
 // REQ: REQ-LIB-009
 // IFACE: docs/05-interfaces/libs.ts#translate
 // TBD: TBD-LIB-007
 func TestGoTestLibs_Base_Geom_Translate(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
 	cases := []struct {
-		name string
+		name       string
+		p, d, want Position
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", Position{1, 2}, Position{3, 4}, Position{4, 6}},
+		{"positive-values", Position{0.5, 1.5}, Position{2, 2}, Position{2.5, 3.5}},
+		{"negative-values", Position{-1, -2}, Position{-3, -4}, Position{-4, -6}},
+		{"zero", Position{0, 0}, Position{0, 0}, Position{0, 0}},
+		{"empty-input", Position{}, Position{}, Position{}},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-007")
 	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.Translate", golden)
-		})
+		t.Run(tc.name, func(t *testing.T) { posEqual(t, Translate(tc.p, tc.d), tc.want, 0, "translate") })
 	}
 }
 
@@ -33,22 +29,19 @@ func TestGoTestLibs_Base_Geom_Translate(t *testing.T) {
 // IFACE: docs/05-interfaces/libs.ts#add
 // TBD: TBD-LIB-007
 func TestGoTestLibs_Base_Geom_Add(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
 	cases := []struct {
 		name string
+		in   []Position
+		want Position
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", []Position{{1, 2}, {3, 4}}, Position{4, 6}},
+		{"positive-values", []Position{{1, 1}, {2, 2}, {3, 3}}, Position{6, 6}},
+		{"negative-values", []Position{{-1, -1}, {1, -2}}, Position{0, -3}},
+		{"zero", []Position{{0, 0}}, Position{0, 0}},
+		{"empty-input", nil, Position{0, 0}},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-007")
 	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.Add", golden)
-		})
+		t.Run(tc.name, func(t *testing.T) { posEqual(t, Add(tc.in...), tc.want, 0, "add") })
 	}
 }
 
@@ -56,22 +49,18 @@ func TestGoTestLibs_Base_Geom_Add(t *testing.T) {
 // IFACE: docs/05-interfaces/libs.ts#subtract
 // TBD: TBD-LIB-007
 func TestGoTestLibs_Base_Geom_Subtract(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
 	cases := []struct {
-		name string
+		name       string
+		a, b, want Position
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", Position{4, 6}, Position{3, 4}, Position{1, 2}},
+		{"positive-values", Position{1.5, 2.5}, Position{0.5, 0.5}, Position{1, 2}},
+		{"negative-values", Position{-1, -2}, Position{1, 2}, Position{-2, -4}},
+		{"zero", Position{0, 0}, Position{0, 0}, Position{0, 0}},
+		{"empty-input", Position{}, Position{1, 1}, Position{-1, -1}},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-007")
 	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.Subtract", golden)
-		})
+		t.Run(tc.name, func(t *testing.T) { posEqual(t, Subtract(tc.a, tc.b), tc.want, 0, "subtract") })
 	}
 }
 
@@ -79,22 +68,21 @@ func TestGoTestLibs_Base_Geom_Subtract(t *testing.T) {
 // IFACE: docs/05-interfaces/libs.ts#scale
 // TBD: TBD-LIB-007
 func TestGoTestLibs_Base_Geom_Scale(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
+	o := Position{0, 0}
 	cases := []struct {
-		name string
+		name    string
+		p       Position
+		s       float64
+		o, want Position
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", Position{1, 2}, 2, o, Position{2, 4}},
+		{"positive-values", Position{3, 4}, 1.5, Position{1, 1}, Position{4, 5.5}},
+		{"negative-values", Position{-1, -2}, -1, o, Position{1, 2}},
+		{"zero", Position{2, 3}, 0, o, Position{0, 0}},
+		{"empty-input", Position{0, 0}, 7, Position{1, 1}, Position{-6, -6}},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-007")
 	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.Scale", golden)
-		})
+		t.Run(tc.name, func(t *testing.T) { posEqual(t, Scale(tc.p, tc.s, tc.o), tc.want, 1e-12, "scale") })
 	}
 }
 
@@ -102,22 +90,18 @@ func TestGoTestLibs_Base_Geom_Scale(t *testing.T) {
 // IFACE: docs/05-interfaces/libs.ts#nonUniformScale
 // TBD: TBD-LIB-007
 func TestGoTestLibs_Base_Geom_NonUniformScale(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
 	cases := []struct {
-		name string
+		name          string
+		p, s, o, want Position
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", Position{1, 2}, Position{2, 3}, Position{0, 0}, Position{2, 6}},
+		{"positive-values", Position{3, 4}, Position{1, 1}, Position{1, 1}, Position{3, 4}},
+		{"negative-values", Position{-1, -2}, Position{-1, 2}, Position{0, 0}, Position{1, -4}},
+		{"zero", Position{2, 3}, Position{0, 0}, Position{0, 0}, Position{0, 0}},
+		{"empty-input", Position{0, 0}, Position{2, 2}, Position{1, 1}, Position{-1, -1}},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-007")
 	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.NonUniformScale", golden)
-		})
+		t.Run(tc.name, func(t *testing.T) { posEqual(t, NonUniformScale(tc.p, tc.s, tc.o), tc.want, 1e-12, "nonUniformScale") })
 	}
 }
 
@@ -125,21 +109,20 @@ func TestGoTestLibs_Base_Geom_NonUniformScale(t *testing.T) {
 // IFACE: docs/05-interfaces/libs.ts#rotate
 // TBD: TBD-LIB-007
 func TestGoTestLibs_Base_Geom_Rotate(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-04/prefab-transforms.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-04/prefab-transforms.json")
+	origin := Position{0, 0}
 	cases := []struct {
-		name string
+		name    string
+		p       Position
+		theta   float64
+		o, want Position
 	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+		{"spec-example", Position{1, 0}, math.Pi / 2, origin, Position{0, 1}},
+		{"positive-values", Position{1, 0}, math.Pi, origin, Position{-1, 0}},
+		{"negative-values", Position{0, 1}, -math.Pi / 2, origin, Position{1, 0}},
+		{"zero", Position{1, 2}, 0, origin, Position{1, 2}},
+		{"empty-input", Position{2, 2}, math.Pi / 2, Position{1, 1}, Position{0, 2}},
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-007")
 	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/base.Rotate", golden)
-		})
+		t.Run(tc.name, func(t *testing.T) { posEqual(t, Rotate(tc.p, tc.theta, tc.o), tc.want, 1e-12, "rotate") })
 	}
 }

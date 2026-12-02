@@ -140,3 +140,13 @@ func RequireFloat(t *testing.T, label string, got, want, tol float64) {
 func HexUID(uid uint64) string {
 	return fmt.Sprintf("%x", uid)
 }
+
+// LoadGoldenBytes reads a sealed libs golden file and returns its bytes.
+func LoadGoldenBytes(t *testing.T, rel string) []byte {
+	t.Helper()
+	data, err := os.ReadFile(LibsGolden(rel))
+	if err != nil {
+		t.Fatalf("P4-GOLDEN-MISSING: %s: %v", LibsGolden(rel), err)
+	}
+	return data
+}
