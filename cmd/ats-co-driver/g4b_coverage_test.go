@@ -12,6 +12,7 @@ import (
 	"os/exec"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -24,6 +25,7 @@ type readCloser struct{ io.Reader }
 func (readCloser) Close() error { return nil }
 
 type fakeProc struct {
+	mu           sync.Mutex
 	out          io.ReadCloser
 	startErr     error
 	waitErr      error
@@ -36,24 +38,31 @@ type fakeProc struct {
 func (f *fakeProc) StdoutPipe() (io.ReadCloser, error) { return f.out, nil }
 func (f *fakeProc) Start() error                       { return f.startErr }
 func (f *fakeProc) Wait() error {
-	if f.waitCh != nil {
-		<-f.waitCh
+	f.mu.Lock()
+	ch := f.waitCh
+	f.mu.Unlock()
+	if ch != nil {
+		<-ch
 	}
 	return f.waitErr
 }
 func (f *fakeProc) Signal(os.Signal) error {
+	f.mu.Lock()
 	if f.waitCh != nil && !f.ignoreSignal {
 		close(f.waitCh)
 		f.waitCh = nil
 	}
+	f.mu.Unlock()
 	return f.sigErr
 }
 func (f *fakeProc) Kill() error {
+	f.mu.Lock()
 	f.killed = true
 	if f.waitCh != nil {
 		close(f.waitCh)
 		f.waitCh = nil
 	}
+	f.mu.Unlock()
 	return nil
 }
 
