@@ -15,8 +15,10 @@ import (
 	"sync"
 	"time"
 
+	"ats-co-driver/internal/nav"
 	"ats-co-driver/internal/protocol"
 	"ats-co-driver/internal/server/dashboard"
+	"ats-co-driver/internal/server/routing"
 	"ats-co-driver/internal/server/telemetry"
 )
 
@@ -30,6 +32,7 @@ type Config struct {
 	SpriteDir     string
 	TileDir       string
 	ParserDir     string
+	GraphDir      string
 	GameDocs      string
 	Voices        []string
 	Port          int
