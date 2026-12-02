@@ -1,0 +1,75 @@
+P3-WP6c/d server + suggest red baseline (task-115)
+clean-room repo: ~/Workspace/ats-co-driver-golang
+Go: go version go1.27.4 darwin/arm64
+date: 2026-12-03
+base HEAD (at red-baseline generation): 0173f331b1c6
+
+## Commands (from clean-room root)
+
+go build ./...                                                    # exit 0 PASS
+go vet ./tests/app/server/... ./tests/app/suggest/...             # exit 0 PASS
+gofmt -l tests/app/server tests/app/suggest                       # empty PASS
+go test ./tests/testutil/apptest/ -run TestAppRegistrySelftest    # PASS (G1 infra selftest)
+go test ./tests/app/server/... ./tests/app/suggest/... -count=1 -json  # exit 1 EXPECTED RED
+
+## Summary
+
+test_files: 32 (server 20 + suggest 12)
+top_level_tests: 207 (135 TEL/UIAPI REQ + 70 SUG REQ + 2 contract tasks)
+subtests: 1238
+top_level_fail: 207, top_level_pass: 0, top_level_skip: 0
+subtest_fail: 1238, subtest_pass: 0, subtest_skip: 0
+package_level_fail: 2
+P3_RED_UNIMPLEMENTED_markers: 1238
+red_ok: true
+
+## REQ coverage
+
+REQ-TEL: 69/69 (61 functional + 8 CLEANUP)
+REQ-UIAPI: 66/66
+REQ-SUG: 70/70 (62 functional + 8 CLEANUP)
+TOTAL: 205/205 REQs have >=1 Go test function (test-id-map entries: server 135, suggest 70)
+TBD annotations: 2 per REQ (TBD-<DOMAIN>-<id>a + TBD-IF-<DOMAIN>-<id>); contract tasks have their own TBD ids
+
+## Per-file counts (file | funcs | REQ entries | subtests | domain)
+
+action_prompt_test.go | 5 | 5 | 30 | suggest
+actions_test.go | 5 | 5 | 30 | suggest
+beststop_test.go | 9 | 9 | 54 | suggest
+boundaries_test.go | 6 | 6 | 36 | suggest
+cleanup_test.go | 8 | 8 | 48 | suggest
+errors_degrade_test.go | 7 | 7 | 42 | suggest
+http_errors_test.go | 3 | 3 | 18 | server
+http_meta_connect_test.go | 14 | 14 | 84 | server
+http_route_test.go | 10 | 10 | 60 | server
+http_static_tiles_test.go | 5 | 5 | 30 | server
+map_runtime_test.go | 1 | 1 | 6 | server
+persistence_test.go | 5 | 5 | 30 | server
+restplan_suggest_test.go | 5 | 5 | 30 | suggest
+security_boundaries_test.go | 4 | 4 | 24 | server
+server_contract_test.go | 1 | 0 | 4 | server
+suggest_contract_test.go | 1 | 0 | 4 | suggest
+suggest_modes_test.go | 8 | 8 | 48 | suggest
+suggestion_lifecycle_test.go | 7 | 7 | 42 | suggest
+suggestion_objects_test.go | 6 | 6 | 36 | suggest
+tel_boundaries_test.go | 6 | 6 | 36 | server
+tel_channels_test.go | 13 | 13 | 78 | server
+tel_cleanup_test.go | 8 | 8 | 48 | server
+tel_derive_test.go | 10 | 10 | 60 | server
+tel_errors_test.go | 8 | 8 | 48 | server
+tel_ingest_test.go | 9 | 9 | 54 | server
+tel_input_test.go | 5 | 5 | 30 | server
+tel_snapshot_test.go | 5 | 5 | 30 | server
+tel_timing_test.go | 5 | 5 | 30 | server
+voice_director_test.go | 4 | 4 | 24 | suggest
+ws_hello_state_pos_test.go | 7 | 7 | 42 | server
+ws_inbound_test.go | 4 | 4 | 24 | server
+ws_route_suggest_test.go | 13 | 13 | 78 | server
+
+## Notes
+- All failures are RequireServerImpl/RequireSUGImpl fatal markers; no compile errors, no accidental passes, no skips.
+- go build ./... passes because no P4 implementation packages exist yet; test packages are compiled by go vet/go test.
+- apptest component (tests/testutil/apptest/server_suggest.go) is a provisional skeleton added by this WP; it coexists with the W0 app review helper app.go (Server* prefix, no shared symbols).
+- apptest G1 selftest (TestAppRegistrySelftest) PASSes independently and validates 43 channels / 11+1 WS contracts / 22 HTTP endpoints / 4 static endpoints / golden registry / fake clock / ports.
+- Key skeleton coverage: 10Hz state+pos, 43 channel matrix, 12 WS contracts, 22 HTTP API + 4 static endpoints, ADR-007 concurrency case, ADR-006 bearing cases, persistence merge/atomic write, tiles/ETag/cache.
+
