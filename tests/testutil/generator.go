@@ -5,12 +5,15 @@ package testutil
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -63,16 +66,16 @@ type GenGoldenRef struct {
 // GenGoldenRefs is the GG-01..GG-10 registry from
 // docs/refactor/phase-3-parser-generator-tests.md section 3.3.
 var GenGoldenRefs = []GenGoldenRef{
-	{"GG-01", "graph JSON small sample (multi-DLC/one-way/serviceAreas/prefab turns/demo/debug)", "sealed-reuse", "G-05", []string{"assets/golden/G-05"}},
-	{"GG-02", "map GeoJSON small sample (Bakersfield focus/synthetic minimal features)", "sealed-reuse", "G-05", []string{"assets/golden/G-05"}},
+	{"GG-01", "graph JSON small sample (P1 generateGraph: graph JSON/debug/demo)", "sealed", "", []string{"assets/golden/GG-01-graph"}},
+	{"GG-02", "map GeoJSON small sample (P1 convertToMapGeoJson: 8 features)", "sealed", "", []string{"assets/golden/GG-02-geojson"}},
 	{"GG-03", "spritesheet coordinates JSON + small PNG pixel digests", "sealed-reuse", "G-06", []string{"assets/golden/G-06"}},
-	{"GG-04", "roundabouts JSON + debug small sample", "pending-golden", "", nil},
+	{"GG-04", "roundabouts JSON + debug small sample (P1 detectors)", "sealed", "", []string{"assets/golden/GG-04-roundabouts"}},
 	{"GG-05", "serialization contract (GeoJSON line writer/two-decimal distance/Map/Set/array)", "sealed-reuse", "G-01,G-05", []string{"assets/golden/G-01", "assets/golden/G-05"}},
 	{"GG-06", "MappedData input fixture (mini-map parser output) + focus/overrides variants", "sealed-reuse", "fixtures/mini-map", []string{"assets/golden/fixtures/mini-map"}},
-	{"GG-07", "CLI outputs/exit codes/directory layout for 12 commands", "pending-golden", "", nil},
-	{"GG-08", "outputs of the 8 non-product commands (extra-labels/footprints/contours/achievements/search/data-subset/ets2-villages/prefab-curves)", "pending-golden", "", nil},
-	{"GG-09", "other GeoJSON conversions (achievements/populated places/extra labels/search/contours/prefab-curves/footprints)", "pending-golden", "", nil},
-	{"GG-10", "determinism/performance vectors (same-input sha, bench baseline)", "pending-golden", "", nil},
+	{"GG-07", "CLI outputs/exit codes/directory layout for 12 commands (normalized --help contract)", "sealed", "", []string{"assets/golden/GG-07-cli"}},
+	{"GG-08", "outputs of the non-product commands (converter outputs + command-status)", "sealed", "", []string{"assets/golden/GG-08-commands"}},
+	{"GG-09", "other GeoJSON conversions (footprints/contours/prefab-curves/achievements)", "sealed", "", []string{"assets/golden/GG-09-conversions"}},
+	{"GG-10", "determinism vectors (same-input graph/map sha/stability)", "sealed", "", []string{"assets/golden/GG-10-determinism"}},
 }
 
 // GenReusedGoldenRefs lists libs-map golden groups (G-01..G-09) that generator
@@ -104,9 +107,9 @@ func GenGoldenByID(id string) (GenGoldenRef, bool) {
 	return GenGoldenRef{}, false
 }
 
-// RequireGenGoldenRegistry validates the GG-01..GG-10 declaration and the
-// sealed asset paths for reuse entries. It intentionally does not require
-// pending-golden data; P3 records that state instead of fabricating values.
+// RequireGenGoldenRegistry validates the GG-01..GG-10 declaration, the
+// MANIFEST entries for sealed golden assets (sha256/size) and the sealed-reuse
+// paths for libs-map groups.
 func RequireGenGoldenRegistry(t *testing.T) {
 	t.Helper()
 	root := repoRoot(t)
@@ -118,10 +121,15 @@ func RequireGenGoldenRegistry(t *testing.T) {
 		if ref.ID != want {
 			t.Fatalf("P3-RED-GOLDEN-REGISTRY: entry %d is %s, want %s", i, ref.ID, want)
 		}
-		if ref.Status != "sealed-reuse" && ref.Status != "pending-golden" {
+		if ref.Status != "sealed" && ref.Status != "sealed-reuse" && ref.Status != "pending-golden" {
 			t.Fatalf("P3-RED-GOLDEN-REGISTRY: %s has invalid status %q", ref.ID, ref.Status)
 		}
-		if ref.Status == "sealed-reuse" {
+		switch ref.Status {
+		case "sealed":
+			for _, rel := range ref.Files {
+				genVerifyManifest(t, root, ref.ID, rel)
+			}
+		case "sealed-reuse":
 			if ref.ReuseOf == "" {
 				t.Fatalf("P3-RED-GOLDEN-REGISTRY: %s sealed-reuse without ReuseOf", ref.ID)
 			}
@@ -139,6 +147,68 @@ func RequireGenGoldenRegistry(t *testing.T) {
 			}
 		}
 	}
+}
+
+type genManifestFile struct {
+	Path   string `json:"path"`
+	Bytes  int    `json:"bytes"`
+	SHA256 string `json:"sha256"`
+}
+type genManifest struct {
+	Files []genManifestFile `json:"files"`
+}
+
+// genVerifyManifest checks the sealed asset exists, is listed in
+// assets/golden/MANIFEST.json and matches the manifest sha256/size.
+func genVerifyManifest(t *testing.T, root, id, rel string) {
+	t.Helper()
+	rel = strings.TrimPrefix(filepath.ToSlash(rel), "assets/golden/")
+	abs := filepath.Join(root, "assets", "golden", filepath.FromSlash(rel))
+	info, err := os.Stat(abs)
+	if err != nil {
+		t.Fatalf("P3-RED-GOLDEN-SEALED-MISSING: %s asset %s: %v", id, rel, err)
+	}
+	mb, err := os.ReadFile(filepath.Join(root, "assets", "golden", "MANIFEST.json"))
+	if err != nil {
+		t.Fatalf("P3-RED-GOLDEN-MANIFEST: %v", err)
+	}
+	var m genManifest
+	if err := json.Unmarshal(mb, &m); err != nil {
+		t.Fatalf("P3-RED-GOLDEN-MANIFEST: %v", err)
+	}
+	matched := 0
+	for _, f := range m.Files {
+		if f.Path != rel && !strings.HasPrefix(f.Path, rel+"/") {
+			continue
+		}
+		matched++
+		fb, err := os.ReadFile(filepath.Join(root, "assets", "golden", filepath.FromSlash(f.Path)))
+		if err != nil {
+			t.Fatalf("P3-RED-GOLDEN-SEALED-MISSING: %s %s: %v", id, f.Path, err)
+		}
+		sum := sha256.Sum256(fb)
+		if len(fb) != f.Bytes || hex.EncodeToString(sum[:]) != f.SHA256 {
+			t.Fatalf("P3-RED-GOLDEN-MANIFEST-MISMATCH: %s %s", id, f.Path)
+		}
+	}
+	if matched == 0 {
+		t.Fatalf("P3-RED-GOLDEN-MANIFEST-MISSING: %s %s not listed in MANIFEST.json", id, rel)
+	}
+	if info.IsDir() && matched == 0 {
+		t.Fatalf("P3-RED-GOLDEN-MANIFEST-MISSING: %s dir %s empty", id, rel)
+	}
+}
+
+// LoadGenGolden reads a sealed generator golden file relative to
+// assets/golden (e.g. "GG-01-graph/usa-graph.json").
+func LoadGenGolden(t *testing.T, rel string) []byte {
+	t.Helper()
+	root := repoRoot(t)
+	b, err := os.ReadFile(filepath.Join(root, "assets", "golden", filepath.FromSlash(rel)))
+	if err != nil {
+		t.Fatalf("P4-GOLDEN-READ: %s: %v", rel, err)
+	}
+	return b
 }
 
 // repoRoot returns the clean-room repository root independent of the test
