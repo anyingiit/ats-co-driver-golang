@@ -28,4 +28,3 @@ func TestGoTestMAP_024_RuntimeTables(t *testing.T) {
 func TestGoTestMAP_052_DataIntegrity(t *testing.T) {
 	requireMAPImpl(t, "TBD-MAP-052a", []string{"G-02/projection-vectors.json", "G-05/expected-sha256.json"}, []string{"gen/usa-map.geojson"})
 }
-

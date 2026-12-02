@@ -37,4 +37,3 @@ func TestGoTestMAP_030_MapdataWS(t *testing.T) {
 func TestGoTestMAP_051_OwnedStateNames(t *testing.T) {
 	requireMAPImpl(t, "TBD-MAP-051a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
 }
-

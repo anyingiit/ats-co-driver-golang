@@ -55,4 +55,3 @@ func TestGoTestMAP_044_SearchAPI(t *testing.T) {
 func TestGoTestMAP_045_MapDlcAPI(t *testing.T) {
 	requireMAPImpl(t, "TBD-MAP-045a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
 }
-

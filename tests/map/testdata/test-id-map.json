@@ -1,0 +1,390 @@
+{
+  "$schema": "p3-test-id-map/v1",
+  "generated": "2026-12-03",
+  "domain": "MAP",
+  "work_package": "P3-WP10",
+  "count": 23,
+  "pkg": "./tests/map",
+  "source": "tests/reports/req-test-matrix.json P3MissingList (23 REQ-MAP)",
+  "tests": [
+    {
+      "id": "TBD-MAP-031a",
+      "req": "REQ-MAP-031",
+      "tbd": "TBD-MAP-031a",
+      "layer": "tiles",
+      "file": "tests/map/tiles_test.go",
+      "go_test": "TestGoTestMAP_031_TileIndexFilter",
+      "pkg": "./tests/map",
+      "group": "tiles",
+      "golden": [
+        "G-05/vt-layers.json",
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-032a",
+      "req": "REQ-MAP-032",
+      "tbd": "TBD-MAP-032a",
+      "layer": "tiles",
+      "file": "tests/map/tiles_test.go",
+      "go_test": "TestGoTestMAP_032_MergeRoadPieces",
+      "pkg": "./tests/map",
+      "group": "tiles",
+      "golden": [
+        "G-05/geojson-small.geojson",
+        "G-05/vt-layers.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-033a",
+      "req": "REQ-MAP-033",
+      "tbd": "TBD-MAP-033a",
+      "layer": "tiles",
+      "file": "tests/map/tiles_test.go",
+      "go_test": "TestGoTestMAP_033_GeojsonVTParams",
+      "pkg": "./tests/map",
+      "group": "tiles",
+      "golden": [
+        "G-05/vt-layers.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-034a",
+      "req": "REQ-MAP-034",
+      "tbd": "TBD-MAP-034a",
+      "layer": "tiles",
+      "file": "tests/map/tiles_test.go",
+      "go_test": "TestGoTestMAP_034_ZoomLayerPlan",
+      "pkg": "./tests/map",
+      "group": "tiles",
+      "golden": [
+        "G-05/vt-layers.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-035a",
+      "req": "REQ-MAP-035",
+      "tbd": "TBD-MAP-035a",
+      "layer": "tiles",
+      "file": "tests/map/tiles_test.go",
+      "go_test": "TestGoTestMAP_035_VTPBFEncoding",
+      "pkg": "./tests/map",
+      "group": "tiles",
+      "golden": [
+        "G-05/vt-layers.json",
+        "G-05/expected-sha256.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-036a",
+      "req": "REQ-MAP-036",
+      "tbd": "TBD-MAP-036a",
+      "layer": "tiles",
+      "file": "tests/map/tiles_test.go",
+      "go_test": "TestGoTestMAP_036_TileCacheETag",
+      "pkg": "./tests/map",
+      "group": "tiles",
+      "golden": [
+        "G-05/expected-sha256.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-037a",
+      "req": "REQ-MAP-037",
+      "tbd": "TBD-MAP-037a",
+      "layer": "tiles",
+      "file": "tests/map/tiles_test.go",
+      "go_test": "TestGoTestMAP_037_TilesHTTPContract",
+      "pkg": "./tests/map",
+      "group": "tiles",
+      "golden": [
+        "G-05/vt-layers.json",
+        "G-05/expected-sha256.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-038a",
+      "req": "REQ-MAP-038",
+      "tbd": "TBD-MAP-038a",
+      "layer": "tiles",
+      "file": "tests/map/tiles_test.go",
+      "go_test": "TestGoTestMAP_038_TileCoordinates",
+      "pkg": "./tests/map",
+      "group": "tiles",
+      "golden": [
+        "G-05/vt-layers.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-041a",
+      "req": "REQ-MAP-041",
+      "tbd": "TBD-MAP-041a",
+      "layer": "tiles",
+      "file": "tests/map/tiles_test.go",
+      "go_test": "TestGoTestMAP_041_TileProperties",
+      "pkg": "./tests/map",
+      "group": "tiles",
+      "golden": [
+        "G-05/vt-layers.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-039a",
+      "req": "REQ-MAP-039",
+      "tbd": "TBD-MAP-039a",
+      "layer": "http",
+      "file": "tests/map/http_map_test.go",
+      "go_test": "TestGoTestMAP_039_StaticAssetsHTTP",
+      "pkg": "./tests/map",
+      "group": "http",
+      "golden": [
+        "G-05/expected-sha256.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-040a",
+      "req": "REQ-MAP-040",
+      "tbd": "TBD-MAP-040a",
+      "layer": "http",
+      "file": "tests/map/http_map_test.go",
+      "go_test": "TestGoTestMAP_040_MapLibreStyle",
+      "pkg": "./tests/map",
+      "group": "http",
+      "golden": [
+        "G-05/vt-layers.json",
+        "G-06/sprites-coordinates.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-042a",
+      "req": "REQ-MAP-042",
+      "tbd": "TBD-MAP-042a",
+      "layer": "http",
+      "file": "tests/map/http_map_test.go",
+      "go_test": "TestGoTestMAP_042_MetaAPI",
+      "pkg": "./tests/map",
+      "group": "http",
+      "golden": [
+        "G-02/projection-vectors.json",
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-043a",
+      "req": "REQ-MAP-043",
+      "tbd": "TBD-MAP-043a",
+      "layer": "http",
+      "file": "tests/map/http_map_test.go",
+      "go_test": "TestGoTestMAP_043_CitiesAPI",
+      "pkg": "./tests/map",
+      "group": "http",
+      "golden": [
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson",
+        "parser/usa-cities.json"
+      ]
+    },
+    {
+      "id": "TBD-MAP-044a",
+      "req": "REQ-MAP-044",
+      "tbd": "TBD-MAP-044a",
+      "layer": "http",
+      "file": "tests/map/http_map_test.go",
+      "go_test": "TestGoTestMAP_044_SearchAPI",
+      "pkg": "./tests/map",
+      "group": "http",
+      "golden": [
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson",
+        "parser/usa-cities.json",
+        "parser/usa-pois.json"
+      ]
+    },
+    {
+      "id": "TBD-MAP-045a",
+      "req": "REQ-MAP-045",
+      "tbd": "TBD-MAP-045a",
+      "layer": "http",
+      "file": "tests/map/http_map_test.go",
+      "go_test": "TestGoTestMAP_045_MapDlcAPI",
+      "pkg": "./tests/map",
+      "group": "http",
+      "golden": [
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-028a",
+      "req": "REQ-MAP-028",
+      "tbd": "TBD-MAP-028a",
+      "layer": "dlc",
+      "file": "tests/map/dlc_test.go",
+      "go_test": "TestGoTestMAP_028_MapDlcMode",
+      "pkg": "./tests/map",
+      "group": "dlc",
+      "golden": [
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-029a",
+      "req": "REQ-MAP-029",
+      "tbd": "TBD-MAP-029a",
+      "layer": "dlc",
+      "file": "tests/map/dlc_test.go",
+      "go_test": "TestGoTestMAP_029_DlcHotReload",
+      "pkg": "./tests/map",
+      "group": "dlc",
+      "golden": [
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-030a",
+      "req": "REQ-MAP-030",
+      "tbd": "TBD-MAP-030a",
+      "layer": "dlc",
+      "file": "tests/map/dlc_test.go",
+      "go_test": "TestGoTestMAP_030_MapdataWS",
+      "pkg": "./tests/map",
+      "group": "dlc",
+      "golden": [
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-051a",
+      "req": "REQ-MAP-051",
+      "tbd": "TBD-MAP-051a",
+      "layer": "dlc",
+      "file": "tests/map/dlc_test.go",
+      "go_test": "TestGoTestMAP_051_OwnedStateNames",
+      "pkg": "./tests/map",
+      "group": "dlc",
+      "golden": [
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-021a",
+      "req": "REQ-MAP-021",
+      "tbd": "TBD-MAP-021a",
+      "layer": "runtime",
+      "file": "tests/map/runtime_test.go",
+      "go_test": "TestGoTestMAP_021_DomainBoundary",
+      "pkg": "./tests/map",
+      "group": "runtime",
+      "golden": [
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-024a",
+      "req": "REQ-MAP-024",
+      "tbd": "TBD-MAP-024a",
+      "layer": "runtime",
+      "file": "tests/map/runtime_test.go",
+      "go_test": "TestGoTestMAP_024_RuntimeTables",
+      "pkg": "./tests/map",
+      "group": "runtime",
+      "golden": [
+        "G-05/geojson-small.geojson"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson",
+        "parser/usa-cities.json",
+        "parser/usa-countries.json"
+      ]
+    },
+    {
+      "id": "TBD-MAP-052a",
+      "req": "REQ-MAP-052",
+      "tbd": "TBD-MAP-052a",
+      "layer": "runtime",
+      "file": "tests/map/runtime_test.go",
+      "go_test": "TestGoTestMAP_052_DataIntegrity",
+      "pkg": "./tests/map",
+      "group": "runtime",
+      "golden": [
+        "G-02/projection-vectors.json",
+        "G-05/expected-sha256.json"
+      ],
+      "fixture": [
+        "gen/usa-map.geojson"
+      ]
+    },
+    {
+      "id": "TBD-MAP-019a",
+      "req": "REQ-MAP-019",
+      "tbd": "TBD-MAP-019a",
+      "layer": "sprites",
+      "file": "tests/map/sprites_test.go",
+      "go_test": "TestGoTestMAP_019_SpriteSheetSchema",
+      "pkg": "./tests/map",
+      "group": "sprites",
+      "golden": [
+        "G-06/sprites-coordinates.json",
+        "G-06/expected-sha256.json"
+      ],
+      "fixture": []
+    }
+  ]
+}

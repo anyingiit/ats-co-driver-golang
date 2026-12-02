@@ -82,4 +82,3 @@ func TestGoTestMAP_038_TileCoordinates(t *testing.T) {
 func TestGoTestMAP_041_TileProperties(t *testing.T) {
 	requireMAPImpl(t, "TBD-MAP-041a", []string{"G-05/vt-layers.json"}, []string{"gen/usa-map.geojson"})
 }
-
