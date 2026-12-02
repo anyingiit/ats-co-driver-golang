@@ -8,7 +8,7 @@ import "testing"
 // GOLDEN: G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_021_DomainBoundary(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-021a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-021")
 }
 
 // REQ: REQ-MAP-024
@@ -17,7 +17,7 @@ func TestGoTestMAP_021_DomainBoundary(t *testing.T) {
 // GOLDEN: G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson, parser/usa-cities.json, parser/usa-countries.json
 func TestGoTestMAP_024_RuntimeTables(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-024a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson", "parser/usa-cities.json", "parser/usa-countries.json"})
+	runMAPREQ(t, "REQ-MAP-024")
 }
 
 // REQ: REQ-MAP-052
@@ -26,5 +26,5 @@ func TestGoTestMAP_024_RuntimeTables(t *testing.T) {
 // GOLDEN: G-02/projection-vectors.json, G-05/expected-sha256.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_052_DataIntegrity(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-052a", []string{"G-02/projection-vectors.json", "G-05/expected-sha256.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-052")
 }

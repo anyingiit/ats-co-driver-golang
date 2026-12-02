@@ -8,7 +8,7 @@ import "testing"
 // GOLDEN: G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_028_MapDlcMode(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-028a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-028")
 }
 
 // REQ: REQ-MAP-029
@@ -17,7 +17,7 @@ func TestGoTestMAP_028_MapDlcMode(t *testing.T) {
 // GOLDEN: G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_029_DlcHotReload(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-029a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-029")
 }
 
 // REQ: REQ-MAP-030
@@ -26,7 +26,7 @@ func TestGoTestMAP_029_DlcHotReload(t *testing.T) {
 // GOLDEN: G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_030_MapdataWS(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-030a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-030")
 }
 
 // REQ: REQ-MAP-051
@@ -35,5 +35,5 @@ func TestGoTestMAP_030_MapdataWS(t *testing.T) {
 // GOLDEN: G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_051_OwnedStateNames(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-051a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-051")
 }

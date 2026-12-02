@@ -8,7 +8,7 @@ import "testing"
 // GOLDEN: G-05/expected-sha256.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_039_StaticAssetsHTTP(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-039a", []string{"G-05/expected-sha256.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-039")
 }
 
 // REQ: REQ-MAP-040
@@ -17,7 +17,7 @@ func TestGoTestMAP_039_StaticAssetsHTTP(t *testing.T) {
 // GOLDEN: G-05/vt-layers.json, G-06/sprites-coordinates.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_040_MapLibreStyle(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-040a", []string{"G-05/vt-layers.json", "G-06/sprites-coordinates.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-040")
 }
 
 // REQ: REQ-MAP-042
@@ -26,7 +26,7 @@ func TestGoTestMAP_040_MapLibreStyle(t *testing.T) {
 // GOLDEN: G-02/projection-vectors.json, G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_042_MetaAPI(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-042a", []string{"G-02/projection-vectors.json", "G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-042")
 }
 
 // REQ: REQ-MAP-043
@@ -35,7 +35,7 @@ func TestGoTestMAP_042_MetaAPI(t *testing.T) {
 // GOLDEN: G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson, parser/usa-cities.json
 func TestGoTestMAP_043_CitiesAPI(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-043a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson", "parser/usa-cities.json"})
+	runMAPREQ(t, "REQ-MAP-043")
 }
 
 // REQ: REQ-MAP-044
@@ -44,7 +44,7 @@ func TestGoTestMAP_043_CitiesAPI(t *testing.T) {
 // GOLDEN: G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson, parser/usa-cities.json, parser/usa-pois.json
 func TestGoTestMAP_044_SearchAPI(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-044a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson", "parser/usa-cities.json", "parser/usa-pois.json"})
+	runMAPREQ(t, "REQ-MAP-044")
 }
 
 // REQ: REQ-MAP-045
@@ -53,5 +53,5 @@ func TestGoTestMAP_044_SearchAPI(t *testing.T) {
 // GOLDEN: G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_045_MapDlcAPI(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-045a", []string{"G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-045")
 }

@@ -8,7 +8,7 @@ import "testing"
 // GOLDEN: G-05/vt-layers.json, G-05/geojson-small.geojson
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_031_TileIndexFilter(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-031a", []string{"G-05/vt-layers.json", "G-05/geojson-small.geojson"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-031")
 }
 
 // REQ: REQ-MAP-032
@@ -17,7 +17,7 @@ func TestGoTestMAP_031_TileIndexFilter(t *testing.T) {
 // GOLDEN: G-05/geojson-small.geojson, G-05/vt-layers.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_032_MergeRoadPieces(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-032a", []string{"G-05/geojson-small.geojson", "G-05/vt-layers.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-032")
 }
 
 // REQ: REQ-MAP-033
@@ -26,7 +26,7 @@ func TestGoTestMAP_032_MergeRoadPieces(t *testing.T) {
 // GOLDEN: G-05/vt-layers.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_033_GeojsonVTParams(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-033a", []string{"G-05/vt-layers.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-033")
 }
 
 // REQ: REQ-MAP-034
@@ -35,7 +35,7 @@ func TestGoTestMAP_033_GeojsonVTParams(t *testing.T) {
 // GOLDEN: G-05/vt-layers.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_034_ZoomLayerPlan(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-034a", []string{"G-05/vt-layers.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-034")
 }
 
 // REQ: REQ-MAP-035
@@ -44,7 +44,7 @@ func TestGoTestMAP_034_ZoomLayerPlan(t *testing.T) {
 // GOLDEN: G-05/vt-layers.json, G-05/expected-sha256.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_035_VTPBFEncoding(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-035a", []string{"G-05/vt-layers.json", "G-05/expected-sha256.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-035")
 }
 
 // REQ: REQ-MAP-036
@@ -53,7 +53,7 @@ func TestGoTestMAP_035_VTPBFEncoding(t *testing.T) {
 // GOLDEN: G-05/expected-sha256.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_036_TileCacheETag(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-036a", []string{"G-05/expected-sha256.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-036")
 }
 
 // REQ: REQ-MAP-037
@@ -62,7 +62,7 @@ func TestGoTestMAP_036_TileCacheETag(t *testing.T) {
 // GOLDEN: G-05/vt-layers.json, G-05/expected-sha256.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_037_TilesHTTPContract(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-037a", []string{"G-05/vt-layers.json", "G-05/expected-sha256.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-037")
 }
 
 // REQ: REQ-MAP-038
@@ -71,7 +71,7 @@ func TestGoTestMAP_037_TilesHTTPContract(t *testing.T) {
 // GOLDEN: G-05/vt-layers.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_038_TileCoordinates(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-038a", []string{"G-05/vt-layers.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-038")
 }
 
 // REQ: REQ-MAP-041
@@ -80,5 +80,5 @@ func TestGoTestMAP_038_TileCoordinates(t *testing.T) {
 // GOLDEN: G-05/vt-layers.json
 // FIXTURE: gen/usa-map.geojson
 func TestGoTestMAP_041_TileProperties(t *testing.T) {
-	requireMAPImpl(t, "TBD-MAP-041a", []string{"G-05/vt-layers.json"}, []string{"gen/usa-map.geojson"})
+	runMAPREQ(t, "REQ-MAP-041")
 }
