@@ -10,8 +10,8 @@ import (
 const ppdTestVersion = 25
 
 type ppdNodeSpec struct {
-	pos, rot         [3]float32
-	input, output    [8]int32
+	pos, rot      [3]float32
+	input, output [8]int32
 }
 
 type ppdCurveSpec struct {
@@ -73,15 +73,15 @@ type ppdNavNodeSpec struct {
 }
 
 type ppdSpec struct {
-	version     uint32
-	nodes       []ppdNodeSpec
-	curves      []ppdCurveSpec
-	signs       []ppdSignSpec
-	semaphores  []ppdSemaphoreSpec
-	spawns      []ppdSpawnSpec
-	mapPoints   []ppdMapPointSpec
-	triggers    []ppdTriggerSpec
-	navNodes    []ppdNavNodeSpec
+	version    uint32
+	nodes      []ppdNodeSpec
+	curves     []ppdCurveSpec
+	signs      []ppdSignSpec
+	semaphores []ppdSemaphoreSpec
+	spawns     []ppdSpawnSpec
+	mapPoints  []ppdMapPointSpec
+	triggers   []ppdTriggerSpec
+	navNodes   []ppdNavNodeSpec
 }
 
 func f32b(v float32) uint32 { return math.Float32bits(v) }
