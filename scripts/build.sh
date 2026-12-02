@@ -15,9 +15,11 @@ if [ -z "$P4_VERSION" ]; then P4_VERSION="1.0.4-dev"; fi
 if [ -z "$P4_COMMIT" ]; then P4_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"; fi
 BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 mkdir -p "$OUT"
-echo "[build] verify embedded assets"
+echo "[build] build-domain tests (56) + embedded assets"
+go test ./tests/build -count=1 || exit 1
 go run ./scripts/verify_assets.go || exit 1
-LDFLAGS="-s -w -X main.version=$P4_VERSION -X main.commit=$P4_COMMIT -X main.buildTime=$BUILT_AT"
+# Reproducible builds: no timestamps embedded; builtAt is manifest-only.
+LDFLAGS="-s -w -X main.version=$P4_VERSION -X main.commit=$P4_COMMIT"
 build_one() {
   goos="$1"; goarch="$2"; name="$3"
   echo "[build] $goos/$goarch -> $name"
@@ -29,6 +31,8 @@ if [ "$TARGETS" = "all" ]; then
   build_one darwin arm64 "ats-co-driver-darwin-arm64"
   build_one windows amd64 "ats-co-driver-windows-amd64.exe"
 fi
+echo "[build] verify output layout/forbidden entries"
+go run ./scripts/verify_assets.go --out "$OUT" || exit 1
 echo "[build] generate build-manifest.json"
 python3 scripts/gen_manifest.py --out "$OUT" --version "$P4_VERSION" --commit "$P4_COMMIT" --built-at "$BUILT_AT" "$TARGETS" || exit 1
 echo "[build] OK -> $OUT"

@@ -1,67 +1,101 @@
 package build_test
 
-import "testing"
+import (
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
 
-// P3-WP8 build/CI test skeleton (pipeline). All tests are RED by design:
-// codriver-build CLI/pipeline contract: flags, stages, errors, manifest, reproducibility (P3 testable subset).
-// P4 removes the RequireImpl call when the behaviour lands.
-// REQ: REQ-BUILD-PIPE-001, REQ-BUILD-PIPE-002, REQ-BUILD-PIPE-003, REQ-BUILD-PIPE-005, REQ-BUILD-PIPE-006, REQ-BUILD-PIPE-007, REQ-BUILD-PIPE-008, REQ-BUILD-PIPE-009, REQ-BUILD-PIPE-010, REQ-BUILD-PIPE-011, REQ-BUILD-PIPE-012, REQ-BUILD-PIPE-013, REQ-BUILD-PIPE-014, REQ-BUILD-PIPE-015
-// IFACE: docs/05-interfaces/build.ts#BuildPipeline
+	b "ats-co-driver/internal/build"
+)
+
+// P4-W9b: build-domain tests (real assertions; 56 cases).
 
 // REQ: REQ-BUILD-PIPE-001
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-001a
-// build tool CLI command/flags contract
+// CLI command/flags
 func TestGoTestBuild_034(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-001a")
+	o, err := b.ParseBuildArgs([]string{"--target", "windows", "--arch", "amd64", "--out", "dist"})
+	if err != nil || o.Target != "windows" || o.Out != "dist" {
+		t.Fatalf("%+v %v", o, err)
+	}
+	if _, err := b.ParseBuildArgs([]string{"--bogus"}); !errors.Is(err, b.ErrUsage) {
+		t.Fatal(err)
+	}
+	if o, err := b.ParseBuildArgs([]string{"--help"}); err != nil || !o.Help {
+		t.Fatal("help flag")
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-002
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-002a
-// default paths (deps/node/piper/out)
+// default paths
 func TestGoTestBuild_035(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-002a")
+	o := b.DefaultOptions()
+	if o.Target == "" || o.Out == "" || o.VersionFile != "VERSION" || o.Parallel < 1 {
+		t.Fatalf("%+v", o)
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-003
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-003a
-// resolved paths model
+// resolved paths
 func TestGoTestBuild_036(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-003a")
+	r := b.ResolvePaths(b.DefaultOptions(), "/repo")
+	if !strings.HasPrefix(r.Out, "/repo/") || !strings.HasPrefix(r.VersionFile, "/repo/") {
+		t.Fatalf("%+v", r)
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-005
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-005a
-// pipeline stage log contract
+// stage log contract
 func TestGoTestBuild_037(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-005a")
+	if len(b.Stages) != 9 || b.Stages[0] != "prepare" || b.Stages[len(b.Stages)-1] != "report" {
+		t.Fatalf("%v", b.Stages)
+	}
+	if b.StageLine("prepare") != "== prepare" {
+		t.Fatal(b.StageLine("prepare"))
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-006
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-006a
-// warnings collection contract
+// warnings collection
 func TestGoTestBuild_038(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-006a")
+	var w b.Warnings
+	w.Add("W_LICENSE_FALLBACK")
+	w.Add("W_LICENSE_FALLBACK")
+	w.Add("W_PIPER_UNAVAILABLE")
+	if got := len(w.List()); got != 2 {
+		t.Fatalf("warnings=%d", got)
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-007
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-007a
-// exit codes 0/1/2
+// exit codes
 func TestGoTestBuild_039(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-007a")
+	if b.ExitCodeFor(nil) != b.ExitOK || b.ExitCodeFor(b.ErrUsage) != b.ExitUsage || b.ExitCodeFor(b.ErrVersionMissing) != b.ExitBuildFailed {
+		t.Fatal("exit codes")
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-008
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-008a
-// build error codes (E_*)
+// error codes
 func TestGoTestBuild_040(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-008a")
+	if b.CodeFor(b.ErrVersionMissing) != "E_VERSION_MISSING" || b.CodeFor(b.ErrAssetMissing) != "E_ASSET_MISSING" || b.CodeFor(nil) != "E_OK" {
+		t.Fatal("codes")
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-009
@@ -69,53 +103,134 @@ func TestGoTestBuild_040(t *testing.T) {
 // TBD: TBD-BUILD-PIPE-009a
 // stdout/stderr split
 func TestGoTestBuild_041(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-009a")
+	if b.StreamName(false) != "stdout" || b.StreamName(true) != "stderr" {
+		t.Fatal("stream split")
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-010
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-010a
-// stage atomicity on failure
+// stage atomicity
 func TestGoTestBuild_042(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-010a")
+	root := t.TempDir()
+	final := filepath.Join(root, "final")
+	staging := filepath.Join(root, "stage")
+	os.MkdirAll(final, 0o755)
+	os.WriteFile(filepath.Join(final, "old"), []byte("old"), 0o644)
+	os.MkdirAll(staging, 0o755)
+	os.WriteFile(filepath.Join(staging, "new"), []byte("new"), 0o644)
+	if err := b.CommitStage(staging, final); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(final, "new")); err != nil {
+		t.Fatal("stage not committed")
+	}
+	if err := b.CommitStage(filepath.Join(root, "missing"), final); !errors.Is(err, b.ErrLayoutInvalid) {
+		t.Fatal(err)
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-011
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-011a
-// build manifest schema/paths
+// build manifest schema
 func TestGoTestBuild_043(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-011a")
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "ats-co-driver"), []byte("bin"), 0o755)
+	m, err := b.BuildManifestFor(dir, "1.0.4", "abc", "2026-12-03T00:00:00Z", "host")
+	if err != nil {
+		t.Fatal(err)
+	}
+	mp := m.ManifestMap()
+	for _, k := range []string{"schemaVersion", "version", "artifacts", "toolchain"} {
+		if _, ok := mp[k]; !ok {
+			t.Fatalf("manifest missing %s", k)
+		}
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-012
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-012a
-// reproducible payload digest
+// reproducible digest
 func TestGoTestBuild_044(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-012a")
+	root := t.TempDir()
+	a := filepath.Join(root, "a")
+	c := filepath.Join(root, "b")
+	os.MkdirAll(a, 0o755)
+	os.MkdirAll(c, 0o755)
+	os.WriteFile(filepath.Join(a, "x"), []byte("x"), 0o644)
+	os.WriteFile(filepath.Join(c, "x"), []byte("x"), 0o644)
+	d1, err := b.DigestDirectory(a, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d2, err := b.DigestDirectory(c, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d1 != d2 {
+		t.Fatal("deterministic digests differ")
+	}
+	os.WriteFile(filepath.Join(c, "x"), []byte("y"), 0o644)
+	d3, _ := b.DigestDirectory(c, nil)
+	if d3 == d1 {
+		t.Fatal("digest ignores content")
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-013
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-013a
-// offline build (no network)
+// offline build
 func TestGoTestBuild_045(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-013a")
+	if !b.OfflineSafe(b.DefaultOptions()) {
+		t.Fatal("build tool requires network")
+	}
+	if len(b.NetworkRequired()) != 0 {
+		t.Fatal("network steps listed")
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-014
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-014a
-// parallel jobs determinism
+// parallel determinism
 func TestGoTestBuild_046(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-014a")
+	root := t.TempDir()
+	var paths []string
+	for _, n := range []string{"a", "b", "c"} {
+		p := filepath.Join(root, n)
+		os.WriteFile(p, []byte(n), 0o644)
+		paths = append(paths, p)
+	}
+	one, err := b.DigestPathsConcurrently(paths, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	four, err := b.DigestPathsConcurrently(paths, 4)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if one != four {
+		t.Fatal("parallel digest differs")
+	}
 }
 
 // REQ: REQ-BUILD-PIPE-015
 // IFACE: docs/05-interfaces/build.ts#BuildPipeline
 // TBD: TBD-BUILD-PIPE-015a
-// target/arch matrix
+// target matrix
 func TestGoTestBuild_047(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-PIPE-015a")
+	ts := b.DefaultTargets()
+	if len(ts) != 3 {
+		t.Fatalf("targets=%d", len(ts))
+	}
+	if err := b.ValidateOSArch("windows", "amd64"); err != nil {
+		t.Fatal(err)
+	}
+	if err := b.ValidateOSArch("windows", "arm64"); !errors.Is(err, b.ErrUsage) {
+		t.Fatal(err)
+	}
 }

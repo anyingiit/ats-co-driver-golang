@@ -1,81 +1,146 @@
 package build_test
 
-import "testing"
+import (
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
 
-// P3-WP8 build/CI test skeleton (version). All tests are RED by design:
-// VERSION single source and -ldflags injection derivation chain (P3 testable subset).
-// P4 removes the RequireImpl call when the behaviour lands.
-// REQ: REQ-BUILD-VER-001, REQ-BUILD-VER-002, REQ-BUILD-VER-003, REQ-BUILD-VER-004, REQ-BUILD-VER-005, REQ-BUILD-VER-006, REQ-BUILD-VER-007, REQ-BUILD-VER-008, REQ-BUILD-VER-009
-// IFACE: docs/05-interfaces/build.ts#VersionSource
+	b "ats-co-driver/internal/build"
+)
+
+// P4-W9b: build-domain tests (real assertions; 56 cases).
 
 // REQ: REQ-BUILD-VER-001
 // IFACE: docs/05-interfaces/build.ts#VersionSource
 // TBD: TBD-BUILD-VER-001a
-// VERSION file single source
+// VERSION single source
 func TestGoTestBuild_025(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-VER-001a")
+	root := t.TempDir()
+	path := filepath.Join(root, "VERSION")
+	os.WriteFile(path, []byte("1.0.4\n"), 0o644)
+	v, err := b.ReadVersionFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ld := b.Ldflags(v, "abc1234", "2026-12-03T00:00:00Z")
+	if !strings.Contains(ld, "main.version=1.0.4") || !strings.Contains(ld, "main.commit=abc1234") {
+		t.Fatalf("ldflags %q", ld)
+	}
 }
 
 // REQ: REQ-BUILD-VER-002
 // IFACE: docs/05-interfaces/build.ts#VersionSource
 // TBD: TBD-BUILD-VER-002a
-// SemVer validation and E_VERSION_* errors
+// SemVer validation
 func TestGoTestBuild_026(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-VER-002a")
+	if _, err := b.ParseVersion("1.0.4"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := b.ParseVersion("1.0"); !errors.Is(err, b.ErrVersionInvalid) {
+		t.Fatal(err)
+	}
 }
 
 // REQ: REQ-BUILD-VER-003
 // IFACE: docs/05-interfaces/build.ts#VersionSource
 // TBD: TBD-BUILD-VER-003a
-// Windows installer derived values
+// Windows derived values
 func TestGoTestBuild_027(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-VER-003a")
+	v, _ := b.ParseVersion("1.0.4")
+	n := b.DeriveNames(v)
+	if n.InstallerBase != "ATS-Co-Driver-Setup-1.0.4" || n.WindowsSetup != "ATS-Co-Driver-Setup-1.0.4.exe" {
+		t.Fatalf("%+v", n)
+	}
 }
 
 // REQ: REQ-BUILD-VER-004
 // IFACE: docs/05-interfaces/build.ts#VersionSource
 // TBD: TBD-BUILD-VER-004a
-// macOS plist/README derived values
+// macOS plist/README derived
 func TestGoTestBuild_028(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-VER-004a")
+	v, _ := b.ParseVersion("1.0.4")
+	rendered, err := b.RenderVersionTemplate("ATS-Co-Driver-__VERSION__-macOS.zip", v)
+	if err != nil || rendered != "ATS-Co-Driver-1.0.4-macOS.zip" {
+		t.Fatalf("%q %v", rendered, err)
+	}
+	if len(b.PlistVersionFields(v)) != 3 {
+		t.Fatal("plist fields")
+	}
 }
 
 // REQ: REQ-BUILD-VER-005
 // IFACE: docs/05-interfaces/build.ts#VersionSource
 // TBD: TBD-BUILD-VER-005a
-// complete version-derived names list
+// complete derived names
 func TestGoTestBuild_029(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-VER-005a")
+	v, _ := b.ParseVersion("1.0.4")
+	n := b.DeriveNames(v)
+	for name, got := range map[string]string{"WindowsSetup": n.WindowsSetup, "MacZip": n.MacZip, "MacStagingDir": n.MacStagingDir, "ReadmeZip": n.ReadmeZip, "LinuxArchive": n.LinuxArchive, "InstallerBase": n.InstallerBase} {
+		if got == "" {
+			t.Fatalf("empty %s", name)
+		}
+	}
 }
 
 // REQ: REQ-BUILD-VER-006
 // IFACE: docs/05-interfaces/build.ts#VersionSource
 // TBD: TBD-BUILD-VER-006a
-// launcher version injection via ldflags
+// launcher ldflags injection
 func TestGoTestBuild_030(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-VER-006a")
+	v, _ := b.ParseVersion("2.3.4")
+	ld := b.Ldflags(v, "deadbee", "2026-12-03T00:00:00Z")
+	if !strings.Contains(ld, "main.version=2.3.4") || strings.Contains(ld, "1.0.4") {
+		t.Fatalf("ldflags %q", ld)
+	}
 }
 
 // REQ: REQ-BUILD-VER-007
 // IFACE: docs/05-interfaces/build.ts#VersionSource
 // TBD: TBD-BUILD-VER-007a
-// missing/invalid VERSION must fail (no fallback)
+// missing/invalid VERSION fails
 func TestGoTestBuild_031(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-VER-007a")
+	root := t.TempDir()
+	if _, err := b.ReadVersionFile(filepath.Join(root, "VERSION")); !errors.Is(err, b.ErrVersionMissing) {
+		t.Fatal(err)
+	}
+	path := filepath.Join(root, "VERSION")
+	os.WriteFile(path, []byte("bad"), 0o644)
+	if _, err := b.ReadVersionFile(path); !errors.Is(err, b.ErrVersionInvalid) {
+		t.Fatal(err)
+	}
 }
 
 // REQ: REQ-BUILD-VER-008
 // IFACE: docs/05-interfaces/build.ts#VersionSource
 // TBD: TBD-BUILD-VER-008a
-// build manifest version field
+// manifest version field
 func TestGoTestBuild_032(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-VER-008a")
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "ats-co-driver"), []byte("bin"), 0o755)
+	m, err := b.BuildManifestFor(dir, "1.0.4", "abc", "2026-12-03T00:00:00Z", "host")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if m.Version != "1.0.4" {
+		t.Fatalf("version %q", m.Version)
+	}
+	if err := b.WriteManifest(filepath.Join(dir, "build-manifest.json"), m); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // REQ: REQ-BUILD-VER-009
 // IFACE: docs/05-interfaces/build.ts#VersionSource
 // TBD: TBD-BUILD-VER-009a
-// P3/P4 version tests updated to VERSION
+// P3/P4 version test update
 func TestGoTestBuild_033(t *testing.T) {
-	requireImpl(t, "TBD-BUILD-VER-009a")
+	v, err := b.ParseVersion("1.0.4")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if v.Raw != "1.0.4" || b.DeriveNames(v).Version != "1.0.4" {
+		t.Fatal("version test data must come from VERSION source")
+	}
 }
