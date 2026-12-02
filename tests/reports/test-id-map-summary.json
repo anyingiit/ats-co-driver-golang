@@ -1,6 +1,6 @@
 {
   "duplicate_tests": [],
-  "expected_tests": 1300,
+  "expected_tests": 1323,
   "map_missing_in_code": [],
   "maps": [
     {
@@ -4022,6 +4022,243 @@
           "Req": "",
           "Pkg": "./tests/build",
           "File": ""
+        }
+      ]
+    },
+    {
+      "Path": "tests/map/testdata/test-id-map.json",
+      "Format": "tests",
+      "Count": 23,
+      "Entries": [
+        {
+          "Test": "TestGoTestMAP_031_TileIndexFilter",
+          "TBD": [
+            "TBD-MAP-031a",
+            "TBD-MAP-031a"
+          ],
+          "Req": "REQ-MAP-031",
+          "Pkg": "./tests/map",
+          "File": "tests/map/tiles_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_032_MergeRoadPieces",
+          "TBD": [
+            "TBD-MAP-032a",
+            "TBD-MAP-032a"
+          ],
+          "Req": "REQ-MAP-032",
+          "Pkg": "./tests/map",
+          "File": "tests/map/tiles_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_033_GeojsonVTParams",
+          "TBD": [
+            "TBD-MAP-033a",
+            "TBD-MAP-033a"
+          ],
+          "Req": "REQ-MAP-033",
+          "Pkg": "./tests/map",
+          "File": "tests/map/tiles_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_034_ZoomLayerPlan",
+          "TBD": [
+            "TBD-MAP-034a",
+            "TBD-MAP-034a"
+          ],
+          "Req": "REQ-MAP-034",
+          "Pkg": "./tests/map",
+          "File": "tests/map/tiles_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_035_VTPBFEncoding",
+          "TBD": [
+            "TBD-MAP-035a",
+            "TBD-MAP-035a"
+          ],
+          "Req": "REQ-MAP-035",
+          "Pkg": "./tests/map",
+          "File": "tests/map/tiles_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_036_TileCacheETag",
+          "TBD": [
+            "TBD-MAP-036a",
+            "TBD-MAP-036a"
+          ],
+          "Req": "REQ-MAP-036",
+          "Pkg": "./tests/map",
+          "File": "tests/map/tiles_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_037_TilesHTTPContract",
+          "TBD": [
+            "TBD-MAP-037a",
+            "TBD-MAP-037a"
+          ],
+          "Req": "REQ-MAP-037",
+          "Pkg": "./tests/map",
+          "File": "tests/map/tiles_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_038_TileCoordinates",
+          "TBD": [
+            "TBD-MAP-038a",
+            "TBD-MAP-038a"
+          ],
+          "Req": "REQ-MAP-038",
+          "Pkg": "./tests/map",
+          "File": "tests/map/tiles_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_041_TileProperties",
+          "TBD": [
+            "TBD-MAP-041a",
+            "TBD-MAP-041a"
+          ],
+          "Req": "REQ-MAP-041",
+          "Pkg": "./tests/map",
+          "File": "tests/map/tiles_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_039_StaticAssetsHTTP",
+          "TBD": [
+            "TBD-MAP-039a",
+            "TBD-MAP-039a"
+          ],
+          "Req": "REQ-MAP-039",
+          "Pkg": "./tests/map",
+          "File": "tests/map/http_map_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_040_MapLibreStyle",
+          "TBD": [
+            "TBD-MAP-040a",
+            "TBD-MAP-040a"
+          ],
+          "Req": "REQ-MAP-040",
+          "Pkg": "./tests/map",
+          "File": "tests/map/http_map_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_042_MetaAPI",
+          "TBD": [
+            "TBD-MAP-042a",
+            "TBD-MAP-042a"
+          ],
+          "Req": "REQ-MAP-042",
+          "Pkg": "./tests/map",
+          "File": "tests/map/http_map_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_043_CitiesAPI",
+          "TBD": [
+            "TBD-MAP-043a",
+            "TBD-MAP-043a"
+          ],
+          "Req": "REQ-MAP-043",
+          "Pkg": "./tests/map",
+          "File": "tests/map/http_map_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_044_SearchAPI",
+          "TBD": [
+            "TBD-MAP-044a",
+            "TBD-MAP-044a"
+          ],
+          "Req": "REQ-MAP-044",
+          "Pkg": "./tests/map",
+          "File": "tests/map/http_map_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_045_MapDlcAPI",
+          "TBD": [
+            "TBD-MAP-045a",
+            "TBD-MAP-045a"
+          ],
+          "Req": "REQ-MAP-045",
+          "Pkg": "./tests/map",
+          "File": "tests/map/http_map_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_028_MapDlcMode",
+          "TBD": [
+            "TBD-MAP-028a",
+            "TBD-MAP-028a"
+          ],
+          "Req": "REQ-MAP-028",
+          "Pkg": "./tests/map",
+          "File": "tests/map/dlc_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_029_DlcHotReload",
+          "TBD": [
+            "TBD-MAP-029a",
+            "TBD-MAP-029a"
+          ],
+          "Req": "REQ-MAP-029",
+          "Pkg": "./tests/map",
+          "File": "tests/map/dlc_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_030_MapdataWS",
+          "TBD": [
+            "TBD-MAP-030a",
+            "TBD-MAP-030a"
+          ],
+          "Req": "REQ-MAP-030",
+          "Pkg": "./tests/map",
+          "File": "tests/map/dlc_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_051_OwnedStateNames",
+          "TBD": [
+            "TBD-MAP-051a",
+            "TBD-MAP-051a"
+          ],
+          "Req": "REQ-MAP-051",
+          "Pkg": "./tests/map",
+          "File": "tests/map/dlc_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_021_DomainBoundary",
+          "TBD": [
+            "TBD-MAP-021a",
+            "TBD-MAP-021a"
+          ],
+          "Req": "REQ-MAP-021",
+          "Pkg": "./tests/map",
+          "File": "tests/map/runtime_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_024_RuntimeTables",
+          "TBD": [
+            "TBD-MAP-024a",
+            "TBD-MAP-024a"
+          ],
+          "Req": "REQ-MAP-024",
+          "Pkg": "./tests/map",
+          "File": "tests/map/runtime_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_052_DataIntegrity",
+          "TBD": [
+            "TBD-MAP-052a",
+            "TBD-MAP-052a"
+          ],
+          "Req": "REQ-MAP-052",
+          "Pkg": "./tests/map",
+          "File": "tests/map/runtime_test.go"
+        },
+        {
+          "Test": "TestGoTestMAP_019_SpriteSheetSchema",
+          "TBD": [
+            "TBD-MAP-019a",
+            "TBD-MAP-019a"
+          ],
+          "Req": "REQ-MAP-019",
+          "Pkg": "./tests/map",
+          "File": "tests/map/sprites_test.go"
         }
       ]
     },
@@ -20010,7 +20247,7 @@
     }
   ],
   "missing_map_dirs": [],
-  "scanned_tests": 1324,
+  "scanned_tests": 1347,
   "unmapped_by_dir": {
     "tests/go/generator": 1,
     "tests/go/parser": 1,

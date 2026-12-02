@@ -1,7 +1,7 @@
 {
   "by_phase": {
-    "P3": 1805,
-    "P5": 102,
+    "P3": 1807,
+    "P5": 101,
     "P6": 35,
     "decision": 8
   },
@@ -34712,12 +34712,18 @@
     },
     {
       "ID": "TBD-MAP-019a",
-      "Phase": "P5",
+      "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-019"
+      ],
+      "Tests": [
+        "TestGoTestMAP_019_SpriteSheetSchema"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/sprites_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
@@ -34738,6 +34744,25 @@
       "Tests": [],
       "Source": [
         "docs/04-requirements/TRACEABILITY-MAP.md"
+      ]
+    },
+    {
+      "ID": "TBD-MAP-021a",
+      "Phase": "P3",
+      "Owner": "libs-map",
+      "Reqs": [
+        "REQ-MAP-021",
+        "REQ-MAP-024",
+        "REQ-MAP-052"
+      ],
+      "Tests": [
+        "TestGoTestMAP_021_DomainBoundary",
+        "TestGoTestMAP_024_RuntimeTables",
+        "TestGoTestMAP_052_DataIntegrity"
+      ],
+      "Source": [
+        "tests/map/runtime_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
@@ -34797,10 +34822,20 @@
       "ID": "TBD-MAP-024a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-021",
+        "REQ-MAP-024",
+        "REQ-MAP-052"
+      ],
+      "Tests": [
+        "TestGoTestMAP_021_DomainBoundary",
+        "TestGoTestMAP_024_RuntimeTables",
+        "TestGoTestMAP_052_DataIntegrity"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/runtime_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
@@ -34872,50 +34907,117 @@
       "ID": "TBD-MAP-028a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-028",
+        "REQ-MAP-029",
+        "REQ-MAP-030",
+        "REQ-MAP-051"
+      ],
+      "Tests": [
+        "TestGoTestMAP_028_MapDlcMode",
+        "TestGoTestMAP_029_DlcHotReload",
+        "TestGoTestMAP_030_MapdataWS",
+        "TestGoTestMAP_051_OwnedStateNames"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/dlc_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
       "ID": "TBD-MAP-029a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-028",
+        "REQ-MAP-029",
+        "REQ-MAP-030",
+        "REQ-MAP-051"
+      ],
+      "Tests": [
+        "TestGoTestMAP_028_MapDlcMode",
+        "TestGoTestMAP_029_DlcHotReload",
+        "TestGoTestMAP_030_MapdataWS"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/dlc_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
       "ID": "TBD-MAP-030a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-028",
+        "REQ-MAP-029",
+        "REQ-MAP-030",
+        "REQ-MAP-051"
+      ],
+      "Tests": [
+        "TestGoTestMAP_029_DlcHotReload",
+        "TestGoTestMAP_030_MapdataWS",
+        "TestGoTestMAP_051_OwnedStateNames"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/dlc_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
       "ID": "TBD-MAP-031a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-031",
+        "REQ-MAP-032",
+        "REQ-MAP-033",
+        "REQ-MAP-034",
+        "REQ-MAP-035",
+        "REQ-MAP-036",
+        "REQ-MAP-037",
+        "REQ-MAP-038",
+        "REQ-MAP-041"
+      ],
+      "Tests": [
+        "TestGoTestMAP_031_TileIndexFilter",
+        "TestGoTestMAP_032_MergeRoadPieces",
+        "TestGoTestMAP_033_GeojsonVTParams",
+        "TestGoTestMAP_034_ZoomLayerPlan",
+        "TestGoTestMAP_035_VTPBFEncoding",
+        "TestGoTestMAP_036_TileCacheETag",
+        "TestGoTestMAP_037_TilesHTTPContract",
+        "TestGoTestMAP_038_TileCoordinates",
+        "TestGoTestMAP_041_TileProperties"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/testdata/test-id-map.json",
+        "tests/map/tiles_test.go"
       ]
     },
     {
       "ID": "TBD-MAP-032a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-031",
+        "REQ-MAP-032",
+        "REQ-MAP-033",
+        "REQ-MAP-034"
+      ],
+      "Tests": [
+        "TestGoTestMAP_031_TileIndexFilter",
+        "TestGoTestMAP_032_MergeRoadPieces",
+        "TestGoTestMAP_033_GeojsonVTParams"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/testdata/test-id-map.json",
+        "tests/map/tiles_test.go"
       ]
     },
     {
@@ -34932,50 +35034,110 @@
       "ID": "TBD-MAP-033a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-031",
+        "REQ-MAP-032",
+        "REQ-MAP-033",
+        "REQ-MAP-034",
+        "REQ-MAP-035"
+      ],
+      "Tests": [
+        "TestGoTestMAP_032_MergeRoadPieces",
+        "TestGoTestMAP_033_GeojsonVTParams",
+        "TestGoTestMAP_034_ZoomLayerPlan"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/testdata/test-id-map.json",
+        "tests/map/tiles_test.go"
       ]
     },
     {
       "ID": "TBD-MAP-034a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-031",
+        "REQ-MAP-033",
+        "REQ-MAP-034",
+        "REQ-MAP-035",
+        "REQ-MAP-036"
+      ],
+      "Tests": [
+        "TestGoTestMAP_033_GeojsonVTParams",
+        "TestGoTestMAP_034_ZoomLayerPlan",
+        "TestGoTestMAP_035_VTPBFEncoding"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/testdata/test-id-map.json",
+        "tests/map/tiles_test.go"
       ]
     },
     {
       "ID": "TBD-MAP-035a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-031",
+        "REQ-MAP-034",
+        "REQ-MAP-035",
+        "REQ-MAP-036",
+        "REQ-MAP-037"
+      ],
+      "Tests": [
+        "TestGoTestMAP_034_ZoomLayerPlan",
+        "TestGoTestMAP_035_VTPBFEncoding",
+        "TestGoTestMAP_036_TileCacheETag"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/testdata/test-id-map.json",
+        "tests/map/tiles_test.go"
       ]
     },
     {
       "ID": "TBD-MAP-036a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-031",
+        "REQ-MAP-035",
+        "REQ-MAP-036",
+        "REQ-MAP-037",
+        "REQ-MAP-038"
+      ],
+      "Tests": [
+        "TestGoTestMAP_035_VTPBFEncoding",
+        "TestGoTestMAP_036_TileCacheETag",
+        "TestGoTestMAP_037_TilesHTTPContract"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/testdata/test-id-map.json",
+        "tests/map/tiles_test.go"
       ]
     },
     {
       "ID": "TBD-MAP-037a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-031",
+        "REQ-MAP-036",
+        "REQ-MAP-037",
+        "REQ-MAP-038",
+        "REQ-MAP-041"
+      ],
+      "Tests": [
+        "TestGoTestMAP_036_TileCacheETag",
+        "TestGoTestMAP_037_TilesHTTPContract",
+        "TestGoTestMAP_038_TileCoordinates"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/testdata/test-id-map.json",
+        "tests/map/tiles_test.go"
       ]
     },
     {
@@ -34992,30 +35154,68 @@
       "ID": "TBD-MAP-038a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-031",
+        "REQ-MAP-037",
+        "REQ-MAP-038",
+        "REQ-MAP-041"
+      ],
+      "Tests": [
+        "TestGoTestMAP_037_TilesHTTPContract",
+        "TestGoTestMAP_038_TileCoordinates",
+        "TestGoTestMAP_041_TileProperties"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/testdata/test-id-map.json",
+        "tests/map/tiles_test.go"
       ]
     },
     {
       "ID": "TBD-MAP-039a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-039",
+        "REQ-MAP-040",
+        "REQ-MAP-042",
+        "REQ-MAP-043",
+        "REQ-MAP-044",
+        "REQ-MAP-045"
+      ],
+      "Tests": [
+        "TestGoTestMAP_039_StaticAssetsHTTP",
+        "TestGoTestMAP_040_MapLibreStyle",
+        "TestGoTestMAP_042_MetaAPI",
+        "TestGoTestMAP_043_CitiesAPI",
+        "TestGoTestMAP_044_SearchAPI",
+        "TestGoTestMAP_045_MapDlcAPI"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/http_map_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
       "ID": "TBD-MAP-040a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-039",
+        "REQ-MAP-040",
+        "REQ-MAP-042",
+        "REQ-MAP-043"
+      ],
+      "Tests": [
+        "TestGoTestMAP_039_StaticAssetsHTTP",
+        "TestGoTestMAP_040_MapLibreStyle",
+        "TestGoTestMAP_042_MetaAPI"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/http_map_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
@@ -35032,50 +35232,103 @@
       "ID": "TBD-MAP-041a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-031",
+        "REQ-MAP-038",
+        "REQ-MAP-041"
+      ],
+      "Tests": [
+        "TestGoTestMAP_038_TileCoordinates",
+        "TestGoTestMAP_041_TileProperties"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/testdata/test-id-map.json",
+        "tests/map/tiles_test.go"
       ]
     },
     {
       "ID": "TBD-MAP-042a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-039",
+        "REQ-MAP-040",
+        "REQ-MAP-042",
+        "REQ-MAP-043",
+        "REQ-MAP-044"
+      ],
+      "Tests": [
+        "TestGoTestMAP_040_MapLibreStyle",
+        "TestGoTestMAP_042_MetaAPI",
+        "TestGoTestMAP_043_CitiesAPI"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/http_map_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
       "ID": "TBD-MAP-043a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-039",
+        "REQ-MAP-042",
+        "REQ-MAP-043",
+        "REQ-MAP-044",
+        "REQ-MAP-045"
+      ],
+      "Tests": [
+        "TestGoTestMAP_042_MetaAPI",
+        "TestGoTestMAP_043_CitiesAPI",
+        "TestGoTestMAP_044_SearchAPI"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/http_map_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
       "ID": "TBD-MAP-044a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-039",
+        "REQ-MAP-043",
+        "REQ-MAP-044",
+        "REQ-MAP-045"
+      ],
+      "Tests": [
+        "TestGoTestMAP_043_CitiesAPI",
+        "TestGoTestMAP_044_SearchAPI",
+        "TestGoTestMAP_045_MapDlcAPI"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/http_map_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
       "ID": "TBD-MAP-045a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-039",
+        "REQ-MAP-044",
+        "REQ-MAP-045"
+      ],
+      "Tests": [
+        "TestGoTestMAP_044_SearchAPI",
+        "TestGoTestMAP_045_MapDlcAPI"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/http_map_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
@@ -35275,20 +35528,38 @@
       "ID": "TBD-MAP-051a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-028",
+        "REQ-MAP-030",
+        "REQ-MAP-051"
+      ],
+      "Tests": [
+        "TestGoTestMAP_030_MapdataWS",
+        "TestGoTestMAP_051_OwnedStateNames"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/dlc_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
       "ID": "TBD-MAP-052a",
       "Phase": "P3",
       "Owner": "libs-map",
-      "Reqs": [],
-      "Tests": [],
+      "Reqs": [
+        "REQ-MAP-021",
+        "REQ-MAP-024",
+        "REQ-MAP-052"
+      ],
+      "Tests": [
+        "TestGoTestMAP_024_RuntimeTables",
+        "TestGoTestMAP_052_DataIntegrity"
+      ],
       "Source": [
-        "docs/04-requirements/TRACEABILITY-MAP.md"
+        "docs/04-requirements/TRACEABILITY-MAP.md",
+        "tests/map/runtime_test.go",
+        "tests/map/testdata/test-id-map.json"
       ]
     },
     {
@@ -52963,6 +53234,6 @@
       ]
     }
   ],
-  "total": 1950,
+  "total": 1951,
   "unclassified": []
 }

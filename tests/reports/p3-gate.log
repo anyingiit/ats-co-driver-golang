@@ -1,36 +1,14 @@
 [G0] sync
-CLEANROOM CHECK: FAIL (26 problem(s))
-  - forbidden top-level path: Makefile
-  - forbidden top-level path: tmp/trace-a/interface-map.json
-  - forbidden top-level path: tmp/trace-a/req-test-matrix.json
-  - forbidden top-level path: tmp/trace-a/tbd-registry.json
-  - forbidden top-level path: tmp/trace-a/test-id-map-summary.json
-  - forbidden top-level path: tmp/trace-a/trace-matrix.md
-  - forbidden top-level path: tmp/trace-a/trace-summary.json
-  - forbidden top-level path: tmp/trace-b/interface-map.json
-  - forbidden top-level path: tmp/trace-b/req-test-matrix.json
-  - forbidden top-level path: tmp/trace-b/tbd-registry.json
-  - forbidden top-level path: tmp/trace-b/test-id-map-summary.json
-  - forbidden top-level path: tmp/trace-b/trace-matrix.md
-  - forbidden top-level path: tmp/trace-b/trace-summary.json
-  - forbidden top-level path: trace
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/a/interface-map.json
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/a/req-test-matrix.json
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/a/tbd-registry.json
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/a/test-id-map-summary.json
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/a/trace-matrix.md
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/a/trace-summary.json
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/b/interface-map.json
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/b/req-test-matrix.json
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/b/tbd-registry.json
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/b/test-id-map-summary.json
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/b/trace-matrix.md
-  - forbidden top-level path: Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/.trace-check/b/trace-summary.json
-  WARN drift (non-fatal)
+CLEANROOM CHECK: PASS
+  target:  /Users/user_laptop/Workspace/ats-co-driver-golang
+  docs:    151/151 files match main repository (sha256)
+  assets:  132/132 files match asset-manifest (sha256/size)
+  files:   632 total; no forbidden source / path / TypeScript outside interfaces
+  PASS
 [G1] build/vet/gofmt
 [G2] trace
-trace: req 1266 covered 978 tbd 0 missing 0 | iface 1876/197 | tbd 23 (P3=1805,P5=102,P6=35,decision=8) | tests scanned 1324 mapped 1300 unmapped 24 | structural_ok=true\n[G3] red baseline
-{"expected": 1300, "fail": 1297, "pass": 0, "skip": 0, "missing": 3, "red_ok": true}
+trace: req 1266 covered 1001 tbd 0 missing 0 | iface 1876/215 | tbd 0 (P3=1807,P5=101,P6=35,decision=8) | tests scanned 1347 mapped 1323 unmapped 24 | structural_ok=true\n[G3] red baseline
+{"expected": 1323, "fail": 1320, "pass": 0, "skip": 0, "missing": 3, "red_ok": true}
 [G4] golden/assets
 [G5] summary
 P3 gate exit 0

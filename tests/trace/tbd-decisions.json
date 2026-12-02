@@ -1,0 +1,55 @@
+{
+  "schema": "p3-tbd-decisions/v1",
+  "generated": "2026-12-03",
+  "source": "docs/refactor/reports/p3-decision-register.md",
+  "decisions": [
+    {
+      "id": "TBD-BUG-CAND-002",
+      "decision": "FIX",
+      "status": "RESOLVED",
+      "phase": "P4+P5"
+    },
+    {
+      "id": "TBD-BUG-CAND-003",
+      "decision": "FIX",
+      "status": "RESOLVED",
+      "phase": "P4+P5"
+    },
+    {
+      "id": "TBD-BUG-CAND-004",
+      "decision": "FIX",
+      "status": "RESOLVED",
+      "phase": "P4+P5"
+    },
+    {
+      "id": "TBD-BUG-CAND-005",
+      "decision": "FIX",
+      "status": "RESOLVED",
+      "phase": "P4+P5"
+    },
+    {
+      "id": "TBD-BUG-CAND-006",
+      "decision": "DEFER-P6",
+      "status": "RESOLVED",
+      "phase": "P6"
+    },
+    {
+      "id": "TBD-BUG-CAND-008",
+      "decision": "FIX",
+      "status": "RESOLVED",
+      "phase": "P4+P5"
+    },
+    {
+      "id": "TBD-BUG-CAND-010",
+      "decision": "FIX",
+      "status": "RESOLVED",
+      "phase": "P4+P5"
+    },
+    {
+      "id": "TBD-BUG-CAND-011",
+      "decision": "PARITY-PRESERVE",
+      "status": "RESOLVED",
+      "phase": "P5"
+    }
+  ]
+}

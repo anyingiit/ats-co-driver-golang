@@ -1,9 +1,9 @@
 {
   "Root": "/Users/user_laptop/Workspace/ats-co-driver-golang",
   "ReqTotal": 1266,
-  "ReqCovered": 978,
+  "ReqCovered": 1001,
   "ReqTBD": 0,
-  "ReqP3Missing": 23,
+  "ReqP3Missing": 0,
   "ReqP5": 217,
   "ReqP6": 29,
   "ReqMissing": 0,
@@ -56,8 +56,8 @@
     },
     "MAP": {
       "Total": 52,
-      "Covered": 17,
-      "P3Missing": 23,
+      "Covered": 40,
+      "P3Missing": 0,
       "P5": 10,
       "P6": 2,
       "NA": 0,
@@ -146,18 +146,18 @@
     }
   },
   "IfacesTotal": 1876,
-  "IfacesCovered": 197,
-  "IfacesMissing": 1679,
-  "TBDTotal": 1950,
+  "IfacesCovered": 215,
+  "IfacesMissing": 1661,
+  "TBDTotal": 1951,
   "TBDByPhase": {
-    "P3": 1805,
-    "P5": 102,
+    "P3": 1807,
+    "P5": 101,
     "P6": 35,
     "decision": 8
   },
   "TBDUnclassified": [],
-  "ExpectedMapTests": 1300,
-  "ScannedTests": 1324,
+  "ExpectedMapTests": 1323,
+  "ScannedTests": 1347,
   "UnmappedTests": 24,
   "UnmappedByDir": {
     "tests/go/generator": 1,

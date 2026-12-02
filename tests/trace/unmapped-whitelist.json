@@ -1,0 +1,22 @@
+{
+  "schema": "p3-unmapped-whitelist/v1",
+  "generated": "2026-12-03",
+  "expected_count": 24,
+  "rules": [
+    {
+      "reason": "web fixture build-tag suite (covered by gate-p3-web -tags fixture)",
+      "pattern": "TestGoTestWEB*Fixture*",
+      "count": 21
+    },
+    {
+      "reason": "testutil/apptest infrastructure selftest",
+      "pattern": "TestAppRegistrySelftest",
+      "count": 1
+    },
+    {
+      "reason": "web fixture helper selftests",
+      "pattern": "TestGoTestWEB*Helper*",
+      "count": 2
+    }
+  ]
+}

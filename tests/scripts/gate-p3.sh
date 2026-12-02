@@ -85,12 +85,27 @@ if mat.get('P5'): waiting.append('P5-classified REQ %d; P6 %d; NA %d' % (mat.get
 if trs.get('DecisionTBDs'): waiting.append('TBD decision: ' + ', '.join(trs.get('DecisionTBDs')))
 if trs.get('UnmappedTests'): waiting.append('unmapped tests %d: %s' % (trs.get('UnmappedTests'), ', '.join((trs.get('UnmappedDetails') or [])[:10])))
 if trs.get('IfacesMissing'): waiting.append('info: interface annotations missing %d/%d (not a close condition)' % (trs.get('IfacesMissing'), trs.get('IfacesTotal')))
-close_ok=hard and (sync=='pass') and other_missing==0 and unclass==0 and not tb.get('by_phase',{}).get('blocked')
+dec_path=os.path.join(root,'tests/trace/tbd-decisions.json')
+wl_path=os.path.join(root,'tests/trace/unmapped-whitelist.json')
+decisions_resolved=False; decision_ids=[]
+try:
+    dj=json.load(open(dec_path,encoding='utf-8')); dl={d['id']:d for d in dj.get('decisions',[])}
+    decision_ids=sorted([e['ID'] for e in tb.get('entries',[]) if e.get('Phase')=='decision'])
+    decisions_resolved=bool(decision_ids) and all(dl.get(x,{}).get('status')=='RESOLVED' for x in decision_ids)
+except Exception: decisions_resolved=False
+whitelist_ok=False; whitelist_count=0
+try:
+    wj=json.load(open(wl_path,encoding='utf-8')); whitelist_count=sum(int(r.get('count',0)) for r in wj.get('rules',[]))
+    whitelist_ok=(whitelist_count==trs.get('UnmappedTests',-1))
+except Exception: whitelist_ok=False
+if not decisions_resolved: issues.append('TBD decision unresolved (%d)' % len(decision_ids))
+if not whitelist_ok: issues.append('unmapped tests not fully whitelisted (%d/%d)' % (trs.get('UnmappedTests',0),whitelist_count))
+close_ok=hard and (sync=='pass') and other_missing==0 and unclass==0 and not tb.get('by_phase',{}).get('blocked') and decisions_resolved and whitelist_ok
 out={'gate':'p3-aggregate','hard_ok':hard,'close_ok':close_ok,'sync':sync,'trace_ok':tr=='0','red_ok':redb.get('red_ok'),'golden_ok':goldd.get('ok'),
  'req':{'total':trs.get('ReqTotal'),'covered':trs.get('ReqCovered'),'p3_missing':p3miss,'p5':trs.get('ReqP5'),'p6':trs.get('ReqP6'),'na':trs.get('ReqNA'),'missing':trs.get('ReqMissing')},
  'tbd':tb.get('by_phase'),'interfaces':{'covered':trs.get('IfacesCovered'),'total':trs.get('IfacesTotal')},
  'maps':{'expected':trs.get('ExpectedMapTests'),'scanned':trs.get('ScannedTests'),'unmapped':trs.get('UnmappedTests'),'derived':trs.get('DerivedMaps'),'missing_map_dirs':trs.get('MissingMapDirs')},
- 'decision_tbds':trs.get('DecisionTBDs',[]),'unmapped_details':trs.get('UnmappedDetails',[]),'issues':issues,'waiting':waiting,'map_p3_missing':map_missing,'other_p3_missing':other_missing}
+ 'decision_tbds':trs.get('DecisionTBDs',[]),'unmapped_details':trs.get('UnmappedDetails',[]),'issues':issues,'waiting':waiting,'map_p3_missing':map_missing,'other_p3_missing':other_missing,'decisions_resolved':decisions_resolved,'decision_ids':decision_ids,'unmapped_whitelist_ok':whitelist_ok,'unmapped_whitelist_count':whitelist_count}
 json.dump(out,open(os.path.join(rep,'p3-gate.json'),'w'),indent=2)
 print(json.dumps({'hard_ok':hard,'close_ok':close_ok,'req_p3_missing':p3miss,'tbd_by_phase':out['tbd'],'red_ok':out['red_ok'],'unmapped':out['maps']['unmapped'],'derived':out['maps']['derived'],'issues':issues},indent=2))
 sys.exit(0 if hard else 1)
