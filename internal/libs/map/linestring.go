@@ -55,11 +55,10 @@ func GetLineString(nodeUIDs []uint64, data *mapdata.MappedData, lookups CommonIt
 		return []geom.Position{{a.X, a.Y}, {b.X, b.Y}}, nil
 	case *mapdata.Prefab:
 		return prefabLineString(a, b, v, data)
-	case *mapdata.Ferry:
-		return ferryLineString(a, b, v, lookups), nil
-	default:
-		return nil, fmt.Errorf("unsupported common item %T", item)
 	}
+	// GetCommonItem only yields a road, company, prefab or ferry; the remaining
+	// kind is a ferry.
+	return ferryLineString(a, b, item.(*mapdata.Ferry), lookups), nil
 }
 
 func roadLineString(a, b *mapdata.Node, road *mapdata.Road) []geom.Position {

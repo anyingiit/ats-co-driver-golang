@@ -349,9 +349,8 @@ func walkCurves(desc *mapdata.PrefabDescription, inputLane int, ending map[int]i
 		}
 		nexts := desc.NavCurves[curve].NextLines
 		if len(nexts) == 0 {
-			if _, ok := ending[curve]; ok {
-				paths = append(paths, path)
-			}
+			// An ending curve with no next lines was returned above, so nothing
+			// is appended here.
 			return
 		}
 		for _, nx := range nexts {
@@ -441,10 +440,8 @@ func CalculateNodeConnections(desc *mapdata.PrefabDescription) map[int][]int {
 			}
 			for _, path := range walkCurves(desc, inputLane, ending) {
 				last := path[len(path)-1]
-				target, ok := ending[last]
-				if !ok {
-					continue
-				}
+				// walkCurves only returns paths that end on an ending curve.
+				target := ending[last]
 				found := false
 				for _, existing := range out[nodeIndex] {
 					if existing == target {

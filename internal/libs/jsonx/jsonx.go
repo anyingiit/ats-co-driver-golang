@@ -309,9 +309,5 @@ func (JSONWriter) MarshalCompact(v any) ([]byte, error) {
 
 // MarshalCompact is a package-level compact encoder.
 func MarshalCompact(v any) string {
-	b, err := (JSONWriter{}).MarshalCompact(v)
-	if err != nil {
-		panic(err)
-	}
-	return string(b)
+	return marshalCompact(v)
 }

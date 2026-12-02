@@ -60,10 +60,7 @@ var (
 
 // Round10 emulates Number(v.toFixed(10)).
 func Round10(v float64) float64 {
-	f, err := strconv.ParseFloat(strconv.FormatFloat(v, 'f', 10, 64), 64)
-	if err != nil {
-		panic(err)
-	}
+	f, _ := strconv.ParseFloat(strconv.FormatFloat(v, 'f', 10, 64), 64)
 	return f
 }
 
