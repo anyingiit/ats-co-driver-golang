@@ -1,0 +1,886 @@
+# P3-WP3 navigation red baseline (restored after clean-room refresh; task-112)
+
+- expected tests (nav-test-id-map.json): 280
+- ran: 280, fail: 280, pass: 0, skip: 0
+- red_ok: true
+- marker: P3-RED-UNIMPLEMENTED (all tests fail via tests/navigation/internal/navtest.RequireImpl)
+- goldens: assets/golden v1 (G-01/G-02/G-03/G-04/G-05/G-09/fixtures) + docs/evidence/bug2-bearing-samples.json
+
+===== go test ./tests/navigation/... -v (full output) =====
+
+=== RUN   TestGoTestNAV_003d
+    adr007_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-003d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_003d (0.00s)
+=== RUN   TestGoTestNAV_040d
+    adr007_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-040d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_040d (0.00s)
+=== RUN   TestGoTestNAV_040e
+    adr007_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-040e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_040e (0.00s)
+=== RUN   TestGoTestNAV_UIAPI_028a
+    adr007_test.go:42: P3-RED-UNIMPLEMENTED: TBD-UIAPI-028a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_UIAPI_028a (0.00s)
+=== RUN   TestGoTestNAV_UIAPI_028b
+    adr007_test.go:50: P3-RED-UNIMPLEMENTED: TBD-UIAPI-028b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_UIAPI_028b (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/adr007	0.315s
+=== RUN   TestGoTestNAV_055a
+    bearing_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-055a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_055a (0.00s)
+=== RUN   TestGoTestNAV_055b
+    bearing_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-055b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_055b (0.00s)
+=== RUN   TestGoTestNAV_055c
+    bearing_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-055c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_055c (0.00s)
+=== RUN   TestGoTestNAV_055d
+    bearing_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-055d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_055d (0.00s)
+=== RUN   TestGoTestNAV_055e
+    bearing_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-055e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_055e (0.00s)
+=== RUN   TestGoTestNAV_055f
+    bearing_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-055f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_055f (0.00s)
+=== RUN   TestGoTestNAV_055g
+    bearing_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-055g (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_055g (0.00s)
+=== RUN   TestGoTestNAV_055h
+    bearing_test.go:74: P3-RED-UNIMPLEMENTED: TBD-NAV-055h (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_055h (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/bearing	0.313s
+=== RUN   TestGoTestNAV_052a
+    constants_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-052a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_052a (0.00s)
+=== RUN   TestGoTestNAV_053a
+    constants_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-053a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_053a (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/constants	0.303s
+=== RUN   TestGoTestNAV_054a
+    contracts_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-054a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_054a (0.00s)
+=== RUN   TestGoTestNAV_054b
+    contracts_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-054b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_054b (0.00s)
+=== RUN   TestGoTestNAV_054c
+    contracts_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-054c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_054c (0.00s)
+=== RUN   TestGoTestNAV_054d
+    contracts_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-054d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_054d (0.00s)
+=== RUN   TestGoTestNAV_054e
+    contracts_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-054e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_054e (0.00s)
+=== RUN   TestGoTestNAV_054f
+    contracts_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-054f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_054f (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/contracts	0.304s
+=== RUN   TestGoTestNAV_043a
+    events_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-043a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_043a (0.00s)
+=== RUN   TestGoTestNAV_043b
+    events_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-043b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_043b (0.00s)
+=== RUN   TestGoTestNAV_043c
+    events_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-043c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_043c (0.00s)
+=== RUN   TestGoTestNAV_043d
+    events_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-043d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_043d (0.00s)
+=== RUN   TestGoTestNAV_043e
+    events_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-043e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_043e (0.00s)
+=== RUN   TestGoTestNAV_044a
+    events_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-044a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_044a (0.00s)
+=== RUN   TestGoTestNAV_044b
+    events_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-044b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_044b (0.00s)
+=== RUN   TestGoTestNAV_044c
+    events_test.go:74: P3-RED-UNIMPLEMENTED: TBD-NAV-044c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_044c (0.00s)
+=== RUN   TestGoTestNAV_044d
+    events_test.go:82: P3-RED-UNIMPLEMENTED: TBD-NAV-044d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_044d (0.00s)
+=== RUN   TestGoTestNAV_044e
+    events_test.go:90: P3-RED-UNIMPLEMENTED: TBD-NAV-044e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_044e (0.00s)
+=== RUN   TestGoTestNAV_044f
+    events_test.go:98: P3-RED-UNIMPLEMENTED: TBD-NAV-044f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_044f (0.00s)
+=== RUN   TestGoTestNAV_044g
+    events_test.go:106: P3-RED-UNIMPLEMENTED: TBD-NAV-044g (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_044g (0.00s)
+=== RUN   TestGoTestNAV_045a
+    events_test.go:114: P3-RED-UNIMPLEMENTED: TBD-NAV-045a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_045a (0.00s)
+=== RUN   TestGoTestNAV_045b
+    events_test.go:122: P3-RED-UNIMPLEMENTED: TBD-NAV-045b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_045b (0.00s)
+=== RUN   TestGoTestNAV_045c
+    events_test.go:130: P3-RED-UNIMPLEMENTED: TBD-NAV-045c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_045c (0.00s)
+=== RUN   TestGoTestNAV_045d
+    events_test.go:138: P3-RED-UNIMPLEMENTED: TBD-NAV-045d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_045d (0.00s)
+=== RUN   TestGoTestNAV_045e
+    events_test.go:146: P3-RED-UNIMPLEMENTED: TBD-NAV-045e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_045e (0.00s)
+=== RUN   TestGoTestNAV_045f
+    events_test.go:154: P3-RED-UNIMPLEMENTED: TBD-NAV-045f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_045f (0.00s)
+=== RUN   TestGoTestNAV_046a
+    events_test.go:162: P3-RED-UNIMPLEMENTED: TBD-NAV-046a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_046a (0.00s)
+=== RUN   TestGoTestNAV_046b
+    events_test.go:170: P3-RED-UNIMPLEMENTED: TBD-NAV-046b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_046b (0.00s)
+=== RUN   TestGoTestNAV_046c
+    events_test.go:178: P3-RED-UNIMPLEMENTED: TBD-NAV-046c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_046c (0.00s)
+=== RUN   TestGoTestNAV_046d
+    events_test.go:186: P3-RED-UNIMPLEMENTED: TBD-NAV-046d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_046d (0.00s)
+=== RUN   TestGoTestNAV_046e
+    events_test.go:194: P3-RED-UNIMPLEMENTED: TBD-NAV-046e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_046e (0.00s)
+=== RUN   TestGoTestNAV_046f
+    events_test.go:202: P3-RED-UNIMPLEMENTED: TBD-NAV-046f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_046f (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/events	0.298s
+=== RUN   TestGoTestNAV_018a
+    guidance_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-018a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_018a (0.00s)
+=== RUN   TestGoTestNAV_018b
+    guidance_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-018b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_018b (0.00s)
+=== RUN   TestGoTestNAV_018c
+    guidance_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-018c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_018c (0.00s)
+=== RUN   TestGoTestNAV_018d
+    guidance_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-018d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_018d (0.00s)
+=== RUN   TestGoTestNAV_019a
+    guidance_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-019a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_019a (0.00s)
+=== RUN   TestGoTestNAV_019b
+    guidance_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-019b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_019b (0.00s)
+=== RUN   TestGoTestNAV_019c
+    guidance_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-019c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_019c (0.00s)
+=== RUN   TestGoTestNAV_019d
+    guidance_test.go:74: P3-RED-UNIMPLEMENTED: TBD-NAV-019d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_019d (0.00s)
+=== RUN   TestGoTestNAV_019e
+    guidance_test.go:82: P3-RED-UNIMPLEMENTED: TBD-NAV-019e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_019e (0.00s)
+=== RUN   TestGoTestNAV_019f
+    guidance_test.go:90: P3-RED-UNIMPLEMENTED: TBD-NAV-019f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_019f (0.00s)
+=== RUN   TestGoTestNAV_019g
+    guidance_test.go:98: P3-RED-UNIMPLEMENTED: TBD-NAV-019g (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_019g (0.00s)
+=== RUN   TestGoTestNAV_019h
+    guidance_test.go:106: P3-RED-UNIMPLEMENTED: TBD-NAV-019h (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_019h (0.00s)
+=== RUN   TestGoTestNAV_020a
+    guidance_test.go:114: P3-RED-UNIMPLEMENTED: TBD-NAV-020a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020a (0.00s)
+=== RUN   TestGoTestNAV_020b
+    guidance_test.go:122: P3-RED-UNIMPLEMENTED: TBD-NAV-020b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020b (0.00s)
+=== RUN   TestGoTestNAV_020c
+    guidance_test.go:130: P3-RED-UNIMPLEMENTED: TBD-NAV-020c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020c (0.00s)
+=== RUN   TestGoTestNAV_020d
+    guidance_test.go:138: P3-RED-UNIMPLEMENTED: TBD-NAV-020d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020d (0.00s)
+=== RUN   TestGoTestNAV_020e
+    guidance_test.go:146: P3-RED-UNIMPLEMENTED: TBD-NAV-020e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020e (0.00s)
+=== RUN   TestGoTestNAV_020f
+    guidance_test.go:154: P3-RED-UNIMPLEMENTED: TBD-NAV-020f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020f (0.00s)
+=== RUN   TestGoTestNAV_020g
+    guidance_test.go:162: P3-RED-UNIMPLEMENTED: TBD-NAV-020g (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020g (0.00s)
+=== RUN   TestGoTestNAV_020h
+    guidance_test.go:170: P3-RED-UNIMPLEMENTED: TBD-NAV-020h (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020h (0.00s)
+=== RUN   TestGoTestNAV_020i
+    guidance_test.go:178: P3-RED-UNIMPLEMENTED: TBD-NAV-020i (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020i (0.00s)
+=== RUN   TestGoTestNAV_020j
+    guidance_test.go:186: P3-RED-UNIMPLEMENTED: TBD-NAV-020j (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020j (0.00s)
+=== RUN   TestGoTestNAV_020k
+    guidance_test.go:194: P3-RED-UNIMPLEMENTED: TBD-NAV-020k (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020k (0.00s)
+=== RUN   TestGoTestNAV_020l
+    guidance_test.go:202: P3-RED-UNIMPLEMENTED: TBD-NAV-020l (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020l (0.00s)
+=== RUN   TestGoTestNAV_020m
+    guidance_test.go:210: P3-RED-UNIMPLEMENTED: TBD-NAV-020m (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020m (0.00s)
+=== RUN   TestGoTestNAV_020n
+    guidance_test.go:218: P3-RED-UNIMPLEMENTED: TBD-NAV-020n (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_020n (0.00s)
+=== RUN   TestGoTestNAV_021a
+    guidance_test.go:226: P3-RED-UNIMPLEMENTED: TBD-NAV-021a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_021a (0.00s)
+=== RUN   TestGoTestNAV_021b
+    guidance_test.go:234: P3-RED-UNIMPLEMENTED: TBD-NAV-021b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_021b (0.00s)
+=== RUN   TestGoTestNAV_021c
+    guidance_test.go:242: P3-RED-UNIMPLEMENTED: TBD-NAV-021c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_021c (0.00s)
+=== RUN   TestGoTestNAV_021d
+    guidance_test.go:250: P3-RED-UNIMPLEMENTED: TBD-NAV-021d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_021d (0.00s)
+=== RUN   TestGoTestNAV_021e
+    guidance_test.go:258: P3-RED-UNIMPLEMENTED: TBD-NAV-021e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_021e (0.00s)
+=== RUN   TestGoTestNAV_022a
+    guidance_test.go:266: P3-RED-UNIMPLEMENTED: TBD-NAV-022a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_022a (0.00s)
+=== RUN   TestGoTestNAV_022b
+    guidance_test.go:274: P3-RED-UNIMPLEMENTED: TBD-NAV-022b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_022b (0.00s)
+=== RUN   TestGoTestNAV_022c
+    guidance_test.go:282: P3-RED-UNIMPLEMENTED: TBD-NAV-022c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_022c (0.00s)
+=== RUN   TestGoTestNAV_022d
+    guidance_test.go:290: P3-RED-UNIMPLEMENTED: TBD-NAV-022d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_022d (0.00s)
+=== RUN   TestGoTestNAV_023a
+    guidance_test.go:298: P3-RED-UNIMPLEMENTED: TBD-NAV-023a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_023a (0.00s)
+=== RUN   TestGoTestNAV_023b
+    guidance_test.go:306: P3-RED-UNIMPLEMENTED: TBD-NAV-023b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_023b (0.00s)
+=== RUN   TestGoTestNAV_023c
+    guidance_test.go:314: P3-RED-UNIMPLEMENTED: TBD-NAV-023c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_023c (0.00s)
+=== RUN   TestGoTestNAV_024a
+    guidance_test.go:322: P3-RED-UNIMPLEMENTED: TBD-NAV-024a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_024a (0.00s)
+=== RUN   TestGoTestNAV_024b
+    guidance_test.go:330: P3-RED-UNIMPLEMENTED: TBD-NAV-024b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_024b (0.00s)
+=== RUN   TestGoTestNAV_024c
+    guidance_test.go:338: P3-RED-UNIMPLEMENTED: TBD-NAV-024c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_024c (0.00s)
+=== RUN   TestGoTestNAV_024d
+    guidance_test.go:346: P3-RED-UNIMPLEMENTED: TBD-NAV-024d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_024d (0.00s)
+=== RUN   TestGoTestNAV_024e
+    guidance_test.go:354: P3-RED-UNIMPLEMENTED: TBD-NAV-024e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_024e (0.00s)
+=== RUN   TestGoTestNAV_025a
+    guidance_test.go:362: P3-RED-UNIMPLEMENTED: TBD-NAV-025a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_025a (0.00s)
+=== RUN   TestGoTestNAV_025b
+    guidance_test.go:370: P3-RED-UNIMPLEMENTED: TBD-NAV-025b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_025b (0.00s)
+=== RUN   TestGoTestNAV_025c
+    guidance_test.go:378: P3-RED-UNIMPLEMENTED: TBD-NAV-025c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_025c (0.00s)
+=== RUN   TestGoTestNAV_025d
+    guidance_test.go:386: P3-RED-UNIMPLEMENTED: TBD-NAV-025d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_025d (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/guidance	0.296s
+?   	ats-co-driver/tests/navigation/internal/navtest	[no test files]
+=== RUN   TestGoTestNAV_041a
+    junction_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-041a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_041a (0.00s)
+=== RUN   TestGoTestNAV_041b
+    junction_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-041b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_041b (0.00s)
+=== RUN   TestGoTestNAV_041c
+    junction_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-041c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_041c (0.00s)
+=== RUN   TestGoTestNAV_041d
+    junction_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-041d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_041d (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/junction	0.313s
+=== RUN   TestGoTestNAV_047a
+    lookup_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-047a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_047a (0.00s)
+=== RUN   TestGoTestNAV_047b
+    lookup_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-047b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_047b (0.00s)
+=== RUN   TestGoTestNAV_047c
+    lookup_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-047c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_047c (0.00s)
+=== RUN   TestGoTestNAV_047d
+    lookup_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-047d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_047d (0.00s)
+=== RUN   TestGoTestNAV_047e
+    lookup_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-047e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_047e (0.00s)
+=== RUN   TestGoTestNAV_047f
+    lookup_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-047f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_047f (0.00s)
+=== RUN   TestGoTestNAV_048a
+    lookup_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-048a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048a (0.00s)
+=== RUN   TestGoTestNAV_048b
+    lookup_test.go:74: P3-RED-UNIMPLEMENTED: TBD-NAV-048b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048b (0.00s)
+=== RUN   TestGoTestNAV_048c
+    lookup_test.go:82: P3-RED-UNIMPLEMENTED: TBD-NAV-048c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048c (0.00s)
+=== RUN   TestGoTestNAV_048d
+    lookup_test.go:90: P3-RED-UNIMPLEMENTED: TBD-NAV-048d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048d (0.00s)
+=== RUN   TestGoTestNAV_048e
+    lookup_test.go:98: P3-RED-UNIMPLEMENTED: TBD-NAV-048e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048e (0.00s)
+=== RUN   TestGoTestNAV_048f
+    lookup_test.go:106: P3-RED-UNIMPLEMENTED: TBD-NAV-048f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048f (0.00s)
+=== RUN   TestGoTestNAV_048g
+    lookup_test.go:114: P3-RED-UNIMPLEMENTED: TBD-NAV-048g (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048g (0.00s)
+=== RUN   TestGoTestNAV_048h
+    lookup_test.go:122: P3-RED-UNIMPLEMENTED: TBD-NAV-048h (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048h (0.00s)
+=== RUN   TestGoTestNAV_048i
+    lookup_test.go:130: P3-RED-UNIMPLEMENTED: TBD-NAV-048i (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048i (0.00s)
+=== RUN   TestGoTestNAV_048j
+    lookup_test.go:138: P3-RED-UNIMPLEMENTED: TBD-NAV-048j (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048j (0.00s)
+=== RUN   TestGoTestNAV_048k
+    lookup_test.go:146: P3-RED-UNIMPLEMENTED: TBD-NAV-048k (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_048k (0.00s)
+=== RUN   TestGoTestNAV_049a
+    lookup_test.go:154: P3-RED-UNIMPLEMENTED: TBD-NAV-049a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_049a (0.00s)
+=== RUN   TestGoTestNAV_049b
+    lookup_test.go:162: P3-RED-UNIMPLEMENTED: TBD-NAV-049b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_049b (0.00s)
+=== RUN   TestGoTestNAV_050a
+    lookup_test.go:170: P3-RED-UNIMPLEMENTED: TBD-NAV-050a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_050a (0.00s)
+=== RUN   TestGoTestNAV_051a
+    lookup_test.go:178: P3-RED-UNIMPLEMENTED: TBD-NAV-051a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_051a (0.00s)
+=== RUN   TestGoTestNAV_051b
+    lookup_test.go:186: P3-RED-UNIMPLEMENTED: TBD-NAV-051b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_051b (0.00s)
+=== RUN   TestGoTestNAV_051c
+    lookup_test.go:194: P3-RED-UNIMPLEMENTED: TBD-NAV-051c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_051c (0.00s)
+=== RUN   TestGoTestNAV_051d
+    lookup_test.go:202: P3-RED-UNIMPLEMENTED: TBD-NAV-051d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_051d (0.00s)
+=== RUN   TestGoTestNAV_051e
+    lookup_test.go:210: P3-RED-UNIMPLEMENTED: TBD-NAV-051e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_051e (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/lookup	0.329s
+=== RUN   TestGoTestNAV_MAP_022aa
+    mapconsume_test.go:18: P3-RED-UNIMPLEMENTED: TBD-MAP-022a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_MAP_022aa (0.00s)
+=== RUN   TestGoTestNAV_MAP_023ab
+    mapconsume_test.go:26: P3-RED-UNIMPLEMENTED: TBD-MAP-023a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_MAP_023ab (0.00s)
+=== RUN   TestGoTestNAV_MAP_026ac
+    mapconsume_test.go:34: P3-RED-UNIMPLEMENTED: TBD-MAP-026a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_MAP_026ac (0.00s)
+=== RUN   TestGoTestNAV_MAP_027ad
+    mapconsume_test.go:42: P3-RED-UNIMPLEMENTED: TBD-MAP-027a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_MAP_027ad (0.00s)
+=== RUN   TestGoTestNAV_MAP_046ae
+    mapconsume_test.go:50: P3-RED-UNIMPLEMENTED: TBD-MAP-046a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_MAP_046ae (0.00s)
+=== RUN   TestGoTestNAV_MAP_047af
+    mapconsume_test.go:58: P3-RED-UNIMPLEMENTED: TBD-MAP-047a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_MAP_047af (0.00s)
+=== RUN   TestGoTestNAV_MAP_048ag
+    mapconsume_test.go:66: P3-RED-UNIMPLEMENTED: TBD-MAP-048a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_MAP_048ag (0.00s)
+=== RUN   TestGoTestNAV_MAP_049ah
+    mapconsume_test.go:74: P3-RED-UNIMPLEMENTED: TBD-MAP-049a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_MAP_049ah (0.00s)
+=== RUN   TestGoTestNAV_MAP_050ai
+    mapconsume_test.go:82: P3-RED-UNIMPLEMENTED: TBD-MAP-050a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_MAP_050ai (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/mapconsume	0.329s
+=== RUN   TestGoTestNAV_001a
+    routekey_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-001a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_001a (0.00s)
+=== RUN   TestGoTestNAV_001b
+    routekey_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-001b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_001b (0.00s)
+=== RUN   TestGoTestNAV_001c
+    routekey_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-001c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_001c (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/routekey	0.691s
+=== RUN   TestGoTestNAV_004a
+    routes_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-004a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_004a (0.00s)
+=== RUN   TestGoTestNAV_004b
+    routes_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-004b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_004b (0.00s)
+=== RUN   TestGoTestNAV_004c
+    routes_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-004c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_004c (0.00s)
+=== RUN   TestGoTestNAV_004d
+    routes_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-004d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_004d (0.00s)
+=== RUN   TestGoTestNAV_004e
+    routes_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-004e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_004e (0.00s)
+=== RUN   TestGoTestNAV_004f
+    routes_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-004f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_004f (0.00s)
+=== RUN   TestGoTestNAV_005a
+    routes_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-005a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_005a (0.00s)
+=== RUN   TestGoTestNAV_005b
+    routes_test.go:74: P3-RED-UNIMPLEMENTED: TBD-NAV-005b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_005b (0.00s)
+=== RUN   TestGoTestNAV_005c
+    routes_test.go:82: P3-RED-UNIMPLEMENTED: TBD-NAV-005c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_005c (0.00s)
+=== RUN   TestGoTestNAV_005d
+    routes_test.go:90: P3-RED-UNIMPLEMENTED: TBD-NAV-005d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_005d (0.00s)
+=== RUN   TestGoTestNAV_006a
+    routes_test.go:98: P3-RED-UNIMPLEMENTED: TBD-NAV-006a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_006a (0.00s)
+=== RUN   TestGoTestNAV_006b
+    routes_test.go:106: P3-RED-UNIMPLEMENTED: TBD-NAV-006b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_006b (0.00s)
+=== RUN   TestGoTestNAV_006c
+    routes_test.go:114: P3-RED-UNIMPLEMENTED: TBD-NAV-006c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_006c (0.00s)
+=== RUN   TestGoTestNAV_006d
+    routes_test.go:122: P3-RED-UNIMPLEMENTED: TBD-NAV-006d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_006d (0.00s)
+=== RUN   TestGoTestNAV_006e
+    routes_test.go:130: P3-RED-UNIMPLEMENTED: TBD-NAV-006e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_006e (0.00s)
+=== RUN   TestGoTestNAV_007a
+    routes_test.go:138: P3-RED-UNIMPLEMENTED: TBD-NAV-007a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_007a (0.00s)
+=== RUN   TestGoTestNAV_007b
+    routes_test.go:146: P3-RED-UNIMPLEMENTED: TBD-NAV-007b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_007b (0.00s)
+=== RUN   TestGoTestNAV_007c
+    routes_test.go:154: P3-RED-UNIMPLEMENTED: TBD-NAV-007c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_007c (0.00s)
+=== RUN   TestGoTestNAV_008a
+    routes_test.go:162: P3-RED-UNIMPLEMENTED: TBD-NAV-008a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_008a (0.00s)
+=== RUN   TestGoTestNAV_008b
+    routes_test.go:170: P3-RED-UNIMPLEMENTED: TBD-NAV-008b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_008b (0.00s)
+=== RUN   TestGoTestNAV_008c
+    routes_test.go:178: P3-RED-UNIMPLEMENTED: TBD-NAV-008c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_008c (0.00s)
+=== RUN   TestGoTestNAV_008d
+    routes_test.go:186: P3-RED-UNIMPLEMENTED: TBD-NAV-008d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_008d (0.00s)
+=== RUN   TestGoTestNAV_008e
+    routes_test.go:194: P3-RED-UNIMPLEMENTED: TBD-NAV-008e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_008e (0.00s)
+=== RUN   TestGoTestNAV_008f
+    routes_test.go:202: P3-RED-UNIMPLEMENTED: TBD-NAV-008f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_008f (0.00s)
+=== RUN   TestGoTestNAV_008g
+    routes_test.go:210: P3-RED-UNIMPLEMENTED: TBD-NAV-008g (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_008g (0.00s)
+=== RUN   TestGoTestNAV_009a
+    routes_test.go:218: P3-RED-UNIMPLEMENTED: TBD-NAV-009a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_009a (0.00s)
+=== RUN   TestGoTestNAV_009b
+    routes_test.go:226: P3-RED-UNIMPLEMENTED: TBD-NAV-009b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_009b (0.00s)
+=== RUN   TestGoTestNAV_009c
+    routes_test.go:234: P3-RED-UNIMPLEMENTED: TBD-NAV-009c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_009c (0.00s)
+=== RUN   TestGoTestNAV_010a
+    routes_test.go:242: P3-RED-UNIMPLEMENTED: TBD-NAV-010a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_010a (0.00s)
+=== RUN   TestGoTestNAV_010b
+    routes_test.go:250: P3-RED-UNIMPLEMENTED: TBD-NAV-010b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_010b (0.00s)
+=== RUN   TestGoTestNAV_010c
+    routes_test.go:258: P3-RED-UNIMPLEMENTED: TBD-NAV-010c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_010c (0.00s)
+=== RUN   TestGoTestNAV_010d
+    routes_test.go:266: P3-RED-UNIMPLEMENTED: TBD-NAV-010d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_010d (0.00s)
+=== RUN   TestGoTestNAV_010e
+    routes_test.go:274: P3-RED-UNIMPLEMENTED: TBD-NAV-010e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_010e (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/routes	0.699s
+=== RUN   TestGoTestNAV_002a
+    routing_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-002a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_002a (0.00s)
+=== RUN   TestGoTestNAV_002b
+    routing_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-002b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_002b (0.00s)
+=== RUN   TestGoTestNAV_002c
+    routing_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-002c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_002c (0.00s)
+=== RUN   TestGoTestNAV_002d
+    routing_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-002d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_002d (0.00s)
+=== RUN   TestGoTestNAV_003
+    routing_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-003 (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_003 (0.00s)
+=== RUN   TestGoTestNAV_003c
+    routing_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-003c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_003c (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/routing	0.311s
+=== RUN   TestGoTestNAV_012a
+    scoreline_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-012a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_012a (0.00s)
+=== RUN   TestGoTestNAV_012b
+    scoreline_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-012b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_012b (0.00s)
+=== RUN   TestGoTestNAV_012c
+    scoreline_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-012c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_012c (0.00s)
+=== RUN   TestGoTestNAV_012d
+    scoreline_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-012d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_012d (0.00s)
+=== RUN   TestGoTestNAV_012e
+    scoreline_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-012e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_012e (0.00s)
+=== RUN   TestGoTestNAV_012f
+    scoreline_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-012f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_012f (0.00s)
+=== RUN   TestGoTestNAV_012g
+    scoreline_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-012g (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_012g (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/scoreline	0.288s
+=== RUN   TestGoTestNAV_026a
+    search_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-026a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_026a (0.00s)
+=== RUN   TestGoTestNAV_026b
+    search_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-026b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_026b (0.00s)
+=== RUN   TestGoTestNAV_026c
+    search_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-026c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_026c (0.00s)
+=== RUN   TestGoTestNAV_026d
+    search_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-026d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_026d (0.00s)
+=== RUN   TestGoTestNAV_026e
+    search_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-026e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_026e (0.00s)
+=== RUN   TestGoTestNAV_027a
+    search_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-027a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027a (0.00s)
+=== RUN   TestGoTestNAV_027b
+    search_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-027b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027b (0.00s)
+=== RUN   TestGoTestNAV_027c
+    search_test.go:74: P3-RED-UNIMPLEMENTED: TBD-NAV-027c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027c (0.00s)
+=== RUN   TestGoTestNAV_027d
+    search_test.go:82: P3-RED-UNIMPLEMENTED: TBD-NAV-027d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027d (0.00s)
+=== RUN   TestGoTestNAV_027e
+    search_test.go:90: P3-RED-UNIMPLEMENTED: TBD-NAV-027e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027e (0.00s)
+=== RUN   TestGoTestNAV_027f
+    search_test.go:98: P3-RED-UNIMPLEMENTED: TBD-NAV-027f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027f (0.00s)
+=== RUN   TestGoTestNAV_027g
+    search_test.go:106: P3-RED-UNIMPLEMENTED: TBD-NAV-027g (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027g (0.00s)
+=== RUN   TestGoTestNAV_027h
+    search_test.go:114: P3-RED-UNIMPLEMENTED: TBD-NAV-027h (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027h (0.00s)
+=== RUN   TestGoTestNAV_027i
+    search_test.go:122: P3-RED-UNIMPLEMENTED: TBD-NAV-027i (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027i (0.00s)
+=== RUN   TestGoTestNAV_027j
+    search_test.go:130: P3-RED-UNIMPLEMENTED: TBD-NAV-027j (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_027j (0.00s)
+=== RUN   TestGoTestNAV_028a
+    search_test.go:138: P3-RED-UNIMPLEMENTED: TBD-NAV-028a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028a (0.00s)
+=== RUN   TestGoTestNAV_028b
+    search_test.go:146: P3-RED-UNIMPLEMENTED: TBD-NAV-028b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028b (0.00s)
+=== RUN   TestGoTestNAV_028c
+    search_test.go:154: P3-RED-UNIMPLEMENTED: TBD-NAV-028c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028c (0.00s)
+=== RUN   TestGoTestNAV_028d
+    search_test.go:162: P3-RED-UNIMPLEMENTED: TBD-NAV-028d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028d (0.00s)
+=== RUN   TestGoTestNAV_028e
+    search_test.go:170: P3-RED-UNIMPLEMENTED: TBD-NAV-028e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028e (0.00s)
+=== RUN   TestGoTestNAV_028f
+    search_test.go:178: P3-RED-UNIMPLEMENTED: TBD-NAV-028f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028f (0.00s)
+=== RUN   TestGoTestNAV_028g
+    search_test.go:186: P3-RED-UNIMPLEMENTED: TBD-NAV-028g (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028g (0.00s)
+=== RUN   TestGoTestNAV_028h
+    search_test.go:194: P3-RED-UNIMPLEMENTED: TBD-NAV-028h (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028h (0.00s)
+=== RUN   TestGoTestNAV_028i
+    search_test.go:202: P3-RED-UNIMPLEMENTED: TBD-NAV-028i (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028i (0.00s)
+=== RUN   TestGoTestNAV_028j
+    search_test.go:210: P3-RED-UNIMPLEMENTED: TBD-NAV-028j (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028j (0.00s)
+=== RUN   TestGoTestNAV_028k
+    search_test.go:218: P3-RED-UNIMPLEMENTED: TBD-NAV-028k (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_028k (0.00s)
+=== RUN   TestGoTestNAV_029a
+    search_test.go:226: P3-RED-UNIMPLEMENTED: TBD-NAV-029a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_029a (0.00s)
+=== RUN   TestGoTestNAV_029b
+    search_test.go:234: P3-RED-UNIMPLEMENTED: TBD-NAV-029b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_029b (0.00s)
+=== RUN   TestGoTestNAV_029c
+    search_test.go:242: P3-RED-UNIMPLEMENTED: TBD-NAV-029c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_029c (0.00s)
+=== RUN   TestGoTestNAV_029d
+    search_test.go:250: P3-RED-UNIMPLEMENTED: TBD-NAV-029d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_029d (0.00s)
+=== RUN   TestGoTestNAV_029e
+    search_test.go:258: P3-RED-UNIMPLEMENTED: TBD-NAV-029e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_029e (0.00s)
+=== RUN   TestGoTestNAV_030a
+    search_test.go:266: P3-RED-UNIMPLEMENTED: TBD-NAV-030a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_030a (0.00s)
+=== RUN   TestGoTestNAV_030b
+    search_test.go:274: P3-RED-UNIMPLEMENTED: TBD-NAV-030b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_030b (0.00s)
+=== RUN   TestGoTestNAV_030c
+    search_test.go:282: P3-RED-UNIMPLEMENTED: TBD-NAV-030c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_030c (0.00s)
+=== RUN   TestGoTestNAV_030d
+    search_test.go:290: P3-RED-UNIMPLEMENTED: TBD-NAV-030d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_030d (0.00s)
+=== RUN   TestGoTestNAV_030e
+    search_test.go:298: P3-RED-UNIMPLEMENTED: TBD-NAV-030e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_030e (0.00s)
+=== RUN   TestGoTestNAV_030f
+    search_test.go:306: P3-RED-UNIMPLEMENTED: TBD-NAV-030f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_030f (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/search	0.288s
+=== RUN   TestGoTestNAV_031a
+    session_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-031a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_031a (0.00s)
+=== RUN   TestGoTestNAV_031b
+    session_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-031b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_031b (0.00s)
+=== RUN   TestGoTestNAV_031c
+    session_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-031c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_031c (0.00s)
+=== RUN   TestGoTestNAV_031d
+    session_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-031d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_031d (0.00s)
+=== RUN   TestGoTestNAV_032a
+    session_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-032a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_032a (0.00s)
+=== RUN   TestGoTestNAV_032b
+    session_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-032b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_032b (0.00s)
+=== RUN   TestGoTestNAV_032c
+    session_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-032c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_032c (0.00s)
+=== RUN   TestGoTestNAV_032d
+    session_test.go:74: P3-RED-UNIMPLEMENTED: TBD-NAV-032d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_032d (0.00s)
+=== RUN   TestGoTestNAV_033a
+    session_test.go:82: P3-RED-UNIMPLEMENTED: TBD-NAV-033a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_033a (0.00s)
+=== RUN   TestGoTestNAV_033b
+    session_test.go:90: P3-RED-UNIMPLEMENTED: TBD-NAV-033b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_033b (0.00s)
+=== RUN   TestGoTestNAV_033c
+    session_test.go:98: P3-RED-UNIMPLEMENTED: TBD-NAV-033c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_033c (0.00s)
+=== RUN   TestGoTestNAV_033d
+    session_test.go:106: P3-RED-UNIMPLEMENTED: TBD-NAV-033d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_033d (0.00s)
+=== RUN   TestGoTestNAV_034a
+    session_test.go:114: P3-RED-UNIMPLEMENTED: TBD-NAV-034a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_034a (0.00s)
+=== RUN   TestGoTestNAV_034b
+    session_test.go:122: P3-RED-UNIMPLEMENTED: TBD-NAV-034b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_034b (0.00s)
+=== RUN   TestGoTestNAV_034c
+    session_test.go:130: P3-RED-UNIMPLEMENTED: TBD-NAV-034c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_034c (0.00s)
+=== RUN   TestGoTestNAV_034d
+    session_test.go:138: P3-RED-UNIMPLEMENTED: TBD-NAV-034d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_034d (0.00s)
+=== RUN   TestGoTestNAV_035a
+    session_test.go:146: P3-RED-UNIMPLEMENTED: TBD-NAV-035a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_035a (0.00s)
+=== RUN   TestGoTestNAV_035b
+    session_test.go:154: P3-RED-UNIMPLEMENTED: TBD-NAV-035b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_035b (0.00s)
+=== RUN   TestGoTestNAV_035c
+    session_test.go:162: P3-RED-UNIMPLEMENTED: TBD-NAV-035c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_035c (0.00s)
+=== RUN   TestGoTestNAV_035d
+    session_test.go:170: P3-RED-UNIMPLEMENTED: TBD-NAV-035d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_035d (0.00s)
+=== RUN   TestGoTestNAV_035e
+    session_test.go:178: P3-RED-UNIMPLEMENTED: TBD-NAV-035e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_035e (0.00s)
+=== RUN   TestGoTestNAV_035f
+    session_test.go:186: P3-RED-UNIMPLEMENTED: TBD-NAV-035f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_035f (0.00s)
+=== RUN   TestGoTestNAV_036a
+    session_test.go:194: P3-RED-UNIMPLEMENTED: TBD-NAV-036a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_036a (0.00s)
+=== RUN   TestGoTestNAV_036b
+    session_test.go:202: P3-RED-UNIMPLEMENTED: TBD-NAV-036b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_036b (0.00s)
+=== RUN   TestGoTestNAV_036c
+    session_test.go:210: P3-RED-UNIMPLEMENTED: TBD-NAV-036c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_036c (0.00s)
+=== RUN   TestGoTestNAV_036d
+    session_test.go:218: P3-RED-UNIMPLEMENTED: TBD-NAV-036d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_036d (0.00s)
+=== RUN   TestGoTestNAV_040a
+    session_test.go:226: P3-RED-UNIMPLEMENTED: TBD-NAV-040a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_040a (0.00s)
+=== RUN   TestGoTestNAV_040b
+    session_test.go:234: P3-RED-UNIMPLEMENTED: TBD-NAV-040b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_040b (0.00s)
+=== RUN   TestGoTestNAV_040c
+    session_test.go:242: P3-RED-UNIMPLEMENTED: TBD-NAV-040c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_040c (0.00s)
+=== RUN   TestGoTestNAV_042a
+    session_test.go:250: P3-RED-UNIMPLEMENTED: TBD-NAV-042a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_042a (0.00s)
+=== RUN   TestGoTestNAV_042b
+    session_test.go:258: P3-RED-UNIMPLEMENTED: TBD-NAV-042b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_042b (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/session	0.293s
+=== RUN   TestGoTestNAV_011a
+    startdirection_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-011a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_011a (0.00s)
+=== RUN   TestGoTestNAV_011b
+    startdirection_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-011b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_011b (0.00s)
+=== RUN   TestGoTestNAV_011c
+    startdirection_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-011c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_011c (0.00s)
+=== RUN   TestGoTestNAV_013a
+    startdirection_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-013a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_013a (0.00s)
+=== RUN   TestGoTestNAV_013b
+    startdirection_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-013b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_013b (0.00s)
+=== RUN   TestGoTestNAV_013c
+    startdirection_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-013c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_013c (0.00s)
+=== RUN   TestGoTestNAV_014a
+    startdirection_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-014a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_014a (0.00s)
+=== RUN   TestGoTestNAV_014b
+    startdirection_test.go:74: P3-RED-UNIMPLEMENTED: TBD-NAV-014b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_014b (0.00s)
+=== RUN   TestGoTestNAV_014c
+    startdirection_test.go:82: P3-RED-UNIMPLEMENTED: TBD-NAV-014c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_014c (0.00s)
+=== RUN   TestGoTestNAV_014d
+    startdirection_test.go:90: P3-RED-UNIMPLEMENTED: TBD-NAV-014d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_014d (0.00s)
+=== RUN   TestGoTestNAV_014e
+    startdirection_test.go:98: P3-RED-UNIMPLEMENTED: TBD-NAV-014e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_014e (0.00s)
+=== RUN   TestGoTestNAV_015a
+    startdirection_test.go:106: P3-RED-UNIMPLEMENTED: TBD-NAV-015a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_015a (0.00s)
+=== RUN   TestGoTestNAV_015b
+    startdirection_test.go:114: P3-RED-UNIMPLEMENTED: TBD-NAV-015b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_015b (0.00s)
+=== RUN   TestGoTestNAV_016a
+    startdirection_test.go:122: P3-RED-UNIMPLEMENTED: TBD-NAV-016a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_016a (0.00s)
+=== RUN   TestGoTestNAV_016b
+    startdirection_test.go:130: P3-RED-UNIMPLEMENTED: TBD-NAV-016b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_016b (0.00s)
+=== RUN   TestGoTestNAV_017a
+    startdirection_test.go:138: P3-RED-UNIMPLEMENTED: TBD-NAV-017a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_017a (0.00s)
+=== RUN   TestGoTestNAV_017b
+    startdirection_test.go:146: P3-RED-UNIMPLEMENTED: TBD-NAV-017b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_017b (0.00s)
+=== RUN   TestGoTestNAV_017c
+    startdirection_test.go:154: P3-RED-UNIMPLEMENTED: TBD-NAV-017c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_017c (0.00s)
+=== RUN   TestGoTestNAV_017d
+    startdirection_test.go:162: P3-RED-UNIMPLEMENTED: TBD-NAV-017d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_017d (0.00s)
+=== RUN   TestGoTestNAV_017e
+    startdirection_test.go:170: P3-RED-UNIMPLEMENTED: TBD-NAV-017e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_017e (0.00s)
+=== RUN   TestGoTestNAV_017f
+    startdirection_test.go:178: P3-RED-UNIMPLEMENTED: TBD-NAV-017f (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_017f (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/startdirection	0.290s
+=== RUN   TestGoTestNAV_037a
+    voice_test.go:18: P3-RED-UNIMPLEMENTED: TBD-NAV-037a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_037a (0.00s)
+=== RUN   TestGoTestNAV_037b
+    voice_test.go:26: P3-RED-UNIMPLEMENTED: TBD-NAV-037b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_037b (0.00s)
+=== RUN   TestGoTestNAV_037c
+    voice_test.go:34: P3-RED-UNIMPLEMENTED: TBD-NAV-037c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_037c (0.00s)
+=== RUN   TestGoTestNAV_037d
+    voice_test.go:42: P3-RED-UNIMPLEMENTED: TBD-NAV-037d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_037d (0.00s)
+=== RUN   TestGoTestNAV_038a
+    voice_test.go:50: P3-RED-UNIMPLEMENTED: TBD-NAV-038a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_038a (0.00s)
+=== RUN   TestGoTestNAV_038b
+    voice_test.go:58: P3-RED-UNIMPLEMENTED: TBD-NAV-038b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_038b (0.00s)
+=== RUN   TestGoTestNAV_038c
+    voice_test.go:66: P3-RED-UNIMPLEMENTED: TBD-NAV-038c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_038c (0.00s)
+=== RUN   TestGoTestNAV_038d
+    voice_test.go:74: P3-RED-UNIMPLEMENTED: TBD-NAV-038d (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_038d (0.00s)
+=== RUN   TestGoTestNAV_038e
+    voice_test.go:82: P3-RED-UNIMPLEMENTED: TBD-NAV-038e (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_038e (0.00s)
+=== RUN   TestGoTestNAV_039a
+    voice_test.go:90: P3-RED-UNIMPLEMENTED: TBD-NAV-039a (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_039a (0.00s)
+=== RUN   TestGoTestNAV_039b
+    voice_test.go:98: P3-RED-UNIMPLEMENTED: TBD-NAV-039b (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_039b (0.00s)
+=== RUN   TestGoTestNAV_039c
+    voice_test.go:106: P3-RED-UNIMPLEMENTED: TBD-NAV-039c (implementation pending; see docs/refactor/reports/p3-wp3-navigation.md)
+--- FAIL: TestGoTestNAV_039c (0.00s)
+FAIL
+FAIL	ats-co-driver/tests/navigation/voice	0.299s
+FAIL

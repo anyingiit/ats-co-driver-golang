@@ -1,0 +1,10 @@
+{
+  "gate": "p3-wp3-navigation-red",
+  "expected_tests": 280,
+  "ran": 280,
+  "fail": 280,
+  "pass": 0,
+  "skip": 0,
+  "missing_or_unexpected": [],
+  "red_ok": true
+}
