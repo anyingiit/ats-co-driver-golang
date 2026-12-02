@@ -1,51 +1,48 @@
 {
-  "gate": "p3-all",
-  "generated": "2026-12-02T21:19:40.495484+00:00",
-  "cleanroom_sync": "drift",
-  "scope": "auto",
-  "red_baseline": {
-    "gate": "p3-gate",
-    "expected_tests": 56,
-    "ran": 56,
-    "fail": 56,
-    "pass": 0,
-    "skip": 0,
-    "missing_or_unexpected": [],
-    "unmapped_tests": 0,
-    "groups": {
-      "./tests/build": 56
-    },
-    "red_ok": true
+  "gate": "p3-aggregate",
+  "hard_ok": true,
+  "close_ok": false,
+  "sync": "drift",
+  "trace_ok": true,
+  "red_ok": true,
+  "golden_ok": true,
+  "req": {
+    "total": 1266,
+    "covered": 978,
+    "p3_missing": 23,
+    "p5": 217,
+    "p6": 29,
+    "na": 19,
+    "missing": 0
   },
-  "trace": {
-    "gate": "p3-trace",
-    "test_files": 22,
-    "test_funcs": 97,
-    "req_covered": 87,
-    "domains": {
-      "OTHER": 31,
-      "PIPE": 14,
-      "LIC": 10,
-      "ART": 11,
-      "AST": 3,
-      "VER": 9,
-      "CI": 4,
-      "RT": 3,
-      "SEC": 2
-    },
-    "unknown_req_ids": [],
-    "tests_without_req_ctx": [],
-    "tests_without_req_ctx_informational": 0,
-    "ok": true
+  "tbd": {
+    "P3": 1805,
+    "P5": 102,
+    "P6": 35,
+    "decision": 8
   },
-  "golden": {
-    "gate": "p3-golden",
-    "assets": 132,
-    "missing": [],
-    "sha_mismatch": [],
-    "problems": [],
-    "ok": true
+  "interfaces": {
+    "covered": 197,
+    "total": 1876
   },
-  "allow_red": true,
-  "ok": true
+  "maps": {
+    "expected": 1300,
+    "scanned": 1324,
+    "unmapped": 24,
+    "derived": 0,
+    "missing_map_dirs": []
+  },
+  "decision_tbds": null,
+  "unmapped_details": null,
+  "issues": [
+    "sync drift"
+  ],
+  "waiting": [
+    "MAP P3-test-missing REQ 23 (WP10 skeleton pending; lead approved waiting)",
+    "P5-classified REQ 217; P6 29; NA 19",
+    "unmapped tests 24: ",
+    "info: interface annotations missing 1679/1876 (not a close condition)"
+  ],
+  "map_p3_missing": 23,
+  "other_p3_missing": 0
 }

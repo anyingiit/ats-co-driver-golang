@@ -1,8 +1,5 @@
 {
-  "gate": "p3-golden",
   "assets": 132,
-  "missing": [],
-  "sha_mismatch": [],
-  "problems": [],
+  "bad": 0,
   "ok": true
 }

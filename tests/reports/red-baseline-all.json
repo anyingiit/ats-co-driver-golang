@@ -1,0 +1,13 @@
+{
+  "expected_tests": 1300,
+  "fail": 1297,
+  "pass": 0,
+  "skip": 0,
+  "missing": 3,
+  "missing_tests": [
+    "TestGoTestPLAT_WindowsNative_PowerShellVoice",
+    "TestGoTestPLAT_WindowsNative_PluginFinalize",
+    "TestGoTestPLAT_WindowsNative_ProcessProbe"
+  ],
+  "red_ok": true
+}

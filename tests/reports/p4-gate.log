@@ -1,0 +1,16 @@
+[G1] build/static (cl-verify)
+  PASS
+[G2] full green (P3 tests expected RED during P3/W0)
+[G3] race (P4 completion; --with-race)
+  skipped (W0 placeholder; use --with-race)
+[G4] coverage (W9 gate-coverage placeholder)
+  SKIP: 100%/block>=95% gate implemented in later WP
+[G5] golden/assets manifest (W0 partial)
+  PASS(partial): assets/asset-manifest.json present, files=132; full sha gate is later WP
+[G6] interface completeness (W9 placeholder)
+  SKIP: tests/contract/map.json not created yet
+[G7] P5 handoff smoke (W0 partial)
+  PASS(partial): version=dev help=ats-co-driver <command> [flags]
+[G8] report
+  wrote /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.md, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.json, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.log
+[gate-p4] report-only OK (see /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.md)

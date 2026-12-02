@@ -1,0 +1,15 @@
+{
+ "schema": "p4-gate/v0",
+ "phase": "P4-W0",
+ "gates": [
+  "G1:pass",
+  "G2:red-or-green",
+  "G3:skip",
+  "G4:skip",
+  "G5:partial",
+  "G6:skip",
+  "G7:partial"
+ ],
+ "strict": false,
+ "status": "report-only"
+}
