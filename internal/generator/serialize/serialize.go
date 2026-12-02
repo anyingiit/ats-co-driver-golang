@@ -15,7 +15,9 @@ import (
 // WriteArrayFile writes JSON.stringify(value, null, 2) without trailing newline.
 func WriteArrayFile(path string, v any) error {
 	b, err := json.MarshalIndent(v, "", "  ")
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	return writeFile(path, b)
 }
 
@@ -25,8 +27,12 @@ func WriteGeoJSON(path string, features []map[string]any) error {
 	buf.WriteString("{\"type\":\"FeatureCollection\",\"features\":[\n")
 	for i, f := range features {
 		b, err := json.Marshal(f)
-		if err != nil { return err }
-		if i > 0 { buf.WriteString(",\n") }
+		if err != nil {
+			return err
+		}
+		if i > 0 {
+			buf.WriteString(",\n")
+		}
 		buf.Write(b)
 	}
 	buf.WriteString("\n]}")
@@ -53,7 +59,9 @@ func WriteGraphFile(path string, graph map[uint64]map[string]any, serviceAreas m
 		out.ServiceAreas = append(out.ServiceAreas, [2]any{jsonx.UIDToHex(uid), serviceAreas[uid]})
 	}
 	b, err := json.MarshalIndent(out, "", "  ")
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	return writeFile(path, b)
 }
 
@@ -61,7 +69,9 @@ func WriteGraphFile(path string, graph map[uint64]map[string]any, serviceAreas m
 func WriteRoundaboutsFile(path string, prefabTokens []string, descs []map[string]any) error {
 	obj := map[string]any{"prefabTokens": prefabTokens, "descs": descs}
 	b, err := json.MarshalIndent(obj, "", "  ")
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	return writeFile(path, b)
 }
 
@@ -73,7 +83,9 @@ func roundNeighbors(n map[string]any) map[string]any {
 		for _, e := range src {
 			cp := map[string]any{}
 			for k, v := range e {
-				if k == "distance" { v = RoundDistance(v.(float64)) }
+				if k == "distance" {
+					v = RoundDistance(v.(float64))
+				}
 				cp[k] = v
 			}
 			dst = append(dst, cp)
@@ -85,15 +97,23 @@ func roundNeighbors(n map[string]any) map[string]any {
 
 func sortedKeys[T any](m map[uint64]T) []uint64 {
 	keys := make([]uint64, 0, len(m))
-	for k := range m { keys = append(keys, k) }
+	for k := range m {
+		keys = append(keys, k)
+	}
 	for i := 1; i < len(keys); i++ {
-		for j := i; j > 0 && keys[j] < keys[j-1]; j-- { keys[j], keys[j-1] = keys[j-1], keys[j] }
+		for j := i; j > 0 && keys[j] < keys[j-1]; j-- {
+			keys[j], keys[j-1] = keys[j-1], keys[j]
+		}
 	}
 	return keys
 }
 
 func writeFile(path string, b []byte) error {
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil { return fmt.Errorf("mkdir: %w", err) }
-	if err := os.WriteFile(path, b, 0o644); err != nil { return err }
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return fmt.Errorf("mkdir: %w", err)
+	}
+	if err := os.WriteFile(path, b, 0o644); err != nil {
+		return err
+	}
 	return nil
 }

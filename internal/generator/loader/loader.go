@@ -58,52 +58,96 @@ func decode(md *model.MappedData, key string, b []byte) error {
 	switch key {
 	case "nodes":
 		var xs []*model.Node
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.Nodes[x.UID.UID()] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.Nodes[x.UID.UID()] = x
+		}
 	case "roads":
 		var xs []*model.Road
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.Roads[x.UID.UID()] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.Roads[x.UID.UID()] = x
+		}
 	case "prefabs":
 		var xs []*model.Prefab
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.Prefabs[x.UID.UID()] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.Prefabs[x.UID.UID()] = x
+		}
 	case "companies":
 		var xs []*model.Company
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.Companies[x.UID.UID()] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.Companies[x.UID.UID()] = x
+		}
 	case "companyDefs":
 		return plain(&md.CompanyDefs)
 	case "cities":
 		var xs []*model.City
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.Cities[x.Token] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.Cities[x.Token] = x
+		}
 	case "countries":
 		var xs []*model.Country
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.Countries[x.Token] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.Countries[x.Token] = x
+		}
 	case "ferries":
 		var xs []*model.Ferry
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.Ferries[x.Token] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.Ferries[x.Token] = x
+		}
 	case "mapAreas":
 		var xs []*model.MapArea
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.MapAreas[x.UID.UID()] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.MapAreas[x.UID.UID()] = x
+		}
 	case "pois":
 		return plain(&md.Pois)
 	case "signs":
 		var xs []*model.Sign
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.Signs[x.UID.UID()] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.Signs[x.UID.UID()] = x
+		}
 	case "models":
 		var xs []*model.Model
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.Models[x.UID.UID()] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.Models[x.UID.UID()] = x
+		}
 	case "modelDescriptions":
 		var xs []*model.ModelDescription
-		if err := plain(&xs); err != nil { return err }
-		for _, x := range xs { md.ModelDescriptions[x.Token] = x }
+		if err := plain(&xs); err != nil {
+			return err
+		}
+		for _, x := range xs {
+			md.ModelDescriptions[x.Token] = x
+		}
 	case "achievements":
 		return plain(&md.Achievements)
 	case "cargoes":
@@ -125,12 +169,18 @@ func FilterFocus(md *model.MappedData, x, y, radius float64) {
 		return dx*dx+dy*dy <= (radius+extra)*(radius+extra)
 	}
 	for uid, n := range md.Nodes {
-		if !keep(n.X, n.Y, 1000) { delete(md.Nodes, uid) }
+		if !keep(n.X, n.Y, 1000) {
+			delete(md.Nodes, uid)
+		}
 	}
 	for uid, a := range md.MapAreas {
-		if !keep(a.X, a.Y, 200) { delete(md.MapAreas, uid) }
+		if !keep(a.X, a.Y, 200) {
+			delete(md.MapAreas, uid)
+		}
 	}
 	for uid, r := range md.Roads {
-		if !keep(r.X, r.Y, 0) { delete(md.Roads, uid) }
+		if !keep(r.X, r.Y, 0) {
+			delete(md.Roads, uid)
+		}
 	}
 }

@@ -95,20 +95,20 @@ type Country struct {
 }
 
 type FerryConn struct {
-	Token         string  `json:"token"`
-	NodeUID       HexUID  `json:"nodeUid"`
-	X             float64 `json:"x"`
-	Y             float64 `json:"y"`
-	DlcGuard      int     `json:"dlcGuard"`
-	Distance      float64 `json:"distance"`
+	Token    string  `json:"token"`
+	NodeUID  HexUID  `json:"nodeUid"`
+	X        float64 `json:"x"`
+	Y        float64 `json:"y"`
+	DlcGuard int     `json:"dlcGuard"`
+	Distance float64 `json:"distance"`
 }
 type Ferry struct {
-	UID         HexUID     `json:"uid"`
-	Token       string     `json:"token"`
-	NodeUID     HexUID     `json:"nodeUid"`
-	X           float64    `json:"x"`
-	Y           float64    `json:"y"`
-	Train       bool       `json:"train"`
+	UID         HexUID      `json:"uid"`
+	Token       string      `json:"token"`
+	NodeUID     HexUID      `json:"nodeUid"`
+	X           float64     `json:"x"`
+	Y           float64     `json:"y"`
+	Train       bool        `json:"train"`
 	Connections []FerryConn `json:"connections"`
 }
 
@@ -145,47 +145,56 @@ type Model struct {
 	Y       float64 `json:"y"`
 }
 
+type Vec2 struct {
+	X float64 `json:"x"`
+	Y float64 `json:"y"`
+}
+
 type ModelDescription struct {
 	Token  string  `json:"token"`
-	Center [2]float64 `json:"center"`
-	Start  [2]float64 `json:"start"`
-	End    [2]float64 `json:"end"`
+	Center Vec2    `json:"center"`
+	Start  Vec2    `json:"start"`
+	End    Vec2    `json:"end"`
 	Height float64 `json:"height"`
 }
 
-type Achievement struct{ Token string `json:"token"` }
-type Cargo struct{ Token string `json:"token"` }
+type Achievement struct {
+	Token string `json:"token"`
+}
+type Cargo struct {
+	Token string `json:"token"`
+}
 type CompanyDef struct {
 	Token      string   `json:"token"`
 	CityTokens []string `json:"cityTokens"`
 }
 type MileageTarget struct {
-	Token    string `json:"token"`
-	NodeUID  HexUID `json:"nodeUid"`
+	Token   string `json:"token"`
+	NodeUID HexUID `json:"nodeUid"`
 }
 type ElevationPoint [3]float64
 
 // MappedData is the in-memory view used by graph/geojson/commands.
 type MappedData struct {
-	Map                 string
-	Nodes               map[uint64]*Node
-	Roads               map[uint64]*Road
-	Prefabs             map[uint64]*Prefab
-	Companies           map[uint64]*Company
-	CompanyDefs         []CompanyDef
-	Cities              map[string]*City
-	Countries           map[string]*Country
-	Ferries             map[string]*Ferry
-	MapAreas            map[uint64]*MapArea
-	Pois                []Poi
-	Signs               map[uint64]*Sign
-	Models              map[uint64]*Model
-	ModelDescriptions   map[string]*ModelDescription
-	Achievements        []Achievement
-	Cargoes             []Cargo
-	MileageTargets      []MileageTarget
-	Elevation           []ElevationPoint
-	Raw                 map[string]json.RawMessage
+	Map               string
+	Nodes             map[uint64]*Node
+	Roads             map[uint64]*Road
+	Prefabs           map[uint64]*Prefab
+	Companies         map[uint64]*Company
+	CompanyDefs       []CompanyDef
+	Cities            map[string]*City
+	Countries         map[string]*Country
+	Ferries           map[string]*Ferry
+	MapAreas          map[uint64]*MapArea
+	Pois              []Poi
+	Signs             map[uint64]*Sign
+	Models            map[uint64]*Model
+	ModelDescriptions map[string]*ModelDescription
+	Achievements      []Achievement
+	Cargoes           []Cargo
+	MileageTargets    []MileageTarget
+	Elevation         []ElevationPoint
+	Raw               map[string]json.RawMessage
 }
 
 func New() *MappedData {
