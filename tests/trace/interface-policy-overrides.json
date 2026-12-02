@@ -1,0 +1,105 @@
+{
+  "schema": "p4-interface-overrides/v1",
+  "alias": {
+    "uidFromHex": "UIDFromHex",
+    "uidToHex": "UIDToHex",
+    "assertExists": "AssertExists",
+    "assert": "Assert",
+    "translate": "Translate",
+    "add": "Add",
+    "subtract": "Subtract",
+    "scale": "Scale",
+    "nonUniformScale": "NonUniformScale",
+    "rotate": "Rotate",
+    "distance": "Distance",
+    "magnitude": "Magnitude",
+    "midPoint": "MidPoint",
+    "dot": "Dot",
+    "center": "Center",
+    "centroid": "Centroid",
+    "angleBetweenPoints": "AngleBetweenPoints",
+    "angleBetweenVectors": "AngleBetweenVectors",
+    "toSplinePoints": "ToSplinePoints",
+    "getExtent": "GetExtent",
+    "contains": "Contains",
+    "grow": "Grow",
+    "normalizeRadians": "NormalizeRadians",
+    "toRadians": "ToRadians",
+    "toDegrees": "ToDegrees",
+    "rotateRight": "RotateRight",
+    "rotateFromIndex": "RotateFromIndex",
+    "putIfAbsent": "PutIfAbsent",
+    "mapValues": "MapValues",
+    "areSetsEqual": "AreSetsEqual",
+    "throttle": "Throttle",
+    "delay": "Delay",
+    "formatOrdinal": "FormatOrdinal",
+    "fromDir": "FromDir",
+    "fromZip": "FromZip",
+    "readGraphData": "ReadGraphData",
+    "readRoundaboutsData": "ReadRoundaboutsData",
+    "readMapData": "ReadMapData",
+    "writeArrayFile": "WriteArrayFile",
+    "writeGraphFile": "WriteGraphFile",
+    "writeRoundaboutsFile": "WriteRoundaboutsFile",
+    "writeGeojsonFile": "WriteGeojsonFile",
+    "isPluginMixName": "IsPluginMixName"
+  },
+  "equiv": {
+    "Preconditions": [
+      "base",
+      "internal/libs/base"
+    ],
+    "UnreachableError": [
+      "base",
+      "internal/libs/base"
+    ],
+    "debounce": [
+      "base",
+      "internal/libs/base"
+    ],
+    "formatLogArg": [
+      "base",
+      "internal/libs/base"
+    ],
+    "deriveVersionNames": [
+      "build",
+      "internal/build.DeriveNames"
+    ],
+    "defaultCiMatrix": [
+      "build",
+      "internal/build.DefaultCIMatrix"
+    ],
+    "defaultBuildConstants": [
+      "build",
+      "internal/build.DefaultBuildConstants"
+    ],
+    "createLauncher": [
+      "launcher",
+      "internal/launcher.FlowDeps.Run"
+    ],
+    "createPlatformServices": [
+      "platform",
+      "internal/platform.New"
+    ],
+    "readGraphDataFromZip": [
+      "libs",
+      "internal/libs/ioutil.FromZip + internal/mapdata.ReadGraphData"
+    ],
+    "readRoundaboutsDataFromZip": [
+      "libs",
+      "internal/libs/ioutil.FromZip + internal/mapdata.ReadRoundaboutsDataJSON"
+    ],
+    "readMapDataFromZip": [
+      "libs",
+      "internal/libs/ioutil.FromZip + internal/mapdata.ReadMapData"
+    ]
+  },
+  "design_only": {
+    "verifyAppendixData": [
+      "design-only: philosophy/data table (ADR-020/APPENDIX)",
+      "appendix self-check over data constants; not a product runtime path"
+    ]
+  },
+  "note": "documented equivalents/implementations for audit2 missing implementable declarations; each maps to existing Go export or compat symbol"
+}

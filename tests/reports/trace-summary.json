@@ -10,10 +10,10 @@
   "ReqNA": 55,
   "ReqDomains": {
     "BUG": {
-      "Total": 15,
+      "Total": 17,
       "Covered": 0,
       "P3Missing": 0,
-      "P5": 0,
+      "P5": 2,
       "P6": 0,
       "NA": 15,
       "Missing": 0
@@ -136,10 +136,10 @@
       "Missing": 0
     },
     "WEB": {
-      "Total": 90,
+      "Total": 88,
       "Covered": 13,
       "P3Missing": 0,
-      "P5": 75,
+      "P5": 73,
       "P6": 0,
       "NA": 2,
       "Missing": 0
@@ -156,19 +156,17 @@
     "decision": 8
   },
   "TBDUnclassified": [],
-  "ExpectedMapTests": 1326,
+  "ExpectedMapTests": 1347,
   "ScannedTests": 1451,
-  "UnmappedTests": 125,
+  "UnmappedTests": 104,
   "UnmappedByDir": {
     "tests/app/server": 13,
     "tests/build": 1,
     "tests/go/generator": 17,
     "tests/go/parser": 27,
-    "tests/integration/generator": 4,
     "tests/libs/base": 5,
     "tests/libs/io": 5,
     "tests/libs/map": 14,
-    "tests/navigation/navcover": 17,
     "tests/testutil/apptest": 1,
     "tests/web": 21
   },
@@ -176,10 +174,7 @@
   "DerivedMaps": 0,
   "DecisionTBDs": null,
   "BlockedTBDs": null,
-  "MissingMapDirs": [
-    "tests/integration/generator",
-    "tests/navigation/navcover"
-  ],
+  "MissingMapDirs": [],
   "DuplicateMapTests": [],
   "MapMissingInCode": [],
   "DanglingReqs": [],

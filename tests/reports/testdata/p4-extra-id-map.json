@@ -1,0 +1,134 @@
+{
+  "schema": "p3-test-id-map/v1",
+  "generated": "2026-12-03",
+  "scope": "audit2 extra maps for integration/coverage helper dirs",
+  "count": 21,
+  "tests": [
+    {
+      "go_test": "TestGeneratorParserMapdataChain",
+      "req": "",
+      "pkg": "./tests/integration/generator",
+      "file": "tests/integration/generator/gen_e2e_test.go"
+    },
+    {
+      "go_test": "TestGeneratorCLIEndToEnd",
+      "req": "",
+      "pkg": "./tests/integration/generator",
+      "file": "tests/integration/generator/gen_e2e_test.go"
+    },
+    {
+      "go_test": "TestGeneratorCLIErrorPaths",
+      "req": "",
+      "pkg": "./tests/integration/generator",
+      "file": "tests/integration/generator/gen_e2e_test.go"
+    },
+    {
+      "go_test": "TestGeneratorRealATSProbe",
+      "req": "",
+      "pkg": "./tests/integration/generator",
+      "file": "tests/integration/generator/gen_e2e_test.go"
+    },
+    {
+      "go_test": "TestCoverageBearing",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/coverage_test.go"
+    },
+    {
+      "go_test": "TestCoverageRouteKey",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/coverage_test.go"
+    },
+    {
+      "go_test": "TestCoverageGraphErrors",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/coverage_test.go"
+    },
+    {
+      "go_test": "TestCoverageDirection",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/coverage_test.go"
+    },
+    {
+      "go_test": "TestCoverageGuidanceExtra",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/coverage_test.go"
+    },
+    {
+      "go_test": "TestCoverageSessionExtra",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/coverage_test.go"
+    },
+    {
+      "go_test": "TestCoverageVoiceExtra",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/coverage_test.go"
+    },
+    {
+      "go_test": "TestCoverageEventsJunctionContractsExtra",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/coverage_test.go"
+    },
+    {
+      "go_test": "TestCoverageScorelineProjectionExtra",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/coverage_test.go"
+    },
+    {
+      "go_test": "TestNavcoverProjectionHelpers",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/extra_test.go"
+    },
+    {
+      "go_test": "TestNavcoverRouteHelpers",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/extra_test.go"
+    },
+    {
+      "go_test": "TestNavcoverGraphAndRouting",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/extra_test.go"
+    },
+    {
+      "go_test": "TestNavcoverMiscBranches",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/extra_test.go"
+    },
+    {
+      "go_test": "TestNavcoverMoreBranches",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/extra_test.go"
+    },
+    {
+      "go_test": "TestNavcoverCompletionBranches",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/extra_test.go"
+    },
+    {
+      "go_test": "TestNavcoverGuardSkip",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/extra_test.go"
+    },
+    {
+      "go_test": "TestNavcoverEmptyDirection",
+      "req": "",
+      "pkg": "./tests/navigation/navcover",
+      "file": "tests/navigation/navcover/extra_test.go"
+    }
+  ]
+}

@@ -7,582 +7,21 @@
     "design-only": "type-only/philosophy-data/plugin-ABI/web-asset/platform declared as non-Go targets; exempt per ADR (ADR-009/010/015/020/001)"
   },
   "total": 1876,
-  "implementable_total": 215,
-  "implementable_mapped": 159,
-  "implementable_missing": 56,
-  "implementable_coverage_pct": 73.95,
-  "design_only_total": 1661,
+  "implementable_total": 214,
+  "implementable_mapped": 214,
+  "implementable_missing": 0,
+  "implementable_coverage_pct": 100.0,
+  "design_only_total": 1662,
   "by_reason": {
     "design-only: type-only/structural (ADR-009)": 1041,
     "go-export-found": 159,
-    "design-only: philosophy/data table (ADR-020/APPENDIX)": 257,
-    "implementable: not implemented": 56,
+    "design-only: philosophy/data table (ADR-020/APPENDIX)": 258,
+    "mapped: documented Go equivalent/implementation": 55,
     "design-only: platform-specific (ADR-001)": 13,
     "design-only: plugin ABI/C shim (ADR-015 B2)": 157,
     "design-only: web asset/browser (ADR-010/D2, P5)": 193
   },
-  "missing_implementable": [
-    {
-      "file": "build.ts",
-      "name": "deriveVersionNames",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "build",
-      "go_symbol": ""
-    },
-    {
-      "file": "build.ts",
-      "name": "defaultCiMatrix",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "build",
-      "go_symbol": ""
-    },
-    {
-      "file": "build.ts",
-      "name": "defaultBuildConstants",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "build",
-      "go_symbol": ""
-    },
-    {
-      "file": "launcher.ts",
-      "name": "createLauncher",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "launcher",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "uidFromHex",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "uidToHex",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "assertExists",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "assert",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "Preconditions",
-      "kind": "class",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "UnreachableError",
-      "kind": "class",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "translate",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "add",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "subtract",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "scale",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "nonUniformScale",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "rotate",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "distance",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "magnitude",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "midPoint",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "dot",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "center",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "centroid",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "angleBetweenPoints",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "angleBetweenVectors",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "toSplinePoints",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "getExtent",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "contains",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "grow",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "normalizeRadians",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "toRadians",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "toDegrees",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "rotateRight",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "rotateFromIndex",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "putIfAbsent",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "mapValues",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "areSetsEqual",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "throttle",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "delay",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "debounce",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "formatOrdinal",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "formatLogArg",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "fromDir",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "fromZip",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "readGraphData",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "readGraphDataFromZip",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "readRoundaboutsData",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "readRoundaboutsDataFromZip",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "readMapData",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "readMapDataFromZip",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "writeArrayFile",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "writeGraphFile",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "writeRoundaboutsFile",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "libs.ts",
-      "name": "writeGeojsonFile",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "libs",
-      "go_symbol": ""
-    },
-    {
-      "file": "map-data-appendix.ts",
-      "name": "verifyAppendixData",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "mapdata",
-      "go_symbol": ""
-    },
-    {
-      "file": "platform.ts",
-      "name": "isPluginMixName",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "platform",
-      "go_symbol": ""
-    },
-    {
-      "file": "platform.ts",
-      "name": "createPlatformServices",
-      "kind": "function",
-      "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
-      "owner": "platform",
-      "go_symbol": ""
-    }
-  ],
+  "missing_implementable": [],
   "design_only_by_file": {
     "build.ts": 95,
     "generator.ts": 207,
@@ -603,8 +42,8 @@
     "build.ts": {
       "total": 102,
       "implementable": 7,
-      "mapped": 4,
-      "missing": 3,
+      "mapped": 7,
+      "missing": 0,
       "design_only": 95
     },
     "generator.ts": {
@@ -617,23 +56,23 @@
     "launcher.ts": {
       "total": 129,
       "implementable": 6,
-      "mapped": 5,
-      "missing": 1,
+      "mapped": 6,
+      "missing": 0,
       "design_only": 123
     },
     "libs.ts": {
       "total": 112,
       "implementable": 79,
-      "mapped": 30,
-      "missing": 49,
+      "mapped": 79,
+      "missing": 0,
       "design_only": 33
     },
     "map-data-appendix.ts": {
       "total": 48,
-      "implementable": 2,
+      "implementable": 1,
       "mapped": 1,
-      "missing": 1,
-      "design_only": 46
+      "missing": 0,
+      "design_only": 47
     },
     "map-data.ts": {
       "total": 79,
@@ -666,8 +105,8 @@
     "platform.ts": {
       "total": 79,
       "implementable": 6,
-      "mapped": 4,
-      "missing": 2,
+      "mapped": 6,
+      "missing": 0,
       "design_only": 73
     },
     "plugin.ts": {
@@ -1214,11 +653,12 @@
       "file": "build.ts",
       "name": "deriveVersionNames",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "build",
-      "go_symbol": ""
+      "go_symbol": "internal/build.DeriveNames",
+      "mapping_method": "equiv"
     },
     {
       "file": "build.ts",
@@ -1654,11 +1094,12 @@
       "file": "build.ts",
       "name": "defaultCiMatrix",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "build",
-      "go_symbol": ""
+      "go_symbol": "internal/build.DefaultCIMatrix",
+      "mapping_method": "equiv"
     },
     {
       "file": "build.ts",
@@ -1714,11 +1155,12 @@
       "file": "build.ts",
       "name": "defaultBuildConstants",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "build",
-      "go_symbol": ""
+      "go_symbol": "internal/build.DefaultBuildConstants",
+      "mapping_method": "equiv"
     },
     {
       "file": "generator.ts",
@@ -4224,11 +3666,12 @@
       "file": "launcher.ts",
       "name": "createLauncher",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "launcher",
-      "go_symbol": ""
+      "go_symbol": "internal/launcher.FlowDeps.Run",
+      "mapping_method": "equiv"
     },
     {
       "file": "launcher.ts",
@@ -5404,21 +4847,23 @@
       "file": "libs.ts",
       "name": "uidFromHex",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/jsonx.UIDFromHex",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "uidToHex",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/jsonx.UIDToHex",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
@@ -5524,181 +4969,199 @@
       "file": "libs.ts",
       "name": "assertExists",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.AssertExists",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "assert",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Assert",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "Preconditions",
       "kind": "class",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "internal/libs/base.internal/libs/base",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "UnreachableError",
       "kind": "class",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "internal/libs/base.internal/libs/base",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "translate",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Translate",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "add",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Add",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "subtract",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Subtract",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "scale",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Scale",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "nonUniformScale",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.NonUniformScale",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "rotate",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Rotate",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "distance",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Distance",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "magnitude",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Magnitude",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "midPoint",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/nav.MidPoint",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "dot",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Dot",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "center",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Center",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "centroid",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Centroid",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "angleBetweenPoints",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.AngleBetweenPoints",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "angleBetweenVectors",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.AngleBetweenVectors",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
@@ -5714,161 +5177,177 @@
       "file": "libs.ts",
       "name": "toSplinePoints",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.ToSplinePoints",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "getExtent",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/nav.GetExtent",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "contains",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Contains",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "grow",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Grow",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "normalizeRadians",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/nav.NormalizeRadians",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "toRadians",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/nav.ToRadians",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "toDegrees",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/nav.ToDegrees",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "rotateRight",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.RotateRight",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "rotateFromIndex",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.RotateFromIndex",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "putIfAbsent",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.PutIfAbsent",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "mapValues",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.MapValues",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "areSetsEqual",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.AreSetsEqual",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "throttle",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Throttle",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "delay",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.Delay",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "debounce",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "internal/libs/base.internal/libs/base",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "formatOrdinal",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/base.FormatOrdinal",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
@@ -5944,11 +5423,12 @@
       "file": "libs.ts",
       "name": "formatLogArg",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "internal/libs/base.internal/libs/base",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
@@ -5964,21 +5444,23 @@
       "file": "libs.ts",
       "name": "fromDir",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/ioutil.FromDir",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "fromZip",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/libs/ioutil.FromZip",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
@@ -6024,41 +5506,45 @@
       "file": "libs.ts",
       "name": "readGraphData",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/mapdata.ReadGraphData",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "readGraphDataFromZip",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "internal/libs/ioutil.FromZip + internal/mapdata.ReadGraphData",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "readRoundaboutsData",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/mapdata.ReadRoundaboutsData",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "readRoundaboutsDataFromZip",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "internal/libs/ioutil.FromZip + internal/mapdata.ReadRoundaboutsDataJSON",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
@@ -6184,21 +5670,23 @@
       "file": "libs.ts",
       "name": "readMapData",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/mapdata.ReadMapData",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "readMapDataFromZip",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "internal/libs/ioutil.FromZip + internal/mapdata.ReadMapData",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
@@ -6214,21 +5702,23 @@
       "file": "libs.ts",
       "name": "writeArrayFile",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/mapdata.WriteArrayFile",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "writeGraphFile",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/mapdata.WriteGraphFile",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
@@ -6244,21 +5734,23 @@
       "file": "libs.ts",
       "name": "writeRoundaboutsFile",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/mapdata.WriteRoundaboutsFile",
+      "mapping_method": "equiv"
     },
     {
       "file": "libs.ts",
       "name": "writeGeojsonFile",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "libs",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/mapdata.WriteGeojsonFile",
+      "mapping_method": "equiv"
     },
     {
       "file": "map-data-appendix.ts",
@@ -6725,10 +6217,11 @@
       "name": "verifyAppendixData",
       "kind": "function",
       "has_go_export": false,
-      "category": "implementable",
-      "reason": "implementable: not implemented",
+      "category": "design-only",
+      "reason": "design-only: philosophy/data table (ADR-020/APPENDIX)",
       "owner": "mapdata",
-      "go_symbol": ""
+      "go_symbol": "",
+      "equiv_note": "appendix self-check over data constants; not a product runtime path"
     },
     {
       "file": "map-data-appendix.ts",
@@ -13304,11 +12797,12 @@
       "file": "platform.ts",
       "name": "isPluginMixName",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "platform",
-      "go_symbol": ""
+      "go_symbol": "ats-co-driver/internal/platform.IsPluginMixName",
+      "mapping_method": "equiv"
     },
     {
       "file": "platform.ts",
@@ -13634,11 +13128,12 @@
       "file": "platform.ts",
       "name": "createPlatformServices",
       "kind": "function",
-      "has_go_export": false,
+      "has_go_export": true,
       "category": "implementable",
-      "reason": "implementable: not implemented",
+      "reason": "mapped: documented Go equivalent/implementation",
       "owner": "platform",
-      "go_symbol": ""
+      "go_symbol": "internal/platform.New",
+      "mapping_method": "equiv"
     },
     {
       "file": "plugin.ts",

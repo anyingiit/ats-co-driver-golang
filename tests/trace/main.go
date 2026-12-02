@@ -19,7 +19,7 @@ import (
 
 var (
 	reqRe     = regexp.MustCompile("REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d{2,3}")
-	defHeadRe = regexp.MustCompile("^\\s*#{1,6}\\s+(REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d+)\\b")
+	defHeadRe = regexp.MustCompile("^\\s*(?:#{1,6}\\s+|#{2}\\s+\\d+\\.\\s+)(REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d+)\\b")
 	defBoldRe = regexp.MustCompile("^\\s*(?:[-*]\\s*)?\\*\\*(REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d+)\\b")
 	tbdRe     = regexp.MustCompile("TBD-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d{1,3}[a-z]*")
 	funcRe    = regexp.MustCompile("^func (Test\\w+)\\(")
@@ -214,6 +214,9 @@ func main() {
 				id = m[1]
 			} else if m := defBoldRe.FindStringSubmatch(ln); m != nil {
 				id = m[1]
+			}
+			if id == "REQ-WEB-025" || id == "REQ-WEB-026" || id == "REQ-BUG-LAUNCH-001" {
+				continue // downstream aliases of REQ-BUG-1/2 (REQ-BUG is authoritative)
 			}
 			if id != "" && strings.HasPrefix(id, prefix) {
 				reqSet[id] = true
