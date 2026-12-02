@@ -10,7 +10,10 @@ import (
 )
 
 // Runner is the top-level generator CLI.
-type Runner struct { Out io.Writer; Err io.Writer }
+type Runner struct {
+	Out io.Writer
+	Err io.Writer
+}
 
 // New returns a Runner bound to stdout/stderr.
 func New(out, err io.Writer) *Runner { return &Runner{Out: out, Err: err} }
@@ -19,7 +22,9 @@ func New(out, err io.Writer) *Runner { return &Runner{Out: out, Err: err} }
 func Names() []string {
 	specs := commands.All()
 	out := make([]string, 0, len(specs))
-	for _, s := range specs { out = append(out, s.Name) }
+	for _, s := range specs {
+		out = append(out, s.Name)
+	}
 	return out
 }
 
@@ -31,13 +36,14 @@ func (r *Runner) Run(args []string) int {
 	}
 	if args[0] == "--help" || args[0] == "-h" || args[0] == "help" {
 		fmt.Fprintln(r.Out, "commands:")
-		for _, n := range Names() { fmt.Fprintln(r.Out, "  "+n) }
+		for _, n := range Names() {
+			fmt.Fprintln(r.Out, "  "+n)
+		}
 		return 0
 	}
 	spec, ok := commands.Find(args[0])
 	if !ok {
-		fmt.Fprintf(r.Err, "unknown command %q
-", args[0])
+		fmt.Fprintf(r.Err, "unknown command %q\n", args[0])
 		return 1
 	}
 	parsed, err := commands.Parse(args[1:])

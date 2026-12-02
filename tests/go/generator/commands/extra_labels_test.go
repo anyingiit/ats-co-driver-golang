@@ -17,7 +17,7 @@ import (
 // GOLDEN: GG-08
 func TestGen_021(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-021", "TBD-GEN-021a", "TBD-IF-GEN-021", []string{"GG-08"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-021", []string{
 		"builder_defaults_and_validation",
 		"label_outputs",
 		"dryrun_semantics",

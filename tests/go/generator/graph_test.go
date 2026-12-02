@@ -17,7 +17,7 @@ import (
 // GOLDEN: GG-01
 func TestGen_029(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-029", "TBD-GEN-029a", "TBD-IF-GEN-029", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-029", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -32,7 +32,7 @@ func TestGen_029(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_030(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-030", "TBD-GEN-030a", "TBD-IF-GEN-030", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-030", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -47,7 +47,7 @@ func TestGen_030(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_031(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-031", "TBD-GEN-031a", "TBD-IF-GEN-031", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-031", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -62,7 +62,7 @@ func TestGen_031(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_032(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-032", "TBD-GEN-032a", "TBD-IF-GEN-032", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-032", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -77,7 +77,7 @@ func TestGen_032(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_033(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-033", "TBD-GEN-033a", "TBD-IF-GEN-033", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-033", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -92,7 +92,7 @@ func TestGen_033(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_034(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-034", "TBD-GEN-034a", "TBD-IF-GEN-034", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-034", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -107,7 +107,7 @@ func TestGen_034(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_035(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-035", "TBD-GEN-035a", "TBD-IF-GEN-035", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-035", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -122,7 +122,7 @@ func TestGen_035(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_036(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-036", "TBD-GEN-036a", "TBD-IF-GEN-036", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-036", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -137,7 +137,7 @@ func TestGen_036(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_037(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-037", "TBD-GEN-037a", "TBD-IF-GEN-037", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-037", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -152,7 +152,7 @@ func TestGen_037(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_038(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-038", "TBD-GEN-038a", "TBD-IF-GEN-038", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-038", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -167,7 +167,7 @@ func TestGen_038(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_039(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-039", "TBD-GEN-039a", "TBD-IF-GEN-039", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-039", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -182,7 +182,7 @@ func TestGen_039(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_040(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-040", "TBD-GEN-040a", "TBD-IF-GEN-040", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-040", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -197,7 +197,7 @@ func TestGen_040(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_041(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-041", "TBD-GEN-041a", "TBD-IF-GEN-041", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-041", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -212,7 +212,7 @@ func TestGen_041(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_042(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-042", "TBD-GEN-042a", "TBD-IF-GEN-042", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-042", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -227,7 +227,7 @@ func TestGen_042(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_043(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-043", "TBD-GEN-043a", "TBD-IF-GEN-043", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-043", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -242,7 +242,7 @@ func TestGen_043(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_044(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-044", "TBD-GEN-044a", "TBD-IF-GEN-044", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-044", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -257,7 +257,7 @@ func TestGen_044(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_045(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-045", "TBD-GEN-045a", "TBD-IF-GEN-045", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-045", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -272,7 +272,7 @@ func TestGen_045(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_046(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-046", "TBD-GEN-046a", "TBD-IF-GEN-046", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-046", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -287,7 +287,7 @@ func TestGen_046(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_047(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-047", "TBD-GEN-047a", "TBD-IF-GEN-047", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-047", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -302,7 +302,7 @@ func TestGen_047(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_048(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-048", "TBD-GEN-048a", "TBD-IF-GEN-048", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-048", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -317,7 +317,7 @@ func TestGen_048(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_049(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-049", "TBD-GEN-049a", "TBD-IF-GEN-049", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-049", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -332,7 +332,7 @@ func TestGen_049(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_050(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-050", "TBD-GEN-050a", "TBD-IF-GEN-050", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-050", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -347,7 +347,7 @@ func TestGen_050(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_051(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-051", "TBD-GEN-051a", "TBD-IF-GEN-051", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-051", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",
@@ -362,7 +362,7 @@ func TestGen_051(t *testing.T) {
 // GOLDEN: GG-01
 func TestGen_052(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-052", "TBD-GEN-052a", "TBD-IF-GEN-052", []string{"GG-01"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-052", []string{
 		"synthetic_happy_path",
 		"empty_or_single_input",
 		"dlc_and_definition_filtering",

@@ -17,7 +17,7 @@ import (
 // GOLDEN: G-01/G-02/G-09
 func TestGen_099(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-099", "TBD-GEN-099a", "TBD-IF-GEN-099", []string{"G-01", "G-02", "G-09"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-099", []string{
 		"vector_math_golden_reuse",
 		"prefab_transform_contract",
 		"ordering_determinism",
@@ -31,7 +31,7 @@ func TestGen_099(t *testing.T) {
 // GOLDEN: G-01/G-02/G-09
 func TestGen_100(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-100", "TBD-GEN-100a", "TBD-IF-GEN-100", []string{"G-01", "G-02", "G-09"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-100", []string{
 		"vector_math_golden_reuse",
 		"prefab_transform_contract",
 		"ordering_determinism",
@@ -45,7 +45,7 @@ func TestGen_100(t *testing.T) {
 // GOLDEN: G-01/G-02/G-09
 func TestGen_101(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-101", "TBD-GEN-101a", "TBD-IF-GEN-101", []string{"G-01", "G-02", "G-09"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-101", []string{
 		"vector_math_golden_reuse",
 		"prefab_transform_contract",
 		"ordering_determinism",
@@ -59,7 +59,7 @@ func TestGen_101(t *testing.T) {
 // GOLDEN: G-01/G-02/G-09
 func TestGen_102(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-102", "TBD-GEN-102a", "TBD-IF-GEN-102", []string{"G-01", "G-02", "G-09"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-102", []string{
 		"vector_math_golden_reuse",
 		"prefab_transform_contract",
 		"ordering_determinism",

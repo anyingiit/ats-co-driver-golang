@@ -17,7 +17,7 @@ import (
 // GOLDEN: GG-05
 func TestGen_014(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-014", "TBD-GEN-014a", "TBD-IF-GEN-014", []string{"GG-05"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-014", []string{
 		"geojson_line_writer",
 		"graph_roundabouts_json",
 		"normalize_lnglat_precision",
@@ -33,7 +33,7 @@ func TestGen_014(t *testing.T) {
 // GOLDEN: GG-05
 func TestGen_015(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-015", "TBD-GEN-015a", "TBD-IF-GEN-015", []string{"GG-05"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-015", []string{
 		"geojson_line_writer",
 		"graph_roundabouts_json",
 		"normalize_lnglat_precision",
@@ -49,7 +49,7 @@ func TestGen_015(t *testing.T) {
 // GOLDEN: GG-05
 func TestGen_016(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-016", "TBD-GEN-016a", "TBD-IF-GEN-016", []string{"GG-05"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-016", []string{
 		"geojson_line_writer",
 		"graph_roundabouts_json",
 		"normalize_lnglat_precision",

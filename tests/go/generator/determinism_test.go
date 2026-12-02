@@ -17,7 +17,7 @@ import (
 // GOLDEN: GG-10
 func TestGen_103(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-103", "TBD-GEN-103a", "TBD-IF-GEN-103", []string{"GG-10"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-103", []string{
 		"same_input_twice_sha_equal",
 		"gomaxprocs_consistency",
 		"failure_degradation_matrix",
@@ -31,7 +31,7 @@ func TestGen_103(t *testing.T) {
 // GOLDEN: GG-10
 func TestGen_105(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-105", "TBD-GEN-105a", "TBD-IF-GEN-105", []string{"GG-10"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-105", []string{
 		"same_input_twice_sha_equal",
 		"gomaxprocs_consistency",
 		"failure_degradation_matrix",

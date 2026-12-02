@@ -17,7 +17,7 @@ import (
 // GOLDEN: GG-04
 func TestGen_088(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-088", "TBD-GEN-088a", "TBD-IF-GEN-088", []string{"GG-04"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-088", []string{
 		"synthetic_scoring_and_cycles",
 		"boundary_threshold_values",
 		"ordering_determinism",
@@ -32,7 +32,7 @@ func TestGen_088(t *testing.T) {
 // GOLDEN: GG-04
 func TestGen_089(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-089", "TBD-GEN-089a", "TBD-IF-GEN-089", []string{"GG-04"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-089", []string{
 		"synthetic_scoring_and_cycles",
 		"boundary_threshold_values",
 		"ordering_determinism",
@@ -47,7 +47,7 @@ func TestGen_089(t *testing.T) {
 // GOLDEN: GG-04
 func TestGen_090(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-090", "TBD-GEN-090a", "TBD-IF-GEN-090", []string{"GG-04"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-090", []string{
 		"synthetic_scoring_and_cycles",
 		"boundary_threshold_values",
 		"ordering_determinism",
@@ -62,7 +62,7 @@ func TestGen_090(t *testing.T) {
 // GOLDEN: GG-04
 func TestGen_091(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-091", "TBD-GEN-091a", "TBD-IF-GEN-091", []string{"GG-04"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-091", []string{
 		"synthetic_scoring_and_cycles",
 		"boundary_threshold_values",
 		"ordering_determinism",
@@ -77,7 +77,7 @@ func TestGen_091(t *testing.T) {
 // GOLDEN: GG-04
 func TestGen_092(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-092", "TBD-GEN-092a", "TBD-IF-GEN-092", []string{"GG-04"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-092", []string{
 		"synthetic_scoring_and_cycles",
 		"boundary_threshold_values",
 		"ordering_determinism",
@@ -92,7 +92,7 @@ func TestGen_092(t *testing.T) {
 // GOLDEN: GG-04
 func TestGen_093(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-093", "TBD-GEN-093a", "TBD-IF-GEN-093", []string{"GG-04"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-093", []string{
 		"synthetic_scoring_and_cycles",
 		"boundary_threshold_values",
 		"ordering_determinism",
@@ -107,7 +107,7 @@ func TestGen_093(t *testing.T) {
 // GOLDEN: GG-04
 func TestGen_094(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-094", "TBD-GEN-094a", "TBD-IF-GEN-094", []string{"GG-04"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-094", []string{
 		"synthetic_scoring_and_cycles",
 		"boundary_threshold_values",
 		"ordering_determinism",
@@ -122,7 +122,7 @@ func TestGen_094(t *testing.T) {
 // GOLDEN: GG-04
 func TestGen_095(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-095", "TBD-GEN-095a", "TBD-IF-GEN-095", []string{"GG-04"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-095", []string{
 		"synthetic_scoring_and_cycles",
 		"boundary_threshold_values",
 		"ordering_determinism",
@@ -137,7 +137,7 @@ func TestGen_095(t *testing.T) {
 // GOLDEN: GG-04
 func TestGen_096(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-096", "TBD-GEN-096a", "TBD-IF-GEN-096", []string{"GG-04"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-096", []string{
 		"synthetic_scoring_and_cycles",
 		"boundary_threshold_values",
 		"ordering_determinism",

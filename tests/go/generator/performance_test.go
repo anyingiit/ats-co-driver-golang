@@ -17,7 +17,7 @@ import (
 // GOLDEN: GG-10
 func TestGen_104(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-104", "TBD-GEN-104a", "TBD-IF-GEN-104", []string{"GG-10"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-104", []string{
 		"bench_baseline_recorded",
 		"synthetic_full_graph",
 		"synthetic_geojson",

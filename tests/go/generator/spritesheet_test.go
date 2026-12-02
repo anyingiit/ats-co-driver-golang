@@ -17,7 +17,7 @@ import (
 // GOLDEN: GG-03
 func TestGen_097(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-097", "TBD-GEN-097a", "TBD-IF-GEN-097", []string{"GG-03"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-097", []string{
 		"preprocess_rules",
 		"pack_coordinates",
 		"boundary_tiny_or_empty",
@@ -32,7 +32,7 @@ func TestGen_097(t *testing.T) {
 // GOLDEN: GG-03
 func TestGen_098(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-098", "TBD-GEN-098a", "TBD-IF-GEN-098", []string{"GG-03"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-098", []string{
 		"preprocess_rules",
 		"pack_coordinates",
 		"boundary_tiny_or_empty",

@@ -17,7 +17,7 @@ import (
 // GOLDEN: GG-06
 func TestGen_008(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-008", "TBD-GEN-008a", "TBD-IF-GEN-008", []string{"GG-06"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-008", []string{
 		"directory_and_filename_contract",
 		"json_value_bigint_hex",
 		"focus_radius_filter",
@@ -33,7 +33,7 @@ func TestGen_008(t *testing.T) {
 // GOLDEN: GG-06
 func TestGen_009(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-009", "TBD-GEN-009a", "TBD-IF-GEN-009", []string{"GG-06"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-009", []string{
 		"directory_and_filename_contract",
 		"json_value_bigint_hex",
 		"focus_radius_filter",
@@ -49,7 +49,7 @@ func TestGen_009(t *testing.T) {
 // GOLDEN: GG-06
 func TestGen_010(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-010", "TBD-GEN-010a", "TBD-IF-GEN-010", []string{"GG-06"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-010", []string{
 		"directory_and_filename_contract",
 		"json_value_bigint_hex",
 		"focus_radius_filter",
@@ -65,7 +65,7 @@ func TestGen_010(t *testing.T) {
 // GOLDEN: GG-06
 func TestGen_011(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-011", "TBD-GEN-011a", "TBD-IF-GEN-011", []string{"GG-06"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-011", []string{
 		"directory_and_filename_contract",
 		"json_value_bigint_hex",
 		"focus_radius_filter",
@@ -81,7 +81,7 @@ func TestGen_011(t *testing.T) {
 // GOLDEN: GG-06
 func TestGen_012(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-012", "TBD-GEN-012a", "TBD-IF-GEN-012", []string{"GG-06"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-012", []string{
 		"directory_and_filename_contract",
 		"json_value_bigint_hex",
 		"focus_radius_filter",
@@ -97,7 +97,7 @@ func TestGen_012(t *testing.T) {
 // GOLDEN: GG-06
 func TestGen_013(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-013", "TBD-GEN-013a", "TBD-IF-GEN-013", []string{"GG-06"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-013", []string{
 		"directory_and_filename_contract",
 		"json_value_bigint_hex",
 		"focus_radius_filter",

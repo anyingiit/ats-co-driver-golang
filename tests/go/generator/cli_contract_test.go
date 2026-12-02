@@ -17,7 +17,7 @@ import (
 // GOLDEN: GG-07
 func TestGen_001(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-001", "TBD-GEN-001a", "TBD-IF-GEN-001", []string{"GG-07"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-001", []string{
 		"registrations_and_aliases",
 		"required_args_defaults",
 		"invalid_choice_conflict",
@@ -33,7 +33,7 @@ func TestGen_001(t *testing.T) {
 // GOLDEN: GG-07
 func TestGen_002(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-002", "TBD-GEN-002a", "TBD-IF-GEN-002", []string{"GG-07"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-002", []string{
 		"registrations_and_aliases",
 		"required_args_defaults",
 		"invalid_choice_conflict",
@@ -49,7 +49,7 @@ func TestGen_002(t *testing.T) {
 // GOLDEN: GG-07
 func TestGen_003(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-003", "TBD-GEN-003a", "TBD-IF-GEN-003", []string{"GG-07"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-003", []string{
 		"registrations_and_aliases",
 		"required_args_defaults",
 		"invalid_choice_conflict",
@@ -65,7 +65,7 @@ func TestGen_003(t *testing.T) {
 // GOLDEN: GG-07
 func TestGen_004(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-004", "TBD-GEN-004a", "TBD-IF-GEN-004", []string{"GG-07"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-004", []string{
 		"registrations_and_aliases",
 		"required_args_defaults",
 		"invalid_choice_conflict",
@@ -81,7 +81,7 @@ func TestGen_004(t *testing.T) {
 // GOLDEN: GG-07
 func TestGen_005(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-005", "TBD-GEN-005a", "TBD-IF-GEN-005", []string{"GG-07"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-005", []string{
 		"registrations_and_aliases",
 		"required_args_defaults",
 		"invalid_choice_conflict",
@@ -97,7 +97,7 @@ func TestGen_005(t *testing.T) {
 // GOLDEN: GG-07
 func TestGen_006(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-006", "TBD-GEN-006a", "TBD-IF-GEN-006", []string{"GG-07"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-006", []string{
 		"registrations_and_aliases",
 		"required_args_defaults",
 		"invalid_choice_conflict",
@@ -113,7 +113,7 @@ func TestGen_006(t *testing.T) {
 // GOLDEN: GG-07
 func TestGen_007(t *testing.T) {
 	t.Helper()
-	testutil.RunGenSkeleton(t, "REQ-GEN-007", "TBD-GEN-007a", "TBD-IF-GEN-007", []string{"GG-07"}, []string{
+	testutil.RunGenCases(t, "REQ-GEN-007", []string{
 		"registrations_and_aliases",
 		"required_args_defaults",
 		"invalid_choice_conflict",
@@ -128,5 +128,5 @@ func TestGen_007(t *testing.T) {
 func TestGenGoldenRegistryDeclared(t *testing.T) {
 	t.Helper()
 	testutil.RequireGenGoldenRegistry(t)
-	testutil.RequireGenImpl(t, "GOLDEN-REGISTRY (TBD-IF-GEN-GOLDEN)")
+	testutil.CheckGenGoldenRegistry(t)
 }
