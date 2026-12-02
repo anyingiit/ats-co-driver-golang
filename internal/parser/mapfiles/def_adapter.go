@@ -23,6 +23,7 @@ func SnapshotFromResult(r *def.Result) DefSnapshot {
 		Viewpoints: map[string]string{},
 		Vegetation: map[string]bool{},
 		DefData:    r.DefData(),
+		CitiesJSON: r.CitiesJSON(),
 	}
 	if r.Cities != nil {
 		for _, c := range r.Cities.Values() {

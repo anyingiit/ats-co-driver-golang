@@ -27,9 +27,10 @@ func asmInput() mapfiles.Input {
 			Prefabs:    map[string]mapfiles.PrefabDef{"pf": {Path: "pf.ppd", Nodes: [][2]float64{{1, 2}}, SpawnPoints: []mapfiles.SpawnPoint{{X: 1, Y: 2, Type: "GasPos"}, {X: 1, Y: 2, Type: "ServicePos"}, {X: 1, Y: 2, Type: "WeightStationPos"}, {X: 1, Y: 2, Type: "TruckDealerPos"}, {X: 1, Y: 2, Type: "BuyPos"}, {X: 1, Y: 2, Type: "RecruitmentPos"}, {X: 1, Y: 2, Type: "Unknown"}}}},
 			Models:     map[string]bool{"m": true},
 			Signs:      map[string]bool{"sig": true},
-			Ferries:    map[string]mapfiles.FerryDef{"fer": {Name: "Port", NameLocalized: "port_loc"}},
+			Ferries:    map[string]mapfiles.FerryDef{"fer": {Name: "Port", NameLocalized: "port_loc"}, "missing": {Name: "NoItem"}, "ghost": {Name: "Ghost"}},
 			Viewpoints: map[string]string{"46": "vp_loc", "77": "vp_loc2", "landmark_lm3": "vp_missing"},
 			Vegetation: map[string]bool{"veg": true},
+			CitiesJSON: []any{map[string]any{"token": "c", "name": "City"}},
 			DefData:    map[string][]any{"countries": {map[string]any{"token": "us"}}},
 		},
 		Sectors: []mapfiles.SectorInput{
@@ -37,6 +38,7 @@ func asmInput() mapfiles.Input {
 				Nodes: []sector.Node{asmNode(1, 10, 20), asmNode(2, 11, 21), asmNode(3, 12, 22)},
 				Items: []map[string]any{
 					{"uid": uint64(100), "type": 12, "token": "c", "x": 1.0, "y": 2.0},
+					{"uid": uint64(134), "type": 12, "token": "unknown", "x": 1.0, "y": 2.0},
 					{"uid": uint64(101), "type": 3, "roadLookToken": "rl", "startNodeUid": uint64(1), "endNodeUid": uint64(2), "x": 1.0, "y": 2.0},
 					{"uid": uint64(102), "type": 3, "roadLookToken": "missing", "startNodeUid": uint64(99), "endNodeUid": uint64(98), "x": 0.0, "y": 0.0},
 					{"uid": uint64(103), "type": 4, "token": "pf", "nodeUids": []uint64{1, 2}, "x": 0.0, "y": 0.0},
@@ -52,6 +54,7 @@ func asmInput() mapfiles.Input {
 					{"uid": uint64(112), "type": 19, "token": "fer", "train": false, "nodeUid": uint64(1), "x": 0.0, "y": 0.0},
 					{"uid": uint64(113), "type": 19, "token": "fer", "train": true, "nodeUid": uint64(2), "x": 0.0, "y": 0.0},
 					{"uid": uint64(114), "type": 19, "token": "missing", "nodeUid": uint64(99)},
+					{"uid": uint64(135), "type": 19, "token": "nofi", "nodeUid": uint64(1)},
 					{"uid": uint64(115), "type": 6, "token": "comp", "cityToken": "c", "nodeUid": uint64(1), "x": 1.0, "y": 2.0},
 					{"uid": uint64(116), "type": 6, "token": "noicon", "nodeUid": uint64(2)},
 					{"uid": uint64(132), "type": 6, "token": "noname", "nodeUid": uint64(1), "x": 1.0, "y": 2.0},
@@ -91,11 +94,14 @@ func TestASMPostProcess(t *testing.T) {
 	if len(nodes) != 3 {
 		t.Fatalf("nodes %d", len(nodes))
 	}
+	if len(a.MapData["cities"].([]any)) != 1 || len(a.MapData["ferries"].([]any)) != 2 {
+		t.Fatalf("cities/ferries: %v %v", a.MapData["cities"], a.MapData["ferries"])
+	}
 	if len(a.POIs) < 8 {
 		t.Fatalf("pois %d: %v", len(a.POIs), a.POIs)
 	}
-	keys := []string{"cityAreas", "roads", "prefabs", "mapAreas", "mapOverlays", "ferryItems", "companies", "cutscenes", "triggers", "signs", "models", "trajectories", "elevation", "countries"}
-	for _, k := range keys {
+	keys := []string{"roads", "prefabs", "mapAreas", "companies", "cutscenes", "triggers", "signs", "models", "trajectories", "elevation", "countries"}
+	for _, k := range append(keys, "cities", "ferries", "dividers") {
 		if _, ok := a.MapData[k]; !ok {
 			t.Fatalf("missing key %s", k)
 		}

@@ -39,6 +39,7 @@ type DefSnapshot struct {
 	Signs      map[string]bool
 	Ferries    map[string]FerryDef
 	Viewpoints map[string]string
+	CitiesJSON []any
 	Vegetation map[string]bool
 	DefData    map[string][]any
 }
@@ -110,12 +111,30 @@ func PostProcess(in Input) (*Assembly, error) {
 		return uids
 	}
 	prefabsByUID := map[uint64]map[string]any{}
+	cityByToken := map[string]map[string]any{}
+	for _, c := range in.Def.CitiesJSON {
+		if m, ok := c.(map[string]any); ok {
+			if tok, ok := m["token"].(string); ok {
+				cityByToken[tok] = m
+			}
+		}
+	}
+	ferryItems := map[string]map[string]any{}
 	for _, it := range orderedItems(itemsByUID) {
 		typ, _ := it["type"].(int)
 		uid, _ := it["uid"].(uint64)
 		switch typ {
-		case 12: // City
-			add("cityAreas", it)
+		case 12: // CityArea: merge into def city (cities key)
+			tok, _ := it["token"].(string)
+			c, ok := cityByToken[tok]
+			if !ok {
+				a.logf("unknown city area token %s", tok)
+				break
+			}
+			c["x"] = it["x"]
+			c["y"] = it["y"]
+			c["width"] = it["width"]
+			c["height"] = it["height"]
 		case 3: // Road
 			token, _ := it["roadLookToken"].(string)
 			if !in.Def.RoadLooks[token] && token != "" {
@@ -148,7 +167,6 @@ func PostProcess(in Input) (*Assembly, error) {
 			add("mapAreas", it)
 		case 18: // MapOverlay
 			checkNodes(it["nodeUid"])
-			add("mapOverlays", it)
 			a.addOverlayPOI(it, nodesByUID, in.Icons, in.Def, in.L10n)
 		case 19: // Ferry
 			checkNodes(it["nodeUid"])
@@ -156,7 +174,7 @@ func PostProcess(in Input) (*Assembly, error) {
 			if _, ok := in.Def.Ferries[token]; !ok {
 				a.logf("unknown ferry token %s", token)
 			}
-			add("ferryItems", it)
+			ferryItems[token] = it
 			a.addFerryPOI(it, nodesByUID, token, in.Def, in.L10n)
 		case 6: // Company
 			checkNodes(it["nodeUid"])
@@ -212,6 +230,42 @@ func PostProcess(in Input) (*Assembly, error) {
 		}
 	}
 	a.addPrefabPOIs(prefabsByUID, nodesByUID, in.Def)
+	cities := make([]any, 0, len(cityByToken))
+	tokens := make([]string, 0, len(cityByToken))
+	for tok := range cityByToken {
+		tokens = append(tokens, tok)
+	}
+	sort.Strings(tokens)
+	for _, tok := range tokens {
+		cities = append(cities, cityByToken[tok])
+	}
+	a.MapData["cities"] = cities
+	ferries := []any{}
+	ftokens := make([]string, 0, len(in.Def.Ferries))
+	for tok := range in.Def.Ferries {
+		ftokens = append(ftokens, tok)
+	}
+	sort.Strings(ftokens)
+	for _, tok := range ftokens {
+		defFerry := in.Def.Ferries[tok]
+		fi, ok := ferryItems[tok]
+		if !ok {
+			a.logf("skipping unknown ferry %s", tok)
+			continue
+		}
+		var x, y float64
+		if nUID, ok := fi["nodeUid"].(uint64); ok {
+			if n, ok := nodesByUID[nUID]; ok {
+				x, y = n.X, n.Y
+			}
+		}
+		ferries = append(ferries, map[string]any{
+			"token": tok, "name": defFerry.Name, "nameLocalized": defFerry.NameLocalized,
+			"train": fi["train"], "uid": fi["uid"], "nodeUid": fi["nodeUid"],
+			"prefabUid": fi["prefabUid"], "x": x, "y": y, "connections": []any{},
+		})
+	}
+	a.MapData["ferries"] = ferries
 	nodesOut := make([]any, 0, len(nodesByUID))
 	for _, n := range nodesByUID {
 		nodesOut = append(nodesOut, map[string]any{
