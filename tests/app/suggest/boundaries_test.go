@@ -8,8 +8,6 @@ package suggest_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-SUG-090 — 与 REQ-TEL 边界
@@ -18,7 +16,7 @@ import (
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_090(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-090", "TBD-SUG-090a", "TBD-IF-SUG-090", "L1", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-090", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
 }
 
 // REQ-SUG-091 — 与 REQ-UIAPI 边界
@@ -27,7 +25,7 @@ func TestGoTestSUG_SUG_090(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_091(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-091", "TBD-SUG-091a", "TBD-IF-SUG-091", "L1", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-091", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
 }
 
 // REQ-SUG-092 — 与 REQ-NAV 边界
@@ -36,7 +34,7 @@ func TestGoTestSUG_SUG_091(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_092(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-092", "TBD-SUG-092a", "TBD-IF-SUG-092", "L1", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-092", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
 }
 
 // REQ-SUG-093 — 与 REQ-WEB 边界
@@ -45,7 +43,7 @@ func TestGoTestSUG_SUG_092(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_093(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-093", "TBD-SUG-093a", "TBD-IF-SUG-093", "L1", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-093", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
 }
 
 // REQ-SUG-094 — 与 REQ-MAP/PARSER 边界
@@ -54,7 +52,7 @@ func TestGoTestSUG_SUG_093(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_094(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-094", "TBD-SUG-094a", "TBD-IF-SUG-094", "L1", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-094", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
 }
 
 // REQ-SUG-095 — 与 REQ-PLAT/GLOSS 边界
@@ -63,5 +61,5 @@ func TestGoTestSUG_SUG_094(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_095(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-095", "TBD-SUG-095a", "TBD-IF-SUG-095", "L1", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-095", []string{"fixtures/mini-map"}, []string{"no_route", "no_map", "paused", "no_plugin", "empty_candidates", "req_specific"})
 }

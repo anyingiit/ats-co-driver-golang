@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-UIAPI-134 — DLC 探测与 mapdata 重建
@@ -18,5 +16,5 @@ import (
 // GOLDEN: fixtures/mini-map, G-05
 func TestGoTestServer_UIAPI_134(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-134", "TBD-UIAPI-134a", "TBD-IF-UIAPI-134", "L1", []string{"fixtures/mini-map", "G-05"}, []string{"map_load", "graph_read", "dlc_rebuild", "mapdata_broadcast", "tile_cache_etag", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-134", []string{"fixtures/mini-map", "G-05"}, []string{"map_load", "graph_read", "dlc_rebuild", "mapdata_broadcast", "tile_cache_etag", "req_specific"})
 }

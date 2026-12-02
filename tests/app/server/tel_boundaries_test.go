@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-TEL-080 — 与 REQ-PLUG 的边界
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-09, fixtures/mini-map
 func TestGoTestServer_TEL_080(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-080", "TBD-TEL-080a", "TBD-IF-TEL-080", "L0", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
+	runServerREQ(t, "REQ-TEL-080", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
 }
 
 // REQ-TEL-081 — 与 REQ-UIAPI 的边界（含 @pending 答复）
@@ -27,7 +25,7 @@ func TestGoTestServer_TEL_080(t *testing.T) {
 // GOLDEN: G-09, fixtures/mini-map
 func TestGoTestServer_TEL_081(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-081", "TBD-TEL-081a", "TBD-IF-TEL-081", "L0", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
+	runServerREQ(t, "REQ-TEL-081", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
 }
 
 // REQ-TEL-082 — 与 REQ-NAV/SUG 的边界
@@ -36,7 +34,7 @@ func TestGoTestServer_TEL_081(t *testing.T) {
 // GOLDEN: G-09, fixtures/mini-map
 func TestGoTestServer_TEL_082(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-082", "TBD-TEL-082a", "TBD-IF-TEL-082", "L0", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
+	runServerREQ(t, "REQ-TEL-082", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
 }
 
 // REQ-TEL-083 — REQ-BUG-2 bearing 接口位
@@ -45,7 +43,7 @@ func TestGoTestServer_TEL_082(t *testing.T) {
 // GOLDEN: G-09, fixtures/mini-map
 func TestGoTestServer_TEL_083(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-083", "TBD-TEL-083a", "TBD-IF-TEL-083", "L0", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
+	runServerREQ(t, "REQ-TEL-083", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
 }
 
 // REQ-TEL-084 — 与 REQ-MAP/PARSER/PLAT 的边界
@@ -54,7 +52,7 @@ func TestGoTestServer_TEL_083(t *testing.T) {
 // GOLDEN: G-09, fixtures/mini-map
 func TestGoTestServer_TEL_084(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-084", "TBD-TEL-084a", "TBD-IF-TEL-084", "L0", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
+	runServerREQ(t, "REQ-TEL-084", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
 }
 
 // REQ-TEL-085 — 与 REQ-NFR 的边界
@@ -63,5 +61,5 @@ func TestGoTestServer_TEL_084(t *testing.T) {
 // GOLDEN: G-09, fixtures/mini-map
 func TestGoTestServer_TEL_085(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-085", "TBD-TEL-085a", "TBD-IF-TEL-085", "L0", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
+	runServerREQ(t, "REQ-TEL-085", []string{"G-09", "fixtures/mini-map"}, []string{"no_position", "paused", "no_plugin", "no_route", "no_map", "req_specific"})
 }

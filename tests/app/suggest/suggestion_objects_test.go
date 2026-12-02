@@ -8,8 +8,6 @@ package suggest_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-SUG-020 — Suggestion schema 与 nodeUid 剥离
@@ -18,7 +16,7 @@ import (
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_020(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-020", "TBD-SUG-020a", "TBD-IF-SUG-020", "L1", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-020", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
 }
 
 // REQ-SUG-021 — 建议 id/reason/stop 字段生成
@@ -27,7 +25,7 @@ func TestGoTestSUG_SUG_020(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_021(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-021", "TBD-SUG-021a", "TBD-IF-SUG-021", "L1", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-021", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
 }
 
 // REQ-SUG-022 — reason 文案目录
@@ -36,7 +34,7 @@ func TestGoTestSUG_SUG_021(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_022(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-022", "TBD-SUG-022a", "TBD-IF-SUG-022", "L1", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-022", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
 }
 
 // REQ-SUG-023 — 建议语音文本生成规则
@@ -45,7 +43,7 @@ func TestGoTestSUG_SUG_022(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_023(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-023", "TBD-SUG-023a", "TBD-IF-SUG-023", "L1", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-023", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
 }
 
 // REQ-SUG-024 — stop 单位（distance/duration/detour/detail）
@@ -54,7 +52,7 @@ func TestGoTestSUG_SUG_023(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_024(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-024", "TBD-SUG-024a", "TBD-IF-SUG-024", "L1", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-024", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
 }
 
 // REQ-SUG-025 — hello 重发与 suggestion 广播
@@ -63,5 +61,5 @@ func TestGoTestSUG_SUG_024(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_025(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-025", "TBD-SUG-025a", "TBD-IF-SUG-025", "L1", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-025", []string{"fixtures/mini-map"}, []string{"schema_nodeuid_strip", "id_reason_stop", "reason_catalog", "voice_text", "units", "req_specific"})
 }

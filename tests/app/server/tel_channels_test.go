@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-TEL-010 — 43 channel 消费矩阵与透传
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_010(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-010", "TBD-TEL-010a", "TBD-IF-TEL-010", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-010", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-011 — truck.world.placement ingest
@@ -27,7 +25,7 @@ func TestGoTestServer_TEL_010(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_011(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-011", "TBD-TEL-011a", "TBD-IF-TEL-011", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-011", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-012 — truck.speed ingest
@@ -36,7 +34,7 @@ func TestGoTestServer_TEL_011(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_012(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-012", "TBD-TEL-012a", "TBD-IF-TEL-012", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-012", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-013 — truck.electric/engine enabled ingest
@@ -45,7 +43,7 @@ func TestGoTestServer_TEL_012(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_013(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-013", "TBD-TEL-013a", "TBD-IF-TEL-013", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-013", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-014 — fuel amount/range/capacity ingest
@@ -54,7 +52,7 @@ func TestGoTestServer_TEL_013(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_014(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-014", "TBD-TEL-014a", "TBD-IF-TEL-014", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-014", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-015 — wear channels ingest
@@ -63,7 +61,7 @@ func TestGoTestServer_TEL_014(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_015(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-015", "TBD-TEL-015a", "TBD-IF-TEL-015", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-015", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-016 — job.cargo.damage ingest
@@ -72,7 +70,7 @@ func TestGoTestServer_TEL_015(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_016(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-016", "TBD-TEL-016a", "TBD-IF-TEL-016", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-016", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-017 — game.time / rest.stop ingest
@@ -81,7 +79,7 @@ func TestGoTestServer_TEL_016(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_017(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-017", "TBD-TEL-017a", "TBD-IF-TEL-017", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-017", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-018 — navigation.time / distance ingest
@@ -90,7 +88,7 @@ func TestGoTestServer_TEL_017(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_018(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-018", "TBD-TEL-018a", "TBD-IF-TEL-018", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-018", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-019 — local.scale ingest
@@ -99,7 +97,7 @@ func TestGoTestServer_TEL_018(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_019(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-019", "TBD-TEL-019a", "TBD-IF-TEL-019", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-019", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-020 — configuration 优先级与 jobInfo 字段映射
@@ -108,7 +106,7 @@ func TestGoTestServer_TEL_019(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_020(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-020", "TBD-TEL-020a", "TBD-IF-TEL-020", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-020", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-021 — job 身份键与 onJobChange
@@ -117,7 +115,7 @@ func TestGoTestServer_TEL_020(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_021(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-021", "TBD-TEL-021a", "TBD-IF-TEL-021", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-021", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }
 
 // REQ-TEL-022 — gameplay events 透传（最近 5 条）
@@ -126,5 +124,5 @@ func TestGoTestServer_TEL_021(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_TEL_022(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-022", "TBD-TEL-022a", "TBD-IF-TEL-022", "L0", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
+	runServerREQ(t, "REQ-TEL-022", []string{"G-09", "fixtures/telemetry"}, []string{"channel_matrix_43", "placement_speed", "fuel_wear", "job_channels", "cfg_priority", "req_specific"})
 }

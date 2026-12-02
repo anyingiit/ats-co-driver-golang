@@ -8,8 +8,6 @@ package suggest_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-SUG-040 — restPlan 消费契约
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestSUG_SUG_040(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-040", "TBD-SUG-040a", "TBD-IF-SUG-040", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-040", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
 }
 
 // REQ-SUG-041 — rest-plan 建议触发条件
@@ -27,7 +25,7 @@ func TestGoTestSUG_SUG_040(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestSUG_SUG_041(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-041", "TBD-SUG-041a", "TBD-IF-SUG-041", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-041", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
 }
 
 // REQ-SUG-042 — rest-plan 建议字段构造/三种 reason
@@ -36,7 +34,7 @@ func TestGoTestSUG_SUG_041(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestSUG_SUG_042(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-042", "TBD-SUG-042a", "TBD-IF-SUG-042", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-042", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
 }
 
 // REQ-SUG-043 — rest-plan auto 接受
@@ -45,7 +43,7 @@ func TestGoTestSUG_SUG_042(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestSUG_SUG_043(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-043", "TBD-SUG-043a", "TBD-IF-SUG-043", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-043", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
 }
 
 // REQ-SUG-044 — 无 plan 回退 bestStop rest
@@ -54,5 +52,5 @@ func TestGoTestSUG_SUG_043(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestSUG_SUG_044(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-044", "TBD-SUG-044a", "TBD-IF-SUG-044", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-044", []string{"G-03", "fixtures/mini-map"}, []string{"restplan_required", "spare_wait", "route_aware", "reason_variants", "auto_accept", "req_specific"})
 }

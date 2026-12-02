@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-UIAPI-101 — WS 升级与连接生命周期
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_UIAPI_101(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-101", "TBD-UIAPI-101a", "TBD-IF-UIAPI-101", "L1", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-101", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
 }
 
 // REQ-UIAPI-102 — hello 消息
@@ -27,7 +25,7 @@ func TestGoTestServer_UIAPI_101(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_UIAPI_102(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-102", "TBD-UIAPI-102a", "TBD-IF-UIAPI-102", "L1", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-102", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
 }
 
 // REQ-UIAPI-103 — state 快照消息（10 Hz）
@@ -36,7 +34,7 @@ func TestGoTestServer_UIAPI_102(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_UIAPI_103(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-103", "TBD-UIAPI-103a", "TBD-IF-UIAPI-103", "L1", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-103", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
 }
 
 // REQ-UIAPI-104 — pos 消息（含 REQ-BUG-2 的 b）
@@ -45,7 +43,7 @@ func TestGoTestServer_UIAPI_103(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_UIAPI_104(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-104", "TBD-UIAPI-104a", "TBD-IF-UIAPI-104", "L1", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-104", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
 }
 
 // REQ-UIAPI-116 — 消息顺序/频率/投递保证
@@ -54,7 +52,7 @@ func TestGoTestServer_UIAPI_104(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_UIAPI_116(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-116", "TBD-UIAPI-116a", "TBD-IF-UIAPI-116", "L1", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-116", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
 }
 
 // REQ-UIAPI-117 — 非法/未知消息容忍
@@ -63,7 +61,7 @@ func TestGoTestServer_UIAPI_116(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_UIAPI_117(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-117", "TBD-UIAPI-117a", "TBD-IF-UIAPI-117", "L1", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-117", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
 }
 
 // REQ-UIAPI-118 — 插件断线降级
@@ -72,5 +70,5 @@ func TestGoTestServer_UIAPI_117(t *testing.T) {
 // GOLDEN: G-09, fixtures/telemetry
 func TestGoTestServer_UIAPI_118(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-118", "TBD-UIAPI-118a", "TBD-IF-UIAPI-118", "L1", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-118", []string{"G-09", "fixtures/telemetry"}, []string{"hello", "state_10hz", "pos_b_heading", "unknown_type_ignore", "client_lifecycle", "req_specific"})
 }

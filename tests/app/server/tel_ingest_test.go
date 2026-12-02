@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-TEL-001 — 插件 WS 连接与重连
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-09
 func TestGoTestServer_TEL_001(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-001", "TBD-TEL-001a", "TBD-IF-TEL-001", "L0", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
+	runServerREQ(t, "REQ-TEL-001", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
 }
 
 // REQ-TEL-002 — 遥测帧接收与整体替换
@@ -27,7 +25,7 @@ func TestGoTestServer_TEL_001(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_002(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-002", "TBD-TEL-002a", "TBD-IF-TEL-002", "L0", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
+	runServerREQ(t, "REQ-TEL-002", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
 }
 
 // REQ-TEL-003 — 帧 schema 容错与类型守卫
@@ -36,7 +34,7 @@ func TestGoTestServer_TEL_002(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_003(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-003", "TBD-TEL-003a", "TBD-IF-TEL-003", "L0", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
+	runServerREQ(t, "REQ-TEL-003", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
 }
 
 // REQ-TEL-004 — 每帧处理管线顺序
@@ -45,7 +43,7 @@ func TestGoTestServer_TEL_003(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_004(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-004", "TBD-TEL-004a", "TBD-IF-TEL-004", "L0", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
+	runServerREQ(t, "REQ-TEL-004", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
 }
 
 // REQ-TEL-005 — 断线/未连接时的状态保留与降级
@@ -54,7 +52,7 @@ func TestGoTestServer_TEL_004(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_005(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-005", "TBD-TEL-005a", "TBD-IF-TEL-005", "L0", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
+	runServerREQ(t, "REQ-TEL-005", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
 }
 
 // REQ-TEL-006 — 暂停语义与门控
@@ -63,7 +61,7 @@ func TestGoTestServer_TEL_005(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_006(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-006", "TBD-TEL-006a", "TBD-IF-TEL-006", "L0", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
+	runServerREQ(t, "REQ-TEL-006", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
 }
 
 // REQ-TEL-007 — 帧率、背压与丢失语义
@@ -72,7 +70,7 @@ func TestGoTestServer_TEL_006(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_007(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-007", "TBD-TEL-007a", "TBD-IF-TEL-007", "L0", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
+	runServerREQ(t, "REQ-TEL-007", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
 }
 
 // REQ-TEL-008 — 协议/版本协商缺失（边界风险）
@@ -81,7 +79,7 @@ func TestGoTestServer_TEL_007(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_008(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-008", "TBD-TEL-008a", "TBD-IF-TEL-008", "L0", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
+	runServerREQ(t, "REQ-TEL-008", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
 }
 
 // REQ-TEL-009 — 唯一 ingest 通道（不使用插件 HTTP /state）
@@ -90,5 +88,5 @@ func TestGoTestServer_TEL_008(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_009(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-009", "TBD-TEL-009a", "TBD-IF-TEL-009", "L0", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
+	runServerREQ(t, "REQ-TEL-009", []string{"G-09"}, []string{"plugin_ws_connect", "reconnect_2s", "frame_replace", "schema_guard", "pipeline_order", "req_specific"})
 }

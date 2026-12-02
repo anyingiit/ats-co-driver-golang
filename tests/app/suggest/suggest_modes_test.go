@@ -8,8 +8,6 @@ package suggest_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-SUG-001 — 建议模式 off/ask/auto
@@ -18,7 +16,7 @@ import (
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_001(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-001", "TBD-SUG-001a", "TBD-IF-SUG-001", "L1", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-001", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
 }
 
 // REQ-SUG-002 — 需求检查门控/顺序/节流
@@ -27,7 +25,7 @@ func TestGoTestSUG_SUG_001(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_002(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-002", "TBD-SUG-002a", "TBD-IF-SUG-002", "L1", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-002", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
 }
 
 // REQ-SUG-003 — 燃料需求阈值
@@ -36,7 +34,7 @@ func TestGoTestSUG_SUG_002(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_003(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-003", "TBD-SUG-003a", "TBD-IF-SUG-003", "L1", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-003", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
 }
 
 // REQ-SUG-004 — 损伤需求阈值
@@ -45,7 +43,7 @@ func TestGoTestSUG_SUG_003(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_004(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-004", "TBD-SUG-004a", "TBD-IF-SUG-004", "L1", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-004", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
 }
 
 // REQ-SUG-005 — 休息需求阈值与 rest 偏好
@@ -54,7 +52,7 @@ func TestGoTestSUG_SUG_004(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_005(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-005", "TBD-SUG-005a", "TBD-IF-SUG-005", "L1", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-005", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
 }
 
 // REQ-SUG-006 — 候选设施偏好（fuel.prefer/rest.prefer）
@@ -63,7 +61,7 @@ func TestGoTestSUG_SUG_005(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_006(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-006", "TBD-SUG-006a", "TBD-IF-SUG-006", "L1", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-006", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
 }
 
 // REQ-SUG-007 — Enter 动作提示开关
@@ -72,7 +70,7 @@ func TestGoTestSUG_SUG_006(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_007(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-007", "TBD-SUG-007a", "TBD-IF-SUG-007", "L1", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-007", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
 }
 
 // REQ-SUG-008 — 语音/事件开关
@@ -81,5 +79,5 @@ func TestGoTestSUG_SUG_007(t *testing.T) {
 // GOLDEN: fixtures/mini-map
 func TestGoTestSUG_SUG_008(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "REQ-SUG-008", "TBD-SUG-008a", "TBD-IF-SUG-008", "L1", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
+	runSUGREQ(t, "REQ-SUG-008", []string{"fixtures/mini-map"}, []string{"mode_off", "mode_ask", "mode_auto", "hello_settings", "quiet_suppressed", "req_specific"})
 }

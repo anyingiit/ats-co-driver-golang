@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-UIAPI-121 — settings.json 持久化
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-01
 func TestGoTestServer_UIAPI_121(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-121", "TBD-UIAPI-121a", "TBD-IF-UIAPI-121", "L1", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-121", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
 }
 
 // REQ-UIAPI-122 — favourites.json 持久化
@@ -27,7 +25,7 @@ func TestGoTestServer_UIAPI_121(t *testing.T) {
 // GOLDEN: G-01
 func TestGoTestServer_UIAPI_122(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-122", "TBD-UIAPI-122a", "TBD-IF-UIAPI-122", "L1", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-122", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
 }
 
 // REQ-UIAPI-123 — job-windows.json 持久化
@@ -36,7 +34,7 @@ func TestGoTestServer_UIAPI_122(t *testing.T) {
 // GOLDEN: G-01
 func TestGoTestServer_UIAPI_123(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-123", "TBD-UIAPI-123a", "TBD-IF-UIAPI-123", "L1", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-123", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
 }
 
 // REQ-UIAPI-124 — 读写时机/合并/损坏回退/原子性
@@ -45,7 +43,7 @@ func TestGoTestServer_UIAPI_123(t *testing.T) {
 // GOLDEN: G-01
 func TestGoTestServer_UIAPI_124(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-124", "TBD-UIAPI-124a", "TBD-IF-UIAPI-124", "L1", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-124", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
 }
 
 // REQ-UIAPI-125 — DATA_DIR/文件布局与多实例
@@ -54,5 +52,5 @@ func TestGoTestServer_UIAPI_124(t *testing.T) {
 // GOLDEN: G-01
 func TestGoTestServer_UIAPI_125(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-125", "TBD-UIAPI-125a", "TBD-IF-UIAPI-125", "L1", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-125", []string{"G-01"}, []string{"settings_default", "merge_deep", "favourites_crud", "job_windows", "atomic_write_corrupt", "req_specific"})
 }

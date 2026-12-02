@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-TEL-055 — state 快照组装与字段来源
@@ -18,7 +16,7 @@ import (
 // GOLDEN: fixtures/telemetry, G-02
 func TestGoTestServer_TEL_055(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-055", "TBD-TEL-055a", "TBD-IF-TEL-055", "L1", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
+	runServerREQ(t, "REQ-TEL-055", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
 }
 
 // REQ-TEL-056 — ch/truck/game/events 透传规则（无裁剪）
@@ -27,7 +25,7 @@ func TestGoTestServer_TEL_055(t *testing.T) {
 // GOLDEN: fixtures/telemetry, G-02
 func TestGoTestServer_TEL_056(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-056", "TBD-TEL-056a", "TBD-IF-TEL-056", "L1", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
+	runServerREQ(t, "REQ-TEL-056", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
 }
 
 // REQ-TEL-057 — null/省略语义与字段一致性
@@ -36,7 +34,7 @@ func TestGoTestServer_TEL_056(t *testing.T) {
 // GOLDEN: fixtures/telemetry, G-02
 func TestGoTestServer_TEL_057(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-057", "TBD-TEL-057a", "TBD-IF-TEL-057", "L1", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
+	runServerREQ(t, "REQ-TEL-057", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
 }
 
 // REQ-TEL-058 — hello/事件消息与 state 的关系
@@ -45,7 +43,7 @@ func TestGoTestServer_TEL_057(t *testing.T) {
 // GOLDEN: fixtures/telemetry, G-02
 func TestGoTestServer_TEL_058(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-058", "TBD-TEL-058a", "TBD-IF-TEL-058", "L1", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
+	runServerREQ(t, "REQ-TEL-058", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
 }
 
 // REQ-TEL-059 — 无 HTTP /state；/api/connect 状态外露
@@ -54,5 +52,5 @@ func TestGoTestServer_TEL_058(t *testing.T) {
 // GOLDEN: fixtures/telemetry, G-02
 func TestGoTestServer_TEL_059(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-059", "TBD-TEL-059a", "TBD-IF-TEL-059", "L1", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
+	runServerREQ(t, "REQ-TEL-059", []string{"fixtures/telemetry", "G-02"}, []string{"state_fields", "presence_null", "units", "truck_state", "events_recent5", "req_specific"})
 }

@@ -7,11 +7,9 @@ package suggest_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 func TestGoTestSUG_Contract_Interfaces(t *testing.T) {
 	t.Helper()
-	apptest.RunSUGSkeleton(t, "SUG-CONTRACT", "TBD-SUG-CONTRACT-01", "TBD-IF-SUG-CONTRACT-01", "L1", []string{"fixtures/mini-map"}, []string{"orchestrator", "needs_detector", "beststop", "voice_director"})
+	runSUGREQ(t, "SUG-CONTRACT", []string{}, []string{"fixtures/mini-map"})
 }

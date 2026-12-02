@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-TEL-060 — dashboard press 转发
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-09
 func TestGoTestServer_TEL_060(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-060", "TBD-TEL-060a", "TBD-IF-TEL-060", "L0", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
+	runServerREQ(t, "REQ-TEL-060", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
 }
 
 // REQ-TEL-061 — action:engine 状态机
@@ -27,7 +25,7 @@ func TestGoTestServer_TEL_060(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_061(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-061", "TBD-TEL-061a", "TBD-IF-TEL-061", "L0", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
+	runServerREQ(t, "REQ-TEL-061", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
 }
 
 // REQ-TEL-062 — action:refuel 状态机
@@ -36,7 +34,7 @@ func TestGoTestServer_TEL_061(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_062(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-062", "TBD-TEL-062a", "TBD-IF-TEL-062", "L0", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
+	runServerREQ(t, "REQ-TEL-062", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
 }
 
 // REQ-TEL-063 — 输入命令降级（无插件/无 ack/超时）
@@ -45,7 +43,7 @@ func TestGoTestServer_TEL_062(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_063(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-063", "TBD-TEL-063a", "TBD-IF-TEL-063", "L0", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
+	runServerREQ(t, "REQ-TEL-063", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
 }
 
 // REQ-TEL-064 — 输入信任与净化
@@ -54,5 +52,5 @@ func TestGoTestServer_TEL_063(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_TEL_064(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-064", "TBD-TEL-064a", "TBD-IF-TEL-064", "L0", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
+	runServerREQ(t, "REQ-TEL-064", []string{"G-09"}, []string{"press_forward", "hold_clamp", "plugin_open_only", "refuel_press", "engine_sequence", "req_specific"})
 }

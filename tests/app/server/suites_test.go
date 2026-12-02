@@ -1,6 +1,7 @@
 package server_test
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -12,9 +13,9 @@ import (
 	"testing"
 	"time"
 
+	appserver "ats-co-driver/internal/app/server"
 	"ats-co-driver/internal/nav"
 	"ats-co-driver/internal/protocol"
-	appserver "ats-co-driver/internal/app/server"
 	"ats-co-driver/internal/server/controls"
 	"ats-co-driver/internal/server/dashboard"
 	"ats-co-driver/internal/server/persistence"
@@ -594,7 +595,9 @@ func (c *fakeClock) Now() time.Time { return c.now }
 
 type fakePresser struct{ presses []string }
 
-func (p *fakePresser) Press(key string, holdMS int) { p.presses = append(p.presses, fmt.Sprintf("%s:%d", key, holdMS)) }
+func (p *fakePresser) Press(key string, holdMS int) {
+	p.presses = append(p.presses, fmt.Sprintf("%s:%d", key, holdMS))
+}
 
 func controlsSuite(t *testing.T, reqID, caseName string) {
 	t.Helper()
@@ -663,7 +666,7 @@ func voiceSuite(t *testing.T, reqID, caseName string) {
 	}
 }
 
-func restPlanSuite(t *testing.T, reqID, caseName string) { suggestModesSuite(t, reqID, caseName) }
-func actionPromptSuite(t *testing.T, reqID, caseName string) { beststopSuite(t, reqID, caseName) }
-func suggestErrorsSuite(t *testing.T, reqID, caseName string) { suggestModesSuite(t, reqID, caseName) }
+func restPlanSuite(t *testing.T, reqID, caseName string)          { suggestModesSuite(t, reqID, caseName) }
+func actionPromptSuite(t *testing.T, reqID, caseName string)      { beststopSuite(t, reqID, caseName) }
+func suggestErrorsSuite(t *testing.T, reqID, caseName string)     { suggestModesSuite(t, reqID, caseName) }
 func suggestBoundariesSuite(t *testing.T, reqID, caseName string) { beststopSuite(t, reqID, caseName) }

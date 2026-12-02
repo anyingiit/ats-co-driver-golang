@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-TEL-045 — state 10 Hz 广播
@@ -18,7 +16,7 @@ import (
 // GOLDEN: fixtures/telemetry
 func TestGoTestServer_TEL_045(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-045", "TBD-TEL-045a", "TBD-IF-TEL-045", "L1", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
+	runServerREQ(t, "REQ-TEL-045", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
 }
 
 // REQ-TEL-046 — pos 每帧去重广播
@@ -27,7 +25,7 @@ func TestGoTestServer_TEL_045(t *testing.T) {
 // GOLDEN: fixtures/telemetry
 func TestGoTestServer_TEL_046(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-046", "TBD-TEL-046a", "TBD-IF-TEL-046", "L1", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
+	runServerREQ(t, "REQ-TEL-046", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
 }
 
 // REQ-TEL-047 — 5 s checkNeeds/calibrateEta 节流
@@ -36,7 +34,7 @@ func TestGoTestServer_TEL_046(t *testing.T) {
 // GOLDEN: fixtures/telemetry
 func TestGoTestServer_TEL_047(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-047", "TBD-TEL-047a", "TBD-IF-TEL-047", "L1", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
+	runServerREQ(t, "REQ-TEL-047", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
 }
 
 // REQ-TEL-048 — 到达/偏航确认计时（NAV 输入）
@@ -45,7 +43,7 @@ func TestGoTestServer_TEL_047(t *testing.T) {
 // GOLDEN: fixtures/telemetry
 func TestGoTestServer_TEL_048(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-048", "TBD-TEL-048a", "TBD-IF-TEL-048", "L1", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
+	runServerREQ(t, "REQ-TEL-048", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
 }
 
 // REQ-TEL-049 — 语音播报时机输入（NAV 输入）
@@ -54,5 +52,5 @@ func TestGoTestServer_TEL_048(t *testing.T) {
 // GOLDEN: fixtures/telemetry
 func TestGoTestServer_TEL_049(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-TEL-049", "TBD-TEL-049a", "TBD-IF-TEL-049", "L1", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
+	runServerREQ(t, "REQ-TEL-049", []string{"fixtures/telemetry"}, []string{"state_10hz", "pos_dedup", "needs_5s", "arrive_confirm", "offroute_confirm", "req_specific"})
 }

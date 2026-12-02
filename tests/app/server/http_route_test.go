@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-UIAPI-015 — GET /api/route
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_015(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-015", "TBD-UIAPI-015a", "TBD-IF-UIAPI-015", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-015", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }
 
 // REQ-UIAPI-016 — POST /api/route
@@ -27,7 +25,7 @@ func TestGoTestServer_UIAPI_015(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_016(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-016", "TBD-UIAPI-016a", "TBD-IF-UIAPI-016", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-016", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }
 
 // REQ-UIAPI-017 — DELETE /api/route
@@ -36,7 +34,7 @@ func TestGoTestServer_UIAPI_016(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_017(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-017", "TBD-UIAPI-017a", "TBD-IF-UIAPI-017", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-017", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }
 
 // REQ-UIAPI-018 — DELETE /api/route/stop/:id
@@ -45,7 +43,7 @@ func TestGoTestServer_UIAPI_017(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_018(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-018", "TBD-UIAPI-018a", "TBD-IF-UIAPI-018", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-018", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }
 
 // REQ-UIAPI-019 — POST /api/route/job
@@ -54,7 +52,7 @@ func TestGoTestServer_UIAPI_018(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_019(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-019", "TBD-UIAPI-019a", "TBD-IF-UIAPI-019", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-019", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }
 
 // REQ-UIAPI-020 — POST /api/suggestion/accept
@@ -63,7 +61,7 @@ func TestGoTestServer_UIAPI_019(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_020(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-020", "TBD-UIAPI-020a", "TBD-IF-UIAPI-020", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-020", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }
 
 // REQ-UIAPI-021 — POST /api/suggestion/dismiss
@@ -72,7 +70,7 @@ func TestGoTestServer_UIAPI_020(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_021(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-021", "TBD-UIAPI-021a", "TBD-IF-UIAPI-021", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-021", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }
 
 // REQ-UIAPI-022 — POST /api/suggest
@@ -81,7 +79,7 @@ func TestGoTestServer_UIAPI_021(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_022(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-022", "TBD-UIAPI-022a", "TBD-IF-UIAPI-022", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-022", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }
 
 // REQ-UIAPI-028 — 路线并发语义（已知缺陷）
@@ -90,7 +88,7 @@ func TestGoTestServer_UIAPI_022(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_028(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-028", "TBD-UIAPI-028a", "TBD-IF-UIAPI-028", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-028", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }
 
 // REQ-UIAPI-139 — 路由/交付/休息数据产生边界（与 REQ-NAV）
@@ -99,5 +97,5 @@ func TestGoTestServer_UIAPI_028(t *testing.T) {
 // GOLDEN: G-03, fixtures/mini-map
 func TestGoTestServer_UIAPI_139(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-139", "TBD-UIAPI-139a", "TBD-IF-UIAPI-139", "L1", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-139", []string{"G-03", "fixtures/mini-map"}, []string{"get_route", "post_route", "delete_route", "stop_remove", "concurrency_serial", "req_specific"})
 }

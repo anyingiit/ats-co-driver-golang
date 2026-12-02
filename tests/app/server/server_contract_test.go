@@ -7,11 +7,9 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 func TestGoTestServer_Contract_Interfaces(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "SERVER-CONTRACT", "TBD-SERVER-CONTRACT-01", "TBD-IF-SERVER-CONTRACT-01", "L1", []string{"G-09"}, []string{"runtime_ports", "http_ws_contract", "protocol_wire", "cross_domain"})
+	runServerREQ(t, "SERVER-CONTRACT", []string{}, []string{"G-09"})
 }

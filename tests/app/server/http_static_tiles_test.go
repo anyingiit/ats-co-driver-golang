@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-UIAPI-023 — GET /tiles/:z/:x/:y.pbf
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-05, G-06
 func TestGoTestServer_UIAPI_023(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-023", "TBD-UIAPI-023a", "TBD-IF-UIAPI-023", "L1", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-023", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
 }
 
 // REQ-UIAPI-024 — GET /sprites*
@@ -27,7 +25,7 @@ func TestGoTestServer_UIAPI_023(t *testing.T) {
 // GOLDEN: G-05, G-06
 func TestGoTestServer_UIAPI_024(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-024", "TBD-UIAPI-024a", "TBD-IF-UIAPI-024", "L1", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-024", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
 }
 
 // REQ-UIAPI-025 — GET /maplibre/*
@@ -36,7 +34,7 @@ func TestGoTestServer_UIAPI_024(t *testing.T) {
 // GOLDEN: G-05, G-06
 func TestGoTestServer_UIAPI_025(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-025", "TBD-UIAPI-025a", "TBD-IF-UIAPI-025", "L1", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-025", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
 }
 
 // REQ-UIAPI-026 — 静态 web 资源与 MIME
@@ -45,7 +43,7 @@ func TestGoTestServer_UIAPI_025(t *testing.T) {
 // GOLDEN: G-05, G-06
 func TestGoTestServer_UIAPI_026(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-026", "TBD-UIAPI-026a", "TBD-IF-UIAPI-026", "L1", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-026", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
 }
 
 // REQ-UIAPI-140 — 瓦片缓存/ETag 语义
@@ -54,5 +52,5 @@ func TestGoTestServer_UIAPI_026(t *testing.T) {
 // GOLDEN: G-05, G-06
 func TestGoTestServer_UIAPI_140(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-140", "TBD-UIAPI-140a", "TBD-IF-UIAPI-140", "L1", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-140", []string{"G-05", "G-06"}, []string{"static_mime", "path_traversal", "tiles_etag", "tiles_204_304", "sprites_maplibre", "req_specific"})
 }

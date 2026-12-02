@@ -8,8 +8,6 @@ package server_test
 
 import (
 	"testing"
-
-	"ats-co-driver/tests/testutil/apptest"
 )
 
 // REQ-UIAPI-113 — 客户端 press 消息
@@ -18,7 +16,7 @@ import (
 // GOLDEN: G-09
 func TestGoTestServer_UIAPI_113(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-113", "TBD-UIAPI-113a", "TBD-IF-UIAPI-113", "L1", []string{"G-09"}, []string{"press", "action_engine", "action_refuel", "state_posbearing_extension", "invalid_ignore", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-113", []string{"G-09"}, []string{"press", "action_engine", "action_refuel", "state_posbearing_extension", "invalid_ignore", "req_specific"})
 }
 
 // REQ-UIAPI-114 — 客户端 action:engine
@@ -27,7 +25,7 @@ func TestGoTestServer_UIAPI_113(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_UIAPI_114(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-114", "TBD-UIAPI-114a", "TBD-IF-UIAPI-114", "L1", []string{"G-09"}, []string{"press", "action_engine", "action_refuel", "state_posbearing_extension", "invalid_ignore", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-114", []string{"G-09"}, []string{"press", "action_engine", "action_refuel", "state_posbearing_extension", "invalid_ignore", "req_specific"})
 }
 
 // REQ-UIAPI-115 — 客户端 action:refuel
@@ -36,7 +34,7 @@ func TestGoTestServer_UIAPI_114(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_UIAPI_115(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-115", "TBD-UIAPI-115a", "TBD-IF-UIAPI-115", "L1", []string{"G-09"}, []string{"press", "action_engine", "action_refuel", "state_posbearing_extension", "invalid_ignore", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-115", []string{"G-09"}, []string{"press", "action_engine", "action_refuel", "state_posbearing_extension", "invalid_ignore", "req_specific"})
 }
 
 // REQ-UIAPI-120 — state.posBearing（REQ-BUG-2）
@@ -45,5 +43,5 @@ func TestGoTestServer_UIAPI_115(t *testing.T) {
 // GOLDEN: G-09
 func TestGoTestServer_UIAPI_120(t *testing.T) {
 	t.Helper()
-	apptest.RunServerSkeleton(t, "REQ-UIAPI-120", "TBD-UIAPI-120a", "TBD-IF-UIAPI-120", "L1", []string{"G-09"}, []string{"press", "action_engine", "action_refuel", "state_posbearing_extension", "invalid_ignore", "req_specific"})
+	runServerREQ(t, "REQ-UIAPI-120", []string{"G-09"}, []string{"press", "action_engine", "action_refuel", "state_posbearing_extension", "invalid_ignore", "req_specific"})
 }
