@@ -227,8 +227,10 @@ func (r *Runtime) DLCRebuilds() int64 { return atomic.LoadInt64(&r.dlcRebuilds) 
 
 func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
 	var lastMod time.Time
+	var lastSize int64
 	if info, err := os.Stat(r.cfg.GameLogPath); err == nil {
 		lastMod = info.ModTime()
+		lastSize = info.Size()
 	}
 	ticker := time.NewTicker(interval)
 	defer ticker.Stop()
@@ -238,10 +240,11 @@ func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
 			return
 		case <-ticker.C:
 			info, err := os.Stat(r.cfg.GameLogPath)
-			if err != nil || !info.ModTime().After(lastMod) {
+			if err != nil || (info.ModTime().Equal(lastMod) && info.Size() == lastSize) {
 				continue
 			}
 			lastMod = info.ModTime()
+			lastSize = info.Size()
 			atomic.AddInt64(&r.dlcRebuilds, 1)
 			if r.API.TileGen != nil {
 				r.API.TileGen.Rebuild()
