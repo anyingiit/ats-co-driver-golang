@@ -8,3 +8,23 @@ CLEANROOM CHECK: FAIL (2 problem(s))
 internal/plugin/state/state_test.go
   FAIL
 [G2] full test state (P4 gate: all green)
+{
+  "schema": "p4-test-state/v1",
+  "state": "green",
+  "green": true,
+  "top": {
+    "pass": 1070,
+    "fail": 0,
+    "skip": 0
+  },
+  "sub": {
+    "pass": 2226,
+    "fail": 0,
+    "skip": 0
+  },
+  "product_tests": 3296,
+  "p3_red_markers": 0,
+  "infra_selftest_pass": 1,
+  "failing_sample": []
+}
+  PASS (all green)

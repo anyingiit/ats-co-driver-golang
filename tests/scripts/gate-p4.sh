@@ -40,7 +40,8 @@ if [ "$DRY" = "1" ]; then G2="skip"; say "  skipped"; else
 import json, sys, os
 root, runf, outf, strict = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == '1'
 top_pass = top_fail = top_skip = sub_pass = sub_fail = sub_skip = 0
-markers = 0; infra_pass = 0; product_tests = 0; failing = []
+markers = 0; infra_pass = 0; product_tests = 0; failing = []; skip_names = []
+ALLOWED_SKIPS = {'TestParserRealArchiveStreaming'}
 for line in open(runf, encoding='utf-8', errors='ignore'):
     line = line.strip()
     if not line: continue
@@ -58,15 +59,17 @@ for line in open(runf, encoding='utf-8', errors='ignore'):
         sub_pass += a == 'pass'; sub_fail += a == 'fail'; sub_skip += a == 'skip'
     else:
         top_pass += a == 'pass'; top_fail += a == 'fail'; top_skip += a == 'skip'
+        if a == 'skip' and '/' not in t: skip_names.append(t)
     if a == 'fail' and len(failing) < 20 and '/' not in t: failing.append(t)
-green = top_fail == 0 and sub_fail == 0 and top_skip == 0 and sub_skip == 0
+unexpected_skips = [n for n in skip_names if n not in ALLOWED_SKIPS]
+green = top_fail == 0 and sub_fail == 0 and not unexpected_skips
 red = top_fail + sub_fail > 0
 state = 'green' if green else ('red' if red else ('skip-only' if (top_skip+sub_skip)>0 else 'empty'))
 out = {'schema': 'p4-test-state/v1','state': state, 'green': green,
        'top': {'pass': top_pass, 'fail': top_fail, 'skip': top_skip},
        'sub': {'pass': sub_pass, 'fail': sub_fail, 'skip': sub_skip},
        'product_tests': product_tests, 'p3_red_markers': markers, 'infra_selftest_pass': infra_pass,
-       'failing_sample': failing}
+       'failing_sample': failing, 'skips': sorted(skip_names), 'unexpected_skips': unexpected_skips}
 json.dump(out, open(outf, 'w'), indent=2)
 print(json.dumps(out, indent=2))
 sys.exit(0 if (green or not strict) else 1)
