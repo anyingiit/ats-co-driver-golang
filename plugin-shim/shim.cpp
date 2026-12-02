@@ -20,7 +20,9 @@
 #define EXPORT extern "C" __attribute__((visibility("default")))
 static const uint32_t MAGIC = 0x41434431u;
 static const uint8_t VERSION = 1;
-enum { T_TELEMETRY = 1, T_PRESS = 3, T_HELLO = 5 };
+enum { T_TELEMETRY = 1, T_EVENT = 2, T_PRESS = 3, T_HELLO = 5 };
+std::string encode_config(const scs_telemetry_configuration_t *cfgs);
+std::string encode_gameplay(const char *name);
 struct Chan { const char *name; int kind; }; /* 0 double, 1 bool, 2 s32, 3 u32, 4 u64, 5 fvector, 6 fplacement, 7 string */
 static const Chan CH[43] = {
  {"truck.speed",0},{"truck.engine.rpm",0},{"truck.displayed.gear",2},{"truck.engine.enabled",1},{"truck.electric.enabled",1},
@@ -165,7 +167,14 @@ static void on_channel(const char *name, uint32_t index, const void *v, scs_cont
   uint64_t d=now_ns()-t0; g_cb_n.fetch_add(1); g_cb_us.fetch_add(d/1000);
   uint64_t old=g_cb_max_us.load(); while((d/1000)>old && !g_cb_max_us.compare_exchange_weak(old,d/1000)){}
 }
-static void on_event(uint32_t e, const void *info, scs_context_t ctx) { (void)e;(void)info;(void)ctx; g_ev_count++; }
+static void on_event(uint32_t e, const void *info, scs_context_t ctx) {
+  (void)ctx; g_ev_count++;
+  if (e == 0 || e == 11 || e == 12 || e == 13 || e == 14) {
+    send_frame(T_EVENT, encode_config((const scs_telemetry_configuration_t *)info));
+  } else {
+    send_frame(T_EVENT, encode_gameplay((const char *)info));
+  }
+}
 EXPORT scs_result_t scs_telemetry_init(uint32_t version, const scs_telemetry_init_params_v100_t *p) {
   if(!p) return -2; if(version!=0x00010000u && version!=0x00010001u) return -1;
   g_log=p->common.log; if(p->common.game_id) g_game=std::string(p->common.game_id)+" 1.8";
@@ -184,6 +193,7 @@ EXPORT scs_result_t scs_input_init(uint32_t version, const scs_input_init_params
   return p->register_device?p->register_device(&dev):-7;
 }
 EXPORT void scs_input_shutdown(void) {}
+EXPORT void b2_test_event(uint32_t e, const void *info) { on_event(e, info, nullptr); }
 EXPORT const char *b2_shim_stats(void) {
   static char b[512]; snprintf(b,sizeof b,R"({"frames":%llu,"cb_n":%llu,"cb_avg_us":%.3f,"cb_max_us":%llu,"reconnects":%llu,"connected":%d})",
     (unsigned long long)g_frames.load(),(unsigned long long)g_cb_n.load(),g_cb_n.load()?(double)g_cb_us.load()/(double)g_cb_n.load():0.0,
