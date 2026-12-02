@@ -828,17 +828,17 @@ func ReadRoundaboutsDataJSON(text string) (*RoundaboutsData, error) {
 
 // ---- writers ----
 
-func indentJSON(v any) ([]byte, error) {
+// indentJSON renders the 2-space JSON contract. jsonx.MarshalIndent has no
+// error path (the ordered renderer always returns bytes), so the writer below
+// has no unreachable error branch.
+func indentJSON(v any) []byte {
 	enc := jsonx.NewEncoderNoHTML()
-	return enc.MarshalIndent(v, "", "  ")
+	b, _ := enc.MarshalIndent(v, "", "  ")
+	return b
 }
 
 func WriteArrayFile(path string, value any) error {
-	b, err := indentJSON(value)
-	if err != nil {
-		return err
-	}
-	return os.WriteFile(path, b, 0o644)
+	return os.WriteFile(path, indentJSON(value), 0o644)
 }
 
 func WriteGraphFile(path string, g *GraphData) error {
