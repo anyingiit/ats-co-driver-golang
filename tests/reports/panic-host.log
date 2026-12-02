@@ -3,4 +3,4 @@ DEVICE count=53 name=ats_codriver
 MIX 0 engineMIX 1 engineelectMIX 2 lightMIX 3 hblightMIX 4 lblinkerMIX 5 rblinkerMIX 6 flasher4wayMIX 7 wipersMIX 8 parkingbrakeMIX 9 cruiectrlMIX 10 cruiectrlincMIX 11 cruiectrldecMIX 12 hornMIX 13 beaconMIX 14 cabinlightMIX 15 parking_camsMIX 16 cam1MIX 17 cam2MIX 18 camcycleMIX 19 radiotoggleMIX 20 radioprevMIX 21 radionextMIX 22 radiodownMIX 23 radioupMIX 24 lwinopenMIX 25 rwinopenMIX 26 showmirrorsMIX 27 screenshotMIX 28 mix28MIX 29 mix29MIX 30 mix30MIX 31 mix31MIX 32 mix32MIX 33 mix33MIX 34 mix34MIX 35 mix35MIX 36 mix36MIX 37 mix37MIX 38 mix38MIX 39 mix39MIX 40 mix40MIX 41 mix41MIX 42 mix42MIX 43 mix43MIX 44 mix44MIX 45 mix45MIX 46 mix46MIX 47 mix47MIX 48 mix48MIX 49 mix49MIX 50 mix50MIX 51 mix51MIX 52 mix52
 LOG [ATS Co-Driver] telemetry ready (port 25555, this PC only)
 FRAMES 180
-SHIMSTATS {"frames":170,"cb_n":7740,"cb_avg_us":0.294,"cb_max_us":777,"reconnects":0,"connected":1}
+SHIMSTATS {"frames":169,"cb_n":7740,"cb_avg_us":0.095,"cb_max_us":81,"reconnects":0,"connected":1}
