@@ -1,6 +1,5 @@
 [G0] sync
-CLEANROOM CHECK: FAIL (27 problem(s))
-  - doc drift (sha256 differs from main repo): docs/ADR.md
+CLEANROOM CHECK: FAIL (26 problem(s))
   - forbidden top-level path: Makefile
   - forbidden top-level path: tmp/trace-a/interface-map.json
   - forbidden top-level path: tmp/trace-a/req-test-matrix.json

@@ -5,9 +5,9 @@
   "skip": 0,
   "missing": 3,
   "missing_tests": [
+    "TestGoTestPLAT_WindowsNative_ProcessProbe",
     "TestGoTestPLAT_WindowsNative_PowerShellVoice",
-    "TestGoTestPLAT_WindowsNative_PluginFinalize",
-    "TestGoTestPLAT_WindowsNative_ProcessProbe"
+    "TestGoTestPLAT_WindowsNative_PluginFinalize"
   ],
   "red_ok": true
 }
