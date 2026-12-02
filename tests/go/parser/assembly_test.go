@@ -10,6 +10,7 @@ import (
 
 	"ats-co-driver/internal/parser/def"
 	"ats-co-driver/internal/parser/mapfiles"
+	"ats-co-driver/internal/parser/output"
 	"ats-co-driver/internal/parser/sector"
 )
 
@@ -124,13 +125,36 @@ func TestASMWriteAssembly(t *testing.T) {
 	if err := mapfiles.WriteAssembly(dir, "usa", a); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := os.Stat(filepath.Join(dir, "usa-nodes.json")); err != nil {
-		t.Fatal(err)
+	for _, name := range output.FileNames("all", "usa") {
+		if _, err := os.Stat(filepath.Join(dir, name)); err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+	}
+	iconBytes, err := os.ReadFile(filepath.Join(dir, "usa-icons.png"))
+	if err != nil || len(iconBytes) == 0 {
+		t.Fatal("icons placeholder missing")
+	}
+	verBytes, err := os.ReadFile(filepath.Join(dir, "usa-version.txt"))
+	if err != nil || len(verBytes) == 0 {
+		t.Fatal("version missing")
 	}
 	// Dataset conversion failure: a non-array MapData key.
 	bad := &mapfiles.Assembly{MapData: map[string]any{"nodes": 1}}
 	if err := mapfiles.WriteAssembly(dir, "usa", bad); err == nil {
 		t.Fatal("invalid map data must fail")
+	}
+	// Typed write failure: target JSON path is a directory.
+	blocked := t.TempDir()
+	blockedFile := filepath.Join(blocked, "usa-nodes.json")
+	if err := os.Mkdir(blockedFile, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	good, err := mapfiles.PostProcess(asmInput())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := mapfiles.WriteAssembly(blocked, "usa", good); err == nil {
+		t.Fatal("typed write error expected")
 	}
 }
 

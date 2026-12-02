@@ -438,5 +438,8 @@ func WriteAssembly(dir, mapName string, a *Assembly) error {
 	if err != nil {
 		return err
 	}
-	return output.WriteTypedFiles(dir, mapName, md)
+	if err := output.WriteTypedFiles(dir, mapName, md); err != nil {
+		return err
+	}
+	return output.WriteIconsPlaceholder(dir, mapName)
 }
