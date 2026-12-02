@@ -126,4 +126,3 @@ func fileExists(entries Entries, p string) bool {
 	_, err := entries.Read(p)
 	return err == nil
 }
-

@@ -154,9 +154,9 @@ func (p *pipeline) processRoadLookJson(root *jsonObject) error {
 			return err
 		}
 		look := &RoadLook{
-			Token:     token,
-			Name:      name,
-			LanesLeft: asStringList(rootGet(value, "lanesLeft")),
+			Token:      token,
+			Name:       name,
+			LanesLeft:  asStringList(rootGet(value, "lanesLeft")),
 			LanesRight: asStringList(rootGet(value, "lanesRight")),
 		}
 		if offset, ok := asOptionalFloat(rootGet(value, "roadOffset")); ok {

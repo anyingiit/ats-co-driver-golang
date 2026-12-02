@@ -12,18 +12,18 @@ import (
 // are taken verbatim from the REQ/BIN tables.
 
 const (
-	ppdVersion      = 25
-	ppdHeaderSize   = 4 + 11*4 + 12*4
-	ppdNodeSize     = 104
-	ppdNavCurveSize = 132
-	ppdSignSize     = 52
-	ppdSemaphoreSize = 84
-	ppdSpawnSize    = 36
-	ppdVariantSize  = 8
-	ppdMapPointSize = 48
-	ppdTriggerSize  = 48
+	ppdVersion          = 25
+	ppdHeaderSize       = 4 + 11*4 + 12*4
+	ppdNodeSize         = 104
+	ppdNavCurveSize     = 132
+	ppdSignSize         = 52
+	ppdSemaphoreSize    = 84
+	ppdSpawnSize        = 36
+	ppdVariantSize      = 8
+	ppdMapPointSize     = 48
+	ppdTriggerSize      = 48
 	ppdIntersectionSize = 16
-	ppdNavNodeSize  = 188
+	ppdNavNodeSize      = 188
 )
 
 type ppdReader struct {
@@ -114,33 +114,28 @@ func (r *ppdReader) token(off int) (string, error) {
 // NUL + 0-9a-z_ (REQ-PARSER 附录 B; restructure-helpers token64).
 func decodeToken64(n uint64) string {
 	alphabet := []byte("\x000123456789abcdefghijklmnopqrstuvwxyz_")
-	var buf [14]byte
-	pos := len(buf)
+	var out []byte
 	for {
-		pos--
-		buf[pos] = alphabet[n%38]
+		c := alphabet[n%38]
+		if c != 0 {
+			out = append(out, c)
+		}
 		n /= 38
 		if n == 0 {
 			break
-		}
-	}
-	out := make([]byte, 0, len(buf)-pos)
-	for _, c := range buf[pos:] {
-		if c != 0 {
-			out = append(out, c)
 		}
 	}
 	return string(out)
 }
 
 type ppdCounts struct {
-	nodes, navCurves, signs, semaphores, spawnPoints  uint32
-	terrainPoints, terrainVariants, mapPoints         uint32
-	triggerPoints, intersections, navNodes            uint32
+	nodes, navCurves, signs, semaphores, spawnPoints uint32
+	terrainPoints, terrainVariants, mapPoints        uint32
+	triggerPoints, intersections, navNodes           uint32
 }
 
 type ppdPointers struct {
-	nodes, navCurves, signs, semaphores, spawnPoints uint32
+	nodes, navCurves, signs, semaphores, spawnPoints  uint32
 	terrainPositions, terrainNormals, terrainVariants uint32
 	mapPoints, triggerPoints, intersections, navNodes uint32
 }
@@ -285,10 +280,7 @@ func parsePPDNodes(r *ppdReader, ptr, count int) ([]PrefabNode, error) {
 
 func normalizeRadians(a float64) float64 {
 	twoPi := 2 * math.Pi
-	a = math.Mod(a, twoPi)
-	if a <= -math.Pi {
-		a += twoPi
-	}
+	a = math.Mod(math.Mod(a, twoPi)+twoPi, twoPi)
 	if a > math.Pi {
 		a -= twoPi
 	}
@@ -319,23 +311,23 @@ func parsePPDNavCurves(r *ppdReader, ptr, count int) ([]NavCurve, error) {
 		if err != nil {
 			return nil, err
 		}
-		countNext, err := r.u32(off + 100)
+		countNext, err := r.u32(off + 108)
 		if err != nil {
 			return nil, err
 		}
-		countPrev, err := r.u32(off + 104)
+		countPrev, err := r.u32(off + 112)
 		if err != nil {
 			return nil, err
 		}
-		semaphoreID, err := r.i32(off + 108)
+		semaphoreID, err := r.i32(off + 116)
 		if err != nil {
 			return nil, err
 		}
-		trafficRule, err := r.token(off + 112)
+		trafficRule, err := r.token(off + 120)
 		if err != nil {
 			return nil, err
 		}
-		navNodeIndex, err := r.u32(off + 120)
+		navNodeIndex, err := r.u32(off + 128)
 		if err != nil {
 			return nil, err
 		}
@@ -345,14 +337,14 @@ func parsePPDNavCurves(r *ppdReader, ptr, count int) ([]NavCurve, error) {
 			End:          xyzRotation(endPos, endRot),
 		}
 		for j := 0; j < int(countNext) && j < 4; j++ {
-			v, err := r.i32(off + 72 + j*4)
+			v, err := r.i32(off + 76 + j*4)
 			if err != nil {
 				return nil, err
 			}
 			curve.NextLines = append(curve.NextLines, int(v))
 		}
 		for j := 0; j < int(countPrev) && j < 4; j++ {
-			v, err := r.i32(off + 88 + j*4)
+			v, err := r.i32(off + 92 + j*4)
 			if err != nil {
 				return nil, err
 			}
@@ -374,7 +366,7 @@ func parsePPDNavCurves(r *ppdReader, ptr, count int) ([]NavCurve, error) {
 func xyzRotation(pos [3]float64, quat [4]float64) XYZRotation {
 	return XYZRotation{
 		X: pos[0], Y: pos[2], Z: pos[1],
-		Rotation:     normalizeRadians(math.Atan2(-quat[1], quat[0])*2 - math.Pi/2),
+		Rotation:     normalizeRadians(math.Atan2(-quat[2], quat[0])*2 - math.Pi/2),
 		RotationQuat: quat,
 	}
 }
@@ -410,7 +402,7 @@ func parsePPDSigns(r *ppdReader, ptr, count int) ([]SignNode, error) {
 		_ = name
 		out = append(out, SignNode{
 			X: pos[0], Y: pos[2], Z: pos[1],
-			Rotation: normalizeRadians(math.Atan2(-rot[1], rot[0])*2 - math.Pi/2),
+			Rotation:     normalizeRadians(math.Atan2(-rot[2], rot[0])*2 - math.Pi/2),
 			RotationQuat: rot, Model: model, Part: part,
 		})
 	}
@@ -451,7 +443,7 @@ func parsePPDSemaphores(r *ppdReader, ptr, count int) ([]SemaphoreNode, error) {
 		}
 		out = append(out, SemaphoreNode{
 			X: pos[0], Y: pos[2], Z: pos[1],
-			Rotation: normalizeRadians(math.Atan2(-rot[1], rot[0])*2 - math.Pi/2),
+			Rotation:     normalizeRadians(math.Atan2(-rot[2], rot[0])*2 - math.Pi/2),
 			RotationQuat: rot, Type: float64(typ), Intervals: intervals, Cycle: cycle, Profile: profile,
 		})
 	}

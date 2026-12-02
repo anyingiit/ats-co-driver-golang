@@ -3,6 +3,15 @@
 // cargo/ferry records, prefab/model/sign/road look definitions, achievements,
 // special transport routes, mileage targets, photo album viewpoints, DLC guards
 // and the mode=defs JSON payloads.
+//
+// Public API freeze (P4-W3d, 2026-12-03) for the mapfiles/ASM integration:
+//   - Entries (Read/Files/Subdirectories) and NewArchiveEntries
+//   - Options{Application, Logger, ParsePPD, ParsePMG} and Parse
+//   - Result and its ordered collections / typed record structs
+//   - Result.DefData() plus the per-key *JSON() renderers and DefDataKeys
+//
+// New internals may be added, but the exported signatures above must not change
+// without coordinating with the ASM/mapfiles owner.
 package def
 
 import (

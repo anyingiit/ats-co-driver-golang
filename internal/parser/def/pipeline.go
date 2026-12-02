@@ -35,13 +35,13 @@ var (
 )
 
 type pipeline struct {
-	entries Entries
-	app     Application
-	log     *logger.Logger
+	entries  Entries
+	app      Application
+	log      *logger.Logger
 	parsePPD PPDParser
 	parsePMG PMGParser
-	result  *Result
-	files   []string
+	result   *Result
+	files    []string
 }
 
 // Parse runs the full def pipeline over entries (REQ-PARSER-DEF-001..032).

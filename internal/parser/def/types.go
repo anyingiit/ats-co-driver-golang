@@ -181,32 +181,32 @@ type Country struct {
 
 // Company is a parsed company definition (REQ-PARSER-DEF-009/010).
 type Company struct {
-	Token         string
-	Name          string
-	CityTokens    []string
-	CargoInTokens []string
+	Token          string
+	Name           string
+	CityTokens     []string
+	CargoInTokens  []string
 	CargoOutTokens []string
-	DLCGuard      int
+	DLCGuard       int
 }
 
 // Cargo is a parsed cargo definition (REQ-PARSER-DEF-011). Raw keeps the
 // schema-validated SII property order so the output object can reproduce the
 // P1 spread semantics ({...rawCargo, token, ...overrides}).
 type Cargo struct {
-	Token         string
-	Name          string
-	NameLocalized string
-	Fragility     float64
-	Volume        float64
-	Mass          float64
+	Token           string
+	Name            string
+	NameLocalized   string
+	Fragility       float64
+	Volume          float64
+	Mass            float64
 	UnitRewardPerKm float64
-	UnitLoadTime  float64
-	BodyTypes     []string
-	Overweight    bool
-	Valuable      bool
-	Group         []string
-	DLCGuard      int
-	Raw           jsonx.KVList
+	UnitLoadTime    float64
+	BodyTypes       []string
+	Overweight      bool
+	Valuable        bool
+	Group           []string
+	DLCGuard        int
+	Raw             jsonx.KVList
 }
 
 // FerryConnectionPoint is one interpolated ferry connection point.
@@ -237,8 +237,8 @@ type Ferry struct {
 
 // PrefabNode is one prefab description node (REQ-PARSER-BIN-009).
 type PrefabNode struct {
-	X, Y, Z  float64
-	Rotation float64
+	X, Y, Z     float64
+	Rotation    float64
 	RotationDir [3]float64
 	InputLanes  []int
 	OutputLanes []int
@@ -267,8 +267,8 @@ type MapPoint struct {
 	Color    float64
 	RoadOver bool
 	// road fields
-	NavFlags  NavFlags
-	NavNode   NavNodes
+	NavFlags   NavFlags
+	NavNode    NavNodes
 	LanesLeft  any
 	LanesRight any
 	Offset     float64
@@ -288,8 +288,8 @@ type NavNodes struct {
 
 // XYZRotation is one positioned quaternion rotation.
 type XYZRotation struct {
-	X, Y, Z    float64
-	Rotation   float64
+	X, Y, Z      float64
+	Rotation     float64
 	RotationQuat [4]float64
 }
 
@@ -374,11 +374,11 @@ type ModelDescription struct {
 
 // SignDescription is a parsed sign definition (REQ-PARSER-OUT-021).
 type SignDescription struct {
-	Token    string
-	Name     string
+	Token     string
+	Name      string
 	ModelDesc string
-	Category string
-	Editable bool
+	Category  string
+	Editable  bool
 }
 
 // RoadLook is a parsed road look definition (REQ-PARSER-OUT-019).
@@ -416,8 +416,8 @@ type Route struct {
 
 // DeliveryCompany is one company condition target of a delivery achievement.
 type DeliveryCompany struct {
-	Company      string
-	LocationType string
+	Company       string
+	LocationType  string
 	LocationToken string
 }
 
@@ -428,9 +428,9 @@ type DeliveryCity struct {
 
 // Delivery is the nested delivery object of a delivery achievement.
 type Delivery struct {
-	Type       string // "company" | "city" | "specialTransport"
-	Companies  []DeliveryCompany
-	Cities     []DeliveryCity
+	Type      string // "company" | "city" | "specialTransport"
+	Companies []DeliveryCompany
+	Cities    []DeliveryCity
 }
 
 // AchievementLocation is one delivery log location entry.
@@ -448,24 +448,24 @@ type AchievementCompany struct {
 
 // Achievement is a parsed achievement union (REQ-PARSER-OUT-010).
 type Achievement struct {
-	Token            string
-	Type             string
-	Cities           []string
-	CountryName      string
-	HasCountryName   bool
-	Locations        []AchievementLocation
-	Cargos           []string
-	Delivery         *Delivery
-	Param            string
-	Count            float64
-	Role             string
-	Companies        []AchievementCompany
-	Sources          []string
-	Targets          []string
-	FerryType        string
-	EndpointA        string
-	EndpointB        string
-	AchievementName  string
+	Token           string
+	Type            string
+	Cities          []string
+	CountryName     string
+	HasCountryName  bool
+	Locations       []AchievementLocation
+	Cargos          []string
+	Delivery        *Delivery
+	Param           string
+	Count           float64
+	Role            string
+	Companies       []AchievementCompany
+	Sources         []string
+	Targets         []string
+	FerryType       string
+	EndpointA       string
+	EndpointB       string
+	AchievementName string
 }
 
 // Result is the complete def pipeline result (REQ-PARSER-DEF-030).
