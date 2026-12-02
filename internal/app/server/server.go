@@ -17,6 +17,7 @@ import (
 
 	"ats-co-driver/internal/protocol"
 	"ats-co-driver/internal/server/dashboard"
+	"ats-co-driver/internal/server/telemetry"
 )
 
 // Config configures the runtime.
@@ -47,6 +48,7 @@ type Runtime struct {
 	mu      sync.Mutex
 	started bool
 	cancel  context.CancelFunc
+	bridge  *telemetry.Bridge
 	wg      sync.WaitGroup
 	ready   string
 }
@@ -84,6 +86,11 @@ func (r *Runtime) Start(ctx context.Context) error {
 	r.httpSrv = &http.Server{Handler: r.Handler()}
 	runCtx, cancel := context.WithCancel(ctx)
 	r.cancel = cancel
+	if r.cfg.PluginWS != "" {
+		r.bridge = telemetry.NewBridge(r.cfg.PluginWS)
+		r.bridge.SetFrameHandler(func(raw []byte) { _ = r.FeedFrame(raw) })
+		go r.bridge.Run(runCtx)
+	}
 	r.wg.Add(2)
 	go func() {
 		defer r.wg.Done()
@@ -150,6 +157,9 @@ func (r *Runtime) Shutdown(ctx context.Context) error {
 	if r.cancel != nil {
 		r.cancel()
 	}
+	if r.bridge != nil {
+		r.bridge.Close()
+	}
 	var err error
 	if r.httpSrv != nil {
 		err = r.httpSrv.Shutdown(ctx)
@@ -172,6 +182,14 @@ func (r *Runtime) PluginWSURL() string { return r.cfg.PluginWS }
 
 // Version returns the configured product version.
 func (r *Runtime) Version() string { return r.cfg.Version }
+
+// BridgeMetrics returns plugin bridge counters (nil bridge = zero values).
+func (r *Runtime) BridgeMetrics() telemetry.BridgeMetrics {
+	if r.bridge == nil {
+		return telemetry.BridgeMetrics{}
+	}
+	return r.bridge.Metrics()
+}
 
 // Validate is a startup sanity check (map/tile dirs optional in W6).
 func (r *Runtime) Validate() error {
