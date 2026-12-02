@@ -19,7 +19,7 @@ COVER="./internal/...,./cmd/..."
 TEST_RC=0
 run_group() {
   name="$1"; pkgs="$2"
-  GOFLAGS=-mod=readonly go test $pkgs -count=1 -coverpkg="$COVER" -coverprofile="$PARTS/$name.out" > "$PARTS/$name.log" 2>&1
+  GOFLAGS=-mod=readonly go test -p 1 $pkgs -count=1 -coverpkg="$COVER" -coverprofile="$PARTS/$name.out" > "$PARTS/$name.log" 2>&1
   rc=$?
   echo "  group $name rc=$rc"
   if [ "$rc" != "0" ]; then TEST_RC=1; fi
