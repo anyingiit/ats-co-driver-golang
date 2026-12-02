@@ -1,0 +1,138 @@
+{
+  "Root": "/Users/user_laptop/Workspace/ats-co-driver-golang",
+  "ReqTotal": 1266,
+  "ReqCovered": 978,
+  "ReqTBD": 272,
+  "ReqMissing": 0,
+  "ReqNA": 16,
+  "ReqDomains": {
+    "BUG": {
+      "Total": 16,
+      "Covered": 0,
+      "TBD": 1,
+      "Missing": 0
+    },
+    "BUILD": {
+      "Total": 127,
+      "Covered": 56,
+      "TBD": 71,
+      "Missing": 0
+    },
+    "GEN": {
+      "Total": 106,
+      "Covered": 105,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "LAUNCH": {
+      "Total": 86,
+      "Covered": 86,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "LIB": {
+      "Total": 79,
+      "Covered": 79,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "MAP": {
+      "Total": 52,
+      "Covered": 17,
+      "TBD": 35,
+      "Missing": 0
+    },
+    "NAV": {
+      "Total": 55,
+      "Covered": 55,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "NFR": {
+      "Total": 88,
+      "Covered": 0,
+      "TBD": 88,
+      "Missing": 0
+    },
+    "PARSER": {
+      "Total": 255,
+      "Covered": 255,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "PLAT": {
+      "Total": 69,
+      "Covered": 69,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "PLUG": {
+      "Total": 54,
+      "Covered": 54,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "SUG": {
+      "Total": 62,
+      "Covered": 62,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "TEL": {
+      "Total": 61,
+      "Covered": 61,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "UIAPI": {
+      "Total": 66,
+      "Covered": 66,
+      "TBD": 0,
+      "Missing": 0
+    },
+    "WEB": {
+      "Total": 90,
+      "Covered": 13,
+      "TBD": 77,
+      "Missing": 0
+    }
+  },
+  "IfacesTotal": 1876,
+  "IfacesCovered": 197,
+  "IfacesMissing": 1679,
+  "TBDTotal": 1950,
+  "TBDByPhase": {
+    "P3": 1805,
+    "P5": 102,
+    "P6": 35,
+    "decision": 8
+  },
+  "TBDUnclassified": [],
+  "ExpectedMapTests": 786,
+  "ScannedTests": 1324,
+  "UnmappedTests": 538,
+  "UnmappedByDir": {
+    "tests/app/platform": 3,
+    "tests/go/generator": 94,
+    "tests/go/generator/commands": 12,
+    "tests/go/parser": 274,
+    "tests/libs/base": 34,
+    "tests/libs/io": 44,
+    "tests/libs/map": 35,
+    "tests/testutil/apptest": 1,
+    "tests/web": 41
+  },
+  "MissingMapDirs": [
+    "tests/go/generator",
+    "tests/go/generator/commands",
+    "tests/go/parser",
+    "tests/libs/base",
+    "tests/libs/io",
+    "tests/libs/map",
+    "tests/web"
+  ],
+  "DuplicateMapTests": [],
+  "MapMissingInCode": [],
+  "DanglingReqs": [],
+  "StructuralOK": true
+}

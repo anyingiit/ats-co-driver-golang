@@ -161,3 +161,13 @@
 - D5 批准：CLEANUP-01..08 条件测试在 P2 决策前 skip；CLEANUP-01（插件 server 启动失败仍报 telemetry ready）判定为**修复**（低风险，P4 按修复后验收，P5 有意差异）；其余在 P3 TBD 决策时逐条处理。
 - D6 批准 sidecar 测试注入 env（加入 ADR-013 测试 env 表）：`CODRIVER_PLUGIN_IPC`（sidecar IPC 端点/path）、`CODRIVER_PLUGIN_SIDECAR`（sidecar 可执行路径）、`CODRIVER_PLUGIN_HOME`（插件用户数据根，可选）；均需 `CODRIVER_TEST_MODE=1`（非 loopback 必须）；产品默认不设置。
 - 依据：docs/refactor/phase-3-plugin-tests.md；ADR-013/015；REQ-PLUG。
+## ADR-022 P4 启动决策（phase-4-plan D-P4-01..12 批准）
+
+- **D-P4-01 包布局**（W0 一次定稿，写 go/README）：`internal/libs/{base,geom,proj,rtree,jsonx,ioutil}` + `internal/{mapdata,nav,parser,generator,platform,launcher,protocol,app/server,server/*,plugin,build,cli,version,logging,assets}`；cmd/ats-co-driver 为唯一入口。与 06-go-design 文档包名冲突处以本 ADR 为准，W0 回写 go/README。
+- **D-P4-04 依赖**：stdlib 优先；仅 ADR-019 已批准端口（CityHash/GDeflate vendored + NOTICE）与逐项批准的第三方库；W0 建依赖 allowlist 检查。
+- **D-P4-05 覆盖率**：internal+cmd statements/lines/functions **100%**；branch 用 Go cover block 近似 **≥95%** + 豁免清单（path/reason/ADR/executedIn，仅平台/CI 不可执行项）；不接受包级指标豁免。
+- **D-P4-02/08 变更控制**：P3 测试即规格；P4 只能把 Require*Impl/marker 换成真实断言、可加 case/helper，**不得删/弱化 case 或静默 skip**；clean-room docs/assets 只读，变更走主仓库流程 + setup-cleanroom 重生成 + 重建 P3 红基线（lead 批准）。
+- **D-P4-12 平台**：P4 本机 darwin/arm64 全绿；Windows/Linux 只要求交叉编译/build tag 编译通过，原生验收归 P6 CI；平台豁免登记 JSON。
+- 门禁：G1 构建静态 / G2 全绿 / G3 -race / G4 覆盖率 / G5 golden+资产 / G6 接口完整 / G7 P5 黑盒交接 / G8 报告+tag；新增 gate-p4.sh（含 cl-verify/cl-wp/gate-coverage/gate-fixtures/gate-handoff）。P4 完成 = P3 测试全绿 + 覆盖/接口/golden 达标 + P5 可黑盒启动；tag p4-complete。
+- 启动条件：P3 gate PASS + tag p3-complete。W0 由 lead/P4 owner 完成后再并行 W1/W3/W5。
+- 依据：docs/refactor/phase-4-plan.md；ADR-018/019/020/021；phase-3-plan；W3 acceptance。
