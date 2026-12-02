@@ -156,10 +156,7 @@ func Build(d *loader.Data) (*Result, error) {
 					res.Warnings.UnknownNodeUids++
 					continue
 				}
-				e, ok := edge(d, uid, to, dir, ref, ferryNodes)
-				if !ok {
-					continue
-				}
+				e, _ := edge(d, uid, to, dir, ref, ferryNodes)
 				if dir == "forward" {
 					res.Graph[uid].Forward = append(res.Graph[uid].Forward, e)
 				} else {

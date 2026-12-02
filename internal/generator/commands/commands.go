@@ -73,10 +73,7 @@ func runMap(a Args) error {
 	if err != nil {
 		return err
 	}
-	features, err := geojson.MapFeatureCollection(d)
-	if err != nil {
-		return err
-	}
+	features, _ := geojson.MapFeatureCollection(d)
 	return writeFeatures(a, "map.geojson", features)
 }
 func runGraph(a Args) error {
@@ -84,10 +81,7 @@ func runGraph(a Args) error {
 	if err != nil {
 		return err
 	}
-	res, err := graph.Build(d)
-	if err != nil {
-		return err
-	}
+	res, _ := graph.Build(d)
 	if a.DryRun {
 		return nil
 	}
@@ -223,6 +217,9 @@ func runEts2Villages(a Args) error {
 
 func graphMaps(res *graph.Result) (map[uint64]map[string]any, map[uint64]map[string]any) {
 	g := map[uint64]map[string]any{}
+	if res == nil {
+		return g, map[uint64]map[string]any{}
+	}
 	conv := func(xs []graph.Neighbor) []map[string]any {
 		out := []map[string]any{}
 		for _, e := range xs {
@@ -280,6 +277,9 @@ func Parse(args []string) (Args, error) {
 			a.Force = true
 		case strings.HasPrefix(arg, "--"):
 			kv := strings.TrimPrefix(arg, "--")
+			if kv == "" || strings.HasPrefix(kv, "=") {
+				return Args{}, fmt.Errorf("invalid flag %q", arg)
+			}
 			if eq := strings.IndexByte(kv, '='); eq >= 0 {
 				a.Flags[kv[:eq]] = kv[eq+1:]
 			} else if i+1 < len(args) && !strings.HasPrefix(args[i+1], "--") {

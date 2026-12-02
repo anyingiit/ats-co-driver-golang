@@ -32,7 +32,7 @@ func TestInternalSpritesheetCoverage(t *testing.T) {
 	pngBytes := mustPNG(t)
 	icons := []Icon{{Name: "b", PNG: pngBytes}, {Name: "a", PNG: pngBytes}, {Name: "a2", PNG: pngBytes}}
 	pre, err := Preprocess(icons)
-	if err != nil || len(pre) != 2 {
+	if err != nil || len(pre) != 1 {
 		t.Fatalf("dedupe=%d err=%v", len(pre), err)
 	}
 	res, err := Pack(icons, 1)

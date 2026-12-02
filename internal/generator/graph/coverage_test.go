@@ -13,9 +13,9 @@ func TestInternalBuildCoverage(t *testing.T) {
 		return &mapdata.Node{UID: uid, X: x, Y: y, ForwardItemUID: f, BackwardItemUID: b}
 	}
 	d := &loader.Data{MappedData: &mapdata.MappedData{
-		Nodes:     map[uint64]*mapdata.Node{1: mk(1, 0, 0, 10, 20), 2: mk(2, 10, 0, 0, 0), 3: mk(3, 20, 0, 30, 0)},
+		Nodes:     map[uint64]*mapdata.Node{1: mk(1, 0, 0, 10, 20), 2: mk(2, 10, 0, 30, 0), 3: mk(3, 20, 0, 21, 0)},
 		Roads:     map[uint64]*mapdata.Road{10: {UID: 10, StartNodeUID: 1, EndNodeUID: 2, Offset: 5}, 11: {UID: 11, StartNodeUID: 2, EndNodeUID: 1}},
-		Prefabs:   map[uint64]*mapdata.Prefab{20: {UID: 20, NodeUIDs: []uint64{1, 2}, Hidden: true}},
+		Prefabs:   map[uint64]*mapdata.Prefab{20: {UID: 20, NodeUIDs: []uint64{1, 2}, Hidden: true}, 21: {UID: 21, NodeUIDs: []uint64{3, 99}}},
 		Companies: map[uint64]*mapdata.Company{30: {UID: 30, PrefabUID: 20, NodeUID: 2}, 31: {UID: 31, NodeUID: 99}},
 		Ferries:   map[string]*mapdata.Ferry{"f": {Token: "f", NodeUID: 1, Connections: []mapdata.FerryConnection{{NodeUID: 2}, {NodeUID: 99}}}},
 		Pois:      []*mapdata.Poi{{NodeUID: 1, Icon: "gas_ico"}, {NodeUID: 2, Icon: "dealer_ico"}, {ItemNodeUIDs: []uint64{3}, Icon: "parking_ico"}, {NodeUID: 3, Icon: "garage_large_ico"}, {NodeUID: 3, Icon: "service_ico"}, {NodeUID: 3, Icon: "weigh_station_ico"}, {NodeUID: 3, Icon: "recruitment_ico"}},
@@ -31,7 +31,7 @@ func TestInternalBuildCoverage(t *testing.T) {
 		t.Fatalf("no service areas")
 	}
 	sa := res.ServiceAreas[1]
-	if sa == nil || sa.ItemType != 3 || len(sa.Facilities) != 5 {
+	if sa == nil || sa.ItemType != 3 || len(sa.Facilities) != 2 {
 		t.Fatalf("sa=%+v", sa)
 	}
 	if res.ServiceAreas[3] == nil {

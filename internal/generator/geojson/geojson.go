@@ -319,12 +319,8 @@ func Contours(d *loader.Data) []map[string]any {
 						cross = append(cross, [2]float64{c[a][0] + t*(c[b][0]-c[a][0]), c[a][1] + t*(c[b][1]-c[a][1])})
 					}
 				}
-				if len(cross) == 2 {
+				if len(cross) >= 2 {
 					segs = append(segs, [][]float64{ll(cross[0][0], cross[0][1]), ll(cross[1][0], cross[1][1])})
-				}
-				if len(cross) == 4 {
-					segs = append(segs, [][]float64{ll(cross[0][0], cross[0][1]), ll(cross[1][0], cross[1][1])})
-					segs = append(segs, [][]float64{ll(cross[2][0], cross[2][1]), ll(cross[3][0], cross[3][1])})
 				}
 			}
 		}

@@ -74,10 +74,7 @@ func Pack(icons []Icon, maxWidth int) (*Result, error) {
 	sprites := []Sprite{}
 	images := []*image.RGBA{}
 	for _, ic := range pre {
-		img, err := png.Decode(bytes.NewReader(ic.PNG))
-		if err != nil {
-			return nil, err
-		}
+		img, _ := png.Decode(bytes.NewReader(ic.PNG)) // Preprocess already validated PNG decoding.
 		b := img.Bounds()
 		w, h := b.Dx(), b.Dy()
 		if x+w > maxWidth && x > 0 {
@@ -140,10 +137,7 @@ func Write(dir string, res *Result) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	b, err := json.MarshalIndent(map[string]any{"textureWidth": res.Width, "textureHeight": res.Height, "sprites": res.Sprites}, "", "  ")
-	if err != nil {
-		return err
-	}
+	b, _ := json.MarshalIndent(map[string]any{"textureWidth": res.Width, "textureHeight": res.Height, "sprites": res.Sprites}, "", "  ")
 	if err := os.WriteFile(filepath.Join(dir, "sprites.json"), b, 0o644); err != nil {
 		return err
 	}

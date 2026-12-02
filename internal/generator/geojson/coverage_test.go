@@ -50,16 +50,29 @@ func TestInternalGeojsonCoverage(t *testing.T) {
 	if len(Contours(eq)) != 0 {
 		t.Fatalf("equal z")
 	}
-	if _, err := Ets2Villages(csv.NewReader(strings.NewReader("h;h\nonly;one\n"))); err == nil {
+	if _, err := Ets2Villages(csv.NewReader(strings.NewReader("h;h\nonly;one\n"))); err != nil {
 		t.Fatalf("short row must skip (no error)")
 	}
-	if _, err := Ets2Villages(csv.NewReader(strings.NewReader("h;h;h;h;h\na;b;bad;0;0;x\n"))); err == nil {
+	if _, err := Ets2Villages(csv.NewReader(strings.NewReader("h;h;h;h;h\na;b;bad;0;0\n"))); err == nil {
 		t.Fatalf("bad x")
 	}
-	if _, err := Ets2Villages(csv.NewReader(strings.NewReader("h;h;h;h;h\na;b;1;0;bad;x\n"))); err == nil {
+	if _, err := Ets2Villages(csv.NewReader(strings.NewReader("h;h;h;h;h\na;b;1;0;bad\n"))); err == nil {
 		t.Fatalf("bad z")
 	}
 	if _, err := Ets2Villages(csv.NewReader(strings.NewReader("\"unterminated"))); err == nil {
 		t.Fatalf("csv read error")
+	}
+}
+
+func TestInternalContoursSaddle(t *testing.T) {
+	pts := [][3]float64{{0, 0, 0}, {10, 0, 10}, {0, 10, 10}, {10, 10, 0}, {5, 5, 0}}
+	d := &loader.Data{MappedData: &mapdata.MappedData{Elevation: pts}}
+	if f := Contours(d); len(f) == 0 {
+		t.Fatalf("saddle contours empty")
+	}
+	pts2 := [][3]float64{{0, 0, 5}, {10, -5, 1}, {20, 15, 9}, {-10, 20, 3}, {15, 10, 7}}
+	d2 := &loader.Data{MappedData: &mapdata.MappedData{Elevation: pts2}}
+	if f := Contours(d2); len(f) == 0 {
+		t.Fatalf("minmax contours empty")
 	}
 }
