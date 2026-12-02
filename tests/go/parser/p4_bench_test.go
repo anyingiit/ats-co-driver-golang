@@ -135,3 +135,54 @@ func BenchmarkParserSIILargeDirectory(b *testing.B) {
 		}
 	}
 }
+
+// BenchmarkParserHashfsRealRead streams a sample of entry payloads from the
+// real ATS base archive (CODRIVER_ATS_DIR) using ReadAt, without loading the
+// whole 9.5GB file.
+func BenchmarkParserHashfsRealRead(b *testing.B) {
+	dir := os.Getenv("CODRIVER_ATS_DIR")
+	if dir == "" {
+		b.Skip("CODRIVER_ATS_DIR not set")
+	}
+	pick := ""
+	for _, name := range []string{"base.scs", "base_map.scs"} {
+		candidate := filepath.Join(dir, name)
+		if _, err := os.Stat(candidate); err == nil {
+			pick = candidate
+			break
+		}
+	}
+	if pick == "" {
+		b.Skip("no ATS archive found")
+	}
+	a, err := scs.Open(pick)
+	if err != nil {
+		b.Fatal(err)
+	}
+	defer a.Close()
+	n := 200
+	if len(a.Entries) < n {
+		n = len(a.Entries)
+	}
+	b.ReportAllocs()
+	b.ResetTimer()
+	var bytesRead int
+	for i := 0; i < b.N; i++ {
+		bytesRead = 0
+		for j := 0; j < n; j++ {
+			data, err := a.ReadPlainData(a.Entries[j])
+			if err == nil {
+				bytesRead += len(data)
+			}
+		}
+	}
+	b.SetBytes(int64(bytesRead / maxInt(1, b.N)))
+	b.Logf("entries=%d sample=%d bytesSample=%d", len(a.Entries), n, bytesRead/b.N)
+}
+
+func maxInt(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
