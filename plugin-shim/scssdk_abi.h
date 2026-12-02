@@ -16,6 +16,9 @@ typedef struct { const char *name; const char *display_name; uint32_t value_type
 typedef struct { const char *name; const char *display_name; uint32_t type; uint32_t input_count; const scs_input_device_input_t *inputs; scs_context_t callback_context; void *input_active_callback; void *input_event_callback; } scs_input_device_t;
 typedef scs_result_t (*scs_register_device_t)(const scs_input_device_t *);
 typedef struct { scs_sdk_init_params_v100_t common; scs_register_device_t register_device; } scs_input_init_params_v100_t;
+
+typedef struct { uint32_t value_type; uint32_t _padding; union { uint32_t value_bool; float value_float; double value_double; int32_t value_s32; uint32_t value_u32; uint64_t value_u64; float value_fvector[3]; char value_string[64]; }; const char *name; } scs_named_value_t;
+typedef struct { const char *id; const scs_named_value_t *attributes; uint32_t attribute_count; } scs_telemetry_configuration_t;
 typedef struct { uint32_t input_index; union { uint32_t value_bool; float value_float; float _sizing[6]; }; } scs_input_event_t;
 typedef scs_result_t (*scs_input_event_callback_t)(scs_input_event_t *const, const uint32_t, const scs_context_t);
 #ifdef __cplusplus
