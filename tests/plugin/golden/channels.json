@@ -1,0 +1,7 @@
+{
+  "$schema": "p3-golden/v1",
+  "status": "skeleton",
+  "source": "REQ-PLUG 1.3 43-channel table",
+  "entries": [],
+  "todo": "fill from docs in P4"
+}

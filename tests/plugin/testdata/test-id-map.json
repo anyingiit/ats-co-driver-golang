@@ -1,0 +1,517 @@
+{
+  "$schema": "p3-test-id-map/v1",
+  "generated": "2026-12-03",
+  "count": 85,
+  "tests": [
+    {
+      "id": "TBD-PLUG-001a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_001a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-002a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_002a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-003a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_003a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-004a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_004a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-005a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_005a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-006a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_006a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-007a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_007a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-008a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_008a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-009a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_009a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-010a",
+      "group": "A_lifecycle",
+      "go_test": "TestGoTestPlugin_010a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-020a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_020a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-021a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_021a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-022a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_022a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-023a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_023a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-024a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_024a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-025a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_025a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-026a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_026a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-027a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_027a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-028a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_028a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-029a",
+      "group": "B_telemetry_state",
+      "go_test": "TestGoTestPlugin_029a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-030a",
+      "group": "D_ws",
+      "go_test": "TestGoTestPlugin_030a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-031a",
+      "group": "D_ws",
+      "go_test": "TestGoTestPlugin_031a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-032a",
+      "group": "D_ws",
+      "go_test": "TestGoTestPlugin_032a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-033a",
+      "group": "D_ws",
+      "go_test": "TestGoTestPlugin_033a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-034a",
+      "group": "D_ws",
+      "go_test": "TestGoTestPlugin_034a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-035a",
+      "group": "D_ws",
+      "go_test": "TestGoTestPlugin_035a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-036a",
+      "group": "E_http",
+      "go_test": "TestGoTestPlugin_036a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-037a",
+      "group": "E_http",
+      "go_test": "TestGoTestPlugin_037a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-038a",
+      "group": "E_http",
+      "go_test": "TestGoTestPlugin_038a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-039a",
+      "group": "E_http",
+      "go_test": "TestGoTestPlugin_039a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-040a",
+      "group": "F_input",
+      "go_test": "TestGoTestPlugin_040a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-041a",
+      "group": "F_input",
+      "go_test": "TestGoTestPlugin_041a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-042a",
+      "group": "F_input",
+      "go_test": "TestGoTestPlugin_042a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-043a",
+      "group": "F_input",
+      "go_test": "TestGoTestPlugin_043a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-050a",
+      "group": "G_logging",
+      "go_test": "TestGoTestPlugin_050a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-051a",
+      "group": "G_logging",
+      "go_test": "TestGoTestPlugin_051a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-052a",
+      "group": "G_logging",
+      "go_test": "TestGoTestPlugin_052a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-053a",
+      "group": "G_logging",
+      "go_test": "TestGoTestPlugin_053a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-060a",
+      "group": "H_platform",
+      "go_test": "TestGoTestPlugin_060a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-061a",
+      "group": "H_platform",
+      "go_test": "TestGoTestPlugin_061a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-062a",
+      "group": "H_platform",
+      "go_test": "TestGoTestPlugin_062a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-063a",
+      "group": "H_platform",
+      "go_test": "TestGoTestPlugin_063a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-070a",
+      "group": "I_boundary",
+      "go_test": "TestGoTestPlugin_070a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-071a",
+      "group": "I_boundary",
+      "go_test": "TestGoTestPlugin_071a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-072a",
+      "group": "I_boundary",
+      "go_test": "TestGoTestPlugin_072a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-073a",
+      "group": "I_boundary",
+      "go_test": "TestGoTestPlugin_073a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-074a",
+      "group": "I_boundary",
+      "go_test": "TestGoTestPlugin_074a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-080a",
+      "group": "I_boundary",
+      "go_test": "TestGoTestPlugin_080a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-081a",
+      "group": "I_boundary",
+      "go_test": "TestGoTestPlugin_081a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-082a",
+      "group": "I_boundary",
+      "go_test": "TestGoTestPlugin_082a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-090a",
+      "group": "J_security",
+      "go_test": "TestGoTestPlugin_090a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-091a",
+      "group": "J_security",
+      "go_test": "TestGoTestPlugin_091a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-092a",
+      "group": "J_security",
+      "go_test": "TestGoTestPlugin_092a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-093a",
+      "group": "J_security",
+      "go_test": "TestGoTestPlugin_093a",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-CL01",
+      "group": "K_cleanup",
+      "go_test": "TestGoTestPlugin_CL01",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-CL02",
+      "group": "K_cleanup",
+      "go_test": "TestGoTestPlugin_CL02",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-CL03",
+      "group": "K_cleanup",
+      "go_test": "TestGoTestPlugin_CL03",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-CL04",
+      "group": "K_cleanup",
+      "go_test": "TestGoTestPlugin_CL04",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-CL05",
+      "group": "K_cleanup",
+      "go_test": "TestGoTestPlugin_CL05",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-CL06",
+      "group": "K_cleanup",
+      "go_test": "TestGoTestPlugin_CL06",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-CL07",
+      "group": "K_cleanup",
+      "go_test": "TestGoTestPlugin_CL07",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-CL08",
+      "group": "K_cleanup",
+      "go_test": "TestGoTestPlugin_CL08",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-EXT01",
+      "group": "M_extra",
+      "go_test": "TestGoTestPlugin_EXT01",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-EXT02",
+      "group": "M_extra",
+      "go_test": "TestGoTestPlugin_EXT02",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-EXT03",
+      "group": "M_extra",
+      "go_test": "TestGoTestPlugin_EXT03",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-EXT04",
+      "group": "M_extra",
+      "go_test": "TestGoTestPlugin_EXT04",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-EXT05",
+      "group": "M_extra",
+      "go_test": "TestGoTestPlugin_EXT05",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-EXT06",
+      "group": "M_extra",
+      "go_test": "TestGoTestPlugin_EXT06",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-EXT07",
+      "group": "M_extra",
+      "go_test": "TestGoTestPlugin_EXT07",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-PLUG-EXT08",
+      "group": "M_extra",
+      "go_test": "TestGoTestPlugin_EXT08",
+      "pkg": "./tests/plugin/integration"
+    },
+    {
+      "id": "TBD-IF-PLUG-01",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_01",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-02",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_02",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-03",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_03",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-04",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_04",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-05",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_05",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-06",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_06",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-07",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_07",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-08",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_08",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-09",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_09",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-10",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_10",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-11",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_11",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-12",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_12",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-13",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_13",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-14",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_14",
+      "pkg": "./tests/plugin/contracts"
+    },
+    {
+      "id": "TBD-IF-PLUG-15",
+      "group": "L_contract",
+      "go_test": "TestGoTestPlugin_IF_15",
+      "pkg": "./tests/plugin/contracts"
+    }
+  ]
+}
