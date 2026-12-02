@@ -1,34 +1,47 @@
 warning: no packages being tested depend on matches for pattern ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/app/launcher	2.751s	coverage: 46.3% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/app/platform	1.227s	coverage: 67.8% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/app/server	4.493s	coverage: 45.9% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/app/suggest	0.335s	coverage: 89.1% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/build	0.356s	coverage: 71.7% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/go/generator	1.326s	coverage: 30.4% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/go/generator/commands	0.777s	coverage: 25.6% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/go/parser	0.567s	coverage: 47.4% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/libs/base	0.350s	coverage: 5.7% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/libs/io	0.783s	coverage: 49.5% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/libs/map	0.372s	coverage: 19.8% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/map	0.402s	coverage: 37.7% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/adr007	0.309s	coverage: 2.0% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/bearing	0.353s	coverage: 4.4% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/constants	0.315s	coverage: 0.3% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/contracts	0.317s	coverage: 0.9% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/events	0.297s	coverage: 7.1% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/guidance	0.295s	coverage: 6.5% of statements in ./internal/..., ./cmd/ats-co-driver
-?   	ats-co-driver/tests/navigation/internal/navtest	[no test files]
-ok  	ats-co-driver/tests/navigation/junction	0.301s	coverage: 0.9% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/lookup	0.310s	coverage: 11.7% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/mapconsume	0.314s	coverage: 5.2% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/navcover	0.337s	coverage: 79.6% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/routekey	0.298s	coverage: 4.4% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/routes	0.311s	coverage: 27.3% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/routing	0.290s	coverage: 15.1% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/scoreline	0.296s	coverage: 5.1% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/search	0.304s	coverage: 11.1% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/session	0.327s	coverage: 11.5% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/startdirection	0.309s	coverage: 19.6% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/navigation/voice	0.310s	coverage: 3.0% of statements in ./internal/..., ./cmd/ats-co-driver
-ok  	ats-co-driver/tests/plugin/contracts	0.444s	coverage: [no statements]
-?   	ats-co-driver/tests/plugin/harness	[no test files]
+# ats-co-driver/internal/parser/def
+internal/parser/def/sii.go:329:6: declared and not used: secondKey
+internal/parser/def/sii.go:341:34: declared and not used: props
+FAIL	ats-co-driver/tests/app/launcher [build failed]
+FAIL	ats-co-driver/tests/app/platform [build failed]
+FAIL	ats-co-driver/tests/app/server [build failed]
+FAIL	ats-co-driver/tests/app/suggest [build failed]
+FAIL	ats-co-driver/tests/build [build failed]
+FAIL	ats-co-driver/tests/go/generator [build failed]
+FAIL	ats-co-driver/tests/go/generator/commands [build failed]
+FAIL	ats-co-driver/tests/go/parser [build failed]
+FAIL	ats-co-driver/tests/integration/generator [build failed]
+FAIL	ats-co-driver/tests/libs/base [build failed]
+FAIL	ats-co-driver/tests/libs/io [build failed]
+FAIL	ats-co-driver/tests/libs/map [build failed]
+FAIL	ats-co-driver/tests/map [build failed]
+FAIL	ats-co-driver/tests/navigation/adr007 [build failed]
+FAIL	ats-co-driver/tests/navigation/bearing [build failed]
+FAIL	ats-co-driver/tests/navigation/constants [build failed]
+FAIL	ats-co-driver/tests/navigation/contracts [build failed]
+FAIL	ats-co-driver/tests/navigation/events [build failed]
+FAIL	ats-co-driver/tests/navigation/guidance [build failed]
+FAIL	ats-co-driver/tests/navigation/internal/navtest [build failed]
+FAIL	ats-co-driver/tests/navigation/junction [build failed]
+FAIL	ats-co-driver/tests/navigation/lookup [build failed]
+FAIL	ats-co-driver/tests/navigation/mapconsume [build failed]
+FAIL	ats-co-driver/tests/navigation/navcover [build failed]
+FAIL	ats-co-driver/tests/navigation/routekey [build failed]
+FAIL	ats-co-driver/tests/navigation/routes [build failed]
+FAIL	ats-co-driver/tests/navigation/routing [build failed]
+FAIL	ats-co-driver/tests/navigation/scoreline [build failed]
+FAIL	ats-co-driver/tests/navigation/search [build failed]
+FAIL	ats-co-driver/tests/navigation/session [build failed]
+FAIL	ats-co-driver/tests/navigation/startdirection [build failed]
+FAIL	ats-co-driver/tests/navigation/voice [build failed]
+FAIL	ats-co-driver/tests/plugin/contracts [build failed]
+FAIL	ats-co-driver/tests/plugin/harness [build failed]
+FAIL	ats-co-driver/tests/plugin/integration [build failed]
+FAIL	ats-co-driver/tests/plugin/internal/reqimpl [build failed]
+FAIL	ats-co-driver/tests/testutil [build failed]
+FAIL	ats-co-driver/tests/testutil/apptest [build failed]
+FAIL	ats-co-driver/tests/testutil/parsertest [build failed]
+FAIL	ats-co-driver/tests/trace [build failed]
+FAIL	ats-co-driver/tests/web [build failed]
+FAIL
+ok  	ats-co-driver/cmd/ats-co-driver	0.367s	coverage: 45.1% of statements in ./cmd/ats-co-driver

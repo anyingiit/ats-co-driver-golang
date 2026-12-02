@@ -179,3 +179,9 @@
 - P5 影响：P1 的“少最后一条边”修正后显示里程/ETA 会变长（一条 graph 边，约 100–1000 game unit，折合 2–20 km map metre 量级）→ 登记为**有意差异**（缺陷修复），不属于回归；P5 对照按新契约或标注差异。
 - 需求文本冲突：REQ-NAV 行 141/790 的 “distance=物理米（=map metre）” 与 IFACE gameMeters/REQ-MAP-017/ADR-017 冲突 → 以本裁定为准，主仓库 REQ-NAV 由 lead 修订（P2-fix 补充），clean-room docs 随下次 refresh 同步。
 - 依据：docs/refactor/reports/p4-spike-libs.md §2；navigation.ts RawRouteSuccess；REQ-MAP-017；ADR-017；G-03 数据。
+## ADR-024 第三方依赖批准：go-winio（Windows named pipe）
+
+- 批准 `github.com/Microsoft/go-winio v0.6.2`（MIT）及其间接依赖 `golang.org/x/sys v0.10.0`（BSD-3-Clause），仅用于 Windows 插件 IPC 的 named pipe（`internal/plugin/ipc_windows.go`，`//go:build windows`）；非 Windows 构建不引入。
+- 依据：ADR-021 D6 / ADR-015 B2 要求 Windows IPC；W7b 已用 go-winio 实现 Go 侧 owner-only ACL pipe 并通过 GOOS=windows build/vet。
+- 要求：go.mod/go.sum 固定版本、tests/scripts/deps-allowlist.txt 登记、THIRD-PARTY-NOTICES 增补 MIT/BSD 文本、许可证报告（P4-W9b notices 测试）纳入；C++ shim 侧 Windows named-pipe 客户端在 P4-W7c 实现并仅 Windows 编译。
+- 依据：docs/refactor/reports/p4-wp7b-plugin-hardening.md §6；ADR-019 依赖政策（stdlib 优先、逐项批准）。

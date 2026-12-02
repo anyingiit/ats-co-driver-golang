@@ -1,11 +1,11 @@
 # P4 gate report (generated)
 
-- generated: 2026-12-02T21:57:22.672602+00:00
-- mode: report-only
-- gates: G0=warn, G1=fail, G2=partial, G3=skip, G4=partial, G5=pass, G6=partial, G7=partial
+- generated: 2026-12-02T23:00:32.540533+00:00
+- mode: strict
+- gates: G0=fail, G1=fail, G2=fail, G3=skip, G4=fail, G5=pass, G6=fail, G7=pass
 - strict_ok: False
 
-- tests: state=red top(fail=1322) sub(fail=3246) p3_markers=3824
-- coverage: statements 0/0 functions 100.0% blocks 0.0% exemptions=0
-- interface: 41/1876 mapped, missing 1835
-- handoff: binary=True version=dev help=True cross_windows=True server=not-implemented(rc=2)
+- tests: state=skip-only top(fail=0) sub(fail=0) p3_markers=0
+- coverage: statements 64/142 functions 81.82% blocks None% exemptions=0
+- interface: 164/1876 mapped, missing 1712
+- handoff: binary=True version=ATS Co-Driver dev help=True cross_windows=True server=pass/pass

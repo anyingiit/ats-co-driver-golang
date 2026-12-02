@@ -1,6 +1,6 @@
 {
   "duplicate_tests": [],
-  "expected_tests": 1324,
+  "expected_tests": 1326,
   "map_missing_in_code": [],
   "maps": [
     {
@@ -7564,7 +7564,7 @@
     {
       "Path": "derived/annotations",
       "Format": "derived",
-      "Count": 515,
+      "Count": 517,
       "Entries": [
         {
           "Test": "TestGen_001",
@@ -12095,6 +12095,20 @@
           "Req": "REQ-PLAT-PROC-001",
           "Pkg": "tests/app/platform",
           "File": "tests/app/platform/platform_windows_test.go"
+        },
+        {
+          "Test": "TestGoTestTrace_DuplicateKeyOrder",
+          "TBD": [],
+          "Req": "REQ-LIB-036",
+          "Pkg": "tests/trace",
+          "File": "tests/trace/libs_contract_test.go"
+        },
+        {
+          "Test": "TestGoTestTrace_LoggerInstance",
+          "TBD": [],
+          "Req": "REQ-LIB-036",
+          "Pkg": "tests/trace",
+          "File": "tests/trace/libs_contract_test.go"
         },
         {
           "Test": "TestGoTestWEBPWA_Icon",
@@ -20197,9 +20211,10 @@
     "tests/integration/generator",
     "tests/navigation/navcover"
   ],
-  "scanned_tests": 1448,
+  "scanned_tests": 1451,
   "unmapped_by_dir": {
     "tests/app/server": 13,
+    "tests/build": 1,
     "tests/go/generator": 17,
     "tests/go/parser": 27,
     "tests/integration/generator": 4,
@@ -20210,5 +20225,5 @@
     "tests/testutil/apptest": 1,
     "tests/web": 21
   },
-  "unmapped_tests": 124
+  "unmapped_tests": 125
 }

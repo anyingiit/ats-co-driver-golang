@@ -1,9 +1,19 @@
 {
   "binary": true,
-  "version": "dev",
+  "version": "ATS Co-Driver dev",
   "help_ok": true,
   "cross_windows": true,
-  "server_smoke": "not-implemented(rc=2)",
-  "sigterm": "skip",
+  "server_smoke": "pass/pass",
+  "sigterm": "pass",
+  "handoff": "pass",
+  "handoff_summary": {
+    "real_data": "real_map",
+    "perf": {
+      "startup_s": 7.14,
+      "rss_kib": 915472,
+      "meta_s": 0.00052,
+      "cities_code": "200"
+    }
+  },
   "ok": true
 }

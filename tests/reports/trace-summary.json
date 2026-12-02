@@ -1,21 +1,21 @@
 {
   "Root": "/Users/user_laptop/Workspace/ats-co-driver-golang",
   "ReqTotal": 1309,
-  "ReqCovered": 995,
+  "ReqCovered": 998,
   "ReqTBD": 0,
   "ReqP3Missing": 0,
   "ReqP5": 227,
   "ReqP6": 29,
-  "ReqMissing": 2,
-  "ReqNA": 56,
+  "ReqMissing": 0,
+  "ReqNA": 55,
   "ReqDomains": {
     "BUG": {
-      "Total": 18,
+      "Total": 15,
       "Covered": 0,
       "P3Missing": 0,
-      "P5": 2,
+      "P5": 0,
       "P6": 0,
-      "NA": 16,
+      "NA": 15,
       "Missing": 0
     },
     "BUILD": {
@@ -47,12 +47,12 @@
     },
     "LIB": {
       "Total": 79,
-      "Covered": 77,
+      "Covered": 79,
       "P3Missing": 0,
       "P5": 0,
       "P6": 0,
       "NA": 0,
-      "Missing": 2
+      "Missing": 0
     },
     "MAP": {
       "Total": 52,
@@ -118,8 +118,8 @@
       "Missing": 0
     },
     "TEL": {
-      "Total": 68,
-      "Covered": 60,
+      "Total": 69,
+      "Covered": 61,
       "P3Missing": 0,
       "P5": 0,
       "P6": 0,
@@ -136,10 +136,10 @@
       "Missing": 0
     },
     "WEB": {
-      "Total": 88,
+      "Total": 90,
       "Covered": 13,
       "P3Missing": 0,
-      "P5": 73,
+      "P5": 75,
       "P6": 0,
       "NA": 2,
       "Missing": 0
@@ -156,11 +156,12 @@
     "decision": 8
   },
   "TBDUnclassified": [],
-  "ExpectedMapTests": 1324,
-  "ScannedTests": 1448,
-  "UnmappedTests": 124,
+  "ExpectedMapTests": 1326,
+  "ScannedTests": 1451,
+  "UnmappedTests": 125,
   "UnmappedByDir": {
     "tests/app/server": 13,
+    "tests/build": 1,
     "tests/go/generator": 17,
     "tests/go/parser": 27,
     "tests/integration/generator": 4,
@@ -181,13 +182,6 @@
   ],
   "DuplicateMapTests": [],
   "MapMissingInCode": [],
-  "DanglingReqs": [
-    "TestGoTestServer_TEL_080 -\u003e REQ-TEL-083",
-    "TestGoTestServer_TEL_081 -\u003e REQ-TEL-083",
-    "TestGoTestServer_TEL_082 -\u003e REQ-TEL-083",
-    "TestGoTestServer_TEL_083 -\u003e REQ-TEL-083",
-    "TestGoTestServer_TEL_084 -\u003e REQ-TEL-083",
-    "TestGoTestServer_TEL_085 -\u003e REQ-TEL-083"
-  ],
-  "StructuralOK": false
+  "DanglingReqs": [],
+  "StructuralOK": true
 }

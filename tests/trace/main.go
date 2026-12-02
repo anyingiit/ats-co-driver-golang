@@ -18,15 +18,16 @@ import (
 )
 
 var (
-	reqRe    = regexp.MustCompile("REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d{2,3}")
-	defReqRe = regexp.MustCompile("^\\s*(?:#{1,5}\\s*(?:\\S+\\s*)?|[-*]\\s*\\*\\*)?(REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d+)\\b")
-	tbdRe    = regexp.MustCompile("TBD-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d{1,3}[a-z]*")
-	funcRe   = regexp.MustCompile("^func (Test\\w+)\\(")
-	ifaceRe  = regexp.MustCompile("(?:docs/)?05-interfaces/([A-Za-z0-9_.-]+\\.ts)#([A-Za-z0-9_$]+)")
-	exportRe = regexp.MustCompile("export\\s+(?:declare\\s+)?(?:abstract\\s+)?(?:interface|type|enum|const|function|class)\\s+([A-Za-z0-9_$]+)")
-	ownerRe  = regexp.MustCompile("owner=([A-Za-z0-9_-]+)")
-	reqDomRe = regexp.MustCompile("^REQ-([A-Z][A-Z0-9]*)-")
-	rangeRe  = regexp.MustCompile("(TBD-[A-Z0-9-]*?)(\\d{3})\\.\\.(?:TBD-[A-Z0-9-]*?)?(\\d{3})")
+	reqRe     = regexp.MustCompile("REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d{2,3}")
+	defHeadRe = regexp.MustCompile("^\\s*#{1,6}\\s+(REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d+)\\b")
+	defBoldRe = regexp.MustCompile("^\\s*(?:[-*]\\s*)?\\*\\*(REQ-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d+)\\b")
+	tbdRe     = regexp.MustCompile("TBD-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\\d{1,3}[a-z]*")
+	funcRe    = regexp.MustCompile("^func (Test\\w+)\\(")
+	ifaceRe   = regexp.MustCompile("(?:docs/)?05-interfaces/([A-Za-z0-9_.-]+\\.ts)#([A-Za-z0-9_$]+)")
+	exportRe  = regexp.MustCompile("export\\s+(?:declare\\s+)?(?:abstract\\s+)?(?:interface|type|enum|const|function|class)\\s+([A-Za-z0-9_$]+)")
+	ownerRe   = regexp.MustCompile("owner=([A-Za-z0-9_-]+)")
+	reqDomRe  = regexp.MustCompile("^REQ-([A-Z][A-Z0-9]*)-")
+	rangeRe   = regexp.MustCompile("(TBD-[A-Z0-9-]*?)(\\d{3})\\.\\.(?:TBD-[A-Z0-9-]*?)?(\\d{3})")
 )
 
 type TestInfo struct {
@@ -208,11 +209,14 @@ func main() {
 		dom := strings.TrimSuffix(strings.TrimPrefix(base, "REQ-"), ".md")
 		prefix := "REQ-" + dom + "-"
 		for _, ln := range readLines(f) {
-			for _, m := range defReqRe.FindAllStringSubmatch(ln, -1) {
-				id := m[1]
-				if strings.HasPrefix(id, prefix) {
-					reqSet[id] = true
-				}
+			id := ""
+			if m := defHeadRe.FindStringSubmatch(ln); m != nil {
+				id = m[1]
+			} else if m := defBoldRe.FindStringSubmatch(ln); m != nil {
+				id = m[1]
+			}
+			if id != "" && strings.HasPrefix(id, prefix) {
+				reqSet[id] = true
 			}
 		}
 	}
@@ -223,7 +227,7 @@ func main() {
 		if err != nil || info == nil || info.IsDir() {
 			return nil
 		}
-		if !strings.HasSuffix(p, "_test.go") || strings.Contains(p, string(filepath.Separator)+"trace"+string(filepath.Separator)) {
+		if !strings.HasSuffix(p, "_test.go") {
 			return nil
 		}
 		rel, _ := filepath.Rel(absRoot, p)

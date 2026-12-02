@@ -41,14 +41,13 @@ def load(path, prefix):
         line = line.strip()
         if not line or line.startswith('mode:'):
             continue
-        parts = line.rsplit(' ', 3)
-        if len(parts) != 4:
+        parts = line.rsplit(' ', 2)
+        if len(parts) != 3:
             continue
         loc, nstmt, count = parts[0], int(parts[1]), int(parts[2])
         f, info = loc.split(':', 1)
-        f = f.replace(prefix, '')
-        if f.startswith('ats-co-driver/'):
-            f = f[len('ats-co-driver/'):]
+        if f.startswith(prefix):
+            f = f[len(prefix):]
         key = (f, info)
         cur = blocks.get(key)
         if cur is None or count > cur[1]:
@@ -85,8 +84,10 @@ per_file = {}; blocks = []; total_blocks = 0
 for line in open(prof, encoding='utf-8'):
     line = line.strip()
     if not line or line.startswith('mode:'): continue
-    loc, nstmt, count = line.rsplit(' ', 3)[0], int(line.rsplit(' ', 3)[1]), int(line.rsplit(' ', 3)[2])
+    parts2 = line.rsplit(' ', 2)
+    loc, nstmt, count = parts2[0], int(parts2[1]), int(parts2[2])
     f, info = loc.split(':', 1)
+    if f.startswith('ats-co-driver/'): f = f[len('ats-co-driver/'):]
     if not (f.startswith('internal/') or f.startswith('cmd/')): continue
     start = int(re.split('[.,]', info)[0]) if re.split('[.,]', info)[0].isdigit() else 0
     pf = per_file.setdefault(f, {'statements': 0, 'covered': 0, 'blocks': 0, 'blocks_covered': 0, 'exempt_statements': 0, 'exempt_blocks': 0})

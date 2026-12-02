@@ -167,17 +167,23 @@ if res['binary']:
         b = subprocess.run(['go','build','-o',binp+'.exe','./cmd/ats-co-driver'], cwd=root, env=env, capture_output=True, text=True, timeout=120)
         res['cross_windows'] = b.returncode == 0
     except Exception: pass
-    # server smoke: not implemented until W5/W6; detect exit code/help
+    # W9c handoff smoke: server ready + /api/meta + WS hello + SIGTERM + port release
+    smoke = outf.replace('.json', '-smoke.json')
     try:
-        p = subprocess.run([binp,'server','--help'], capture_output=True, text=True, timeout=10)
-        res['server_smoke'] = 'available' if p.returncode == 0 else 'not-implemented(rc=%d)' % p.returncode
-    except Exception as e: res['server_smoke'] = 'error'
-res['ok'] = res['binary'] and res['help_ok'] and res['version'] != '' and res['cross_windows']
+        h = subprocess.run(['bash', os.path.join(root,'tests/scripts/handoff-smoke.sh'), '--no-build', '--bin', binp, '--json', smoke], cwd=root, capture_output=True, text=True, timeout=300)
+        res['handoff'] = 'pass' if h.returncode == 0 else 'fail'
+        sm = json.load(open(smoke))
+        checks = {c['name']: c['status'] for c in sm.get('checks', [])}
+        res['server_smoke'] = checks.get('server-ready', 'missing') + '/' + checks.get('api-meta', 'missing')
+        res['sigterm'] = checks.get('sigterm', 'missing')
+    except Exception as e:
+        res['handoff'] = 'error: %s' % e
+res['ok'] = res['binary'] and res['help_ok'] and res['version'] != '' and res['cross_windows'] and res.get('handoff') == 'pass'
 json.dump(res, open(outf,'w'), indent=2)
 print(json.dumps(res))
 sys.exit(0 if res['ok'] else 1)
 PY
-  if [ $? -eq 0 ]; then G7="partial"; say "  PARTIAL: binary/version/help/cross OK; server/SIGTERM pending W5/W6"; else G7="fail"; say "  FAIL/PARTIAL"; fi
+  if [ $? -eq 0 ]; then G7="pass"; say "  PASS: handoff-smoke (server ready+/api/meta+WS+SIGTERM+port)"; else G7="fail"; say "  FAIL: handoff (see $HOUT)"; fi
 fi
 
 say "[G8] report"

@@ -1,40 +1,19 @@
 {
   "schema": "p4-test-state/v1",
-  "state": "red",
+  "state": "skip-only",
   "green": false,
   "top": {
-    "pass": 0,
-    "fail": 1322,
-    "skip": 0
+    "pass": 1581,
+    "fail": 0,
+    "skip": 2
   },
   "sub": {
-    "pass": 0,
-    "fail": 3246,
+    "pass": 3409,
+    "fail": 0,
     "skip": 0
   },
-  "product_tests": 4568,
-  "p3_red_markers": 3824,
+  "product_tests": 4992,
+  "p3_red_markers": 0,
   "infra_selftest_pass": 1,
-  "failing_sample": [
-    "TestGoTestLAUNCH_CLI_001",
-    "TestGoTestLAUNCH_CLI_002",
-    "TestGoTestLAUNCH_CLI_003",
-    "TestGoTestLAUNCH_CLI_004",
-    "TestGoTestLAUNCH_FLOW_001",
-    "TestGoTestLAUNCH_FLOW_002",
-    "TestGoTestLAUNCH_FLOW_003",
-    "TestGoTestLAUNCH_FLOW_004",
-    "TestGoTestLAUNCH_FLOW_005",
-    "TestGoTestLAUNCH_FLOW_006",
-    "TestGoTestLAUNCH_FLOW_007",
-    "TestGoTestLAUNCH_GAME_001",
-    "TestGoTestLAUNCH_GAME_002",
-    "TestGoTestLAUNCH_GAME_003",
-    "TestGoTestLAUNCH_GAME_004",
-    "TestGoTestLAUNCH_GAME_005",
-    "TestGoTestLAUNCH_GO_001",
-    "TestGoTestLAUNCH_GO_002",
-    "TestGoTestLAUNCH_GO_003",
-    "TestGoTestLAUNCH_GO_004"
-  ]
+  "failing_sample": []
 }
