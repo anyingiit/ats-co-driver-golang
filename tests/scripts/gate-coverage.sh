@@ -14,52 +14,57 @@ while [ $# -gt 0 ]; do case "$1" in
   *) echo "unknown arg: $1" >&2; exit 2 ;;
 esac; done
 mkdir -p "$REPORT_DIR"
-CORE="$REPORT_DIR/coverage-core.out"; CMD="$REPORT_DIR/coverage-cmd.out"; MERGED="$REPORT_DIR/coverage.out"
-TXT="$REPORT_DIR/p4-coverage.txt"; JSON="$REPORT_DIR/p4-coverage.json"; MD="$REPORT_DIR/p4-coverage.md"
-GAPS="$REPORT_DIR/p4-coverage-gaps.json"; GAPSMD="$REPORT_DIR/p4-coverage-gaps.md"
-rm -f "$CORE" "$CMD" "$MERGED"
-echo "[coverage] core: go test ./tests/... -coverpkg=./internal/...,./cmd/ats-co-driver"
-GOFLAGS=-mod=readonly go test ./tests/... -count=1 -coverpkg=./internal/...,./cmd/ats-co-driver -coverprofile="$CORE" > "$TXT" 2>&1
-CORE_RC=$?
-CMD_RC=0
-if ls cmd/ats-co-driver/*_test.go >/dev/null 2>&1; then
-  echo "[coverage] cmd: go test ./cmd/ats-co-driver"
-  GOFLAGS=-mod=readonly go test ./cmd/ats-co-driver -count=1 -coverpkg=./cmd/ats-co-driver -coverprofile="$CMD" >> "$TXT" 2>&1
-  CMD_RC=$?
-else
-  echo "[coverage] cmd: no cmd tests yet (main package coverage gap reported)"
-fi
-go list ./internal/... ./cmd/... > "$REPORT_DIR/p4-coverage-packages.txt" 2>/dev/null
-python3 - "$ROOT" "$CORE" "$CMD" "$MERGED" "$REPORT_DIR/p4-coverage-packages.txt" <<'PY'
-import sys, os
-root, core, cmd, merged, pkgs = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
+PARTS="$REPORT_DIR/coverage-parts"; rm -rf "$PARTS"; mkdir -p "$PARTS"
+COVER="./internal/...,./cmd/..."
+TEST_RC=0
+run_group() {
+  name="$1"; pkgs="$2"
+  GOFLAGS=-mod=readonly go test $pkgs -count=1 -coverpkg="$COVER" -coverprofile="$PARTS/$name.out" > "$PARTS/$name.log" 2>&1
+  rc=$?
+  echo "  group $name rc=$rc"
+  if [ "$rc" != "0" ]; then TEST_RC=1; fi
+}
+echo "[coverage] per-group union: tests/libs, navigation, parser, generator, app, plugin, web, map, build, integration, cmd"
+run_group libs "./tests/libs/..."
+run_group navigation "./tests/navigation/..."
+run_group parser "./tests/go/parser"
+run_group generator "./tests/go/generator/..."
+run_group app "./tests/app/..."
+run_group plugin "./tests/plugin/..."
+run_group web "./tests/web"
+run_group map "./tests/map"
+run_group build "./tests/build"
+run_group integration "./tests/integration/..."
+run_group cmd "./cmd/ats-co-driver"
+python3 - "$PARTS" "$MERGED" <<'PY'
+import os, sys
+parts, out = sys.argv[1], sys.argv[2]
 blocks = {}
-def load(path, prefix):
-    if not os.path.exists(path) or os.path.getsize(path) == 0:
-        return
-    for line in open(path, encoding='utf-8'):
+for fn in sorted(os.listdir(parts)):
+    if not fn.endswith('.out'):
+        continue
+    path = os.path.join(parts, fn)
+    for line in open(path, encoding='utf-8', errors='ignore'):
         line = line.strip()
         if not line or line.startswith('mode:'):
             continue
-        parts = line.rsplit(' ', 2)
-        if len(parts) != 3:
+        parts2 = line.rsplit(' ', 2)
+        if len(parts2) != 3:
             continue
-        loc, nstmt, count = parts[0], int(parts[1]), int(parts[2])
-        f, info = loc.split(':', 1)
-        if f.startswith(prefix):
-            f = f[len(prefix):]
-        key = (f, info)
-        cur = blocks.get(key)
+        loc, nstmt, count = parts2[0], int(parts2[1]), int(parts2[2])
+        cur = blocks.get(loc)
         if cur is None or count > cur[1]:
-            blocks[key] = (nstmt, count)
-load(core, root + '/')
-load(cmd, root + '/')
-with open(merged, 'w', encoding='utf-8') as out:
-    out.write('mode: atomic\n')
-    for (f, info), (nstmt, count) in sorted(blocks.items()):
-        out.write('%s:%s %d %d\n' % (f, info, nstmt, count))
+            blocks[loc] = (nstmt, count)
+with open(out, 'w', encoding='utf-8') as f:
+    f.write('mode: atomic
+')
+    for loc, (nstmt, count) in sorted(blocks.items()):
+        f.write('%s %d %d
+' % (loc, nstmt, count))
 print('merged blocks:', len(blocks))
 PY
+go list ./internal/... ./cmd/... > "$REPORT_DIR/p4-coverage-packages.txt" 2>/dev/null
+CORE_RC=$TEST_RC; CMD_RC=0
 go tool cover -func="$MERGED" > "$REPORT_DIR/p4-coverage-func.txt" 2>&1
 python3 - "$ROOT" "$MERGED" "$REPORT_DIR/p4-coverage-func.txt" "$REPORT_DIR/p4-coverage-packages.txt" "$JSON" "$MD" "$GAPS" "$GAPSMD" "$STRICT" "$CORE_RC" "$CMD_RC" <<'PY'
 import json, os, sys, fnmatch, re

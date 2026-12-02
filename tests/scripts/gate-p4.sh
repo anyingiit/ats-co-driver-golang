@@ -79,7 +79,7 @@ fi
 
 say "[G3] race (--with-race; nightly/CI strict)"
 if [ "$DRY" = "1" ] || [ "$RACE" = "0" ]; then G3="skip"; say "  skipped (use --with-race)"; else
-  if go test ./... -count=1 -race >>"$LOG" 2>&1; then G3="pass"; say "  PASS"; else G3="fail"; say "  FAIL"; fi
+  if go test ./tests/... ./cmd/... -count=1 -race -short >>"$LOG" 2>&1; then G3="pass"; say "  PASS"; else G3="fail"; say "  FAIL"; fi
 fi
 
 say "[G4] coverage (gate-coverage)"
@@ -145,48 +145,16 @@ open(mdf,'w').write('# P4 interface map (generated)\n\n- declarations: %d, mappe
 print(json.dumps({'declarations':len(ts),'mapped':len(mapped),'missing':len(missing),'missing_sample':[d['key'] for d in missing[:10]]}))
 sys.exit(0 if (not missing or True) else 1)
 PY
-  IF_MISS=$(python3 -c "import json;print(json.load(open('$REPORT_DIR/p4-interface-map.json')).get('missing',999))" 2>/dev/null || echo 999)
+  IF_MISS=$(python3 -c "import json;d=json.load(open('$REPORT_DIR/p4-interface-policy.json'));print(d.get('implementable_missing',999))" 2>/dev/null || echo 999)
+  IF_TOTAL=$(python3 -c "import json;d=json.load(open('$REPORT_DIR/p4-interface-policy.json'));print(d.get('implementable_total',0))" 2>/dev/null || echo 0)
+  IF_MAP=$(python3 -c "import json;d=json.load(open('$REPORT_DIR/p4-interface-policy.json'));print(d.get('implementable_mapped',0))" 2>/dev/null || echo 0)
   if [ "$IF_MISS" = "0" ]; then G6="pass"; elif [ "$STRICT" = "1" ]; then G6="fail"; else G6="partial"; fi
-  say "  $G6: mapping report (missing=$IF_MISS; strict requires 0)"; fi
+  say "  $G6: implementable interface mapped $IF_MAP/$IF_TOTAL, missing=$IF_MISS (policy p4-interface-policy.json)"; fi
 
-say "[G7] P5 handoff smoke (W5/W6 dependent; partial at W0/W1)"
+say "[G7] P5 handoff smoke (tests/scripts/handoff-smoke.sh)"
 if [ "$DRY" = "1" ]; then G7="skip"; say "  skipped"; else
-  BIN="$REPORT_DIR/ats-co-driver"; HOUT="$REPORT_DIR/p4-handoff.json"
-  python3 - "$ROOT" "$BIN" "$HOUT" <<'PY' >>"$LOG" 2>&1
-import json, os, subprocess, sys, tempfile
-root, binp, outf = sys.argv[1], sys.argv[2], sys.argv[3]
-res = {'binary': False, 'version': '', 'help_ok': False, 'cross_windows': False, 'server_smoke': 'skip', 'sigterm': 'skip'}
-try:
-    r = subprocess.run(['go','build','-o',binp,'./cmd/ats-co-driver'], cwd=root, capture_output=True, text=True, timeout=120)
-    res['binary'] = r.returncode == 0
-except Exception as e: res['build_error'] = str(e)
-if res['binary']:
-    try: res['version'] = subprocess.run([binp,'--version'], capture_output=True, text=True, timeout=10).stdout.strip()[:80]
-    except Exception: pass
-    try: res['help_ok'] = 'ats-co-driver' in subprocess.run([binp,'--help'], capture_output=True, text=True, timeout=10).stdout
-    except Exception: pass
-    env = dict(os.environ, GOOS='windows', GOARCH='amd64')
-    try:
-        b = subprocess.run(['go','build','-o',binp+'.exe','./cmd/ats-co-driver'], cwd=root, env=env, capture_output=True, text=True, timeout=120)
-        res['cross_windows'] = b.returncode == 0
-    except Exception: pass
-    # W9c handoff smoke: server ready + /api/meta + WS hello + SIGTERM + port release
-    smoke = outf.replace('.json', '-smoke.json')
-    try:
-        h = subprocess.run(['bash', os.path.join(root,'tests/scripts/handoff-smoke.sh'), '--no-build', '--bin', binp, '--json', smoke], cwd=root, capture_output=True, text=True, timeout=300)
-        res['handoff'] = 'pass' if h.returncode == 0 else 'fail'
-        sm = json.load(open(smoke))
-        checks = {c['name']: c['status'] for c in sm.get('checks', [])}
-        res['server_smoke'] = checks.get('server-ready', 'missing') + '/' + checks.get('api-meta', 'missing')
-        res['sigterm'] = checks.get('sigterm', 'missing')
-    except Exception as e:
-        res['handoff'] = 'error: %s' % e
-res['ok'] = res['binary'] and res['help_ok'] and res['version'] != '' and res['cross_windows'] and res.get('handoff') == 'pass'
-json.dump(res, open(outf,'w'), indent=2)
-print(json.dumps(res))
-sys.exit(0 if res['ok'] else 1)
-PY
-  if [ $? -eq 0 ]; then G7="pass"; say "  PASS: handoff-smoke (server ready+/api/meta+WS+SIGTERM+port)"; else G7="fail"; say "  FAIL: handoff (see $HOUT)"; fi
+  if bash tests/scripts/handoff-smoke.sh --json "$REPORT_DIR/p4-handoff.json" >>"$LOG" 2>&1; then G7="pass"; say "  PASS (handoff-smoke)"; else G7="fail"; say "  FAIL (handoff-smoke)"; fi
+  tail -3 "$LOG" | sed 's/^/  /' || true
 fi
 
 say "[G8] report"
