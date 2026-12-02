@@ -1,0 +1,9 @@
+{
+  "binary": true,
+  "version": "dev",
+  "help_ok": true,
+  "cross_windows": true,
+  "server_smoke": "not-implemented(rc=2)",
+  "sigterm": "skip",
+  "ok": true
+}

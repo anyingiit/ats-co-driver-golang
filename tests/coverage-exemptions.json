@@ -1,0 +1,6 @@
+{
+  "schema": "p4-coverage-exemptions/v1",
+  "generated": "2026-12-03",
+  "note": "Only platform/CI-inexecutable code may be listed; every entry needs reason+adr+executedIn+approvedBy (lead approval). No exemptions are approved as of P4-W0/W1; keep empty until lead approves.",
+  "exemptions": []
+}

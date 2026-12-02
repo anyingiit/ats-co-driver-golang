@@ -1,0 +1,29 @@
+{
+  "schema": "p4-coverage/v1",
+  "ok": false,
+  "strict": false,
+  "test_rc": 1,
+  "statements": {
+    "total": 0,
+    "covered": 0,
+    "exempt": 0,
+    "effective_pct": 0.0
+  },
+  "functions": {
+    "total": 0,
+    "covered": 0,
+    "pct": 100.0
+  },
+  "blocks": {
+    "total": 0,
+    "covered": 0,
+    "exempt": 0,
+    "pct": 0.0
+  },
+  "exemptions": 0,
+  "issues": [
+    "statements/lines 0.00% < 100%",
+    "blocks 0.00% < 95%"
+  ],
+  "files": []
+}
