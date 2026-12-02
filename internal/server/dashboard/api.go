@@ -225,8 +225,13 @@ func (s *Server) handleQR(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusBadRequest, "invalid-target")
 		return
 	}
+	m, err := QRMatrix([]byte(target))
+	if err != nil {
+		apiError(w, http.StatusBadRequest, "qr-failed")
+		return
+	}
 	w.Header().Set("Content-Type", "image/svg+xml")
-	_, _ = io.WriteString(w, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" fill=\"#fff\"/><text x=\"8\" y=\"64\">"+u.Host+"</text></svg>")
+	_, _ = io.WriteString(w, QRSVG(m))
 }
 
 func (s *Server) handleCities(w http.ResponseWriter, r *http.Request) {
