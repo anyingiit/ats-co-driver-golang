@@ -2,7 +2,7 @@
 
 | 项目 | 值 |
 |---|---|
-| 状态 | **P2 修订草案（2026-12-03；按 ADR-006/007/008/013/017 与 p2-requirements-review P0-005/006/008 + P1 修订；待 lead 复核后定稿）** |
+| 状态 | **P2 修订版 v0.3（2026-12-03）** — task-84 按 ADR-006/007/008/013/017 修订 P0-005/006/008；task-109 收口 P1-020（events attr 权威=REQ-PLUG §2.3/REQ-PLUG-026） |
 | 编写 | 2026-12-03，web agent（P1-WP8 owner / web.ts 接口作者；本域客户端消费侧权威） |
 | 依据 | 原实现只读源码：src/packages/apps/codriver/server.ts（SB，2,901 行）；web/app.js、web.ts；launcher.ts 静态/setup 相关只读；P1-WP7 服务端测试（tests/server/，14 文件 80 用例）与报告 docs/refactor/reports/wp-7-app-server.md；REQ-WEB.md（客户端消费视图）；REQ-NAV.md（route/nav 字段语义）；REQ-BUG.md（pos.b/state.posBearing 契约）；REQ-SUG.md（建议/Enter 动作语义与单位定稿）；REQ-TEL.md（state 生成规则来源）；REQ-PLUG.md（原始 JSON/事件 schema）；GLOSSARY.md（单位/路径/端口）；**ADR-006（pos.b/posBearing）、ADR-007（route 串行排队）、ADR-008（Q-LIBS-02 错误→退出码）、ADR-013（Go CLI/生命周期/测试注入）、ADR-017（单位链）**；p2-requirements-review.md（P0/P1 修订输入） |
 | 读者 | P2 需求评审、P3 clean-room 测试作者、P4 Go server/协议实现者、P5 协议行为对照执行者、app-server/plugin agent（REQ-TEL/REQ-PLUG 对齐） |
@@ -94,7 +94,7 @@
 | ADR-017 | 单位链：game unit→map/physical metre（LCC 每轴）→显示单位（×MAP_SCALE=20 仅 game miles/ETA 标称）；禁止反向 1/20 | §0.3、§2.4/2.5/2.6、REQ-UIAPI-103/104/105/106 | **已定稿** |
 | ADR-008 Q-LIBS-02 | 库错误→Go error→CLI 退出码映射（本域只引用，不定义进程码） | §0.3 错误体行、§8 | **已定稿** |
 | p2 review P1-012/013 | HTTP 客户端计数 21（19+2）；WS 11 类 payload+未知忽略（12 契约） | header、§2.7、§6.1/6.2/6.3 | **已定稿** |
-| p2 review P1-020 | events 元素 schema 权威=REQ-PLUG §2.2（本域只承诺数组/最近 5 条/旧→新；字段见 PLUG） | §2.4 events 行、§7.1 | **部分定稿**（attr 字段待 PLUG 回复） |
+| p2 review P1-020 | events 元素 schema 权威=REQ-PLUG §2.3 + REQ-PLUG-026（本域只承诺数组/最近 5 条/旧→新；attr 开放 JSON） | §2.4 events 行、§7.1 | **已定稿**（PLUG 已补 attr 权威） |
 | p2 review P1-011 | RouteStep.distance=physical metre、duration=physical second（ADR-017；服务端 route 模型原值，不乘 MAP_SCALE） | §2.5 RouteStep 表 | **已定稿**（TBD-UIAPI-105b 验证） |
 | p2 review P1-010 | suggestion.stop.detour=game second（display time 单位，physical×20；阈值 90；REQ-SUG 定稿） | §2.6、REQ-UIAPI-022/106 | **已定稿** |
 | §7.1 争议项 | game/paused 首帧前存在性、events attr 字段、truck 配置键 | §2.4 注、§7.1 | **待插件域（REQ-PLUG/REQ-TEL）回复** |
@@ -197,14 +197,14 @@
 
 ### 2.4 仪表盘状态快照（WS state 消息 payload；10 Hz）
 
-state = snapshot()（SB:2297-2353）。**本表为本域 wire 权威（P2 修订）**：类型/存在性/可空/省略语义以此为准；REQ-TEL §2.7 只记录生成来源，REQ-PLUG §2.2 为插件原始 JSON 权威。nullable 列：否=出现时必有值且非 null；可省略=特定前置状态（见备注）字段不出现；是=可为 null。
+state = snapshot()（SB:2297-2353）。**本表为本域 wire 权威（P2 修订）**：类型/存在性/可空/省略语义以此为准；REQ-TEL §2.7 只记录生成来源，REQ-PLUG §2.3 为插件原始 JSON 权威。nullable 列：否=出现时必有值且非 null；可省略=特定前置状态（见备注）字段不出现；是=可为 null。
 
 | 字段 | 类型 | 单位/取值 | nullable | 语义/来源 | 依据 |
 |---|---|---|---|---|---|
 | type | string | "state" | 否 | 消息类型 | SB:2297-2353 |
 | connected | boolean | — | 否 | 插件是否已连接（pluginConnected） | SB:619-646 |
-| paused | boolean | — | 可省略（仅插件首帧到达前；首帧后恒有，不允许 null） | 游戏暂停（plugin paused 透传；source=REQ-TEL §2.7；原始 JSON=REQ-PLUG §2.2） | SB:2214,2297 + REQ-TEL |
-| game | string | — | 可省略（仅插件首帧到达前；首帧后恒有 string，不允许 null） | 插件 game 标识（如 "ats 1.8"；passthrough；客户端未消费；REQ-PLUG §2.2 恒为 string） | SB:610-617；REQ-PLUG §2.2 |
+| paused | boolean | — | 可省略（仅插件首帧到达前；首帧后恒有，不允许 null） | 游戏暂停（plugin paused 透传；source=REQ-TEL §2.7；原始 JSON=REQ-PLUG §2.3） | SB:2214,2297 + REQ-TEL |
+| game | string | — | 可省略（仅插件首帧到达前；首帧后恒有 string，不允许 null） | 插件 game 标识（如 "ats 1.8"；passthrough；客户端未消费；REQ-PLUG §2.3 恒为 string） | SB:610-617；REQ-PLUG §2.3 |
 | ch | object | channel→值 | 否（可为空对象） | 插件遥测 channel passthrough（不裁剪/不换算/不改名）；key/值语义=REQ-TEL §1.3/§2.2；客户端只读部分键（WB.TelemetryChannelKey） | SB:610-617；REQ-TEL |
 | truck | object | 车辆配置 passthrough | 否（无配置时服务端发 {}） | 插件 configuration.truck（服务端 cfg.truck ?? {}；客户端用 'rpm.limit'/'fuel.capacity'；配置键集合=REQ-TEL §2.3） | SB:610-617,2297；REQ-TEL |
 | lngLat | number[2] 或 null | [lng,lat] 度 | 是 | 卡车经纬度；无位置 null | SB:2297-2353 |
@@ -218,11 +218,11 @@ state = snapshot()（SB:2297-2353）。**本表为本域 wire 权威（P2 修订
 | plan | object 或 null | see JSON | 是 | 行程计划（tripPlan）；无路线/无进度 null | SB:1060-1129 |
 | jobProgress | object 或 null | see JSON | 是 | {value:0..1, leftM:display distance, plannedM:display distance}（ADR-017：physical metre×MAP_SCALE=20 的标称显示单位；见 §0.3）；无 job/plannedKm 或无法估算 null | SB:2386-2414；ADR-017 |
 | restPlan | object 或 null | see JSON | 是 | {type:'required'/'spare'/'wait', name, etaMin:game-minutes, detail, lngLat:[lng,lat]}；无计划 null | SB:1415-1479,2297-2353 |
-| events | object[] | 最近 5 条插件事件（旧→新） | 否（可空数组） | passthrough tel.events.slice(-5)；**元素 schema 权威=REQ-PLUG §2.2**（id/time/attr；attr 字段集合见 §7.1 待插件域确认）；本域只承诺数组长度/顺序/透传 | SB:2297,2214-2286；REQ-PLUG §2.2 |
+| events | object[] | 最近 5 条插件事件（旧→新） | 否（可空数组） | passthrough tel.events.slice(-5)；**元素 schema 唯一权威=REQ-PLUG §2.3 + REQ-PLUG-026**：{id:string, time:number(单调毫秒), attr?:object}；attr 为开放 JSON 对象（已观测字段 revenue/cargo.damage/distance.km 等见 REQ-PLUG §2.3，不假设闭集）；本域只承诺数组长度/顺序/透传，不另定/裁剪字段 | SB:2297,2214-2286；REQ-PLUG §2.3/REQ-PLUG-026 |
 | clockTz | object 或 null | {shift:number(minutes，相对 BASE_TZ_MIN), abbr:string} | 是 | 车辆当前所在位置时区；无位置 null（客户端此时不显示缩写） | SB:2297-2353 |
 | nav | object 或 null | see JSON | 是 | 导航状态；无路线 null | SB:2297-2353,1190-1290 |
 
-**state 字段存在性/权威规则（P2 修订）**：本表为 wire 权威；REQ-TEL 记录来源/生成；REQ-PLUG 为原始 JSON 权威。首帧到达前 paused/game 省略；首帧后恒有（game=string、paused=boolean）；truck 恒为对象（无配置 {}）；ch 恒为对象；events 恒为数组（可空）；posBearing 无位置省略且禁止 null。**争议项（§7.1 待插件域回复）**：① 插件是否保证首帧即含 game/paused（PLUG §2.2 称恒存在；server 当前首帧前无 tel → 省略）；② events.attr 字段完整清单；③ truck 配置键集合（客户端只消费 rpm.limit/fuel.capacity）。
+**state 字段存在性/权威规则（P2 修订）**：本表为 wire 权威；REQ-TEL 记录来源/生成；REQ-PLUG 为原始 JSON 权威。首帧到达前 paused/game 省略；首帧后恒有（game=string、paused=boolean）；truck 恒为对象（无配置 {}）；ch 恒为对象；events 恒为数组（可空）；posBearing 无位置省略且禁止 null。**争议项（§7.1 待插件域回复）**：① 插件是否保证首帧即含 game/paused（PLUG §2.3 state JSON 恒有；server 首帧前无 tel → 省略）；② truck 配置键集合（客户端只消费 rpm.limit/fuel.capacity）。**events.attr 已关闭**：权威=REQ-PLUG §2.3/REQ-PLUG-026（开放 JSON，不假设闭集）。
 
 **job（jobInfo，SB:1860-1894）字段表**（客户端消费 cargo/from/to/income/plannedKm/cargoDamage/cargoMass；其余为服务端附带，@pending REQ-TEL 来源）：
 
@@ -1253,9 +1253,9 @@ WS 广播的 suggestion 会去掉内部 nodeUid（bigint，sb 用 {...suggestion
 
 | # | 项 | 本文件当前 wire 约定 | 需确认方 | 影响/备注 |
 |---|---|---|---|---|
-| 1 | state.game 首帧前存在性 | 可省略（仅插件首帧到达前）；首帧后恒有 string。PLUG §2.2 称 game 恒存在（init 前 ""）；TEL §2.7 称首帧前省略 | REQ-PLUG/REQ-TEL | 若要“恒有”，server 需在首帧前合成默认值（行为变更）；否则保持省略 |
-| 2 | state.paused 首帧前存在性 | 可省略（仅插件首帧到达前）；首帧后恒有 boolean。PLUG §2.2 称 paused 恒存在 | REQ-PLUG/REQ-TEL | 同上；服务端当前 JSON.stringify 省略 undefined |
-| 3 | events 元素 attr 字段集合 | UIAPI 只承诺 object[]/最近 5 条/旧→新透传；元素 schema 权威=REQ-PLUG §2.2（id/time/attr） | REQ-PLUG | 需 PLUG 给出 attr 完整字段表（revenue/cargo.damage/distance.km/auto.park.used 等）并在 PLUG 定稿；客户端只读 id/attr |
+| 1 | state.game 首帧前存在性 | 可省略（仅插件首帧到达前）；首帧后恒有 string。PLUG §2.3 称 game 恒存在（init 前 ""）；TEL §2.7 称首帧前省略 | REQ-PLUG/REQ-TEL | 若要“恒有”，server 需在首帧前合成默认值（行为变更）；否则保持省略 |
+| 2 | state.paused 首帧前存在性 | 可省略（仅插件首帧到达前）；首帧后恒有 boolean。PLUG §2.3 称 paused 恒存在 | REQ-PLUG/REQ-TEL | 同上；服务端当前 JSON.stringify 省略 undefined |
+| 3 | events 元素 attr 字段集合 | UIAPI 只承诺 object[]/最近 5 条/旧→新透传；元素 schema 唯一权威=REQ-PLUG §2.3 + REQ-PLUG-026（id/time/attr；attr 开放 JSON，观测字段见 PLUG） | **已关闭** | 无需回复；客户端只读 id/attr，不假设闭集/不裁剪 |
 | 4 | truck 配置键集合 | 原样透传 cfg.truck（无则 {}）；客户端消费 rpm.limit/fuel.capacity | REQ-PLUG/REQ-TEL | TEL §2.3 已列 server 消费键；完整键集合（gears/品牌等）供 WEB/WB 类型标注 |
 | 5 | events 数组长度/顺序保证 | 最近 5 条、旧→新（服务端 slice(-5)） | REQ-PLUG/TEL | 插件端不截断；由服务端保证截断；确认插件的 events 上限/顺序 |
 
@@ -1273,6 +1273,7 @@ WS 广播的 suggestion 会去掉内部 nodeUid（bigint，sb 用 {...suggestion
 | ready 行/优雅退出 | ADR-013：HH:MM:SS ready: open <urls>；SIGTERM/SIGINT→≤5s 退出 0；P5 用 /api/meta | **已关闭**（REQ-LAUNCH 同步） | REQ-030/§0.4 |
 | 单实例/端口占用 | ADR-013：launcher lock+端口绑定+形状校验；server 端口占用退出 1 | **已关闭**（LAUNCH/NFR 主责） | REQ-030/§0.4 |
 | 退出码/Go error 映射 | ADR-008 Q-LIBS-02（库错误→Go error→CLI 码）+ ADR-013 生命周期表；本域只引用 | **已关闭** | §0.3/§0.4/§8 |
+| events 元素 schema 权威（P1-020） | 权威=REQ-PLUG §2.3/REQ-PLUG-026；UIAPI 仅引用 | **已关闭** | §2.4 events 行/§7.1 |
 
 ### 7.3 仍开放的其它未决项（非本域单方可决；不阻塞 P3 主路径）
 
@@ -1314,7 +1315,8 @@ WS 广播的 suggestion 会去掉内部 nodeUid（bigint，sb 用 {...suggestion
 - [x] detour 单位按 REQ-SUG 定稿（game second/display time）；RouteStep.distance/duration 按 ADR-017 定稿并留 TBD-UIAPI-105b 验证；
 - [x] 错误体例外（launcher setup 不属本域）与退出码映射引用 ADR-008/013；
 - [x] ready/优雅退出/单实例测试注入按 ADR-013（REQ-030/§0.4）；
-- [ ] §7.1 待插件域回复：game/paused 首帧存在性、events.attr 字段、truck 配置键（PLUG/TEL 回复后回填）；
+- [x] P1-020 events 元素 schema 权威=REQ-PLUG §2.3/REQ-PLUG-026，attr 开放 JSON；UIAPI 不再另定/裁剪（§2.4/§7.1）；
+- [ ] §7.1 待插件域回复：game/paused 首帧存在性、truck 配置键（PLUG/TEL 回复后回填）；
 - [ ] REQ-LAUNCH/REQ-PLAT 同步环境变量总表与 Go 启动契约（跨域，P2 修复轮）；
 - [ ] 持久化 schema/回退/原子性决策（§7.3，非阻塞）；
 - [ ] TRACEABILITY-UIAPI 的缺口（notice/持久化重启/并发修复后断言）补测或豁免。

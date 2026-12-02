@@ -2,7 +2,7 @@
 
 | 项目 | 值 |
 |---|---|
-| 状态 | **草案（P2 提前调研，2026-12-03，plugin agent）**；含“待 app-server 确认”标注（app-server 仍在 P1 第 3 轮收尾） |
+| 状态 | **P2 修订版 v0.2（2026-12-03，plugin agent）** — task-109 按 ADR-017 改写 SUG 单位链（display distance/display time）、关闭 Q2；原“待 app-server 确认”仅保留 Q1/Q3 |
 | 依据 | 只读源码 `src/packages/apps/codriver/server.ts`（2901 行；建议/动作相关约 SB:1487-1860、1889-2000、2040-2060、2214-2285、2680-2725、2741-2866）+ P1-WP7 测试（suggestions/needs-extra/job-extra/job-delivery/controls/http-routes/driving，见 TRACEABILITY-SUG）+ `REQ-TEL`（阈值输入/遥测）、`REQ-UIAPI`（消息/HTTP/settings 线格式）、`REQ-NAV`（restPlan/tripPlan/route）、`REQ-MAP`（站点/设施数据）、`docs/refactor/reports/wp-7-app-server.md` |
 | 读者 | P2 需求评审、P3 clean-room 测试作者、P4 Go 实现者、P5 回归（真实游戏建议链路） |
 | 约束 | P3/P4 只能依据 `04-requirements/` + `05-interfaces/` + 测试；本文件描述建议域**外部可观察行为/算法规格**；遥测输入在 REQ-TEL、线格式在 REQ-UIAPI、路线算法在 REQ-NAV（不重复） |
@@ -20,7 +20,7 @@
 | NAV | `REQ-NAV.md`（restPlan/tripPlan/route/onRoute/到达/语音算法） |
 | MAP | `REQ-MAP.md`（serviceAreas、facilities（gas_ico/parking_ico/service_ico…）、prefabDescriptions、companies、DLC guard） |
 | WEB | `REQ-WEB.md`（dashboard 建议卡片/Enter 按钮交互） |
-| GLOSS | `GLOSSARY.md`（game metre/second、game minute 等） |
+| GLOSS | `GLOSSARY.md`（ADR-017 单位链：game unit → map/physical metre；display distance/time；game minute） |
 | SUG | 本域（建议/Enter 动作提示/引擎与加油动作） |
 | TBD-SUG-xxx | 本文引入的 P3 计划测试 ID |
 | @pending-app-server | 需 app-server（WP7 收尾）确认的字段/行为 |
@@ -34,7 +34,7 @@
 1. **设置与阈值**：settings.suggestions=off|ask|auto；fuel.enabled/thresholdPct/prefer；damage.enabled/thresholdPct；rest.enabled/thresholdMin/prefer/planOnRoute/useSpareTime/durationMin；actionPrompt.enabled；voice.suggestions/stops/output。
 2. **需求检测**：每 5 s（插件帧驱动、节流）检查 fuel → damage → rest 的**优先级**；门控条件（suggestion 单实例、routing_busy、插件连接、paused、placeHere 抑制、按 kind 的 dismissedUntil、heading(kind) 已含该类停靠点）。
 3. **候选生成与排序（bestStop）**：有路线时对“剩余路线 bbox + padding”内的站点按绕行估计排序取前 5、真实路由计算 detour（在首段上用 car→站→下一站 vs 原路段精确计算；其它用 2×off 估计）、score=detour+along·0.02；燃料可达性（fuel.range×0.85）与休息可达性（restIn−5 游戏分钟）过滤；无路线时最近 5 个真实路由按 duration 最短；设施偏好过滤；站点命名（服务区描述后缀）。
-4. **Suggestion 对象**：id/kind/reason/stop{name,lngLat,facilities,distance,duration,detour?,detail?}/内部 nodeUid（不对外）；距离/时长/绕行单位（game metre/game second，见 §2.4）；WS suggestion/hello.suggestion/POST /api/suggest 响应三种出口。
+4. **Suggestion 对象**：id/kind/reason/stop{name,lngLat,facilities,distance,duration,detour?,detail?}/内部 nodeUid（不对外）；**单位（ADR-017）**：distance/duration/detour 均为 **display distance/display time**（physical metre/second × MAP_SCALE=20，仅标称显示；字段语义见 §2.4）；WS suggestion/hello.suggestion/POST /api/suggest 响应三种出口。
 5. **生命周期与模式**：单实例建议；ask（广播等待接受）/auto（自动加入路线并广播 null）/off（不检查）；accept（waypoint+replan）/dismiss（15 min 静默+清空）；quietAfterStop（到达该 kind 站点后 30 min 静默）；hello 重发待处理建议；到达/过站对建议的影响。
 6. **Route-aware 休息建议**：消费 NAV 的 restPlan（required/spare/wait）构造建议（reason/detail/stop 字段/坐标/detour=0/duration=etaMin×60）；无 plan 时回退 bestStop 的 rest（reason “Rest needed in …”）。
 7. **Enter 动作提示（action prompt，即任务卡所称“上车点”）**：启动时从 prefabDescriptions 生成公司/泵/服务区/停车点 spot 表；条件（actionPrompt.enabled、connected、!paused、placement、|speed|≤1.5）；最近 spot（按半径归一化最小）识别；输出 state.here{kind,name,action,needEngineOff,engineOn,jobPlace}；公司点 Deliver/Load/Company + jobPlace；非公司点 Refuel/Repair/Sleep + needEngineOff 规则。
@@ -57,23 +57,25 @@
 
 1. **“加油价格?”不存在**：原实现/数据无油价比价；候选排序只按绕行时间（有路线）或真实行驶时长（无路线）。本文件不引入价格维度。
 2. **“onRoute 候选”**：`route.onRoute` 是 **NAV** 提供的“路线沿线附近站点”列表，仅供 restPlan 消费；**bestStop 的路线候选池不是 onRoute**，而是全量 `stops`（服务区）按剩余路线 bbox+0.25° padding 过滤 + 逐点最近路线距离估计（步长 2）。任务卡的表述需按此校正。
-3. **“90 秒 detour”**：这是**语音措辞阈值**（stop.detour < 90 → “on your way”，否则 “about N minutes extra”），作用在 Suggestion.stop.detour（game second，见 §2.4）；**不参与候选排序**。任务卡“阈值判定（90 秒 detour 等）”需按此校正。
+3. **“90 秒 detour”**：这是**语音措辞阈值**（stop.detour < 90 → “on your way”，否则 “about N minutes extra”），作用在 Suggestion.stop.detour（**display time，ADR-017**；90 为 display 秒，见 §2.4）；**不参与候选排序**。任务卡“阈值判定（90 秒 detour 等）”需按此校正。
 4. **“持久化（job-windows?）”**：建议对象/单实例/dismissedUntil/quietAfterStop **均不持久化**（仅进程内存，重启清零）；job-windows 仅用于 deliveryTiming→restPlan 的窗口判断（REQ-UIAPI-123），不是建议持久化。
 5. **“Enter 上车点”命名**：原实现是 **action prompt**（停在公司/加油站/服务区/停车点附近时，dashboard 显示的“大按钮”：Deliver/Load/Refuel/Repair/Sleep/Company），不是上/下车点；下文统一称 **Enter 动作提示（action prompt）**。
-6. **单位澄清（回答 UIAPI §2.6 @pending）**：Suggestion.stop.distance = **game metre**（physical×MAP_SCALE=20）；stop.duration = **game second**（physical 秒×20）；stop.detour = **game second**（physical×20；仅路线场景；rest-plan 构造为 0；无路线场景省略）；reason/stop.detail 为文本。UIAPI 客户端以 90 与 detour 比较即为 game second。
+6. **单位定稿（ADR-017；UIAPI §2.6 已定稿）**：Suggestion.stop.distance = **display distance**（physical metre × MAP_SCALE=20，仅标称显示）；stop.duration = **display time**（physical second ×20）；stop.detour = **display time**（physical second ×20；仅路线场景；rest-plan 构造为 0；无路线场景省略）；reason/stop.detail 为文本。UIAPI 客户端以 90 与 detour 比较即为 display 秒；**禁止**再用 game metre/game second 作为字段单位定义。
 7. **auto 模式的广播行为**：auto 模式下 checkNeeds 自动接受，**不会**广播带建议对象的 suggestion 消息（acceptSuggestion 广播 suggestion:null）；客户端只看到 route 更新。ask 模式才广播对象。此行为是否保留由 P2 决定（Q3）。
 8. **Q1（TEL 崩溃风险）**：若畸形遥测导致 10 Hz snapshot 抛异常、server 进程退出，则本域全部建议/动作中断；REQ-SUG 不重复修复，但所有 SUG 测试需覆盖“断线/异常后恢复”的集成断言（见 Q1/TBD-SUG）。
+
+9. **P2 单位链定稿（task-109，ADR-017）**：本文件原 `game metre/game second` 标签统一改称 **display distance/display time**（physical metre/second × MAP_SCALE=20，仅用于 game miles/ETA 标称显示，不作几何/坐标换算）；物理米=map 米（LCC 每轴 19.6470/19.6884 m/unit）；detour=display time，90 为 display 秒阈值。字段单位定义引用 ADR-017/REQ-MAP §1；竞品/客户端不得再按 game metre/game second 实现。
 
 ### 0.4 全局约定
 
 | 约定 | 说明 | 依据 |
 |---|---|---|
 | 运行时 | Node 单线程事件循环；建议计算异步（await 路由），5 s 节流；同时只有一个 suggestion | SRV:1505,1739-1860,1842-1858 |
-| 时间单位 | deliveryTiming/restPlan 用游戏分钟；建议距离/时长/绕行为 game metre/second（MAP_SCALE=20）；quiet/dismiss 用真实墙钟 ms | GLOSS §2.4；SRV:1554-1556,1694-1699,2688-2690 |
+| 时间单位 | deliveryTiming/restPlan 用 game minute；建议距离/时长为 display distance/time（physical × MAP_SCALE=20，仅标称显示）；quiet/dismiss 用真实墙钟 ms | ADR-017；GLOSS §2；SRV:1554-1556,1694-1699,2688-2690 |
 | 优先级 | 每次 needs 检查顺序 fuel → damage → rest；首个能生成建议的 kind 独占本次检查；三种 kind 共用单实例 | SRV:1741-1860 |
 | 触发驱动 | 建议检查只在插件帧到达时执行（每 ≥5 s 一次）；无插件帧则无新建议；state.here 每 10 Hz 独立计算 | SRV:2280-2284,2297-2353 |
 | 门控 | suggestions!=off；无当前 suggestion；!routing_busy；pluginConnected；!paused；placeHere()==null；kind 未 dismiss/quiet；route 无同类停靠点（heading） | SRV:1741-1860 |
-| 单位换算 | MAP_SCALE=20（physical→game）；stop.duration=route duration×20；建议 detour 阈值 90（game second） | SRV:69,1554-1556,1694 |
+| 单位换算 | MAP_SCALE=20（physical→display 标称，仅显示）；stop.duration=route duration×20；建议 detour 阈值 90（display 秒） | ADR-017；SRV:69,1554-1556,1694 |
 | auto/ask/off | off=不检查；ask=广播建议，客户端接受/忽略；auto=自动接受（加 waypoint+replan）并广播 null | SRV:1739-1740,1741-1745,2688-2694；UIAPI-136 |
 | 幂等/回包 | accept/dismiss 无 suggestion 时也返回 200；无错误回包；action 命令无 ack | SRV:2684-2694；UIAPI §4.2 |
 
@@ -101,7 +103,7 @@
 | needs 检查周期 | 5000 ms（插件帧驱动，lastCheck 节流） | SRV:1511,2280-2284 | 每帧检查，距上次 ≥5 s 才执行 |
 | dismiss 静默 | 15×60×1000 ms | SRV:2688-2690 | dismiss 后该 kind 15 分钟不再建议 |
 | quietAfterStop | 30×60×1000 ms | SRV:1694-1699 | 到达 fuel/rest/service 站点后该 kind 30 分钟不再建议 |
-| detour 语音阈值 | 90（game second） | SRV:1717 | <90 → “on your way”，否则“about N minutes extra” |
+| detour 语音阈值 | 90（display 秒，ADR-017） | SRV:1717 | <90 → “on your way”，否则“about N minutes extra” |
 | 建议检查顺序 | fuel → damage → rest | SRV:1741-1860 | 首个命中独占 |
 
 ### 1.2 候选生成参数（bestStop）
@@ -214,9 +216,9 @@
 | stop.name | string | — | stopName()：设施类型名 + “（描述）”后缀 |
 | stop.lngLat | [lng,lat] | WGS84 度 | toLngLat(x,y) |
 | stop.facilities | string[] | FacilityIcon | 原样来自 MAP（gas_ico/parking_ico/service_ico…） |
-| stop.distance | number | **game metre**（physical×20） | 车→站距离；rest-plan 建议为 route cum 差×physPerLine×20（找不到 onRoute 项时 0） |
-| stop.duration | number | **game second**（physical 秒×20） | 车→站时长；rest-plan 建议为 plan.etaMin×60（游戏秒） |
-| stop.detour | number 或省略 | **game second**；仅路线场景 | 站点绕行；rest-plan 构造为 0；无路线省略 |
+| stop.distance | number | **display distance**（physical metre×20，仅标称显示；ADR-017） | 车→站距离；rest-plan 建议为 route cum 差×physPerLine×20（找不到 onRoute 项时 0） |
+| stop.duration | number | **display time**（physical second×20；ADR-017） | 车→站时长；rest-plan 建议为 plan.etaMin×60（display 秒） |
+| stop.detour | number 或省略 | **display time**（physical second×20；ADR-017）；仅路线场景 | 站点绕行；rest-plan 构造为 0；无路线省略；90 为该 display 秒阈值 |
 | stop.detail | string 或省略 | — | 仅 rest-plan 建议（plan.detail） |
 | nodeUid | bigint（**内部**） | — | 不对外：WS/hello/HTTP 均剥离（{...suggestion,nodeUid:undefined}） |
 
@@ -650,7 +652,7 @@ settings.actionPrompt.enabled && pluginConnected && !tel.paused && placement 存
 
 ### REQ-SUG-024 stop 单位（distance/duration/detour/detail）
 
-- **行为**：distance=game metre（physical×MAP_SCALE）；duration=game second（physical×MAP_SCALE；rest-plan=plan.etaMin×60）；detour=game second（physical×MAP_SCALE；rest-plan=0；无路线省略）；detail 仅 rest-plan（plan.detail）。回答 UIAPI §2.6 @pending：均为 game 单位。
+- **行为（ADR-017 定稿）**：distance=display distance（physical metre×MAP_SCALE）；duration=display time（physical second×MAP_SCALE；rest-plan=plan.etaMin×60）；detour=display time（physical second×MAP_SCALE；rest-plan=0；无路线省略）；detail 仅 rest-plan（plan.detail）。UIAPI §2.6 已定稿，字段单位均为 display 标称单位（physical×20），不是 game unit/physical metre。
 - **触发/前置**：建议构造。
 - **错误/边界/降级**：physPerLine 换算依赖 route；无路线 duration/distance 直接用 remapped 路由结果×20。
 - **平台差异**：无。
@@ -1011,7 +1013,7 @@ settings.actionPrompt.enabled && pluginConnected && !tel.paused && placement 存
 
 ### REQ-SUG-095 与 REQ-PLAT/GLOSS 边界
 
-- **行为**：语音引擎（PC TTS）由 PLAT 提供；单位/坐标沿用 GLOSS（game metre/second/minute、ATS 坐标、WGS84）；MAP_SCALE=20 与 BASE_TZ_MIN 等常量由 TEL/GLOSS 固定。
+- **行为**：语音引擎（PC TTS）由 PLAT 提供；单位/坐标沿用 ADR-017/GLOSS（game unit → map metre；display distance/time；game minute；ATS 坐标、WGS84）；MAP_SCALE=20 与 BASE_TZ_MIN 等常量由 TEL/GLOSS 固定。
 - **触发/前置**：跨域。
 - **错误/边界/降级**：语音引擎失败不影响建议逻辑；单位换算错误会影响 UI 展示（P5 回归）。
 - **平台差异**：PLAT 平台相关（macOS/Windows TTS）。
@@ -1062,9 +1064,9 @@ settings.actionPrompt.enabled && pluginConnected && !tel.paused && placement 存
 
 ### REQ-SUG-CLEANUP-08 detour 90 阈值/单位易误解 + Q1 崩溃风险
 
-- **现状**：detour 以 game second 存储（physical×MAP_SCALE），90 为语音措辞阈值（1.5 game 分钟）；文档/客户端若按 physical 秒理解会误用。另：TEL Q1（畸形遥测可能使 server 进程退出）会中断本域全部功能（@pending-app-server）。
+- **现状**：detour 以 display time 存储（physical 秒×MAP_SCALE，ADR-017），90 为语音措辞阈值（display 秒）；文档/客户端若按 physical 秒理解会误用。另：TEL Q1（畸形遥测可能使 server 进程退出）会中断本域全部功能（@pending-app-server）。
 - **影响**：语音文案阈值/客户端展示误解；Q1 未确认前 SUG 测试无法保证异常遥测下行为。
-- **建议**：UIAPI §2.6 定稿 detour 单位（本文件按 game second 记录）；app-server 实测 Q1 后补 SUG 异常遥测测试。
+- **建议**：UIAPI §2.6 已定稿 detour 单位=display time（本文件按 ADR-017 记录）；app-server 实测 Q1 后补 SUG 异常遥测测试。
 
 
 ## 5. 算法规格/伪代码（P3/P4 必须逐公式实现）
@@ -1298,7 +1300,7 @@ settings.actionPrompt.enabled && pluginConnected && !tel.paused && placement 存
 | # | 问题 | 影响 | 建议 |
 |---|---|---|---|
 | Q1 | TEL Q1：合法 JSON 异常形状是否致 server 进程退出（最小复现） | SUG 全部功能可能中断；异常遥测测试无法定稿 | app-server 用 WP7 harness sendRaw 实测并回报；SUG 测试补“异常后恢复”断言 |
-| Q2 | detour 单位最终定稿：本文件按 game second（physical×20）记录；90 为语音阈值 | UIAPI §2.6 @pending；客户端与语音一致性 | UIAPI/SUG 定稿（Q 与 REQ-SUG-024/CLEANUP-08 联动） |
+| Q2 | detour 单位最终定稿：本文件按 display time（physical 秒×20，ADR-017）记录；90 为 display 秒阈值 | **已定稿**（ADR-017/UIAPI §2.6）；客户端与语音按 display 单位解释 | 关闭；后续仅随 ADR-017 变更 |
 | Q3 | auto 模式是否应广播“已自动添加”的对象/消息（当前仅 null） | 客户端无法展示/撤销自动建议 | UIAPI/SUG 决策（CLEANUP-06） |
 | Q4 | 手动 /api/suggest 是否应尊重 suggestions 模式/dismissedUntil/heading/单实例 | 行为不一致；客户端可绕过 | UIAPI/SUG 决策（CLEANUP-02） |
 | Q5 | 建议/dismiss/quiet 是否需要持久化（重启保留） | 重启后重复建议；多实例 | P2 决策（CLEANUP-05）；当前契约=不持久化 |

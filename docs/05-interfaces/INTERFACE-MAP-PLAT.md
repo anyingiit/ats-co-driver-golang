@@ -1,10 +1,10 @@
-# INTERFACE-MAP-PLAT — 平台域接口 ↔ REQ ↔ P1 ↔ P3 映射（P2-gate protocol re-export 后）
+# INTERFACE-MAP-PLAT — 平台域接口 ↔ REQ ↔ P1 ↔ P3 映射（task-108 @req 补齐后）
 
 | 项目 | 值 |
 |---|---|
-| 状态 | P2 接口草案 → **P2-gate（task-61）protocol re-export / C4 补全** 后 |
-| 对应接口 | `docs/refactor/05-interfaces/platform.ts` — **79 个顶层声明 / 1216 行**（58 interface + 15 type + 4 const + 2 function，另有 1 条 protocol 单位别名 re-export），`tsc --noEmit --strict` 通过（gate C1） |
-| 对应需求 | `docs/refactor/04-requirements/REQ-PLAT.md`（70 条 REQ；**interface-gate C4 = 67/67 = 100%**） |
+| 状态 | P2 接口草案 → **P2-gate（task-61）protocol re-export / C4 补全 + task-108 RANGE @req** 后 |
+| 对应接口 | `docs/refactor/05-interfaces/platform.ts` — **79 个顶层声明 / 1219 行**（58 interface + 15 type + 4 const + 2 function，另有 1 条 protocol 单位别名 re-export），`tsc --noEmit --strict` 通过（gate C1） |
+| 对应需求 | `docs/refactor/04-requirements/REQ-PLAT.md`（72 条 REQ = 70 legacy + §19 RANGE-001/002；**interface-gate C4 = 69/69 = 100%**） |
 | P1 证据 | `src/packages/apps/codriver/tests/platform/`（4 文件 / 108 用例），逐 REQ 映射见 `TRACEABILITY-PLAT.md` §2 |
 | 生成方式 | 脚本解析 platform.ts 的 JSDoc `@req` + REQ-PLAT.md 的 REQ 块 + TRACEABILITY-PLAT.md §2 行，机器生成（§7 可复跑） |
 | 规则 | 每个 REQ ≥1 个接口声明；每个导出声明/方法有 `@req`；方法有 `@pure 或 @stateful`；数值有 `@units`；P3 计划 ID 沿用 `TBD-PLAT-*`；跨文件类型只 re-export 权威（protocol/libs） |
@@ -14,7 +14,7 @@
 
 ### 0.1 结构
 
-§1 覆盖摘要 → §2 接口声明清单（79 个）→ §3 REQ↔接口↔P1↔P3 全量矩阵（70 行）→ §4 结论与缺口 → §5 平台差异/Q-PLAT → §6 Go 翻译约定 → §7 维护方式 → **§8 P2-gate 记录（protocol re-export / C4/C5/C2 前后）**。
+§1 覆盖摘要 → §2 接口声明清单（79 个）→ §3 REQ↔接口↔P1↔P3 全量矩阵（72 行）→ §4 结论与缺口 → §5 平台差异/Q-PLAT → §6 Go 翻译约定 → §7 维护方式 → **§8 P2-gate 记录（protocol re-export / C4/C5/C2 前后 + task-108 RANGE）**。
 
 ### 0.2 命名与权威决定（P2-W2n + P2-gate）
 
@@ -35,7 +35,7 @@ P1 平台测试在 darwin 实机 + win32（process.platform mock + resetModules�
 
 ## 1. 覆盖摘要
 
-> REQ-PLAT 70 条：**interface-gate C4 = 67/67 = 100%**（gate 按 canonical REQ id 展开；映射表 70 行与 §3 一致）；C5 方法/数值标注 0 缺口。
+> REQ-PLAT 72 条：**interface-gate C4 = 69/69 = 100%**（gate 按 canonical REQ id 展开；映射表 70 行与 §3 一致）；C5 方法/数值标注 0 缺口。
 
 | REQ 组 | REQ 数 | 已映射 | 承载声明数 |
 |---|---|---|---|
@@ -52,92 +52,93 @@ P1 平台测试在 darwin 实机 + win32（process.platform mock + resetModules�
 | REQ-PLAT-WIN | 8 | 8 | 7 |
 | REQ-PLAT-MAC | 8 | 8 | 7 |
 | REQ-PLAT-FACTORY | 2 | 2 | 3 |
+| REQ-PLAT-RANGE | 2 | 2 | 2 |
 
 ## 2. 接口声明清单（79 个）
 
 | # | 声明 | 类型 | 源码行 | Go 名 | 覆盖 REQ | 跨域 REQ 引用 |
 |---|---|---|---|---|---|---|
-| 1 | Log | type | 80 | Logger | REQ-PLAT-GAME-004 | — |
-| 2 | EpochMilliseconds | type | 83 | EpochMilliseconds | REQ-PLAT-PIPE-010 | — |
-| 3 | Path | type | 96 | Path | REQ-PLAT-DIR-004 | — |
-| 4 | Env | interface | 99 | Env | REQ-PLAT-DIR-001 | — |
-| 5 | PlatformKind | type | 105 | PlatformKind | REQ-PLAT-FLAG-001 | — |
-| 6 | PlatformInfo | interface | 108 | PlatformInfo | REQ-PLAT-FLAG-001、REQ-PLAT-FLAG-002 | 1 条 |
-| 7 | ATS_STEAM_APP_ID | const | 121 | ATSSteamAppID | REQ-PLAT-GAME-004、REQ-PLAT-GAME-005 | — |
-| 8 | PlatformErrorCode | type | 124 | PlatformErrorCode | REQ-PLAT-FLAG-001、REQ-PLAT-GAME-007、REQ-PLAT-MAC-007 | 2 条 |
-| 9 | PlatformError | interface | 145 | PlatformError | REQ-PLAT-FLAG-001 | — |
-| 10 | FileSystemPort | interface | 157 | FileSystemPort | REQ-PLAT-DIR-004 | — |
-| 11 | FileStat | interface | 185 | FileStat | REQ-PLAT-DIR-004 | — |
-| 12 | FileWriter | interface | 198 | FileWriter | REQ-PLAT-DIR-004 | — |
-| 13 | ProcessResult | interface | 212 | ProcessResult | REQ-PLAT-GAME-004 | — |
-| 14 | ProcessSpec | interface | 220 | ProcessSpec | REQ-PLAT-GAME-004 | — |
-| 15 | SpawnSpec | interface | 236 | SpawnSpec | REQ-PLAT-GAME-004 | — |
-| 16 | ByteHandler | type | 249 | ByteHandler | REQ-PLAT-PIPE-005 | — |
-| 17 | ChildHandle | interface | 252 | ChildHandle | REQ-PLAT-PIPE-003 | — |
-| 18 | ProcessRunner | interface | 276 | ProcessRunner | REQ-PLAT-GAME-004 | — |
-| 19 | AudioPlayer | interface | 284 | AudioPlayer | REQ-PLAT-MAC-007 | — |
-| 20 | Clock | interface | 292 | Clock | REQ-PLAT-PIPE-010 | — |
-| 21 | Host | interface | 302 | Host | REQ-PLAT-FLAG-001、REQ-PLAT-DIR-001、REQ-PLAT-DIR-002、REQ-PLAT-DIR-003、REQ-PLAT-DIR-004 | — |
-| 22 | PlatformPaths | interface | 320 | PlatformPaths | REQ-PLAT-DIR-001、REQ-PLAT-DIR-002、REQ-PLAT-DIR-003、REQ-PLAT-DIR-004 | 2 条 |
-| 23 | UserDataLayout | interface | 364 | UserDataLayout | — | 1 条 |
-| 24 | MapBuildPhaseLabel | type | 387 | MapBuildPhaseLabel | REQ-PLAT-GAME-001、REQ-PLAT-GAME-002、REQ-PLAT-GAME-003、REQ-PLAT-GAME-004、REQ-PLAT-GAME-005、REQ-PLAT-GAME-006、REQ-PLAT-GAME-007 | 1 条 |
-| 25 | GameLocator | interface | 403 | GameLocator | REQ-PLAT-GAME-004、REQ-PLAT-GAME-005、REQ-PLAT-GAME-006、REQ-PLAT-GAME-001、REQ-PLAT-GAME-002、REQ-PLAT-GAME-003 | 1 条 |
-| 26 | SteamLocator | interface | 456 | SteamLocator | REQ-PLAT-GAME-007、REQ-PLAT-GAME-005 | — |
-| 27 | SteamInstall | interface | 466 | SteamInstall | REQ-PLAT-GAME-007 | — |
-| 28 | SteamAppInfo | interface | 472 | SteamAppInfo | REQ-PLAT-GAME-007 | — |
-| 29 | SteamLocateErrorCode | type | 487 | SteamLocateErrorCode | REQ-PLAT-GAME-007 | — |
-| 30 | SteamLocateError | interface | 490 | SteamLocateError | REQ-PLAT-GAME-007 | — |
-| 31 | SteamLocateConfig | interface | 502 | SteamLocateConfig | REQ-PLAT-GAME-007 | — |
-| 32 | SteamRegistryQuery | interface | 524 | SteamRegistryQuery | REQ-PLAT-GAME-007、REQ-PLAT-PROC-001 | — |
-| 33 | GameProcessProbe | interface | 542 | GameProcessProbe | REQ-PLAT-PROC-001、REQ-PLAT-PLUG-001、REQ-PLAT-PLUG-002、REQ-PLAT-PLUG-003、REQ-PLAT-PLUG-004、REQ-PLAT-PLUG-005、REQ-PLAT-PLUG-006 | — |
-| 34 | PluginLayout | interface | 558 | PluginLayout | REQ-PLAT-PLUG-001、REQ-PLAT-PLUG-002、REQ-PLAT-PLUG-003、REQ-PLAT-PLUG-005、REQ-PLAT-PLUG-006 | — |
-| 35 | PluginInspection | interface | 570 | PluginInspection | — | 1 条 |
-| 36 | PluginInstallStatus | type | 578 | PluginInstallStatus | — | 5 条 |
-| 37 | PluginMessageKey | type | 581 | PluginMessageKey | — | 3 条 |
-| 38 | PluginInstallRequest | interface | 592 | PluginInstallRequest | — | 1 条 |
-| 39 | PluginInstallOutcome | interface | 599 | PluginInstallOutcome | — | 5 条 |
-| 40 | PluginInstaller | interface | 621 | PluginInstaller | REQ-PLAT-PLUG-004、REQ-PLAT-PLUG-006 | 5 条 |
-| 41 | PluginRegistry | interface | 638 | PluginRegistry | — | 1 条 |
-| 42 | PluginUninstallReport | interface | 646 | PluginUninstallReport | — | 1 条 |
-| 43 | PluginUninstaller | interface | 656 | PluginUninstaller | — | 1 条 |
-| 44 | PluginMixName | type | 671 | PluginMixName | REQ-PLAT-CTRL-005 | — |
-| 45 | PLUGIN_MIX_NAMES | const | 727 | PluginMixNames | REQ-PLAT-CTRL-005 | — |
-| 46 | isPluginMixName | function | 730 | IsPluginMixName | REQ-PLAT-CTRL-004、REQ-PLAT-CTRL-005 | — |
-| 47 | ControlsPatchReport | interface | 733 | ControlsPatchReport | REQ-PLAT-CTRL-002 | — |
-| 48 | ControlsPatcher | interface | 758 | ControlsPatcher | REQ-PLAT-CTRL-001、REQ-PLAT-CTRL-002、REQ-PLAT-CTRL-003、REQ-PLAT-CTRL-004、REQ-PLAT-CTRL-005、REQ-PLAT-CTRL-006、REQ-PLAT-CTRL-007 | — |
-| 49 | CONTROLS_BACKUP_SUFFIX | const | 766 | CONTROLS_BACKUP_SUFFIX | REQ-PLAT-CTRL-006 | — |
-| 50 | SII_TEXT_HEADER | const | 768 | SiiTextHeader | REQ-PLAT-CTRL-003 | — |
-| 51 | ShellOpenConfig | interface | 775 | ShellOpenConfig | REQ-PLAT-OPEN-001 | — |
-| 52 | ShellOpener | interface | 786 | ShellOpener | REQ-PLAT-OPEN-001、REQ-PLAT-OPEN-002、REQ-PLAT-OPEN-003 | — |
-| 53 | VoicePrefs | interface | 801 | VoicePrefs | REQ-PLAT-VOICE-001 | — |
-| 54 | SpeakRequest | interface | 811 | SpeakRequest | REQ-PLAT-VOICE-002 | — |
-| 55 | PcVoice | interface | 826 | PcVoice | REQ-PLAT-PIPE-012、REQ-PLAT-VOICE-002、REQ-PLAT-VOICE-003、REQ-PLAT-VOICE-008 | — |
-| 56 | VoiceSelection | type | 836 | VoiceSelection | REQ-PLAT-VOICE-004 | — |
-| 57 | VoiceSelector | interface | 849 | VoiceSelector | REQ-PLAT-VOICE-004 | — |
-| 58 | VoiceParamMapper | interface | 858 | VoiceParamMapper | REQ-PLAT-VOICE-005、REQ-PLAT-VOICE-006、REQ-PLAT-VOICE-007 | — |
-| 59 | PiperPaths | interface | 919 | PiperPaths | REQ-PLAT-PIPER-EXE-001、REQ-PLAT-PIPER-EXE-002 | — |
-| 60 | PiperEngineConfig | interface | 929 | PiperEngineConfig | REQ-PLAT-PIPE-001 | — |
-| 61 | PiperEngine | interface | 960 | PiperEngine | REQ-PLAT-PIPE-001、REQ-PLAT-PIPE-002、REQ-PLAT-PIPE-003、REQ-PLAT-PIPE-004、REQ-PLAT-PIPE-005、REQ-PLAT-PIPE-006、REQ-PLAT-PIPE-007、REQ-PLAT-PIPE-008、REQ-PLAT-PIPE-009、REQ-PLAT-PIPE-010、REQ-PLAT-PIPE-011、REQ-PLAT-PIPE-012 | — |
-| 62 | PiperProtocol | interface | 975 | PiperProtocol | REQ-PLAT-PIPE-004、REQ-PLAT-PIPE-005、REQ-PLAT-PIPE-006、REQ-PLAT-PIPE-008 | — |
-| 63 | PiperTiming | interface | 985 | PiperTiming | REQ-PLAT-PIPE-010 | — |
-| 64 | PlatformVoiceKind | type | 997 | PlatformVoiceKind | REQ-PLAT-FLAG-002、REQ-PLAT-WIN-001、REQ-PLAT-MAC-001 | — |
-| 65 | SystemVoiceEngine | interface | 1000 | SystemVoiceEngine | REQ-PLAT-WIN-001、REQ-PLAT-WIN-006、REQ-PLAT-MAC-001、REQ-PLAT-MAC-008、REQ-PLAT-WIN-004、REQ-PLAT-MAC-002、REQ-PLAT-VOICE-008、REQ-PLAT-MAC-003、REQ-PLAT-MAC-004、REQ-PLAT-MAC-005、REQ-PLAT-MAC-006 | — |
-| 66 | SayVoiceListParser | interface | 1010 | SayVoiceListParser | REQ-PLAT-MAC-002 | — |
-| 67 | WindowsVoiceProtocol | interface | 1027 | WindowsVoiceProtocol | REQ-PLAT-WIN-003 | — |
-| 68 | WindowsVoiceCommand | type | 1035 | WindowsVoiceCommand | REQ-PLAT-WIN-003、REQ-PLAT-WIN-006、REQ-PLAT-WIN-008 | — |
-| 69 | WindowsVoiceHost | interface | 1052 | WindowsVoiceHost | REQ-PLAT-WIN-001、REQ-PLAT-WIN-002、REQ-PLAT-WIN-005、REQ-PLAT-WIN-007 | — |
-| 70 | MacSystemVoice | interface | 1060 | MacSystemVoice | REQ-PLAT-MAC-001、REQ-PLAT-MAC-002、REQ-PLAT-MAC-003、REQ-PLAT-MAC-004、REQ-PLAT-MAC-005、REQ-PLAT-MAC-006、REQ-PLAT-MAC-007、REQ-PLAT-MAC-008 | — |
-| 71 | WindowsSystemVoice | interface | 1085 | WindowsSystemVoice | REQ-PLAT-WIN-001、REQ-PLAT-WIN-002、REQ-PLAT-WIN-003、REQ-PLAT-WIN-004、REQ-PLAT-WIN-005、REQ-PLAT-WIN-006、REQ-PLAT-WIN-007、REQ-PLAT-WIN-008 | — |
-| 72 | PcVoiceFactoryOptions | interface | 1095 | PcVoiceFactoryOptions | REQ-PLAT-FACTORY-001 | — |
-| 73 | PcVoiceFactory | interface | 1113 | PcVoiceFactory | REQ-PLAT-FACTORY-001、REQ-PLAT-FACTORY-002 | — |
-| 74 | PlatformCapabilities | interface | 1128 | PlatformCapabilities | REQ-PLAT-FLAG-001、REQ-PLAT-FLAG-002、REQ-PLAT-OPEN-001、REQ-PLAT-PROC-001、REQ-PLAT-PLUG-001、REQ-PLAT-PLUG-004、REQ-PLAT-PLUG-005、REQ-PLAT-WIN-001、REQ-PLAT-MAC-001 | — |
-| 75 | PlatformServices | interface | 1149 | PlatformServices | REQ-PLAT-FLAG-001 | — |
-| 76 | UnsupportedPlatformPolicy | type | 1166 | UnsupportedPlatformPolicy | REQ-PLAT-FLAG-001 | — |
-| 77 | PlatformConfig | interface | 1173 | PlatformConfig | REQ-PLAT-FLAG-001 | 1 条 |
-| 78 | PlatformFactory | interface | 1187 | PlatformFactory | REQ-PLAT-FLAG-001 | — |
-| 79 | createPlatformServices | function | 1193 | NewPlatformServices | REQ-PLAT-FACTORY-001 | — |
+| 1 | Log | type | 82 | Logger | REQ-PLAT-GAME-004 | — |
+| 2 | EpochMilliseconds | type | 85 | EpochMilliseconds | REQ-PLAT-PIPE-010 | — |
+| 3 | Path | type | 98 | Path | REQ-PLAT-DIR-004 | — |
+| 4 | Env | interface | 101 | Env | REQ-PLAT-DIR-001 | — |
+| 5 | PlatformKind | type | 107 | PlatformKind | REQ-PLAT-FLAG-001 | — |
+| 6 | PlatformInfo | interface | 110 | PlatformInfo | REQ-PLAT-FLAG-001、REQ-PLAT-FLAG-002 | 1 条 |
+| 7 | ATS_STEAM_APP_ID | const | 123 | ATSSteamAppID | REQ-PLAT-GAME-004、REQ-PLAT-GAME-005 | — |
+| 8 | PlatformErrorCode | type | 126 | PlatformErrorCode | REQ-PLAT-FLAG-001、REQ-PLAT-GAME-007、REQ-PLAT-MAC-007 | 2 条 |
+| 9 | PlatformError | interface | 147 | PlatformError | REQ-PLAT-FLAG-001 | — |
+| 10 | FileSystemPort | interface | 159 | FileSystemPort | REQ-PLAT-DIR-004 | — |
+| 11 | FileStat | interface | 187 | FileStat | REQ-PLAT-DIR-004 | — |
+| 12 | FileWriter | interface | 200 | FileWriter | REQ-PLAT-DIR-004 | — |
+| 13 | ProcessResult | interface | 214 | ProcessResult | REQ-PLAT-GAME-004 | — |
+| 14 | ProcessSpec | interface | 222 | ProcessSpec | REQ-PLAT-GAME-004 | — |
+| 15 | SpawnSpec | interface | 238 | SpawnSpec | REQ-PLAT-GAME-004 | — |
+| 16 | ByteHandler | type | 251 | ByteHandler | REQ-PLAT-PIPE-005 | — |
+| 17 | ChildHandle | interface | 254 | ChildHandle | REQ-PLAT-PIPE-003 | — |
+| 18 | ProcessRunner | interface | 278 | ProcessRunner | REQ-PLAT-GAME-004 | — |
+| 19 | AudioPlayer | interface | 286 | AudioPlayer | REQ-PLAT-MAC-007 | — |
+| 20 | Clock | interface | 294 | Clock | REQ-PLAT-PIPE-010 | — |
+| 21 | Host | interface | 304 | Host | REQ-PLAT-FLAG-001、REQ-PLAT-DIR-001、REQ-PLAT-DIR-002、REQ-PLAT-DIR-003、REQ-PLAT-DIR-004 | — |
+| 22 | PlatformPaths | interface | 322 | PlatformPaths | REQ-PLAT-DIR-001、REQ-PLAT-DIR-002、REQ-PLAT-DIR-003、REQ-PLAT-DIR-004 | 2 条 |
+| 23 | UserDataLayout | interface | 366 | UserDataLayout | — | 1 条 |
+| 24 | MapBuildPhaseLabel | type | 389 | MapBuildPhaseLabel | REQ-PLAT-GAME-001、REQ-PLAT-GAME-002、REQ-PLAT-GAME-003、REQ-PLAT-GAME-004、REQ-PLAT-GAME-005、REQ-PLAT-GAME-006、REQ-PLAT-GAME-007 | 1 条 |
+| 25 | GameLocator | interface | 405 | GameLocator | REQ-PLAT-GAME-004、REQ-PLAT-GAME-005、REQ-PLAT-GAME-006、REQ-PLAT-GAME-001、REQ-PLAT-GAME-002、REQ-PLAT-GAME-003 | 1 条 |
+| 26 | SteamLocator | interface | 458 | SteamLocator | REQ-PLAT-GAME-007、REQ-PLAT-GAME-005 | — |
+| 27 | SteamInstall | interface | 468 | SteamInstall | REQ-PLAT-GAME-007 | — |
+| 28 | SteamAppInfo | interface | 474 | SteamAppInfo | REQ-PLAT-GAME-007 | — |
+| 29 | SteamLocateErrorCode | type | 489 | SteamLocateErrorCode | REQ-PLAT-GAME-007 | — |
+| 30 | SteamLocateError | interface | 492 | SteamLocateError | REQ-PLAT-GAME-007 | — |
+| 31 | SteamLocateConfig | interface | 504 | SteamLocateConfig | REQ-PLAT-GAME-007 | — |
+| 32 | SteamRegistryQuery | interface | 526 | SteamRegistryQuery | REQ-PLAT-GAME-007、REQ-PLAT-PROC-001 | — |
+| 33 | GameProcessProbe | interface | 544 | GameProcessProbe | REQ-PLAT-PROC-001、REQ-PLAT-PLUG-001、REQ-PLAT-PLUG-002、REQ-PLAT-PLUG-003、REQ-PLAT-PLUG-004、REQ-PLAT-PLUG-005、REQ-PLAT-PLUG-006 | — |
+| 34 | PluginLayout | interface | 560 | PluginLayout | REQ-PLAT-PLUG-001、REQ-PLAT-PLUG-002、REQ-PLAT-PLUG-003、REQ-PLAT-PLUG-005、REQ-PLAT-PLUG-006 | — |
+| 35 | PluginInspection | interface | 572 | PluginInspection | — | 1 条 |
+| 36 | PluginInstallStatus | type | 580 | PluginInstallStatus | — | 5 条 |
+| 37 | PluginMessageKey | type | 583 | PluginMessageKey | — | 3 条 |
+| 38 | PluginInstallRequest | interface | 594 | PluginInstallRequest | — | 1 条 |
+| 39 | PluginInstallOutcome | interface | 601 | PluginInstallOutcome | — | 5 条 |
+| 40 | PluginInstaller | interface | 623 | PluginInstaller | REQ-PLAT-PLUG-004、REQ-PLAT-PLUG-006 | 5 条 |
+| 41 | PluginRegistry | interface | 640 | PluginRegistry | — | 1 条 |
+| 42 | PluginUninstallReport | interface | 648 | PluginUninstallReport | — | 1 条 |
+| 43 | PluginUninstaller | interface | 658 | PluginUninstaller | — | 1 条 |
+| 44 | PluginMixName | type | 673 | PluginMixName | REQ-PLAT-CTRL-005 | — |
+| 45 | PLUGIN_MIX_NAMES | const | 729 | PluginMixNames | REQ-PLAT-CTRL-005 | — |
+| 46 | isPluginMixName | function | 732 | IsPluginMixName | REQ-PLAT-CTRL-004、REQ-PLAT-CTRL-005 | — |
+| 47 | ControlsPatchReport | interface | 735 | ControlsPatchReport | REQ-PLAT-CTRL-002 | — |
+| 48 | ControlsPatcher | interface | 760 | ControlsPatcher | REQ-PLAT-CTRL-001、REQ-PLAT-CTRL-002、REQ-PLAT-CTRL-003、REQ-PLAT-CTRL-004、REQ-PLAT-CTRL-005、REQ-PLAT-CTRL-006、REQ-PLAT-CTRL-007 | — |
+| 49 | CONTROLS_BACKUP_SUFFIX | const | 768 | CONTROLS_BACKUP_SUFFIX | REQ-PLAT-CTRL-006 | — |
+| 50 | SII_TEXT_HEADER | const | 770 | SiiTextHeader | REQ-PLAT-CTRL-003 | — |
+| 51 | ShellOpenConfig | interface | 777 | ShellOpenConfig | REQ-PLAT-OPEN-001 | — |
+| 52 | ShellOpener | interface | 788 | ShellOpener | REQ-PLAT-OPEN-001、REQ-PLAT-OPEN-002、REQ-PLAT-OPEN-003 | — |
+| 53 | VoicePrefs | interface | 803 | VoicePrefs | REQ-PLAT-VOICE-001 | — |
+| 54 | SpeakRequest | interface | 813 | SpeakRequest | REQ-PLAT-VOICE-002 | — |
+| 55 | PcVoice | interface | 828 | PcVoice | REQ-PLAT-PIPE-012、REQ-PLAT-VOICE-002、REQ-PLAT-VOICE-003、REQ-PLAT-VOICE-008 | — |
+| 56 | VoiceSelection | type | 838 | VoiceSelection | REQ-PLAT-VOICE-004 | — |
+| 57 | VoiceSelector | interface | 851 | VoiceSelector | REQ-PLAT-VOICE-004 | — |
+| 58 | VoiceParamMapper | interface | 860 | VoiceParamMapper | REQ-PLAT-VOICE-005、REQ-PLAT-VOICE-006、REQ-PLAT-VOICE-007 | — |
+| 59 | PiperPaths | interface | 921 | PiperPaths | REQ-PLAT-PIPER-EXE-001、REQ-PLAT-PIPER-EXE-002 | — |
+| 60 | PiperEngineConfig | interface | 931 | PiperEngineConfig | REQ-PLAT-PIPE-001 | — |
+| 61 | PiperEngine | interface | 962 | PiperEngine | REQ-PLAT-PIPE-001、REQ-PLAT-PIPE-002、REQ-PLAT-PIPE-003、REQ-PLAT-PIPE-004、REQ-PLAT-PIPE-005、REQ-PLAT-PIPE-006、REQ-PLAT-PIPE-007、REQ-PLAT-PIPE-008、REQ-PLAT-PIPE-009、REQ-PLAT-PIPE-010、REQ-PLAT-PIPE-011、REQ-PLAT-PIPE-012 | — |
+| 62 | PiperProtocol | interface | 977 | PiperProtocol | REQ-PLAT-PIPE-004、REQ-PLAT-PIPE-005、REQ-PLAT-PIPE-006、REQ-PLAT-PIPE-008 | — |
+| 63 | PiperTiming | interface | 987 | PiperTiming | REQ-PLAT-PIPE-010 | — |
+| 64 | PlatformVoiceKind | type | 999 | PlatformVoiceKind | REQ-PLAT-FLAG-002、REQ-PLAT-WIN-001、REQ-PLAT-MAC-001 | — |
+| 65 | SystemVoiceEngine | interface | 1002 | SystemVoiceEngine | REQ-PLAT-WIN-001、REQ-PLAT-WIN-006、REQ-PLAT-MAC-001、REQ-PLAT-MAC-008、REQ-PLAT-WIN-004、REQ-PLAT-MAC-002、REQ-PLAT-VOICE-008、REQ-PLAT-MAC-003、REQ-PLAT-MAC-004、REQ-PLAT-MAC-005、REQ-PLAT-MAC-006 | — |
+| 66 | SayVoiceListParser | interface | 1012 | SayVoiceListParser | REQ-PLAT-MAC-002 | — |
+| 67 | WindowsVoiceProtocol | interface | 1029 | WindowsVoiceProtocol | REQ-PLAT-WIN-003 | — |
+| 68 | WindowsVoiceCommand | type | 1037 | WindowsVoiceCommand | REQ-PLAT-WIN-003、REQ-PLAT-WIN-006、REQ-PLAT-WIN-008 | — |
+| 69 | WindowsVoiceHost | interface | 1054 | WindowsVoiceHost | REQ-PLAT-WIN-001、REQ-PLAT-WIN-002、REQ-PLAT-WIN-005、REQ-PLAT-WIN-007 | — |
+| 70 | MacSystemVoice | interface | 1062 | MacSystemVoice | REQ-PLAT-MAC-001、REQ-PLAT-MAC-002、REQ-PLAT-MAC-003、REQ-PLAT-MAC-004、REQ-PLAT-MAC-005、REQ-PLAT-MAC-006、REQ-PLAT-MAC-007、REQ-PLAT-MAC-008 | — |
+| 71 | WindowsSystemVoice | interface | 1087 | WindowsSystemVoice | REQ-PLAT-WIN-001、REQ-PLAT-WIN-002、REQ-PLAT-WIN-003、REQ-PLAT-WIN-004、REQ-PLAT-WIN-005、REQ-PLAT-WIN-006、REQ-PLAT-WIN-007、REQ-PLAT-WIN-008 | — |
+| 72 | PcVoiceFactoryOptions | interface | 1097 | PcVoiceFactoryOptions | REQ-PLAT-FACTORY-001 | — |
+| 73 | PcVoiceFactory | interface | 1115 | PcVoiceFactory | REQ-PLAT-FACTORY-001、REQ-PLAT-FACTORY-002 | — |
+| 74 | PlatformCapabilities | interface | 1131 | PlatformCapabilities | REQ-PLAT-FLAG-001、REQ-PLAT-FLAG-002、REQ-PLAT-OPEN-001、REQ-PLAT-PROC-001、REQ-PLAT-PLUG-001、REQ-PLAT-RANGE-001、REQ-PLAT-PLUG-004、REQ-PLAT-PLUG-005、REQ-PLAT-WIN-001、REQ-PLAT-MAC-001 | — |
+| 75 | PlatformServices | interface | 1152 | PlatformServices | REQ-PLAT-FLAG-001 | — |
+| 76 | UnsupportedPlatformPolicy | type | 1169 | UnsupportedPlatformPolicy | REQ-PLAT-FLAG-001、REQ-PLAT-RANGE-002 | — |
+| 77 | PlatformConfig | interface | 1176 | PlatformConfig | REQ-PLAT-FLAG-001 | 1 条 |
+| 78 | PlatformFactory | interface | 1190 | PlatformFactory | REQ-PLAT-FLAG-001 | — |
+| 79 | createPlatformServices | function | 1196 | NewPlatformServices | REQ-PLAT-FACTORY-001 | — |
 
-## 3. REQ ↔ 接口 ↔ P1 ↔ P3 全量矩阵（70 条）
+## 3. REQ ↔ 接口 ↔ P1 ↔ P3 全量矩阵（72 条）
 
 | REQ | 接口声明（Go 名） | P1-WP6 测试映射 | P3 计划 | 状态 |
 |---|---|---|---|---|
@@ -211,10 +212,12 @@ P1 平台测试在 darwin 实机 + win32（process.platform mock + resetModules�
 | REQ-PLAT-MAC-008 | SystemVoiceEngine(Go:SystemVoiceEngine)；MacSystemVoice(Go:MacSystemVoice) | `picks the first Piper voice for "best available"`、`uses the selected system voice...`、`speaks with say...` | TBD-PLAT-MAC-008 | ✅ |
 | REQ-PLAT-FACTORY-001 | PcVoiceFactoryOptions(Go:PcVoiceFactoryOptions)；PcVoiceFactory(Go:PcVoiceFactory)；createPlatformServices(Go:NewPlatformServices) | tts-mac/tts-win 的构造用例（outDir 创建、say/PowerShell 创建即调用）、默认 noop 日志用例 | TBD-PLAT-FACTORY-001 | ✅ |
 | REQ-PLAT-FACTORY-002 | PcVoiceFactory(Go:PcVoiceFactory) | 定时器/清理用例（`handles wavs...`、`drops a wav...` 隐含） | TBD-PLAT-FACTORY-002 | ✅ |
+| REQ-PLAT-RANGE-001 | PlatformCapabilities(Go:PlatformCapabilities) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-PLAT-RANGE-001 | ✅ |
+| REQ-PLAT-RANGE-002 | UnsupportedPlatformPolicy(Go:UnsupportedPlatformPolicy) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-PLAT-RANGE-002 | ✅ |
 
 ## 4. 结论与已知缺口
 
-- REQ-PLAT gate C4 **100%**（67/67）；C5 **0 缺口**（92/92 方法纯度、15/15 数值 @units、@coords N/A）；C1 tsc PASS。
+- REQ-PLAT gate C4 **100%**（69/69）；C5 **0 缺口**（92/92 方法纯度、15/15 数值 @units、@coords N/A）；C1 tsc PASS。
 - 无 P1 直接测试的 REQ（接口已定义，P3 必补）：
   | REQ | 内容 | 接口承载 | 说明 |
   |---|---|---|---|
@@ -251,16 +254,16 @@ P1 平台测试在 darwin 实机 + win32（process.platform mock + resetModules�
 3. 跨文件类型只可 re-export 权威（protocol/libs）；新增同名声明会被 gate C2 拦截。
 4. P3 起把 `TBD-PLAT-*` 换成实际 Go 测试名；P4 按 §6 核对。
 
-## 8. P2-gate 记录（task-61，2026-12-03）
+## 8. P2-gate 记录（task-61 + task-108，2026-12-03）
 
 ### 8.1 C4 / C5 / C2 前后数字（platform 域）
 
 | 检查 | 前 | 后 | 说明 |
 |---|---|---|---|
-| C4 @req | **64.2%（43/67）** missing 24 | **100%（67/67）** missing 0 | 24 个缺失全部来自 `@req` 多 ID token（以 `、` 连接，gate C4 tokenizer 只识别单 token）；已拆成独立 `@req` token 并补 REQ 引用 |
+| C4 @req | **64.2%（43/67）** missing 24 | **100%（69/69）** missing 0 | 24 个缺失全部来自 `@req` 多 ID token（以 `、` 连接，gate C4 tokenizer 只识别单 token）；已拆成独立 `@req` token 并补 REQ 引用 |
 | C5 annotations | 0 缺口（92/92 purity、15/15 units、coords N/A） | **0 缺口**（同） | 保持；protocol re-export 未移除任何带 @units 的成员 |
 | C2 duplicates（platform 参与） | 5 个名字：Fraction、Percent（+protocol）、Clock（+build/web）、FileSystemPort（+generator/plugin）、ProcessRunner（+generator） | **3 个名字**（仅跨域消费方）：Clock、FileSystemPort、ProcessRunner | platform+protocol 同名 **2→0** |
-| C1 tsc --strict（13 文件） | PASS | **PASS** | protocol import 后无循环/类型错误 |
+| C1 tsc --strict（14 文件） | PASS | **PASS** | protocol import 后无循环/类型错误 |
 
 ### 8.2 protocol re-export（platform.ts）
 
@@ -293,3 +296,10 @@ platform 域已满足 P2 接口门禁中属本域的部分：C4 100%、C5 0 缺�
 | Clock | build.ts、web.ts | import platform.Clock 或改名 BuildClock/WebClock |
 | FileSystemPort | generator.ts、plugin.ts（+ map.ts 的 FileStore） | import platform.FileSystemPort |
 | ProcessRunner | generator.ts | import platform.ProcessRunner |
+
+### 8.6 task-108 @req 补齐（REQ v0.2 新增 RANGE-001/002）
+
+- **C4 前后**：前 required 69 / referenced 80 / missing 2（REQ-PLAT-RANGE-001/002，97.1%）→ 后 **69/69 = 100%**、missing 0。
+- **标签落点**：RANGE-001 → PlatformCapabilities（平台能力矩阵/支持范围）；RANGE-002 → UnsupportedPlatformPolicy（Linux 显式未支持策略，禁止静默 Windows 回退）；文件头更新为 72 条 REQ 并附 C4 记录。
+- **校验**：gate C1（tsc --strict，14 个接口文件）PASS；矩阵 72 行全部映射（0 未覆盖）；C5 保持 0 缺口。
+- **追踪**：RANGE 无 P1 直接证据（P1 无 Linux 平台语义）；P3/P6 验收计划见 TRACEABILITY-PLAT §2.3。

@@ -1,10 +1,10 @@
-# INTERFACE-MAP-LAUNCH — 启动器域接口 ↔ REQ ↔ P1 ↔ P3 映射（P2-gate protocol re-export 后）
+# INTERFACE-MAP-LAUNCH — 启动器域接口 ↔ REQ ↔ P1 ↔ P3 映射（task-108 @req 补齐后）
 
 | 项目 | 值 |
 |---|---|
-| 状态 | P2 接口草案 → **P2-gate（task-61）protocol re-export / C4 补全** 后 |
-| 对应接口 | `docs/refactor/05-interfaces/launcher.ts` — **129 个顶层声明 / 1357 行**（94 interface + 17 type + 17 const + 1 function，另有 6 条 protocol re-export），`tsc --noEmit --strict` 通过（gate C1） |
-| 对应需求 | `docs/refactor/04-requirements/REQ-LAUNCH.md`（74 条 REQ；**interface-gate C4 = 74/74 = 100%**） |
+| 状态 | P2 接口草案 → **P2-gate（task-61）protocol re-export / C4 补全 + task-108 GO @req** 后 |
+| 对应接口 | `docs/refactor/05-interfaces/launcher.ts` — **129 个顶层声明 / 1362 行**（94 interface + 17 type + 17 const + 1 function，另有 6 条 protocol re-export），`tsc --noEmit --strict` 通过（gate C1） |
+| 对应需求 | `docs/refactor/04-requirements/REQ-LAUNCH.md`（86 条 REQ = 74 legacy + §19 GO-001..012；**interface-gate C4 = 86/86 = 100%**） |
 | P1 证据 | `src/packages/apps/codriver/tests/launcher/`（4 文件 / 30 用例），逐 REQ 映射见 `TRACEABILITY-LAUNCH.md` §2 |
 | 生成方式 | 脚本解析 launcher.ts 的 JSDoc `@req` + REQ-LAUNCH.md 的 REQ 块 + TRACEABILITY-LAUNCH.md §2 行，机器生成（§7 可复跑） |
 | 规则 | 每个 REQ ≥1 个接口声明；每个导出声明/方法有 `@req`；方法有 `@pure 或 @stateful`；数值有 `@units`；P3 计划 ID 沿用 `TBD-LAUNCH-*`；跨文件类型只 re-export 权威（protocol） |
@@ -14,7 +14,7 @@
 
 ### 0.1 结构
 
-§1 覆盖摘要 → §2 接口声明清单（129 个）→ §3 REQ↔接口↔P1↔P3 全量矩阵（74 行）→ §4 结论与缺口 → §5 关键契约与待定决策 → §6 Go 翻译约定 → §7 维护方式 → **§8 P2-gate 记录（protocol re-export / C4/C5/C2 前后）**。
+§1 覆盖摘要 → §2 接口声明清单（129 个）→ §3 REQ↔接口↔P1↔P3 全量矩阵（86 行）→ §4 结论与缺口 → §5 关键契约与待定决策 → §6 Go 翻译约定 → §7 维护方式 → **§8 P2-gate 记录（protocol re-export / C4/C5/C2 前后 + task-108 GO）**。
 
 ### 0.2 命名与权威决定（P2-W2n + P2-gate）
 
@@ -38,7 +38,7 @@ P1 launcher 测试把 `./platform` 与 `node:child_process` 作为外部边界 m
 
 ## 1. 覆盖摘要
 
-> REQ-LAUNCH 74 条：**interface-gate C4 = 74/74 = 100%**；C5 方法/数值标注 0 缺口；launcher+protocol 同名 6→0。
+> REQ-LAUNCH 86 条：**interface-gate C4 = 86/86 = 100%**；C5 方法/数值标注 0 缺口；launcher+protocol 同名 6→0。
 
 | REQ 组 | REQ 数 | 已映射 | 承载声明数 |
 |---|---|---|---|
@@ -54,142 +54,143 @@ P1 launcher 测试把 `./platform` 与 `node:child_process` 作为外部边界 m
 | REQ-LAUNCH-VOICE | 4 | 4 | 14 |
 | REQ-LAUNCH-SERVER | 5 | 5 | 17 |
 | REQ-LAUNCH-CLI | 4 | 4 | 1 |
+| REQ-LAUNCH-GO | 12 | 12 | 9 |
 
 ## 2. 接口声明清单（129 个）
 
 | # | 声明 | 类型 | 源码行 | Go 名 | 覆盖 REQ | 跨域 REQ 引用 |
 |---|---|---|---|---|---|---|
-| 1 | AppVersion | type | 103 | AppVersion | REQ-LAUNCH-FLOW-001 | — |
-| 2 | LauncherCallback | type | 106 | LauncherCallback | REQ-LAUNCH-STATE-003 | — |
-| 3 | LauncherVoidCallback | type | 109 | LauncherVoidCallback | REQ-LAUNCH-STATE-003 | — |
-| 4 | LauncherUnsubscribe | type | 112 | LauncherUnsubscribe | REQ-LAUNCH-STATE-003 | — |
-| 5 | LauncherConfig | interface | 115 | LauncherConfig | REQ-LAUNCH-FLOW-001、REQ-LAUNCH-FLOW-003、REQ-LAUNCH-FLOW-002、REQ-LAUNCH-PLUGIN-001、REQ-LAUNCH-GAME-004、REQ-LAUNCH-MAP-012 | 1 条 |
-| 6 | DEFAULT_PORT | const | 139 | DefaultPort | REQ-LAUNCH-FLOW-002 | — |
-| 7 | LauncherConfigLoader | interface | 142 | LoadConfig | REQ-LAUNCH-FLOW-002、REQ-LAUNCH-FLOW-001、REQ-LAUNCH-FLOW-003 | — |
-| 8 | Delay | interface | 152 | Delay | REQ-LAUNCH-SERVER-001 | — |
-| 9 | LauncherExit | interface | 158 | Exit | REQ-LAUNCH-SERVER-004、REQ-LAUNCH-SERVER-005 | — |
-| 10 | StdoutWriter | interface | 164 | Stdout | REQ-LAUNCH-HOME-002 | — |
-| 11 | LauncherPorts | interface | 170 | LauncherPorts | REQ-LAUNCH-FLOW-004、REQ-LAUNCH-STATE-001、REQ-LAUNCH-STATE-002、REQ-LAUNCH-STATE-003、REQ-LAUNCH-STATE-004 | — |
-| 12 | StepId | type | 194 | StepID | REQ-LAUNCH-STATE-001 | — |
-| 13 | StepState | type | 197 | StepState | REQ-LAUNCH-STATE-002 | — |
-| 14 | StepDefinition | interface | 200 | StepDefinition | REQ-LAUNCH-STATE-001 | — |
-| 15 | STEP_DEFINITIONS | const | 206 | StepDefinitions | REQ-LAUNCH-STATE-001 | — |
-| 16 | StepStatus | interface | 209 | StepStatus | REQ-LAUNCH-STATE-001、REQ-LAUNCH-STATE-002 | — |
-| 17 | LauncherStatusJson | interface | 230 | LauncherStatus | REQ-LAUNCH-STATE-003、REQ-LAUNCH-STATE-004 | — |
-| 18 | StatusSource | interface | 244 | StatusSource | REQ-LAUNCH-STATE-003、REQ-LAUNCH-STATE-004 | — |
-| 19 | StepUpdate | interface | 260 | StepUpdate | REQ-LAUNCH-STATE-002、REQ-LAUNCH-FLOW-001、REQ-LAUNCH-FLOW-002、REQ-LAUNCH-FLOW-003、REQ-LAUNCH-FLOW-004、REQ-LAUNCH-FLOW-005、REQ-LAUNCH-FLOW-006、REQ-LAUNCH-FLOW-007 | — |
-| 20 | LauncherOutcome | type | 274 | LauncherOutcome | REQ-LAUNCH-FLOW-005、REQ-LAUNCH-ERR-008 | — |
-| 21 | LauncherErrorCode | type | 281 | LauncherErrorCode | REQ-LAUNCH-ERR-008、REQ-LAUNCH-GAME-002、REQ-LAUNCH-SERVER-002、REQ-LAUNCH-ERR-007 | — |
-| 22 | LauncherError | interface | 294 | LauncherError | REQ-LAUNCH-ERR-008 | — |
-| 23 | Launcher | interface | 301 | Launcher | REQ-LAUNCH-FLOW-004、REQ-LAUNCH-FLOW-005、REQ-LAUNCH-FLOW-006 | — |
-| 24 | LauncherFlow | interface | 317 | LauncherFlow | REQ-LAUNCH-FLOW-004 | — |
-| 25 | LauncherContext | interface | 323 | LauncherContext | REQ-LAUNCH-FLOW-004、REQ-LAUNCH-HOME-001、REQ-LAUNCH-GAME-004 | — |
-| 26 | ConnectProbe | interface | 340 | ConnectProbe | REQ-LAUNCH-FLOW-005 | — |
-| 27 | ConnectProbeOptions | interface | 346 | ConnectProbeOptions | REQ-LAUNCH-FLOW-005 | — |
-| 28 | GameStep | interface | 354 | GameStep | REQ-LAUNCH-GAME-001、REQ-LAUNCH-GAME-002、REQ-LAUNCH-GAME-003、REQ-LAUNCH-GAME-004、REQ-LAUNCH-GAME-005 | — |
-| 29 | GameStepResult | interface | 365 | GameStepResult | REQ-LAUNCH-GAME-003、REQ-LAUNCH-GAME-005 | — |
-| 30 | PluginStep | interface | 377 | PluginStep | REQ-LAUNCH-PLUGIN-001、REQ-LAUNCH-PLUGIN-002、REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-007、REQ-LAUNCH-PLUGIN-008、REQ-LAUNCH-PLUGIN-009 | — |
-| 31 | PluginStepResult | interface | 383 | PluginStepResult | REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-007、REQ-LAUNCH-PLUGIN-008、REQ-LAUNCH-PLUGIN-009 | — |
-| 32 | MapStep | interface | 393 | MapStep | REQ-LAUNCH-MAP-012 | — |
-| 33 | MapStepResult | interface | 399 | MapStepResult | REQ-LAUNCH-MAP-012 | — |
-| 34 | VoiceStep | interface | 405 | VoiceStep | REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-004 | — |
-| 35 | VoiceStepResult | interface | 411 | VoiceStepResult | REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-004 | — |
-| 36 | ServerStep | interface | 417 | ServerStep | REQ-LAUNCH-SERVER-001、REQ-LAUNCH-SERVER-002、REQ-LAUNCH-SERVER-003、REQ-LAUNCH-SERVER-004、REQ-LAUNCH-SERVER-005 | — |
-| 37 | LauncherFactory | interface | 431 | LauncherFactory | REQ-LAUNCH-FLOW-004 | — |
-| 38 | createLauncher | function | 437 | NewLauncher | REQ-LAUNCH-FLOW-004 | — |
-| 39 | SetupMethod | type | 450 | SetupMethod | REQ-LAUNCH-SETUP-002 | — |
-| 40 | InternalHttpRequest | type | 453 | InternalHTTPRequest | REQ-LAUNCH-SETUP-002 | — |
-| 41 | InternalHttpResponse | type | 456 | InternalHTTPResponse | REQ-LAUNCH-SETUP-002 | — |
-| 42 | InternalHttpHandler | type | 459 | InternalHTTPHandler | REQ-LAUNCH-SETUP-002 | — |
-| 43 | InternalHttpListener | type | 462 | InternalHTTPListener | REQ-LAUNCH-SETUP-001 | — |
-| 44 | InternalHttpServer | type | 465 | InternalHTTPServer | REQ-LAUNCH-SETUP-001 | — |
-| 45 | SETUP_LISTEN_HOST | const | 481 | SetupListenHost | REQ-LAUNCH-SETUP-001 | — |
-| 46 | SetupPaths | interface | 484 | SetupPaths | REQ-LAUNCH-SETUP-002、REQ-LAUNCH-SETUP-003、REQ-LAUNCH-SETUP-004、REQ-LAUNCH-SETUP-005 | — |
-| 47 | SETUP_PATHS | const | 500 | SetupPathTable | REQ-LAUNCH-SETUP-002 | — |
-| 48 | SetupStatusResponse | interface | 503 | SetupStatusResponse | REQ-LAUNCH-SETUP-002 | — |
-| 49 | PickGameDirRequest | interface | 514 | PickGameDirRequest | REQ-LAUNCH-SETUP-003 | — |
-| 50 | PickGameDirOkResponse | interface | 520 | PickGameDirOk | REQ-LAUNCH-SETUP-003 | — |
-| 51 | PickGameDirErrorResponse | interface | 534 | PickGameDirError | REQ-LAUNCH-SETUP-003 | — |
-| 52 | EmptyOkResponse | interface | 542 | EmptyOkResponse | REQ-LAUNCH-SETUP-004 | — |
-| 53 | IconResponse | interface | 549 | IconResponse | REQ-LAUNCH-SETUP-002 | — |
-| 54 | PageResponse | interface | 557 | PageResponse | REQ-LAUNCH-SETUP-002 | — |
-| 55 | SetupHandlers | interface | 575 | SetupHandlers | REQ-LAUNCH-SETUP-002、REQ-LAUNCH-SETUP-003、REQ-LAUNCH-SETUP-004、REQ-LAUNCH-SETUP-005、REQ-LAUNCH-SETUP-006 | — |
-| 56 | SetupServer | interface | 599 | SetupServer | REQ-LAUNCH-SETUP-007、REQ-LAUNCH-SETUP-001、REQ-LAUNCH-SERVER-001 | — |
-| 57 | SetupServerConfig | interface | 609 | SetupServerConfig | REQ-LAUNCH-SETUP-001 | — |
-| 58 | SetupServerFactory | interface | 616 | SetupServerFactory | REQ-LAUNCH-SETUP-001 | — |
-| 59 | SetupCorrectedSemantics | interface | 632 | SetupCorrectedSemantics | REQ-LAUNCH-SETUP-003、REQ-LAUNCH-PAGE-001、REQ-LAUNCH-PAGE-002、REQ-LAUNCH-PAGE-003、REQ-LAUNCH-PAGE-004、REQ-LAUNCH-PAGE-005 | — |
-| 60 | SetupPageProtocol | interface | 645 | SetupPageProtocol | REQ-LAUNCH-PAGE-001、REQ-LAUNCH-PAGE-004 | — |
-| 61 | SETUP_PAGE_PROTOCOL | const | 659 | SETUP_PAGE_PROTOCOL | REQ-LAUNCH-PAGE-001、REQ-LAUNCH-PAGE-002、REQ-LAUNCH-PAGE-003、REQ-LAUNCH-PAGE-004、REQ-LAUNCH-PAGE-005 | — |
-| 62 | SetupPageRenderModel | interface | 662 | SetupPageRenderModel | REQ-LAUNCH-PAGE-002 | — |
-| 63 | SetupPageStepModel | interface | 672 | SetupPageStepModel | REQ-LAUNCH-PAGE-002 | — |
-| 64 | SetupPageActions | interface | 682 | SetupPageActions | REQ-LAUNCH-PAGE-003 | — |
-| 65 | PickGameDirResponseKind | type | 692 | PickGameDirResponseKind | REQ-LAUNCH-SETUP-003 | — |
-| 66 | SetupPageController | interface | 702 | SetupPageController | REQ-LAUNCH-PAGE-001、REQ-LAUNCH-PAGE-002、REQ-LAUNCH-PAGE-003、REQ-LAUNCH-PAGE-004、REQ-LAUNCH-PAGE-005、REQ-LAUNCH-GAME-001、REQ-LAUNCH-GAME-002、REQ-LAUNCH-GAME-003、REQ-LAUNCH-GAME-004、REQ-LAUNCH-GAME-005 | — |
-| 67 | LauncherSettings | interface | 714 | LauncherSettings | REQ-LAUNCH-GAME-001 | — |
-| 68 | LauncherSettingsStore | interface | 720 | LauncherSettingsStore | REQ-LAUNCH-GAME-001、REQ-LAUNCH-SETUP-003 | — |
-| 69 | GameDirSignal | interface | 734 | GameDirSignal | REQ-LAUNCH-GAME-003 | — |
-| 70 | RetrySignal | interface | 746 | RetrySignal | REQ-LAUNCH-SETUP-004、REQ-LAUNCH-MAP-012 | — |
-| 71 | RetryPolicy | interface | 754 | RetryPolicy | REQ-LAUNCH-MAP-012、REQ-LAUNCH-PLUGIN-001、REQ-LAUNCH-PLUGIN-002、REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-007、REQ-LAUNCH-PLUGIN-008、REQ-LAUNCH-PLUGIN-009 | — |
-| 72 | PluginMessageCatalog | interface | 768 | PluginMessageCatalog | REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-002 | — |
-| 73 | PluginDetailSuffixes | interface | 793 | PluginDetailSuffixes | REQ-LAUNCH-PLUGIN-008 | — |
-| 74 | PLUGIN_MESSAGES | const | 801 | PLUGIN_MESSAGES | REQ-LAUNCH-PLUGIN-003 | — |
-| 75 | PLUGIN_DETAIL_SUFFIXES | const | 803 | PLUGIN_DETAIL_SUFFIXES | REQ-LAUNCH-PLUGIN-008 | — |
-| 76 | PluginStepOrchestrator | interface | 821 | PluginStepOrchestrator | REQ-LAUNCH-PLUGIN-001、REQ-LAUNCH-PLUGIN-002、REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-007、REQ-LAUNCH-PLUGIN-008、REQ-LAUNCH-PLUGIN-009、REQ-LAUNCH-ERR-009、REQ-LAUNCH-MAP-001、REQ-LAUNCH-MAP-002、REQ-LAUNCH-MAP-003、REQ-LAUNCH-MAP-004、REQ-LAUNCH-MAP-005、REQ-LAUNCH-MAP-006、REQ-LAUNCH-MAP-007、REQ-LAUNCH-MAP-008、REQ-LAUNCH-MAP-009、REQ-LAUNCH-MAP-010、REQ-LAUNCH-MAP-011、REQ-LAUNCH-MAP-012、REQ-LAUNCH-ERR-001、REQ-LAUNCH-ERR-002、REQ-LAUNCH-ERR-003、REQ-LAUNCH-ERR-004、REQ-LAUNCH-ERR-005、REQ-LAUNCH-ERR-006 | — |
-| 77 | GameFingerprint | type | 832 | GameFingerprint | REQ-LAUNCH-MAP-001 | — |
-| 78 | MapPhaseSpec | interface | 843 | MapPhaseSpec | REQ-LAUNCH-MAP-006 | — |
-| 79 | MAP_PHASES | const | 856 | MAP_PHASES | REQ-LAUNCH-MAP-006 | — |
-| 80 | MAP_SHARE_TOTAL | const | 859 | MAP_SHARE_TOTAL | REQ-LAUNCH-MAP-006 | — |
-| 81 | MapBuildContext | interface | 862 | MapBuildContext | REQ-LAUNCH-MAP-004、REQ-LAUNCH-MAP-005 | — |
-| 82 | LaunchBuildProgress | interface | 870 | LaunchBuildProgress | REQ-LAUNCH-MAP-008 | — |
-| 83 | LaunchBuildResult | interface | 881 | LaunchBuildResult | REQ-LAUNCH-MAP-003、REQ-LAUNCH-MAP-010 | — |
-| 84 | MapFailureKind | type | 888 | MapFailureKind | REQ-LAUNCH-ERR-002 | — |
-| 85 | MapFailureExplanation | interface | 891 | MapFailureExplanation | REQ-LAUNCH-ERR-002、REQ-LAUNCH-ERR-003、REQ-LAUNCH-ERR-004、REQ-LAUNCH-ERR-005、REQ-LAUNCH-ERR-006 | — |
-| 86 | MapBuildPipeline | interface | 910 | MapBuildPipeline | REQ-LAUNCH-MAP-001、REQ-LAUNCH-MAP-002、REQ-LAUNCH-MAP-003、REQ-LAUNCH-MAP-004、REQ-LAUNCH-MAP-005、REQ-LAUNCH-MAP-006、REQ-LAUNCH-MAP-007、REQ-LAUNCH-MAP-008、REQ-LAUNCH-MAP-009、REQ-LAUNCH-MAP-010、REQ-LAUNCH-MAP-011、REQ-LAUNCH-ERR-001、REQ-LAUNCH-ERR-002、REQ-LAUNCH-ERR-003、REQ-LAUNCH-ERR-004、REQ-LAUNCH-ERR-005、REQ-LAUNCH-ERR-006 | — |
-| 87 | MapToolInvocation | interface | 922 | MapToolInvocation | REQ-LAUNCH-MAP-007 | — |
-| 88 | MapToolResult | interface | 936 | MapToolResult | REQ-LAUNCH-MAP-007 | — |
-| 89 | MapToolRunner | interface | 948 | MapToolRunner | REQ-LAUNCH-MAP-007 | — |
-| 90 | MapToolError | interface | 954 | MapToolError | REQ-LAUNCH-MAP-007 | — |
-| 91 | LogTailReader | interface | 963 | LogTailReader | REQ-LAUNCH-ERR-001 | — |
-| 92 | FailureClassifier | interface | 969 | FailureClassifier | REQ-LAUNCH-ERR-002 | — |
-| 93 | FailureReportBuilder | interface | 982 | FailureReportBuilder | REQ-LAUNCH-ERR-003、REQ-LAUNCH-ERR-004、REQ-LAUNCH-ERR-005、REQ-LAUNCH-ERR-006 | — |
-| 94 | FailureReportInput | interface | 988 | FailureReportInput | REQ-LAUNCH-ERR-005 | — |
-| 95 | PHASE_DISPLAY_NAMES | const | 1003 | PhaseDisplayNames | REQ-LAUNCH-ERR-003 | — |
-| 96 | MapArtifacts | interface | 1006 | MapArtifacts | REQ-LAUNCH-MAP-003、REQ-LAUNCH-MAP-006、REQ-LAUNCH-MAP-009 | — |
-| 97 | MAP_ARTIFACTS | const | 1018 | MAP_ARTIFACTS | REQ-LAUNCH-MAP-006 | — |
-| 98 | MapBuildController | interface | 1027 | MapBuildController | REQ-LAUNCH-MAP-012、REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-004 | — |
-| 99 | VoiceAssetSpec | interface | 1037 | VoiceAssetSpec | REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-001 | — |
-| 100 | DEFAULT_VOICE_ASSET | const | 1055 | DEFAULT_VOICE_ASSET | REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003 | — |
-| 101 | VoiceEnsureResult | interface | 1058 | VoiceEnsureResult | REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-004 | — |
-| 102 | DownloadProgress | interface | 1067 | DownloadProgress | REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003 | — |
-| 103 | AtomicDownloader | interface | 1087 | AtomicDownloader | REQ-LAUNCH-VOICE-003 | — |
-| 104 | DownloadError | interface | 1093 | DownloadError | REQ-LAUNCH-VOICE-003 | — |
-| 105 | VoiceCache | interface | 1100 | VoiceCache | REQ-LAUNCH-VOICE-001 | — |
-| 106 | VoiceDownloader | interface | 1114 | VoiceDownloader | REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-004 | — |
-| 107 | VoiceMessageCatalog | interface | 1120 | VoiceMessageCatalog | REQ-LAUNCH-VOICE-004 | — |
-| 108 | VOICE_MESSAGES | const | 1128 | VOICE_MESSAGES | REQ-LAUNCH-VOICE-004 | — |
-| 109 | CONTENT_LENGTH_HEADER | const | 1131 | CONTENT_LENGTH_HEADER | REQ-LAUNCH-VOICE-003 | — |
-| 110 | HandoffTiming | interface | 1138 | HandoffTiming | REQ-LAUNCH-SERVER-001、REQ-LAUNCH-SERVER-003 | — |
-| 111 | HANDOFF_TIMING | const | 1146 | HANDOFF_TIMING | REQ-LAUNCH-SERVER-001 | — |
-| 112 | ServerEnvironment | interface | 1149 | ServerEnvironment | REQ-LAUNCH-SERVER-002 | — |
-| 113 | SERVER_ENV_KEYS | const | 1160 | SERVER_ENV_KEYS | REQ-LAUNCH-SERVER-002 | — |
-| 114 | ServerSpawnSpec | interface | 1163 | ServerSpawnSpec | REQ-LAUNCH-SERVER-002 | — |
-| 115 | ServerHandle | interface | 1176 | ServerHandle | REQ-LAUNCH-SERVER-003、REQ-LAUNCH-SERVER-004 | — |
-| 116 | ServerReadyDetector | interface | 1186 | ServerReadyDetector | REQ-LAUNCH-SERVER-003 | — |
-| 117 | OutputTee | interface | 1192 | OutputTee | REQ-LAUNCH-HOME-003、REQ-LAUNCH-SERVER-003 | — |
-| 118 | ServerHandoff | interface | 1210 | ServerHandoff | REQ-LAUNCH-SERVER-001、REQ-LAUNCH-SERVER-002、REQ-LAUNCH-SERVER-003、REQ-LAUNCH-SERVER-004、REQ-LAUNCH-SERVER-005 | — |
-| 119 | ServerHandoffInput | interface | 1216 | ServerHandoffInput | REQ-LAUNCH-SERVER-001 | — |
-| 120 | ServerLauncher | interface | 1230 | ServerLauncher | REQ-LAUNCH-SERVER-002 | — |
-| 121 | ErrorReporter | interface | 1244 | ErrorReporter | REQ-LAUNCH-ERR-007、REQ-LAUNCH-ERR-008 | — |
-| 122 | ProcessErrorHooks | interface | 1252 | ProcessErrorHooks | REQ-LAUNCH-ERR-007 | — |
-| 123 | LauncherCLI | interface | 1266 | LauncherCLI | REQ-LAUNCH-CLI-001、REQ-LAUNCH-CLI-002、REQ-LAUNCH-CLI-003、REQ-LAUNCH-CLI-004、REQ-LAUNCH-FLOW-007 | — |
-| 124 | EnvironmentContract | interface | 1272 | EnvironmentContract | REQ-LAUNCH-FLOW-002、REQ-LAUNCH-MAP-007、REQ-LAUNCH-SERVER-002 | — |
-| 125 | ENVIRONMENT_CONTRACT | const | 1292 | ENVIRONMENT_CONTRACT | REQ-LAUNCH-FLOW-002 | — |
-| 126 | MapStamp | interface | 1295 | MapStamp | REQ-LAUNCH-MAP-010 | — |
-| 127 | MapProgress | interface | 1302 | MapProgress | REQ-LAUNCH-MAP-009 | — |
-| 128 | LauncherDataContracts | interface | 1313 | DataContracts | REQ-LAUNCH-HOME-001、REQ-LAUNCH-MAP-009、REQ-LAUNCH-MAP-010、REQ-LAUNCH-GAME-001、REQ-LAUNCH-PLUGIN-007 | — |
-| 129 | LauncherAssembler | interface | 1330 | LauncherAssembler | REQ-LAUNCH-FLOW-004 | — |
+| 1 | AppVersion | type | 104 | AppVersion | REQ-LAUNCH-FLOW-001、REQ-LAUNCH-GO-011 | — |
+| 2 | LauncherCallback | type | 107 | LauncherCallback | REQ-LAUNCH-STATE-003 | — |
+| 3 | LauncherVoidCallback | type | 110 | LauncherVoidCallback | REQ-LAUNCH-STATE-003 | — |
+| 4 | LauncherUnsubscribe | type | 113 | LauncherUnsubscribe | REQ-LAUNCH-STATE-003 | — |
+| 5 | LauncherConfig | interface | 116 | LauncherConfig | REQ-LAUNCH-FLOW-001、REQ-LAUNCH-GO-001、REQ-LAUNCH-GO-009、REQ-LAUNCH-FLOW-003、REQ-LAUNCH-FLOW-002、REQ-LAUNCH-PLUGIN-001、REQ-LAUNCH-GAME-004、REQ-LAUNCH-MAP-012 | 1 条 |
+| 6 | DEFAULT_PORT | const | 140 | DefaultPort | REQ-LAUNCH-FLOW-002 | — |
+| 7 | LauncherConfigLoader | interface | 143 | LoadConfig | REQ-LAUNCH-FLOW-002、REQ-LAUNCH-FLOW-001、REQ-LAUNCH-FLOW-003 | — |
+| 8 | Delay | interface | 153 | Delay | REQ-LAUNCH-SERVER-001 | — |
+| 9 | LauncherExit | interface | 159 | Exit | REQ-LAUNCH-SERVER-004、REQ-LAUNCH-SERVER-005、REQ-LAUNCH-GO-008 | — |
+| 10 | StdoutWriter | interface | 165 | Stdout | REQ-LAUNCH-HOME-002 | — |
+| 11 | LauncherPorts | interface | 171 | LauncherPorts | REQ-LAUNCH-FLOW-004、REQ-LAUNCH-STATE-001、REQ-LAUNCH-STATE-002、REQ-LAUNCH-STATE-003、REQ-LAUNCH-STATE-004 | — |
+| 12 | StepId | type | 195 | StepID | REQ-LAUNCH-STATE-001 | — |
+| 13 | StepState | type | 198 | StepState | REQ-LAUNCH-STATE-002 | — |
+| 14 | StepDefinition | interface | 201 | StepDefinition | REQ-LAUNCH-STATE-001 | — |
+| 15 | STEP_DEFINITIONS | const | 207 | StepDefinitions | REQ-LAUNCH-STATE-001 | — |
+| 16 | StepStatus | interface | 210 | StepStatus | REQ-LAUNCH-STATE-001、REQ-LAUNCH-STATE-002 | — |
+| 17 | LauncherStatusJson | interface | 231 | LauncherStatus | REQ-LAUNCH-STATE-003、REQ-LAUNCH-STATE-004 | — |
+| 18 | StatusSource | interface | 245 | StatusSource | REQ-LAUNCH-STATE-003、REQ-LAUNCH-STATE-004 | — |
+| 19 | StepUpdate | interface | 261 | StepUpdate | REQ-LAUNCH-STATE-002、REQ-LAUNCH-FLOW-001、REQ-LAUNCH-FLOW-002、REQ-LAUNCH-FLOW-003、REQ-LAUNCH-FLOW-004、REQ-LAUNCH-FLOW-005、REQ-LAUNCH-FLOW-006、REQ-LAUNCH-FLOW-007 | — |
+| 20 | LauncherOutcome | type | 275 | LauncherOutcome | REQ-LAUNCH-FLOW-005、REQ-LAUNCH-ERR-008 | — |
+| 21 | LauncherErrorCode | type | 282 | LauncherErrorCode | REQ-LAUNCH-ERR-008、REQ-LAUNCH-GAME-002、REQ-LAUNCH-SERVER-002、REQ-LAUNCH-ERR-007 | — |
+| 22 | LauncherError | interface | 295 | LauncherError | REQ-LAUNCH-ERR-008 | — |
+| 23 | Launcher | interface | 302 | Launcher | REQ-LAUNCH-FLOW-004、REQ-LAUNCH-FLOW-005、REQ-LAUNCH-FLOW-006 | — |
+| 24 | LauncherFlow | interface | 318 | LauncherFlow | REQ-LAUNCH-FLOW-004 | — |
+| 25 | LauncherContext | interface | 324 | LauncherContext | REQ-LAUNCH-FLOW-004、REQ-LAUNCH-HOME-001、REQ-LAUNCH-GAME-004 | — |
+| 26 | ConnectProbe | interface | 342 | ConnectProbe | REQ-LAUNCH-FLOW-005、REQ-LAUNCH-GO-007 | — |
+| 27 | ConnectProbeOptions | interface | 348 | ConnectProbeOptions | REQ-LAUNCH-FLOW-005 | — |
+| 28 | GameStep | interface | 356 | GameStep | REQ-LAUNCH-GAME-001、REQ-LAUNCH-GAME-002、REQ-LAUNCH-GAME-003、REQ-LAUNCH-GAME-004、REQ-LAUNCH-GAME-005 | — |
+| 29 | GameStepResult | interface | 367 | GameStepResult | REQ-LAUNCH-GAME-003、REQ-LAUNCH-GAME-005 | — |
+| 30 | PluginStep | interface | 379 | PluginStep | REQ-LAUNCH-PLUGIN-001、REQ-LAUNCH-PLUGIN-002、REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-007、REQ-LAUNCH-PLUGIN-008、REQ-LAUNCH-PLUGIN-009 | — |
+| 31 | PluginStepResult | interface | 385 | PluginStepResult | REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-007、REQ-LAUNCH-PLUGIN-008、REQ-LAUNCH-PLUGIN-009 | — |
+| 32 | MapStep | interface | 395 | MapStep | REQ-LAUNCH-MAP-012 | — |
+| 33 | MapStepResult | interface | 401 | MapStepResult | REQ-LAUNCH-MAP-012 | — |
+| 34 | VoiceStep | interface | 407 | VoiceStep | REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-004 | — |
+| 35 | VoiceStepResult | interface | 413 | VoiceStepResult | REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-004 | — |
+| 36 | ServerStep | interface | 419 | ServerStep | REQ-LAUNCH-SERVER-001、REQ-LAUNCH-SERVER-002、REQ-LAUNCH-SERVER-003、REQ-LAUNCH-SERVER-004、REQ-LAUNCH-SERVER-005 | — |
+| 37 | LauncherFactory | interface | 434 | LauncherFactory | REQ-LAUNCH-FLOW-004、REQ-LAUNCH-GO-012 | — |
+| 38 | createLauncher | function | 440 | NewLauncher | REQ-LAUNCH-FLOW-004 | — |
+| 39 | SetupMethod | type | 453 | SetupMethod | REQ-LAUNCH-SETUP-002 | — |
+| 40 | InternalHttpRequest | type | 456 | InternalHTTPRequest | REQ-LAUNCH-SETUP-002 | — |
+| 41 | InternalHttpResponse | type | 459 | InternalHTTPResponse | REQ-LAUNCH-SETUP-002 | — |
+| 42 | InternalHttpHandler | type | 462 | InternalHTTPHandler | REQ-LAUNCH-SETUP-002 | — |
+| 43 | InternalHttpListener | type | 465 | InternalHTTPListener | REQ-LAUNCH-SETUP-001 | — |
+| 44 | InternalHttpServer | type | 468 | InternalHTTPServer | REQ-LAUNCH-SETUP-001 | — |
+| 45 | SETUP_LISTEN_HOST | const | 484 | SetupListenHost | REQ-LAUNCH-SETUP-001 | — |
+| 46 | SetupPaths | interface | 487 | SetupPaths | REQ-LAUNCH-SETUP-002、REQ-LAUNCH-SETUP-003、REQ-LAUNCH-SETUP-004、REQ-LAUNCH-SETUP-005 | — |
+| 47 | SETUP_PATHS | const | 503 | SetupPathTable | REQ-LAUNCH-SETUP-002 | — |
+| 48 | SetupStatusResponse | interface | 506 | SetupStatusResponse | REQ-LAUNCH-SETUP-002 | — |
+| 49 | PickGameDirRequest | interface | 517 | PickGameDirRequest | REQ-LAUNCH-SETUP-003 | — |
+| 50 | PickGameDirOkResponse | interface | 523 | PickGameDirOk | REQ-LAUNCH-SETUP-003 | — |
+| 51 | PickGameDirErrorResponse | interface | 537 | PickGameDirError | REQ-LAUNCH-SETUP-003 | — |
+| 52 | EmptyOkResponse | interface | 545 | EmptyOkResponse | REQ-LAUNCH-SETUP-004 | — |
+| 53 | IconResponse | interface | 552 | IconResponse | REQ-LAUNCH-SETUP-002 | — |
+| 54 | PageResponse | interface | 560 | PageResponse | REQ-LAUNCH-SETUP-002 | — |
+| 55 | SetupHandlers | interface | 578 | SetupHandlers | REQ-LAUNCH-SETUP-002、REQ-LAUNCH-SETUP-003、REQ-LAUNCH-SETUP-004、REQ-LAUNCH-SETUP-005、REQ-LAUNCH-SETUP-006 | — |
+| 56 | SetupServer | interface | 602 | SetupServer | REQ-LAUNCH-SETUP-007、REQ-LAUNCH-SETUP-001、REQ-LAUNCH-SERVER-001 | — |
+| 57 | SetupServerConfig | interface | 612 | SetupServerConfig | REQ-LAUNCH-SETUP-001 | — |
+| 58 | SetupServerFactory | interface | 619 | SetupServerFactory | REQ-LAUNCH-SETUP-001 | — |
+| 59 | SetupCorrectedSemantics | interface | 635 | SetupCorrectedSemantics | REQ-LAUNCH-SETUP-003、REQ-LAUNCH-PAGE-001、REQ-LAUNCH-PAGE-002、REQ-LAUNCH-PAGE-003、REQ-LAUNCH-PAGE-004、REQ-LAUNCH-PAGE-005 | — |
+| 60 | SetupPageProtocol | interface | 648 | SetupPageProtocol | REQ-LAUNCH-PAGE-001、REQ-LAUNCH-PAGE-004 | — |
+| 61 | SETUP_PAGE_PROTOCOL | const | 662 | SETUP_PAGE_PROTOCOL | REQ-LAUNCH-PAGE-001、REQ-LAUNCH-PAGE-002、REQ-LAUNCH-PAGE-003、REQ-LAUNCH-PAGE-004、REQ-LAUNCH-PAGE-005 | — |
+| 62 | SetupPageRenderModel | interface | 665 | SetupPageRenderModel | REQ-LAUNCH-PAGE-002 | — |
+| 63 | SetupPageStepModel | interface | 675 | SetupPageStepModel | REQ-LAUNCH-PAGE-002 | — |
+| 64 | SetupPageActions | interface | 685 | SetupPageActions | REQ-LAUNCH-PAGE-003 | — |
+| 65 | PickGameDirResponseKind | type | 695 | PickGameDirResponseKind | REQ-LAUNCH-SETUP-003 | — |
+| 66 | SetupPageController | interface | 705 | SetupPageController | REQ-LAUNCH-PAGE-001、REQ-LAUNCH-PAGE-002、REQ-LAUNCH-PAGE-003、REQ-LAUNCH-PAGE-004、REQ-LAUNCH-PAGE-005、REQ-LAUNCH-GAME-001、REQ-LAUNCH-GAME-002、REQ-LAUNCH-GAME-003、REQ-LAUNCH-GAME-004、REQ-LAUNCH-GAME-005 | — |
+| 67 | LauncherSettings | interface | 717 | LauncherSettings | REQ-LAUNCH-GAME-001 | — |
+| 68 | LauncherSettingsStore | interface | 723 | LauncherSettingsStore | REQ-LAUNCH-GAME-001、REQ-LAUNCH-SETUP-003 | — |
+| 69 | GameDirSignal | interface | 737 | GameDirSignal | REQ-LAUNCH-GAME-003 | — |
+| 70 | RetrySignal | interface | 749 | RetrySignal | REQ-LAUNCH-SETUP-004、REQ-LAUNCH-MAP-012 | — |
+| 71 | RetryPolicy | interface | 757 | RetryPolicy | REQ-LAUNCH-MAP-012、REQ-LAUNCH-PLUGIN-001、REQ-LAUNCH-PLUGIN-002、REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-007、REQ-LAUNCH-PLUGIN-008、REQ-LAUNCH-PLUGIN-009 | — |
+| 72 | PluginMessageCatalog | interface | 771 | PluginMessageCatalog | REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-002 | — |
+| 73 | PluginDetailSuffixes | interface | 796 | PluginDetailSuffixes | REQ-LAUNCH-PLUGIN-008 | — |
+| 74 | PLUGIN_MESSAGES | const | 804 | PLUGIN_MESSAGES | REQ-LAUNCH-PLUGIN-003 | — |
+| 75 | PLUGIN_DETAIL_SUFFIXES | const | 806 | PLUGIN_DETAIL_SUFFIXES | REQ-LAUNCH-PLUGIN-008 | — |
+| 76 | PluginStepOrchestrator | interface | 824 | PluginStepOrchestrator | REQ-LAUNCH-PLUGIN-001、REQ-LAUNCH-PLUGIN-002、REQ-LAUNCH-PLUGIN-003、REQ-LAUNCH-PLUGIN-004、REQ-LAUNCH-PLUGIN-005、REQ-LAUNCH-PLUGIN-006、REQ-LAUNCH-PLUGIN-007、REQ-LAUNCH-PLUGIN-008、REQ-LAUNCH-PLUGIN-009、REQ-LAUNCH-ERR-009、REQ-LAUNCH-MAP-001、REQ-LAUNCH-MAP-002、REQ-LAUNCH-MAP-003、REQ-LAUNCH-MAP-004、REQ-LAUNCH-MAP-005、REQ-LAUNCH-MAP-006、REQ-LAUNCH-MAP-007、REQ-LAUNCH-MAP-008、REQ-LAUNCH-MAP-009、REQ-LAUNCH-MAP-010、REQ-LAUNCH-MAP-011、REQ-LAUNCH-MAP-012、REQ-LAUNCH-ERR-001、REQ-LAUNCH-ERR-002、REQ-LAUNCH-ERR-003、REQ-LAUNCH-ERR-004、REQ-LAUNCH-ERR-005、REQ-LAUNCH-ERR-006 | — |
+| 77 | GameFingerprint | type | 835 | GameFingerprint | REQ-LAUNCH-MAP-001 | — |
+| 78 | MapPhaseSpec | interface | 846 | MapPhaseSpec | REQ-LAUNCH-MAP-006 | — |
+| 79 | MAP_PHASES | const | 859 | MAP_PHASES | REQ-LAUNCH-MAP-006 | — |
+| 80 | MAP_SHARE_TOTAL | const | 862 | MAP_SHARE_TOTAL | REQ-LAUNCH-MAP-006 | — |
+| 81 | MapBuildContext | interface | 865 | MapBuildContext | REQ-LAUNCH-MAP-004、REQ-LAUNCH-MAP-005 | — |
+| 82 | LaunchBuildProgress | interface | 873 | LaunchBuildProgress | REQ-LAUNCH-MAP-008 | — |
+| 83 | LaunchBuildResult | interface | 884 | LaunchBuildResult | REQ-LAUNCH-MAP-003、REQ-LAUNCH-MAP-010 | — |
+| 84 | MapFailureKind | type | 891 | MapFailureKind | REQ-LAUNCH-ERR-002 | — |
+| 85 | MapFailureExplanation | interface | 894 | MapFailureExplanation | REQ-LAUNCH-ERR-002、REQ-LAUNCH-ERR-003、REQ-LAUNCH-ERR-004、REQ-LAUNCH-ERR-005、REQ-LAUNCH-ERR-006 | — |
+| 86 | MapBuildPipeline | interface | 913 | MapBuildPipeline | REQ-LAUNCH-MAP-001、REQ-LAUNCH-MAP-002、REQ-LAUNCH-MAP-003、REQ-LAUNCH-MAP-004、REQ-LAUNCH-MAP-005、REQ-LAUNCH-MAP-006、REQ-LAUNCH-MAP-007、REQ-LAUNCH-MAP-008、REQ-LAUNCH-MAP-009、REQ-LAUNCH-MAP-010、REQ-LAUNCH-MAP-011、REQ-LAUNCH-ERR-001、REQ-LAUNCH-ERR-002、REQ-LAUNCH-ERR-003、REQ-LAUNCH-ERR-004、REQ-LAUNCH-ERR-005、REQ-LAUNCH-ERR-006 | — |
+| 87 | MapToolInvocation | interface | 925 | MapToolInvocation | REQ-LAUNCH-MAP-007 | — |
+| 88 | MapToolResult | interface | 939 | MapToolResult | REQ-LAUNCH-MAP-007 | — |
+| 89 | MapToolRunner | interface | 951 | MapToolRunner | REQ-LAUNCH-MAP-007 | — |
+| 90 | MapToolError | interface | 957 | MapToolError | REQ-LAUNCH-MAP-007 | — |
+| 91 | LogTailReader | interface | 966 | LogTailReader | REQ-LAUNCH-ERR-001 | — |
+| 92 | FailureClassifier | interface | 972 | FailureClassifier | REQ-LAUNCH-ERR-002 | — |
+| 93 | FailureReportBuilder | interface | 985 | FailureReportBuilder | REQ-LAUNCH-ERR-003、REQ-LAUNCH-ERR-004、REQ-LAUNCH-ERR-005、REQ-LAUNCH-ERR-006 | — |
+| 94 | FailureReportInput | interface | 991 | FailureReportInput | REQ-LAUNCH-ERR-005 | — |
+| 95 | PHASE_DISPLAY_NAMES | const | 1006 | PhaseDisplayNames | REQ-LAUNCH-ERR-003 | — |
+| 96 | MapArtifacts | interface | 1009 | MapArtifacts | REQ-LAUNCH-MAP-003、REQ-LAUNCH-MAP-006、REQ-LAUNCH-MAP-009 | — |
+| 97 | MAP_ARTIFACTS | const | 1021 | MAP_ARTIFACTS | REQ-LAUNCH-MAP-006 | — |
+| 98 | MapBuildController | interface | 1030 | MapBuildController | REQ-LAUNCH-MAP-012、REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-004 | — |
+| 99 | VoiceAssetSpec | interface | 1040 | VoiceAssetSpec | REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-001 | — |
+| 100 | DEFAULT_VOICE_ASSET | const | 1058 | DEFAULT_VOICE_ASSET | REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003 | — |
+| 101 | VoiceEnsureResult | interface | 1061 | VoiceEnsureResult | REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-004 | — |
+| 102 | DownloadProgress | interface | 1070 | DownloadProgress | REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003 | — |
+| 103 | AtomicDownloader | interface | 1090 | AtomicDownloader | REQ-LAUNCH-VOICE-003 | — |
+| 104 | DownloadError | interface | 1096 | DownloadError | REQ-LAUNCH-VOICE-003 | — |
+| 105 | VoiceCache | interface | 1103 | VoiceCache | REQ-LAUNCH-VOICE-001 | — |
+| 106 | VoiceDownloader | interface | 1117 | VoiceDownloader | REQ-LAUNCH-VOICE-001、REQ-LAUNCH-VOICE-002、REQ-LAUNCH-VOICE-003、REQ-LAUNCH-VOICE-004 | — |
+| 107 | VoiceMessageCatalog | interface | 1123 | VoiceMessageCatalog | REQ-LAUNCH-VOICE-004 | — |
+| 108 | VOICE_MESSAGES | const | 1131 | VOICE_MESSAGES | REQ-LAUNCH-VOICE-004 | — |
+| 109 | CONTENT_LENGTH_HEADER | const | 1134 | CONTENT_LENGTH_HEADER | REQ-LAUNCH-VOICE-003 | — |
+| 110 | HandoffTiming | interface | 1141 | HandoffTiming | REQ-LAUNCH-SERVER-001、REQ-LAUNCH-SERVER-003 | — |
+| 111 | HANDOFF_TIMING | const | 1149 | HANDOFF_TIMING | REQ-LAUNCH-SERVER-001 | — |
+| 112 | ServerEnvironment | interface | 1152 | ServerEnvironment | REQ-LAUNCH-SERVER-002 | — |
+| 113 | SERVER_ENV_KEYS | const | 1163 | SERVER_ENV_KEYS | REQ-LAUNCH-SERVER-002 | — |
+| 114 | ServerSpawnSpec | interface | 1166 | ServerSpawnSpec | REQ-LAUNCH-SERVER-002 | — |
+| 115 | ServerHandle | interface | 1179 | ServerHandle | REQ-LAUNCH-SERVER-003、REQ-LAUNCH-SERVER-004、REQ-LAUNCH-GO-006 | — |
+| 116 | ServerReadyDetector | interface | 1189 | ServerReadyDetector | REQ-LAUNCH-SERVER-003 | — |
+| 117 | OutputTee | interface | 1195 | OutputTee | REQ-LAUNCH-HOME-003、REQ-LAUNCH-SERVER-003 | — |
+| 118 | ServerHandoff | interface | 1214 | ServerHandoff | REQ-LAUNCH-SERVER-001、REQ-LAUNCH-SERVER-002、REQ-LAUNCH-SERVER-003、REQ-LAUNCH-SERVER-004、REQ-LAUNCH-SERVER-005、REQ-LAUNCH-GO-005 | — |
+| 119 | ServerHandoffInput | interface | 1220 | ServerHandoffInput | REQ-LAUNCH-SERVER-001 | — |
+| 120 | ServerLauncher | interface | 1234 | ServerLauncher | REQ-LAUNCH-SERVER-002 | — |
+| 121 | ErrorReporter | interface | 1248 | ErrorReporter | REQ-LAUNCH-ERR-007、REQ-LAUNCH-ERR-008 | — |
+| 122 | ProcessErrorHooks | interface | 1256 | ProcessErrorHooks | REQ-LAUNCH-ERR-007 | — |
+| 123 | LauncherCLI | interface | 1271 | LauncherCLI | REQ-LAUNCH-CLI-001、REQ-LAUNCH-CLI-002、REQ-LAUNCH-CLI-003、REQ-LAUNCH-CLI-004、REQ-LAUNCH-FLOW-007、REQ-LAUNCH-GO-002 | — |
+| 124 | EnvironmentContract | interface | 1277 | EnvironmentContract | REQ-LAUNCH-FLOW-002、REQ-LAUNCH-GO-003、REQ-LAUNCH-GO-004、REQ-LAUNCH-GO-010、REQ-LAUNCH-MAP-007、REQ-LAUNCH-SERVER-002 | — |
+| 125 | ENVIRONMENT_CONTRACT | const | 1297 | ENVIRONMENT_CONTRACT | REQ-LAUNCH-FLOW-002 | — |
+| 126 | MapStamp | interface | 1300 | MapStamp | REQ-LAUNCH-MAP-010 | — |
+| 127 | MapProgress | interface | 1307 | MapProgress | REQ-LAUNCH-MAP-009 | — |
+| 128 | LauncherDataContracts | interface | 1318 | DataContracts | REQ-LAUNCH-HOME-001、REQ-LAUNCH-MAP-009、REQ-LAUNCH-MAP-010、REQ-LAUNCH-GAME-001、REQ-LAUNCH-PLUGIN-007 | — |
+| 129 | LauncherAssembler | interface | 1335 | LauncherAssembler | REQ-LAUNCH-FLOW-004 | — |
 
-## 3. REQ ↔ 接口 ↔ P1 ↔ P3 全量矩阵（74 条）
+## 3. REQ ↔ 接口 ↔ P1 ↔ P3 全量矩阵（86 条）
 
 | REQ | 接口声明（Go 名） | P1-WP6 测试映射 | P3 计划 | 状态 |
 |---|---|---|---|---|
@@ -267,10 +268,22 @@ P1 launcher 测试把 `./platform` 与 `node:child_process` 作为外部边界 m
 | REQ-LAUNCH-CLI-002 | LauncherCLI(Go:LauncherCLI) | （无直接 P1 测试） | TBD-LAUNCH-CLI-002 | ✅ |
 | REQ-LAUNCH-CLI-003 | LauncherCLI(Go:LauncherCLI) | （无直接 P1 测试） | TBD-LAUNCH-CLI-003 | ✅ |
 | REQ-LAUNCH-CLI-004 | LauncherCLI(Go:LauncherCLI) | （无直接 P1 测试） | TBD-LAUNCH-CLI-004 | ✅ |
+| REQ-LAUNCH-GO-001 | LauncherConfig(Go:LauncherConfig) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-001 | ✅ |
+| REQ-LAUNCH-GO-012 | LauncherFactory(Go:LauncherFactory) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-012 | ✅ |
+| REQ-LAUNCH-GO-002 | LauncherCLI(Go:LauncherCLI) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-002 | ✅ |
+| REQ-LAUNCH-GO-003 | EnvironmentContract(Go:EnvironmentContract) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-003 | ✅ |
+| REQ-LAUNCH-GO-004 | EnvironmentContract(Go:EnvironmentContract) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-004 | ✅ |
+| REQ-LAUNCH-GO-005 | ServerHandoff(Go:ServerHandoff) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-005 | ✅ |
+| REQ-LAUNCH-GO-006 | ServerHandle(Go:ServerHandle) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-006 | ✅ |
+| REQ-LAUNCH-GO-007 | ConnectProbe(Go:ConnectProbe) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-007 | ✅ |
+| REQ-LAUNCH-GO-008 | LauncherExit(Go:Exit) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-008 | ✅ |
+| REQ-LAUNCH-GO-009 | LauncherConfig(Go:LauncherConfig) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-009 | ✅ |
+| REQ-LAUNCH-GO-010 | EnvironmentContract(Go:EnvironmentContract) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-010 | ✅ |
+| REQ-LAUNCH-GO-011 | AppVersion(Go:AppVersion) | —（Go/P6 形态，见 TRACEABILITY 新增节） | TBD-LAUNCH-GO-011 | ✅ |
 
 ## 4. 结论与已知缺口
 
-- REQ-LAUNCH gate C4 **100%**（74/74）；C5 **0 缺口**（79/79 方法纯度、7/7 数值 @units、coords N/A）；C1 tsc PASS。
+- REQ-LAUNCH gate C4 **100%**（86/86）；C5 **0 缺口**（79/79 方法纯度、7/7 数值 @units、coords N/A）；C1 tsc PASS。
 - 无 P1 直接测试的 REQ（接口已定义，P3/P5 必补）：
   | REQ | 内容 | 接口承载 | 覆盖方式 |
   |---|---|---|---|
@@ -329,16 +342,16 @@ P1 launcher 测试把 `./platform` 与 `node:child_process` 作为外部边界 m
 3. 跨文件类型只可 re-export protocol 权威；新增同名声明会被 gate C2 拦截（INTERFACE-INDEX §4.3）。
 4. P3 起替换 `TBD-LAUNCH-*`；P4 按 §6 核对。
 
-## 8. P2-gate 记录（task-61，2026-12-03）
+## 8. P2-gate 记录（task-61 + task-108，2026-12-03）
 
 ### 8.1 C4 / C5 / C2 前后数字（launcher 域）
 
 | 检查 | 前 | 后 | 说明 |
 |---|---|---|---|
-| C4 @req | **77%（57/74）** missing 17 | **100%（74/74）** missing 0 | 17 个缺失全部来自 `@req` 多 ID token（`、` 分隔）；已拆成独立 `@req` token 并补 `REQ-LAUNCH-ERR-009` 等引用 |
+| C4 @req | **77%（57/74）** missing 17 | **100%（86/86）** missing 0 | 17 个缺失全部来自 `@req` 多 ID token（`、` 分隔）；已拆成独立 `@req` token 并补 `REQ-LAUNCH-ERR-009` 等引用 |
 | C5 annotations | 0 缺口（79/79 purity、7/7 units、coords N/A） | **0 缺口**（同） | 保持；re-export 未移除任何带标注成员 |
 | C2 duplicates（launcher 参与） | **6 个名字**（launcher+protocol）：HttpMethod、HttpHeaders、HttpFetchResponse、ByteStream、HttpFetchOptions、HttpFetcher | **0** | 全部改为 protocol re-export / 改名 `HttpHeadersView` |
-| C1 tsc --strict（13 文件） | PASS | **PASS** | protocol 类型 + status 字面量迁移验证通过 |
+| C1 tsc --strict（14 文件） | PASS | **PASS** | protocol 类型 + status 字面量迁移验证通过 |
 
 全局变化（同一次 gate 快照，含其他域并行修改）：C2 duplicateNames **74→66**（-8 = launcher+protocol 6 + platform+protocol 2），fileCombos **27→25**；C4 文件级 remaining failures 从 5→3（build/protocol/server；launcher/platform 已 PASS）。
 
@@ -381,3 +394,22 @@ launcher 域已满足 P2 接口门禁属本域部分：C4 100%、C5 0 缺口、C
 | Handler/Unsubscribe/VoidHandler | web.ts | libs 收敛通用回调前保持；与 launcher 的 LauncherCallback 族不冲突 |
 | Clock | build.ts、web.ts | platform.Clock 权威；import 或改名 |
 | FileSystemPort / ProcessRunner | generator.ts、plugin.ts、map.ts | import platform 权威 |
+
+### 8.6 task-108 @req 补齐（REQ v0.2 新增 GO-001..012）
+
+- **C4 前后**：前 required 86 / referenced 75 / missing 12（REQ-LAUNCH-GO-001..012，86%）→ 后 **86/86 = 100%**、missing 0。
+- **标签落点**：
+  | REQ | 承载声明 |
+  |---|---|
+  | GO-001 / GO-009 | LauncherConfig（产品形态/平台范围） |
+  | GO-002 | LauncherCLI（子命令矩阵） |
+  | GO-003 / GO-004 / GO-010 | EnvironmentContract（开发标志/env 权威/日志级别） |
+  | GO-005 | ServerHandoff（同二进制 server 子进程与交接） |
+  | GO-006 | ServerHandle（ready 契约） |
+  | GO-007 | ConnectProbe（单实例锁/形状校验） |
+  | GO-008 | LauncherExit（信号/退出码） |
+  | GO-011 | AppVersion（版本单一源） |
+  | GO-012 | LauncherFactory（启动入口） |
+- **校验**：gate C1（tsc --strict，14 个接口文件）PASS；矩阵 86 行全部映射（0 未覆盖）；C5 保持 0 缺口。
+- **追踪**：GO 系列无 P1 直接证据（P1 无 Go 形态）；P3/P4/P5 验收计划见 TRACEABILITY-LAUNCH §2.2。
+- **备注**：修正单行 JSDoc 中加入 @req 时的闭合空格（避免解析器把声明吞入前序注释）。

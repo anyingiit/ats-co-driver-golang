@@ -2,7 +2,7 @@
 
 | 项目 | 值 |
 |---|---|
-| 状态 | P2 修订版（2026-12-03，web agent；任务 P2-prep REQ-UIAPI + task-84 按 ADR-006/007/008/013/017 修订） |
+| 状态 | P2 修订版 v0.3（2026-12-03，web agent；P2-prep REQ-UIAPI + task-84 ADR-006/007/008/013/017 + task-109 P1-020 events 权威收口） |
 | 对应需求 | docs/refactor/04-requirements/REQ-UIAPI.md（66 条 REQ） |
 | P1 服务端证据 | src/packages/apps/codriver/tests/server/：14 个测试文件 / 80 个用例（WP7；全部 describe.skipIf(!hasRealMap())） |
 | P1 客户端证据 | src/packages/apps/codriver/tests/web/：8 文件 / 137 用例（WP8，消费侧契约） |
@@ -182,7 +182,7 @@
 | P1-014 | §0.3/§2.1/REQ-027 | 错误体例外：launcher setup 不属本域（{ok}/ADR-003）；dashboard API 仍 {error} | p2 review/ADR-003 | fixed |
 | P1-018 | §0.3/§0.4/§8 | 退出码映射引用 ADR-008 Q-LIBS-02 + ADR-013；本域不定义进程退出码 | ADR-008/013 | fixed（跨域引用） |
 | P1-015 | REQ-UIAPI-030/§0.4 | 环境变量清单补 CODRIVER_PLUGIN_WS/TEST_MODE/LOG_LEVEL/DATA_DIR/RESOURCES_DIR/--port 0（跨 LAUNCH/PLAT 总表） | ADR-013 | fixed（本域引用；LAUNCH/PLAT 定稿总表） |
-| P1-020 | §2.4 events 行、§7.1 | events 元素 schema 权威=REQ-PLUG §2.2；UIAPI 只承诺数组/最近5/旧→新；attr 待 PLUG 回填 | p2 review/REQ-PLUG | partial（1 项待插件域回复） |
+| P1-020 | §2.4 events 行、§7.1 | events 元素 schema 唯一权威=REQ-PLUG §2.3/REQ-PLUG-026；{id,time,attr?:object}，attr 开放 JSON；UIAPI 只承诺数组/最近5/旧→新，不再待回复 | p2 review/REQ-PLUG | fixed |
 | P1-021 | REQ-UIAPI-030/§0.4 | ready 契约=HH:MM:SS ready: open <urls>；SIGTERM ≤5s 退出 0；P5 用 /api/meta | ADR-013 | fixed |
 | 计数口径 | header/§2.7/§6 | HTTP 21 项、WS 12 条契约（11 payload+忽略） | p2 review | fixed |
 | ADR-017 单位 | §0.3/§2.4/§2.5/§2.6 | physical metre / display distance-time / game minute 统一；删除“game metre/game second”歧义字段标签 | ADR-017 | fixed |
@@ -254,7 +254,7 @@
 | 项 | 本域契约 | 待确认方 | 影响 |
 |---|---|---|---|
 | game/paused 首帧前存在性 | UIAPI wire：可省略（首帧后恒有）；PLUG 称恒存在；TEL 称首帧前省略 | REQ-PLUG/TEL | 若要求恒有，server 需首帧前合成默认值（契约变更） |
-| events.attr 字段集合 | UIAPI 只承诺 object[]/最近 5 条/旧→新；元素权威=PLUG §2.2 | REQ-PLUG | PLUG 回填 attr 完整字段表后本文件/客户端更新 |
+| events.attr 字段集合 | **已关闭**：UIAPI 只承诺 object[]/最近 5 条/旧→新；元素权威=REQ-PLUG §2.3/REQ-PLUG-026（attr 开放 JSON，观测字段见 PLUG §2.3） | PLUG 已定稿 | 客户端只读 id/attr，不假设闭集；无需再等回复 |
 | truck 配置键集合 | 原样透传 cfg.truck（无则 {}）；WEB 消费 rpm.limit/fuel.capacity | REQ-PLUG/TEL | 完整键集合用于 WB 类型标注，非 wire 阻塞 |
 | REQ-LAUNCH/PLAT 环境变量总表 | CODRIVER_PLUGIN_WS/TEST_MODE/LOG_LEVEL/DATA_DIR/RESOURCES_DIR/--port 0 等 | REQ-LAUNCH/PLAT | 本域只引用；P5 依赖 ADR-013 落地 |
 
@@ -269,3 +269,11 @@
 
 ---
 生成记录：2026-12-03（P2 修订版 task-84），依据 REQ-UIAPI.md（66 REQ，ADR-006/007/008/013/017 修订）、WP7 14 文件/80 用例、WP8 8 文件/137 用例、web.ts；映射由脚本校验（80/80 用例映射，66/66 REQ 有条目，62 有 WP7 证据、4 缺口）；本轮契约修订 14 项登记 §2.1，仍待插件域回复 4 项（§4.5）。
+
+### 4.6 P2 收口记录（task-109）
+
+| 项 | REQ/位置 | 变更 | 状态 |
+|---|---|---|---|
+| events attr 权威 | REQ-UIAPI §2.4 events 行、§7.1/§7.2/§9 | 引用 REQ-PLUG §2.3 + REQ-PLUG-026；attr 开放 JSON；删除“待 PLUG 回复”互指 pending | fixed |
+| 单位/计数/字段 | REQ-UIAPI §0.3/§2.4/§2.5/§2.6/§6 | 已在 task-84 完成，task-109 未变更 | fixed（维持） |
+

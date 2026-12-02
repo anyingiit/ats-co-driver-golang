@@ -2,12 +2,21 @@
 
 | 项目 | 值 |
 |---|---|
-| 状态 | **草案（P2 提前调研；不改变 P1 优先级）** |
+| 状态 | **P2 修订版 v0.2（2026-12-03）** — task-109 收口 P1-009/012/013/017（buttons=12、HTTP=21、WS 11 payload+未知忽略、settings 权威=REQ-UIAPI §2.2） |
 | 编写 | 2026-12-03，web agent（P1-WP8 owner） |
 | 依据 | 原实现只读源码（web/app.js、widgets.js、demo.js、index.html、connect.html、setup.html、manifest.webmanifest、app.css；server.ts 静态服务/WS/HTTP；launcher.ts setup 页；build/build.mjs）；P1-WP8 测试与实际行为；03-known-defects.md |
 | 读者 | P2 需求评审、P3 clean-room 测试作者、P4 Go 实现者、P5 UI 行为对照执行者 |
 | 约束 | P3/P4 只能依据本目录 + 05-interfaces + 测试，不得阅读原代码；本文件描述**外部可观察行为**（DOM/网络/存储/像素），内部公式单列"算法规格"并给出公式与样例 |
 | 关联 | 04-requirements/README.md（规范）、REQ-NAV.md（导航数据契约）、REQ-UIAPI（HTTP/WS 服务端契约，P2 并行编写）、TRACEABILITY-WEB.md（测试映射）、03-known-defects.md（REQ-BUG-1/2） |
+
+### 0.1 P2 修订记录（task-109，2026-12-03）
+
+| 评审项 | 裁定/修订 | 落点 |
+|---|---|---|
+| P1-009 buttons 默认 | 以 REQ-UIAPI §2.2/服务端 DEFAULT_SETTINGS 为准=12 个（engine/light/hblight/flasher4way/lblinker/rblinker/wipers/parkingbrake/cruiectrl/horn/parking_cams/beacon）；REQ-WEB 不再定义默认值，只在默认布局/demo 中使用 12 | §1 默认布局、REQ-WEB-061、REQ-WEB-110、§2.6 |
+| P1-017 settings 双写 | schema/字段/默认值权威=REQ-UIAPI §2.2；REQ-WEB §2.6 改为“客户端采集点/使用点”视图，删除类型/默认列 | §2.6/REQ-WEB-071 |
+| P1-012 HTTP 计数 | 21 项=客户端使用 19（含 connect 页）+契约补齐 2（meta/suggest）；§2.3 清单同步 | §2.3 |
+| P1-013 WS 计数 | 11 类有 payload + 未知 type 忽略 = 12 条契约（与 REQ-UIAPI §2.7 一致） | §0/§2.4/REQ-WEB-091 |
 
 **路径缩写**（本文件其余部分使用）：
 
@@ -39,7 +48,7 @@
 5. **导航显示**：nav banner、junction view（自动缩放/车道/振动/then）、路线与停靠点 marker、行程/交付卡片、时间/ETA 格式、休息计划、事件列表。
 6. **Widget 体系**：14 个 widget 定义 + 10 个普通按钮 + 28 个车辆控制、四区布局、默认布局、布局持久化、渲染缓存 key。
 7. **设置/主题/单位/语音/常亮**：设置页 7 个 tab 与控件语义、settings 保存/应用、auto/day/night、imperial/metric、Web Speech 语音、Screen Wake Lock/video 回退、车辆控制与雨刷/车窗/收音机状态。
-8. **通信**：WS 连接/重连与 12 类消息的客户端处理、HTTP api() 同源调用清单、错误降级、toast。
+8. **通信**：WS 连接/重连与 11 类有 payload + 未知 type 忽略（12 条契约）的客户端处理、HTTP api() 同源调用清单（21 项）、错误降级、toast。
 9. **连接页/setup 页**：轮询、二维码、游戏连接状态、setup 步骤渲染、错误/重试/打开日志/报告链接、setup→connect 跳转。
 10. **demo 模式**（?demo）：假 server/假 WS、确定性数据、query 参数、localStorage 布局。
 11. **缺陷需求**：REQ-BUG-1（箭头 1 CSS px 抖动，需 subpixelPositioning）与 REQ-BUG-2（bearing 收敛角）的 **web 侧契约**；WP8 发现的清理/死代码候选；V8 覆盖率观测伪影说明。
@@ -159,7 +168,7 @@
 | 布局键 layoutKey | (min(screen.w,screen.h)>=600 ? 'tablet':'phone') + '-' + (innerWidth>innerHeight?'landscape':'portrait') | WJ:509-512 | |
 | 四区 | ZONES=['quick','cluster','side','dock']；ZONE_LABEL={quick:'Map shortcuts',cluster:'Instrument cluster',side:'Side panel',dock:'Dock'} | WJ:116-117 | |
 | 区域允许类型 | BTN_ZONES=['dock','quick','side']；GAUGE_ZONES=['cluster','side','quick']；CARD_ZONES=['side'] | WJ:118-120 | |
-| 默认布局 | quick:['stop:fuel','stop:rest','stop:service','btn:favs']；cluster:['speed','revs','fuel','telltales']；side:['delivery','trip','restplan']；dock:settings.buttons（缺省 ['lblinker','light','hblight','wipers','flasher4way','parkingbrake','cruiectrl','engine','horn','rblinker']）过滤 CTL 后映射 'ctl:'+id | WJ:513-522 | |
+| 默认布局 | quick:['stop:fuel','stop:rest','stop:service','btn:favs']；cluster:['speed','revs','fuel','telltales']；side:['delivery','trip','restplan']；dock=settings.buttons（缺省 12 个：engine/light/hblight/flasher4way/lblinker/rblinker/wipers/parkingbrake/cruiectrl/horn/parking_cams/beacon；REQ-UIAPI §2.2）过滤 CTL 后映射 'ctl:'+id | WJ:513-522；REQ-UIAPI §2.2 | |
 | 拖拽阈值 | 卡片 hold 350 ms；滑动 >8 px 取消 tap/hold；toast 1.8 s 移除 justAdded；预览 rAF 缩放 | WJ:730-776、WJ:651-662 | |
 | localStorage 键 | dl.headingUp、dl.mapButtonsFolded、dl.panelHidden、dl.winL、dl.winR、dl.radioOn、dl.speakHere；demo 额外 demoLayouts | AJ:15,320,324,865,867,1204、AJ:1135、DJ:13 | 前缀 dl. |
 | 语音 | rate=clamp(0.5,2,1+rate/10)；volume=clamp(0,1,volume/100)；lang='en-US' | AJ:1205-1215 | |
@@ -209,7 +218,7 @@
 | dl.speakHere | bool，默认 true | 设置页 Speak on this device | speakHere 是否朗读 | AJ:1204,1135 |
 | demoLayouts | JSON object，默认 '{}' | demo 模式 PUT /api/settings | demo 初始 layouts | DJ:13,49 |
 
-### 2.3 HTTP 客户端调用清单（同源；api(method,url,body) 统一 JSON）
+### 2.3 HTTP 客户端调用清单（21 项=客户端使用 19+契约补齐 2；权威=REQ-UIAPI §6.1；同源；api(method,url,body) 统一 JSON）
 
 | # | 方法/路径 | 请求体（客户端） | 客户端消费的响应字段 | 失败/降级 | 依据 |
 |---|---|---|---|---|---|
@@ -231,8 +240,13 @@
 | 16 | PUT /api/job/earliest | {earliest: number 或 null} | {error?} | error→toast；成功 toast 清空/保存 | AJ:773-792 |
 | 17 | GET /sprites.json | 无 | {name:{width,height},...} | 失败→spriteNorm=null（用原始尺寸） | AJ:172-186 |
 | 18 | GET /api/settings（仅 demo 客户端用） | 无 | demoSettings | demo 内部 | DJ:48-51 |
+| 19 | GET /api/connect（connect 页） | 无 | {urls:[string], plugin:bool} | 失败显示等待/错误文案 | SB:2524-2526 |
+| 20 | GET /api/meta（契约补齐；客户端当前不消费） | 无 | {bounds:[4], mapMPerGameM:number, laneM:4.5} | 忽略（P5/第三方可用） | SB:2518-2524；REQ-UIAPI-001 |
+| 21 | POST /api/suggest（契约补齐；WB suggestStop/页面建议按钮） | {} 或 {kind?} | stop 对象 | error→toast；P5 断言 | REQ-UIAPI-022；WB P2-W2j |
 
-### 2.4 WebSocket 契约（客户端处理）
+### 2.4 WebSocket 契约（客户端处理；11 类 payload + 未知 type 忽略=12 条契约，权威=REQ-UIAPI §2.7）
+
+> 计数口径：11 类有 payload 的服务端消息（hello/state/pos/refuel/route/suggestion/settings/arrived/notice/mapdata/say）+ 1 条未知 type 忽略规则 = 12 条契约；与服务端/UIAPI 一致。
 
 | 消息 type | 服务端字段（客户端读取） | 客户端行为 | 依据 |
 |---|---|---|---|
@@ -278,54 +292,56 @@
 | ?demo | index 内联脚本匹配 ?demo 或 &demo 参数后 document.write 引入 demo.js | IDX:157 |
 | demo 子参数 | ?theme=auto/day/night、?drive、?here=company/service/fuel/rest、&engine、?early=1 | DJ:15-16,104-112,121 |
 
-### 2.6 settings 对象契约（服务端 DEFAULT_SETTINGS 全量；客户端读取/写入的字段）
+### 2.6 settings 对象契约（客户端消费视图；**字段/默认值权威=REQ-UIAPI §2.2**）
 
-| 路径 | 类型/默认 | 客户端采集点 | 客户端使用点 |
+> 本表只列客户端采集点/使用点；类型/默认值不再在 REQ-WEB 重复定义，逐字段以 REQ-UIAPI §2.2 与服务端 DEFAULT_SETTINGS 为准。buttons 默认=12（见 §0.1）。
+
+| 路径 | schema/默认（权威=REQ-UIAPI §2.2） | 客户端采集点 | 客户端使用点 |
 |---|---|---|---|
-| units | 'imperial' 或 'metric'，默认 imperial | 设置→Display | imperial/fmtSpeed/speedUnit/fmtDist |
-| theme | 'auto'/'day'/'night'，默认 auto | Display / 地图主题按钮 | cycleTheme/autoTheme/themeIcon/mapStyle |
-| routeMode | 'fastest'/'shortest'/'smallRoads'，默认 fastest | Navigation | 仅回传（路由由服务端用） |
-| autoRouteJob | bool true | Navigation | 仅回传 |
-| suggestions | 'ask'/'auto'/'off'，默认 ask | Stops | 仅回传 |
-| fuel.enabled | bool true | Stops | fuel widget low 阈值判断 |
-| fuel.thresholdPct | 5..75 step5，默认 25 | Stops | fuel widget .low |
-| fuel.prefer | 'nearest'/'withRest'，默认 nearest | Stops | 回传 |
-| rest.enabled | bool true | Stops | 无（回传） |
-| rest.thresholdMin | 15..240 step15，默认 60 | Stops | rest widget .low、休息建议数据源 |
-| rest.prefer | 'any'/'withFuel'，默认 any | Stops | 回传 |
-| rest.planOnRoute | bool true | Stops | 回传 |
-| rest.useSpareTime | bool true | Stops | 回传 |
-| rest.durationMin | 60..900 step30，默认 600 | Stops | restAllowance 全文睡眠判断（缺省 600） |
-| speeding.enabled | bool true | Navigation | isSpeeding |
-| speeding.toleranceMph | 0..20 step1，默认 5 | Navigation | isSpeeding（公制额外乘 1.609） |
-| damage.enabled | bool true | Stops | 回传 |
-| damage.thresholdPct | 2..60 step1，默认 10 | Stops | damage widget low/crit、telltale damage |
-| actionPrompt.enabled | bool true | Stops | 服务端 placeHere（客户端只采集，不判断） |
-| keepAwake | bool true | Display | keepAwake（false→release） |
-| delivery.windowHours | 0..12 step1，默认 5 | Arrival | 回传（服务端窗口猜测） |
-| voice.output | 'pc'/'device'/'off'，默认 pc | Voice | voiceTest 分支（device→本机朗读） |
-| voice.guidance/stops/suggestions | bool true | Voice | 回传 |
-| voice.rate | -10..10 step1，默认 1 | Voice | 本机朗读 rate |
-| voice.volume | 0..100 step5，默认 90 | Voice | 本机朗读 volume |
-| voice.pcVoice | string，默认 '' | Voice（GET /api/voices 列表） | 回传 |
-| voice.earlyM | 500..5000 step250，默认 2000 | Voice | 回传 |
+| units | 见 REQ-UIAPI §2.2（不在此重复） | 设置→Display | imperial/fmtSpeed/speedUnit/fmtDist |
+| theme | 见 REQ-UIAPI §2.2（不在此重复） | Display / 地图主题按钮 | cycleTheme/autoTheme/themeIcon/mapStyle |
+| routeMode | 见 REQ-UIAPI §2.2（不在此重复） | Navigation | 仅回传（路由由服务端用） |
+| autoRouteJob | 见 REQ-UIAPI §2.2（不在此重复） | Navigation | 仅回传 |
+| suggestions | 见 REQ-UIAPI §2.2（不在此重复） | Stops | 仅回传 |
+| fuel.enabled | 见 REQ-UIAPI §2.2（不在此重复） | Stops | fuel widget low 阈值判断 |
+| fuel.thresholdPct | 见 REQ-UIAPI §2.2（不在此重复） | Stops | fuel widget .low |
+| fuel.prefer | 见 REQ-UIAPI §2.2（不在此重复） | Stops | 回传 |
+| rest.enabled | 见 REQ-UIAPI §2.2（不在此重复） | Stops | 无（回传） |
+| rest.thresholdMin | 见 REQ-UIAPI §2.2（不在此重复） | Stops | rest widget .low、休息建议数据源 |
+| rest.prefer | 见 REQ-UIAPI §2.2（不在此重复） | Stops | 回传 |
+| rest.planOnRoute | 见 REQ-UIAPI §2.2（不在此重复） | Stops | 回传 |
+| rest.useSpareTime | 见 REQ-UIAPI §2.2（不在此重复） | Stops | 回传 |
+| rest.durationMin | 见 REQ-UIAPI §2.2（不在此重复） | Stops | restAllowance 全文睡眠判断（缺省 600） |
+| speeding.enabled | 见 REQ-UIAPI §2.2（不在此重复） | Navigation | isSpeeding |
+| speeding.toleranceMph | 见 REQ-UIAPI §2.2（不在此重复） | Navigation | isSpeeding（公制额外乘 1.609） |
+| damage.enabled | 见 REQ-UIAPI §2.2（不在此重复） | Stops | 回传 |
+| damage.thresholdPct | 见 REQ-UIAPI §2.2（不在此重复） | Stops | damage widget low/crit、telltale damage |
+| actionPrompt.enabled | 见 REQ-UIAPI §2.2（不在此重复） | Stops | 服务端 placeHere（客户端只采集，不判断） |
+| keepAwake | 见 REQ-UIAPI §2.2（不在此重复） | Display | keepAwake（false→release） |
+| delivery.windowHours | 见 REQ-UIAPI §2.2（不在此重复） | Arrival | 回传（服务端窗口猜测） |
+| voice.output | 见 REQ-UIAPI §2.2（不在此重复） | Voice | voiceTest 分支（device→本机朗读） |
+| voice.guidance/stops/suggestions | 见 REQ-UIAPI §2.2（不在此重复） | Voice | 回传 |
+| voice.rate | 见 REQ-UIAPI §2.2（不在此重复） | Voice | 本机朗读 rate |
+| voice.volume | 见 REQ-UIAPI §2.2（不在此重复） | Voice | 本机朗读 volume |
+| voice.pcVoice | 见 REQ-UIAPI §2.2（不在此重复） | Voice（GET /api/voices 列表） | 回传 |
+| voice.earlyM | 见 REQ-UIAPI §2.2（不在此重复） | Voice | 回传 |
 
-| mapDlc | 'owned'/'all'，默认 owned | Map | 回传（变更触发服务端重建瓦片→mapdata） |
-| eta.fuelStopMin | 0..120 step5，默认 15 | Arrival | 回传 |
-| eta.serviceStopMin | 0..180 step5，默认 25 | Arrival | 回传 |
-| eta.pointStopMin | 0..240 step5，默认 0 | Arrival | 回传 |
-| eta.lightWaitSec | 0..60 step1，默认 15 | Arrival | 回传 |
-| eta.stopSignWaitSec | 0..30 step1，默认 4 | Arrival | 回传 |
-| junction.autoZoom | bool true | Navigation | updateJunction |
-| junction.leadSec | 6..40 step1，默认 15 | Navigation | updateJunction |
-| junction.lanes | bool true | Navigation | renderLanes show |
-| junction.vibrate | bool true | Navigation | 振动 |
-| camera.enabled | bool true | Camera | autoReverseCamera |
-| camera.autoOnReverse | bool true | Camera | autoReverseCamera |
-| layouts | Record<layoutKey, Record<zone, widgetId[]>>，默认 {} | Customize 模式 | currentLayout/mountLayout/saveLayout |
-| telltales | string[] 或 null（null=全部 12 项） | Display | telltales widget 过滤 |
-| telltalesHideOff | bool false | Display | body.hideOffTelltales（CSS 隐藏未点亮灯） |
-| buttons | string[]（CTL mix 名；缺省 10 个） | 服务端默认；客户端只读 | defaultLayout dock |
+| mapDlc | 见 REQ-UIAPI §2.2（不在此重复） | Map | 回传（变更触发服务端重建瓦片→mapdata） |
+| eta.fuelStopMin | 见 REQ-UIAPI §2.2（不在此重复） | Arrival | 回传 |
+| eta.serviceStopMin | 见 REQ-UIAPI §2.2（不在此重复） | Arrival | 回传 |
+| eta.pointStopMin | 见 REQ-UIAPI §2.2（不在此重复） | Arrival | 回传 |
+| eta.lightWaitSec | 见 REQ-UIAPI §2.2（不在此重复） | Arrival | 回传 |
+| eta.stopSignWaitSec | 见 REQ-UIAPI §2.2（不在此重复） | Arrival | 回传 |
+| junction.autoZoom | 见 REQ-UIAPI §2.2（不在此重复） | Navigation | updateJunction |
+| junction.leadSec | 见 REQ-UIAPI §2.2（不在此重复） | Navigation | updateJunction |
+| junction.lanes | 见 REQ-UIAPI §2.2（不在此重复） | Navigation | renderLanes show |
+| junction.vibrate | 见 REQ-UIAPI §2.2（不在此重复） | Navigation | 振动 |
+| camera.enabled | 见 REQ-UIAPI §2.2（不在此重复） | Camera | autoReverseCamera |
+| camera.autoOnReverse | 见 REQ-UIAPI §2.2（不在此重复） | Camera | autoReverseCamera |
+| layouts | 见 REQ-UIAPI §2.2（不在此重复） | Customize 模式 | currentLayout/mountLayout/saveLayout |
+| telltales | 见 REQ-UIAPI §2.2（不在此重复） | Display | telltales widget 过滤 |
+| telltalesHideOff | 见 REQ-UIAPI §2.2（不在此重复） | Display | body.hideOffTelltales（CSS 隐藏未点亮灯） |
+| buttons | 见 REQ-UIAPI §2.2（不在此重复） | 服务端默认；客户端只读 | defaultLayout dock |
 
 ### 2.7 route / state / suggestion 客户端消费字段（服务端 schema 见 REQ-UIAPI）
 
@@ -468,7 +484,7 @@
 | REQ-WEB-081 | 特殊控制（引擎/收音机/雨刷/车窗） | 是（app-ui） |
 | REQ-WEB-082 | 雨刷状态同步 | 是（app-ui） |
 | REQ-WEB-090 | WS 连接与重连 | 是（app-comms） |
-| REQ-WEB-091 | WS 12 类消息处理 | 是（app-comms） |
+| REQ-WEB-091 | WS 11 类 payload+未知忽略（12 条契约）消息处理 | 是（app-comms） |
 | REQ-WEB-092 | WS 发送消息形状 | 是（app-ui/widgets） |
 | REQ-WEB-093 | api() 语义与错误降级 | 是（app-edge/app-comms） |
 | REQ-WEB-094 | HTTP 调用清单与启动期请求 | 是（多文件） |
@@ -1047,7 +1063,7 @@
 
 #### REQ-WEB-061 四区布局与默认布局
 
-- **行为**：ZONES=['quick','cluster','side','dock']；每个 widget 定义 zones 决定可放置区；BTN_ZONES=['dock','quick','side']、GAUGE_ZONES=['cluster','side','quick']、CARD_ZONES=['side']。layoutKey() 依据 screen 短边>=600 判 tablet，innerWidth>innerHeight 判 landscape，得到 'tablet-landscape' 等 4 种键。currentLayout()：settings.layouts[layoutKey()] 存在且任一 zone 数组非空则用之，否则 defaultLayout()。defaultLayout()：quick=['stop:fuel','stop:rest','stop:service','btn:favs']；cluster=['speed','revs','fuel','telltales']；side=['delivery','trip','restplan']；dock=(settings.buttons 非空 ? settings.buttons : 10 个缺省 mix).filter(m=>CTL[m]).map(m=>'ctl:'+m)。
+- **行为**：ZONES=['quick','cluster','side','dock']；每个 widget 定义 zones 决定可放置区；BTN_ZONES=['dock','quick','side']、GAUGE_ZONES=['cluster','side','quick']、CARD_ZONES=['side']。layoutKey() 依据 screen 短边>=600 判 tablet，innerWidth>innerHeight 判 landscape，得到 'tablet-landscape' 等 4 种键。currentLayout()：settings.layouts[layoutKey()] 存在且任一 zone 数组非空则用之，否则 defaultLayout()。defaultLayout()：quick=['stop:fuel','stop:rest','stop:service','btn:favs']；cluster=['speed','revs','fuel','telltales']；side=['delivery','trip','restplan']；dock=(settings.buttons 非空 ? settings.buttons : 12 个缺省 mix).filter(m=>CTL[m]).map(m=>'ctl:'+m)；缺省 12 项见 REQ-UIAPI §2.2。
 - **触发/前置**：mountLayout/布局保存。
 - **输入/输出**：当前布局对象。
 - **边界与错误**：settings 为 null→defaultLayout 的 dock 用缺省 buttons；未知 button mix 被过滤；layouts 存在但全空数组→回退默认。
@@ -1163,7 +1179,7 @@
 
 #### REQ-WEB-071 settings schema 与客户端默认值
 
-- **行为**：settings 对象由服务端 GET /api/settings、WS hello/settings 提供（schema 见 §2.6）；客户端在 settings 为 null 时全部读取点必须使用缺省值（renderSettings 直接返回；isSpeeding 不启用；imperial()=true；themeIcon 缺省 auto；keepAwake 视为开启；autoTheme 保持 night；junction/camera/unit 等均使用代码内缺省）。settings 只整对象替换（applySettings），不存在局部合并（服务端负责 mergeDeep 后回传全量）。
+- **行为**：settings 对象由服务端 GET /api/settings、WS hello/settings 提供（**schema/默认值权威=REQ-UIAPI §2.2**；本文件 §2.6 仅列客户端采集/使用点）；客户端在 settings 为 null 时全部读取点必须使用缺省值（renderSettings 直接返回；isSpeeding 不启用；imperial()=true；themeIcon 缺省 auto；keepAwake 视为开启；autoTheme 保持 night；junction/camera/unit 等均使用代码内缺省）。settings 只整对象替换（applySettings），不存在局部合并（服务端负责 mergeDeep 后回传全量）。
 - **触发/前置**：首次 hello 前；服务端重启/离线。
 - **输入/输出**：无崩溃的默认界面（夜间主题、imperial、无设置页内容）。
 - **边界与错误**：settings 为 null 时打开设置页→renderSettings 无操作（空表单）；主题按钮无操作；布局不挂载（mountLayout 返回）。
@@ -1314,14 +1330,14 @@
 - **验收**：WP8 app-comms::reconnects after the socket closes；smoke（WS 实例 URL）。P3：TBD-WEB-090a（URL/立即连接）、TBD-WEB-090b（close 后 1.5 s 重连/徽标）。
 - **依据**：AJ:1167-1187、AJ:1259-1261。
 
-#### REQ-WEB-091 WS 12 类消息处理
+#### REQ-WEB-091 WS 11 类 payload+未知忽略（12 条契约）消息处理
 
 - **行为**：ws.onmessage：m=JSON.parse(e.data)；按 m.type 分派：pos→lastPosStream=performance.now()、camFix(m.p,((1-m.h) 乘 360)%360,abs(m.v))；state→render(m)；refuel→refuelActive=m.active；若 !active 且 pct!=null→toast('Fuel '+round(pct)+' %')；若 last 存在→renderPlace(last.here)；hello→applySettings(m.settings)、showRoute(m.route)、showSuggestion(m.suggestion)；route→showRoute(m.route)；suggestion→showSuggestion(m.suggestion)；settings→applySettings(m.settings)；arrived→toast((m.stop?'Stop reached: ':'Arrived: ')+m.name)、vibrate [300,100,300]；notice→toast(m.text)；mapdata→reloadMapData()；say→speakHere(m.text,m.urgent,m.rate,m.volume)；其它 type→忽略。字段/顺序见 §2.4。
 - **触发/前置**：服务端广播（state 10 Hz、pos 约 60 Hz）。
 - **输入/输出**：UI/相机/状态变化。
 - **边界与错误**：未知 type 忽略；JSON 解析失败会抛出（协议保证合法 JSON；异常会终止该次回调但不影响后续）；hello 先于其它消息（服务端在连接时立即发送）。
 - **平台差异**：无。
-- **验收**：WP8 app-comms::handles every message type（12 类全部分支）。P3：TBD-WEB-091a..l（逐类型分派与字段消费）。
+- **验收**：WP8 app-comms::handles every message type（11 类 payload 全部分支+未知 type 忽略）。P3：TBD-WEB-091a..l（逐类型分派与字段消费）。
 - **依据**：AJ:1168-1185、SB:2832-2868。
 
 #### REQ-WEB-092 WS 发送消息形状
@@ -1420,7 +1436,7 @@
 
 #### REQ-WEB-110 demo 模式（?demo）
 
-- **行为**：demo.js 为 IIFE，在 widgets/app 之前执行：定义 demoSettings（units imperial、theme night、routeMode fastest、autoRouteJob true、suggestions ask、fuel/rest/speeding/junction/camera 默认、buttons 10 个、layouts=JSON.parse(localStorage.demoLayouts||'{}')、telltales null、telltalesHideOff false）；?theme=... 覆盖 theme；merge(a,b) 深合并（b 非对象/数组/null 直接返回 b??a，嵌套对象递归，数组替换）；own 初始两个停靠点（Fuel+rest stop、Map point），job 固定 'Drake Car Dealer, Burlington'；at=[-119.6,35.2]；order(ws) 对所有停靠点做全排列，取从 at 出发依次经过再回 job 的最短顺序；makeRoute() 生成 {destination(stops.at(-1)), stops(带 n/final), hasJob:true, finalIsJob:true, line:[at,...各 stop.lngLat], distance:180000, duration:9000, steps:[]}；pushRoute() 重建 route 并（若有 ws）以 {type:'route'} 推给客户端；window.fetch 被替换：/api/settings（GET→demoSettings；PUT→merge 并 localStorage.setItem('demoLayouts')）、/api/favourites（固定两条）、/api/cities（[]）、/api/route/stop/<id>（从 own 移除、pushRoute、返回 route）、POST /api/route（mode==='replace' 则 own=[s] 否则追加、pushRoute、返回 route）、DELETE /api/route（own=[]、pushRoute、返回 route）、/api/suggest（按 kind 生成建议 lastSug 并通过 ws 推 {type:'suggestion'}，返回 stop）、/api/suggestion/accept（lastSug 存在则加入 own 并 pushRoute，返回 {}）、其它 /api/* → {error:'Demo mode'}、/sprites* → {}、其它 → 真实 fetch；window.WebSocket=FakeWS（readyState=1、构造后 50 ms 推 hello（settings/route/suggestion:null），随后每 200 ms 以 t+=0.2 推 state(t)）；send/close 为 console/no-op；state(t) 生成确定性数据（speed=26+sin(t/4) 乘 6、gear=speed>22?6:5、cruise=t%20>10?26.8:0、blinker=t%12<4、game.time=6 天 16:20+t、fuelPct 22、jobProgress 递增、lngLat 仅 ?drive、here 按 ?here=company/service/fuel/rest（&engine 影响 fuel/rest needEngineOff 场景）、plan 由 route.stops 生成、damage/job/timing（?early=1 → early=14）、restPlan、nav（lanes 4 条、after）、events 两条）。
+- **行为**：demo.js 为 IIFE，在 widgets/app 之前执行：定义 demoSettings（units imperial、theme night、routeMode fastest、autoRouteJob true、suggestions ask、fuel/rest/speeding/junction/camera 默认、buttons 12 个（REQ-UIAPI §2.2）、layouts=JSON.parse(localStorage.demoLayouts||'{}')、telltales null、telltalesHideOff false）；?theme=... 覆盖 theme；merge(a,b) 深合并（b 非对象/数组/null 直接返回 b??a，嵌套对象递归，数组替换）；own 初始两个停靠点（Fuel+rest stop、Map point），job 固定 'Drake Car Dealer, Burlington'；at=[-119.6,35.2]；order(ws) 对所有停靠点做全排列，取从 at 出发依次经过再回 job 的最短顺序；makeRoute() 生成 {destination(stops.at(-1)), stops(带 n/final), hasJob:true, finalIsJob:true, line:[at,...各 stop.lngLat], distance:180000, duration:9000, steps:[]}；pushRoute() 重建 route 并（若有 ws）以 {type:'route'} 推给客户端；window.fetch 被替换：/api/settings（GET→demoSettings；PUT→merge 并 localStorage.setItem('demoLayouts')）、/api/favourites（固定两条）、/api/cities（[]）、/api/route/stop/<id>（从 own 移除、pushRoute、返回 route）、POST /api/route（mode==='replace' 则 own=[s] 否则追加、pushRoute、返回 route）、DELETE /api/route（own=[]、pushRoute、返回 route）、/api/suggest（按 kind 生成建议 lastSug 并通过 ws 推 {type:'suggestion'}，返回 stop）、/api/suggestion/accept（lastSug 存在则加入 own 并 pushRoute，返回 {}）、其它 /api/* → {error:'Demo mode'}、/sprites* → {}、其它 → 真实 fetch；window.WebSocket=FakeWS（readyState=1、构造后 50 ms 推 hello（settings/route/suggestion:null），随后每 200 ms 以 t+=0.2 推 state(t)）；send/close 为 console/no-op；state(t) 生成确定性数据（speed=26+sin(t/4) 乘 6、gear=speed>22?6:5、cruise=t%20>10?26.8:0、blinker=t%12<4、game.time=6 天 16:20+t、fuelPct 22、jobProgress 递增、lngLat 仅 ?drive、here 按 ?here=company/service/fuel/rest（&engine 影响 fuel/rest needEngineOff 场景）、plan 由 route.stops 生成、damage/job/timing（?early=1 → early=14）、restPlan、nav（lanes 4 条、after）、events 两条）。
 - **触发/前置**：URL 含 ?demo（REQ-WEB-003）。
 - **输入/输出**：完全离线可用的演示 dashboard；无网络请求（除未知 URL 透传给真实 fetch）。
 - **边界与错误**：真实 fetch 失败由调用方处理；localStorage 不可用时 JSON.parse('') 会抛错（demo 无 try/catch，私有模式可能白屏——登记风险 REQ-WEB-120）；未知 here 值→here=null；?theme 非法值→按设置值（不校验）。

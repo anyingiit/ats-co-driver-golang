@@ -2,7 +2,7 @@
 
 | 项目 | 值 |
 |---|---|
-| 状态 | 草案（P2 提前调研，2026-12-03，plugin agent） |
+| 状态 | **P2 修订版（2026-12-03，plugin agent）** — task-109 按 ADR-017 改写 REQ-SUG 单位链并关闭 Q2；本表 §8 记录修订 |
 | 对应需求 | `docs/refactor/04-requirements/REQ-SUG.md`（62 条功能 REQ + 8 条 CLEANUP 候选 = 70 条） |
 | 需求↔测试基线 | WP7 测试（`src/packages/apps/codriver/tests/server/`，具体用例名见 §1/§2）；WP7R 报告；REQ-TEL/REQ-UIAPI/REQ-NAV/REQ-MAP 的对应条目 |
 | 接口锚点 | `docs/refactor/05-interfaces/plugin.ts`（PressScheduler/PRESS_POLICY/ServerPluginClientPort/WebPressRelayPort/PluginState 等边界）；server.ts 当前无 export（WP7R 缺陷 1），未来 server 接口见 §4（TBD） |
@@ -186,3 +186,4 @@
 3. P3 建立 TBD-SUG-* 后 → §1 P3 列替换实际测试名；新增接口契约测试同步 §4。
 4. REQ-TEL/UIAPI/NAV/MAP 字段变更 → 同步 §3/§4 与 REQ-SUG 边界条目。
 5. 本表与 `REQ-SUG.md` 必须同批更新；只改一方视为不一致。
+## 8. P2 修订记录（task-109，ADR-017）,,| 修订项 | 影响 REQ | 变更 | 依据 | 状态 |,|---|---|---|---|---|,| SUG 单位链/字段标签 | REQ-SUG-024、§2.4 stop 单位表、§0.3-3/6、§0.4、CLEANUP-08、Q2 | game metre/game second → display distance/display time（physical metre/second × MAP_SCALE=20，仅标称显示）；detour=display time，90 为 display 秒；补 ADR-017 引用 | ADR-017；REQ-MAP §1；REQ-UIAPI §2.6 | fixed |,| Q2 关闭 | REQ-SUG Q2 | detour 单位已由 ADR-017/UIAPI §2.6 定稿；不再等待 app-server | ADR-017 | closed |,,> 说明：§1/§2 的 P1 用例映射不变；P3 TBD-SUG-* 断言按 display 单位解释，不按 game metre/game second 旧标签。

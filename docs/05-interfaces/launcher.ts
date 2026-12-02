@@ -100,7 +100,7 @@ import type {
 // 0. 基础类型、常量与配置
 // ============================================================================
 
-/** 应用版本（状态 JSON 与错误报告共用；单一来源，见 CLEANUP-LAUNCH-011）。@default "1.0.4" @req REQ-LAUNCH-FLOW-001 @go AppVersion  @req REQ-LAUNCH-GO-011*/
+/** 应用版本（状态 JSON 与错误报告共用；单一来源，见 CLEANUP-LAUNCH-011）。@default "1.0.4" @req REQ-LAUNCH-FLOW-001 @go AppVersion  @req REQ-LAUNCH-GO-011 */
 export type AppVersion = string;
 
 /** 通用单参回调（launcher 内部；libs 收敛前临时命名，见 IF-IDX 跨域项）。@req REQ-LAUNCH-STATE-003 @go LauncherCallback */
@@ -112,7 +112,7 @@ export type LauncherVoidCallback = () => void;
 /** 取消订阅函数（幂等）。@req REQ-LAUNCH-STATE-003 @go LauncherUnsubscribe */
 export type LauncherUnsubscribe = LauncherVoidCallback;
 
-/** 启动器配置（由安装布局与环境决定）。@go LauncherConfig @req REQ-LAUNCH-FLOW-001  @req REQ-LAUNCH-GO-001 @req REQ-LAUNCH-GO-009*/
+/** 启动器配置（由安装布局与环境决定）。@go LauncherConfig @req REQ-LAUNCH-FLOW-001  @req REQ-LAUNCH-GO-001 @req REQ-LAUNCH-GO-009 */
 export interface LauncherConfig {
   /** 应用版本（写入 /setup/status.version 与错误报告）。@req REQ-LAUNCH-FLOW-001 @default "1.0.4" */
   readonly version: AppVersion;
@@ -155,7 +155,7 @@ export interface Delay {
   sleep(millis: number): Promise<void>;
 }
 
-/** 进程退出能力（server 子进程退出 → 启动器以同码退出；Go: os.Exit）。@req REQ-LAUNCH-SERVER-004 @req REQ-LAUNCH-SERVER-005 @go Exit  @req REQ-LAUNCH-GO-008*/
+/** 进程退出能力（server 子进程退出 → 启动器以同码退出；Go: os.Exit）。@req REQ-LAUNCH-SERVER-004 @req REQ-LAUNCH-SERVER-005 @go Exit  @req REQ-LAUNCH-GO-008 */
 export interface LauncherExit {
   /** 立即退出进程（不返回）。code=null → 0。@go Exit @stateful @req REQ-LAUNCH-SERVER-004 @units process-exit-code */
   exit(code: Nullable<number>): never;
@@ -1175,7 +1175,7 @@ export interface ServerSpawnSpec {
   readonly windowsHide: boolean;
 }
 
-/** server 句柄（就绪/退出/停止）。@req REQ-LAUNCH-SERVER-003 @req REQ-LAUNCH-SERVER-004 @go ServerHandle  @req REQ-LAUNCH-GO-006*/
+/** server 句柄（就绪/退出/停止）。@req REQ-LAUNCH-SERVER-003 @req REQ-LAUNCH-SERVER-004 @go ServerHandle  @req REQ-LAUNCH-GO-006 */
 export interface ServerHandle {
   /** 等待 stdout/stderr 出现 /ready: open/（无超时）。@req REQ-LAUNCH-SERVER-003 @go WaitReady @async @stateful */
   waitReady(): Promise<void>;
@@ -1273,7 +1273,7 @@ export interface LauncherCLI {
   run(args: readonly string[]): Promise<void>;
 }
 
-/** 环境变量契约（launcher 读取 + 传给子进程的键名）。@req REQ-LAUNCH-FLOW-002 等 @go EnvironmentContract  @req REQ-LAUNCH-GO-003 @req REQ-LAUNCH-GO-004 @req REQ-LAUNCH-GO-010*/
+/** 环境变量契约（launcher 读取 + 传给子进程的键名）。@req REQ-LAUNCH-FLOW-002 等 @go EnvironmentContract  @req REQ-LAUNCH-GO-003 @req REQ-LAUNCH-GO-004 @req REQ-LAUNCH-GO-010 */
 export interface EnvironmentContract {
   /** launcher 读取的环境变量键。 */
   readonly readKeys: {

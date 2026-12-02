@@ -1,0 +1,284 @@
+{"Time":"2026-12-03T05:19:40.252798+08:00","Action":"start","Package":"ats-co-driver/tests/build"}
+{"Time":"2026-12-03T05:19:40.357496+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_001"}
+{"Time":"2026-12-03T05:19:40.357552+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_001","Output":"=== RUN   TestGoTestBuild_001\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357586+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_001","Output":"    artifacts_test.go:17: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-001a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357603+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_001","Output":"--- FAIL: TestGoTestBuild_001 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357615+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_001","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357632+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_002"}
+{"Time":"2026-12-03T05:19:40.357636+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_002","Output":"=== RUN   TestGoTestBuild_002\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.35764+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_002","Output":"    artifacts_test.go:25: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-002a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357651+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_002","Output":"--- FAIL: TestGoTestBuild_002 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357655+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_002","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357659+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_003"}
+{"Time":"2026-12-03T05:19:40.357662+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_003","Output":"=== RUN   TestGoTestBuild_003\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357666+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_003","Output":"    artifacts_test.go:33: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-003a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357673+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_003","Output":"--- FAIL: TestGoTestBuild_003 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357682+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_003","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357686+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_004"}
+{"Time":"2026-12-03T05:19:40.357689+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_004","Output":"=== RUN   TestGoTestBuild_004\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357692+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_004","Output":"    artifacts_test.go:41: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-004a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357696+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_004","Output":"--- FAIL: TestGoTestBuild_004 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.3577+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_004","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357703+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_005"}
+{"Time":"2026-12-03T05:19:40.357706+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_005","Output":"=== RUN   TestGoTestBuild_005\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357718+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_005","Output":"    artifacts_test.go:49: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-005a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357726+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_005","Output":"--- FAIL: TestGoTestBuild_005 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.35773+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_005","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357734+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_006"}
+{"Time":"2026-12-03T05:19:40.357737+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_006","Output":"=== RUN   TestGoTestBuild_006\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357741+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_006","Output":"    artifacts_test.go:57: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-006a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357746+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_006","Output":"--- FAIL: TestGoTestBuild_006 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357749+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_006","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357753+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_007"}
+{"Time":"2026-12-03T05:19:40.357756+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_007","Output":"=== RUN   TestGoTestBuild_007\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357761+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_007","Output":"    artifacts_test.go:65: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-007a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357765+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_007","Output":"--- FAIL: TestGoTestBuild_007 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357768+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_007","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357771+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_008"}
+{"Time":"2026-12-03T05:19:40.357773+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_008","Output":"=== RUN   TestGoTestBuild_008\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357777+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_008","Output":"    artifacts_test.go:73: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-008a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.35778+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_008","Output":"--- FAIL: TestGoTestBuild_008 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357783+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_008","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357786+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_009"}
+{"Time":"2026-12-03T05:19:40.357789+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_009","Output":"=== RUN   TestGoTestBuild_009\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357792+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_009","Output":"    artifacts_test.go:81: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-014a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357799+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_009","Output":"--- FAIL: TestGoTestBuild_009 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357802+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_009","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357809+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_010"}
+{"Time":"2026-12-03T05:19:40.357812+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_010","Output":"=== RUN   TestGoTestBuild_010\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357816+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_010","Output":"    artifacts_test.go:89: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-015a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357824+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_010","Output":"--- FAIL: TestGoTestBuild_010 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357827+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_010","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357834+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_011"}
+{"Time":"2026-12-03T05:19:40.357837+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_011","Output":"=== RUN   TestGoTestBuild_011\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357841+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_011","Output":"    artifacts_test.go:97: P3-RED-UNIMPLEMENTED: TBD-BUILD-ART-016a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357845+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_011","Output":"--- FAIL: TestGoTestBuild_011 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357853+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_011","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357856+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_012"}
+{"Time":"2026-12-03T05:19:40.357859+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_012","Output":"=== RUN   TestGoTestBuild_012\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357864+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_012","Output":"    artifacts_test.go:105: P3-RED-UNIMPLEMENTED: TBD-BUILD-AST-009a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357868+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_012","Output":"--- FAIL: TestGoTestBuild_012 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357871+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_012","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357874+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_013"}
+{"Time":"2026-12-03T05:19:40.357877+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_013","Output":"=== RUN   TestGoTestBuild_013\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.35788+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_013","Output":"    artifacts_test.go:113: P3-RED-UNIMPLEMENTED: TBD-BUILD-AST-010a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357884+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_013","Output":"--- FAIL: TestGoTestBuild_013 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357892+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_013","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357895+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_014"}
+{"Time":"2026-12-03T05:19:40.357897+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_014","Output":"=== RUN   TestGoTestBuild_014\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357901+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_014","Output":"    artifacts_test.go:121: P3-RED-UNIMPLEMENTED: TBD-BUILD-AST-011a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357904+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_014","Output":"--- FAIL: TestGoTestBuild_014 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357907+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_014","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.35791+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_015"}
+{"Time":"2026-12-03T05:19:40.357912+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_015","Output":"=== RUN   TestGoTestBuild_015\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357916+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_015","Output":"    notices_test.go:16: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-001a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357919+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_015","Output":"--- FAIL: TestGoTestBuild_015 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357922+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_015","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357925+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_016"}
+{"Time":"2026-12-03T05:19:40.357927+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_016","Output":"=== RUN   TestGoTestBuild_016\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357931+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_016","Output":"    notices_test.go:24: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-002a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357934+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_016","Output":"--- FAIL: TestGoTestBuild_016 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357937+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_016","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.35794+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_017"}
+{"Time":"2026-12-03T05:19:40.357944+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_017","Output":"=== RUN   TestGoTestBuild_017\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357948+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_017","Output":"    notices_test.go:32: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-003a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357952+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_017","Output":"--- FAIL: TestGoTestBuild_017 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357955+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_017","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357962+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_018"}
+{"Time":"2026-12-03T05:19:40.357968+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_018","Output":"=== RUN   TestGoTestBuild_018\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357973+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_018","Output":"    notices_test.go:40: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-004a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357976+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_018","Output":"--- FAIL: TestGoTestBuild_018 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357982+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_018","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.357987+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_019"}
+{"Time":"2026-12-03T05:19:40.35799+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_019","Output":"=== RUN   TestGoTestBuild_019\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.357994+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_019","Output":"    notices_test.go:48: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-005a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.357998+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_019","Output":"--- FAIL: TestGoTestBuild_019 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358001+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_019","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358004+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_020"}
+{"Time":"2026-12-03T05:19:40.358007+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_020","Output":"=== RUN   TestGoTestBuild_020\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358013+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_020","Output":"    notices_test.go:56: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-006a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358022+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_020","Output":"--- FAIL: TestGoTestBuild_020 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358025+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_020","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358028+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_021"}
+{"Time":"2026-12-03T05:19:40.358031+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_021","Output":"=== RUN   TestGoTestBuild_021\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358034+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_021","Output":"    notices_test.go:64: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-007a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358039+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_021","Output":"--- FAIL: TestGoTestBuild_021 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358042+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_021","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358045+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_022"}
+{"Time":"2026-12-03T05:19:40.358048+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_022","Output":"=== RUN   TestGoTestBuild_022\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358054+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_022","Output":"    notices_test.go:72: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-008a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358058+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_022","Output":"--- FAIL: TestGoTestBuild_022 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358061+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_022","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358063+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_023"}
+{"Time":"2026-12-03T05:19:40.358069+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_023","Output":"=== RUN   TestGoTestBuild_023\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358073+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_023","Output":"    notices_test.go:80: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-009a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358076+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_023","Output":"--- FAIL: TestGoTestBuild_023 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358079+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_023","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358082+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_024"}
+{"Time":"2026-12-03T05:19:40.358085+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_024","Output":"=== RUN   TestGoTestBuild_024\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358088+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_024","Output":"    notices_test.go:88: P3-RED-UNIMPLEMENTED: TBD-BUILD-LIC-010a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358091+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_024","Output":"--- FAIL: TestGoTestBuild_024 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358094+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_024","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358097+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_034"}
+{"Time":"2026-12-03T05:19:40.3581+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_034","Output":"=== RUN   TestGoTestBuild_034\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358103+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_034","Output":"    pipeline_test.go:16: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-001a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358106+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_034","Output":"--- FAIL: TestGoTestBuild_034 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358109+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_034","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358112+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_035"}
+{"Time":"2026-12-03T05:19:40.358115+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_035","Output":"=== RUN   TestGoTestBuild_035\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358118+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_035","Output":"    pipeline_test.go:24: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-002a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358124+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_035","Output":"--- FAIL: TestGoTestBuild_035 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358127+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_035","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.35813+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_036"}
+{"Time":"2026-12-03T05:19:40.358133+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_036","Output":"=== RUN   TestGoTestBuild_036\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358136+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_036","Output":"    pipeline_test.go:32: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-003a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358139+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_036","Output":"--- FAIL: TestGoTestBuild_036 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358142+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_036","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358145+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_037"}
+{"Time":"2026-12-03T05:19:40.358148+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_037","Output":"=== RUN   TestGoTestBuild_037\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358151+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_037","Output":"    pipeline_test.go:40: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-005a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358157+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_037","Output":"--- FAIL: TestGoTestBuild_037 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.35816+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_037","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358163+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_038"}
+{"Time":"2026-12-03T05:19:40.358166+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_038","Output":"=== RUN   TestGoTestBuild_038\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358169+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_038","Output":"    pipeline_test.go:48: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-006a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358172+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_038","Output":"--- FAIL: TestGoTestBuild_038 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358175+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_038","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358178+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_039"}
+{"Time":"2026-12-03T05:19:40.358181+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_039","Output":"=== RUN   TestGoTestBuild_039\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358184+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_039","Output":"    pipeline_test.go:56: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-007a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358187+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_039","Output":"--- FAIL: TestGoTestBuild_039 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358193+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_039","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358196+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_040"}
+{"Time":"2026-12-03T05:19:40.358199+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_040","Output":"=== RUN   TestGoTestBuild_040\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358202+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_040","Output":"    pipeline_test.go:64: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-008a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358206+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_040","Output":"--- FAIL: TestGoTestBuild_040 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358209+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_040","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358215+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_041"}
+{"Time":"2026-12-03T05:19:40.358218+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_041","Output":"=== RUN   TestGoTestBuild_041\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358221+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_041","Output":"    pipeline_test.go:72: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-009a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358224+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_041","Output":"--- FAIL: TestGoTestBuild_041 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358227+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_041","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.35823+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_042"}
+{"Time":"2026-12-03T05:19:40.358233+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_042","Output":"=== RUN   TestGoTestBuild_042\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358236+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_042","Output":"    pipeline_test.go:80: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-010a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358239+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_042","Output":"--- FAIL: TestGoTestBuild_042 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358242+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_042","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358245+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_043"}
+{"Time":"2026-12-03T05:19:40.358248+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_043","Output":"=== RUN   TestGoTestBuild_043\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358251+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_043","Output":"    pipeline_test.go:88: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-011a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358255+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_043","Output":"--- FAIL: TestGoTestBuild_043 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358258+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_043","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358272+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_044"}
+{"Time":"2026-12-03T05:19:40.358276+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_044","Output":"=== RUN   TestGoTestBuild_044\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.35828+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_044","Output":"    pipeline_test.go:96: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-012a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358283+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_044","Output":"--- FAIL: TestGoTestBuild_044 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358286+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_044","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358289+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_045"}
+{"Time":"2026-12-03T05:19:40.358292+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_045","Output":"=== RUN   TestGoTestBuild_045\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358296+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_045","Output":"    pipeline_test.go:104: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-013a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358299+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_045","Output":"--- FAIL: TestGoTestBuild_045 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358303+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_045","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358305+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_046"}
+{"Time":"2026-12-03T05:19:40.358308+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_046","Output":"=== RUN   TestGoTestBuild_046\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358311+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_046","Output":"    pipeline_test.go:112: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-014a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358315+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_046","Output":"--- FAIL: TestGoTestBuild_046 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358318+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_046","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.35832+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_047"}
+{"Time":"2026-12-03T05:19:40.358323+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_047","Output":"=== RUN   TestGoTestBuild_047\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358327+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_047","Output":"    pipeline_test.go:120: P3-RED-UNIMPLEMENTED: TBD-BUILD-PIPE-015a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.35833+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_047","Output":"--- FAIL: TestGoTestBuild_047 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358333+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_047","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358336+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_048"}
+{"Time":"2026-12-03T05:19:40.358339+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_048","Output":"=== RUN   TestGoTestBuild_048\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358345+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_048","Output":"    runtime_ci_test.go:18: P3-RED-UNIMPLEMENTED: TBD-BUILD-RT-006a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358348+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_048","Output":"--- FAIL: TestGoTestBuild_048 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358354+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_048","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358357+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_049"}
+{"Time":"2026-12-03T05:19:40.35836+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_049","Output":"=== RUN   TestGoTestBuild_049\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358368+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_049","Output":"    runtime_ci_test.go:26: P3-RED-UNIMPLEMENTED: TBD-BUILD-RT-010a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358371+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_049","Output":"--- FAIL: TestGoTestBuild_049 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358374+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_049","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358377+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_050"}
+{"Time":"2026-12-03T05:19:40.35838+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_050","Output":"=== RUN   TestGoTestBuild_050\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358383+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_050","Output":"    runtime_ci_test.go:34: P3-RED-UNIMPLEMENTED: TBD-BUILD-RT-012a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358387+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_050","Output":"--- FAIL: TestGoTestBuild_050 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.35839+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_050","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358393+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_051"}
+{"Time":"2026-12-03T05:19:40.358395+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_051","Output":"=== RUN   TestGoTestBuild_051\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.3584+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_051","Output":"    runtime_ci_test.go:42: P3-RED-UNIMPLEMENTED: TBD-BUILD-CI-001a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358403+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_051","Output":"--- FAIL: TestGoTestBuild_051 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358406+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_051","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358409+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_052"}
+{"Time":"2026-12-03T05:19:40.358412+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_052","Output":"=== RUN   TestGoTestBuild_052\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358415+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_052","Output":"    runtime_ci_test.go:50: P3-RED-UNIMPLEMENTED: TBD-BUILD-CI-005a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358421+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_052","Output":"--- FAIL: TestGoTestBuild_052 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358424+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_052","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358427+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_053"}
+{"Time":"2026-12-03T05:19:40.35843+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_053","Output":"=== RUN   TestGoTestBuild_053\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358433+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_053","Output":"    runtime_ci_test.go:58: P3-RED-UNIMPLEMENTED: TBD-BUILD-CI-007a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358436+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_053","Output":"--- FAIL: TestGoTestBuild_053 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358439+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_053","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358446+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_054"}
+{"Time":"2026-12-03T05:19:40.358449+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_054","Output":"=== RUN   TestGoTestBuild_054\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358457+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_054","Output":"    runtime_ci_test.go:66: P3-RED-UNIMPLEMENTED: TBD-BUILD-CI-009a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.35846+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_054","Output":"--- FAIL: TestGoTestBuild_054 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358463+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_054","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358466+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_055"}
+{"Time":"2026-12-03T05:19:40.358469+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_055","Output":"=== RUN   TestGoTestBuild_055\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358472+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_055","Output":"    runtime_ci_test.go:74: P3-RED-UNIMPLEMENTED: TBD-BUILD-SEC-001a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358476+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_055","Output":"--- FAIL: TestGoTestBuild_055 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358479+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_055","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358482+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_056"}
+{"Time":"2026-12-03T05:19:40.358484+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_056","Output":"=== RUN   TestGoTestBuild_056\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358488+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_056","Output":"    runtime_ci_test.go:82: P3-RED-UNIMPLEMENTED: TBD-BUILD-SEC-005a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358491+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_056","Output":"--- FAIL: TestGoTestBuild_056 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358497+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_056","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358499+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_025"}
+{"Time":"2026-12-03T05:19:40.358502+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_025","Output":"=== RUN   TestGoTestBuild_025\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358506+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_025","Output":"    version_test.go:16: P3-RED-UNIMPLEMENTED: TBD-BUILD-VER-001a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358509+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_025","Output":"--- FAIL: TestGoTestBuild_025 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358512+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_025","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358515+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_026"}
+{"Time":"2026-12-03T05:19:40.358517+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_026","Output":"=== RUN   TestGoTestBuild_026\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358521+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_026","Output":"    version_test.go:24: P3-RED-UNIMPLEMENTED: TBD-BUILD-VER-002a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358524+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_026","Output":"--- FAIL: TestGoTestBuild_026 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358529+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_026","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358533+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_027"}
+{"Time":"2026-12-03T05:19:40.358537+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_027","Output":"=== RUN   TestGoTestBuild_027\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358542+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_027","Output":"    version_test.go:32: P3-RED-UNIMPLEMENTED: TBD-BUILD-VER-003a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358547+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_027","Output":"--- FAIL: TestGoTestBuild_027 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358551+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_027","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358555+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_028"}
+{"Time":"2026-12-03T05:19:40.358559+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_028","Output":"=== RUN   TestGoTestBuild_028\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358564+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_028","Output":"    version_test.go:40: P3-RED-UNIMPLEMENTED: TBD-BUILD-VER-004a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358569+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_028","Output":"--- FAIL: TestGoTestBuild_028 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358573+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_028","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358577+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_029"}
+{"Time":"2026-12-03T05:19:40.358586+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_029","Output":"=== RUN   TestGoTestBuild_029\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358591+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_029","Output":"    version_test.go:48: P3-RED-UNIMPLEMENTED: TBD-BUILD-VER-005a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358596+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_029","Output":"--- FAIL: TestGoTestBuild_029 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358601+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_029","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358606+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_030"}
+{"Time":"2026-12-03T05:19:40.358614+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_030","Output":"=== RUN   TestGoTestBuild_030\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358626+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_030","Output":"    version_test.go:56: P3-RED-UNIMPLEMENTED: TBD-BUILD-VER-006a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358632+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_030","Output":"--- FAIL: TestGoTestBuild_030 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358636+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_030","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358645+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_031"}
+{"Time":"2026-12-03T05:19:40.35865+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_031","Output":"=== RUN   TestGoTestBuild_031\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358654+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_031","Output":"    version_test.go:64: P3-RED-UNIMPLEMENTED: TBD-BUILD-VER-007a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358659+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_031","Output":"--- FAIL: TestGoTestBuild_031 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358663+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_031","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358667+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_032"}
+{"Time":"2026-12-03T05:19:40.358671+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_032","Output":"=== RUN   TestGoTestBuild_032\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358676+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_032","Output":"    version_test.go:72: P3-RED-UNIMPLEMENTED: TBD-BUILD-VER-008a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358681+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_032","Output":"--- FAIL: TestGoTestBuild_032 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358685+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_032","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358689+08:00","Action":"run","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_033"}
+{"Time":"2026-12-03T05:19:40.358693+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_033","Output":"=== RUN   TestGoTestBuild_033\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358702+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_033","Output":"    version_test.go:80: P3-RED-UNIMPLEMENTED: TBD-BUILD-VER-009a (P3-WP8 build/CI skeleton; see docs/refactor/reports/p3-wp8-build-ci.md)\n","OutputType":"error"}
+{"Time":"2026-12-03T05:19:40.358707+08:00","Action":"output","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_033","Output":"--- FAIL: TestGoTestBuild_033 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358711+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Test":"TestGoTestBuild_033","Elapsed":0}
+{"Time":"2026-12-03T05:19:40.358716+08:00","Action":"output","Package":"ats-co-driver/tests/build","Output":"FAIL\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358886+08:00","Action":"output","Package":"ats-co-driver/tests/build","Output":"FAIL\tats-co-driver/tests/build\t0.106s\n","OutputType":"frame"}
+{"Time":"2026-12-03T05:19:40.358908+08:00","Action":"fail","Package":"ats-co-driver/tests/build","Elapsed":0.106}

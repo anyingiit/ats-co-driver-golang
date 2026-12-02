@@ -1165,7 +1165,7 @@ export interface PlatformServices {
   readonly pcVoice: PcVoice;
 }
 
-/** 不支持平台策略（原实现行为 vs 修正行为）。@pending Q-PLAT-01 @go UnsupportedPlatformPolicy @req REQ-PLAT-FLAG-001  @req REQ-PLAT-RANGE-002*/
+/** 不支持平台策略（原实现行为 vs 修正行为）。@pending Q-PLAT-01 @go UnsupportedPlatformPolicy @req REQ-PLAT-FLAG-001  @req REQ-PLAT-RANGE-002 */
 export type UnsupportedPlatformPolicy =
   /** 显式返回 unsupported-platform 错误（Go 新实现默认）。 */
   | 'reject'

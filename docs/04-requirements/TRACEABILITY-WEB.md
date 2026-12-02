@@ -2,7 +2,7 @@
 
 | 项目 | 值 |
 |---|---|
-| 状态 | 草案（P2 提前调研，2026-12-03，web agent） |
+| 状态 | **P2 修订版 v0.2（2026-12-03，web agent）** — task-109 收口 P1-009/012/013/017；本表 §5 记录修订 |
 | 对应需求 | docs/refactor/04-requirements/REQ-WEB.md（90 条 REQ） |
 | P1 测试 | src/packages/apps/codriver/tests/web/：8 个测试文件 / 137 个用例（全部通过、无 flaky） |
 | 规则 | 每条 REQ 至少映射 1 个测试（无测试者列入 §3 缺口并注明负责方）；P1-WP8 每个用例均映射到 REQ（无悬空项）；P3 起的 Go 测试名回填（TBD-WEB-xxx 为计划 ID，P3 固化） |
@@ -222,7 +222,7 @@
 | REQ-WEB-068 | 警告灯（12 项） | WJ:98-112、WJ:246-255、CSS:167。 | widgets::widget catalogue (2)；widgets::remaining defensive branches (1) | TBD-WEB-068a、TBD-WEB-068b、TBD-WEB-068c | ✅ |
 | REQ-WEB-069 | 损坏详情 toast | WJ:214、WJ:565-570。 | widgets::widget catalogue (1) | TBD-WEB-069a | ✅ |
 | REQ-WEB-070 | 图标库与 icon() 回退 | WJ:8-60。 | widgets::widget catalogue (1) | TBD-WEB-070a | ✅ |
-| REQ-WEB-071 | settings schema 与客户端默认值 | AJ:10-23、AJ:981-983、WJ:513-545、SB:78-135。 | app-comms::private-mode storage and missed branches (1)；app-pure::formatting helpers (1)；app-ui::settings screen (1) | TBD-WEB-071a、TBD-WEB-071b、TBD-WEB-071c | ✅ |
+| REQ-WEB-071 | settings 客户端视图（schema/默认值权威=REQ-UIAPI §2.2） | AJ:10-23、AJ:981-983、WJ:513-545、SB:78-135。 | app-comms::private-mode storage and missed branches (1)；app-pure::formatting helpers (1)；app-ui::settings screen (1) | TBD-WEB-071a、TBD-WEB-071b、TBD-WEB-071c | ✅ |
 | REQ-WEB-072 | 设置页框架（7 tab） | AJ:980-1096。 | app-ui::settings screen (1) | TBD-WEB-072a | ✅ |
 | REQ-WEB-073 | 设置控件类型与保存防抖 | AJ:984-1122。 | app-edge::defensive render branches (1)；app-ui::settings screen (1) | TBD-WEB-073a、TBD-WEB-073b | ✅ |
 | REQ-WEB-074 | settings 保存/应用/广播 | AJ:1144-1156、AJ:1180、SB:2564-2570。 | app-ui::settings screen (1) | TBD-WEB-074a | ✅ |
@@ -235,7 +235,7 @@
 | REQ-WEB-081 | 特殊控制（引擎/收音机/雨刷/车窗） | AJ:741-752、AJ:847-911、WJ:869-897。 | app-comms::private-mode storage and missed branches (2)；app-edge::defensive render branches (2)；app-pure::formatting helpers (1)；app-ui::live state rendering (3)；app-ui::display toggles and global handlers (2)；demo::fake WebSocket (1)；widgets::plain buttons and controls (1) | TBD-WEB-081a、TBD-WEB-081b、TBD-WEB-081c | ✅ |
 | REQ-WEB-082 | 雨刷状态同步 | AJ:899-909。 | app-ui::display toggles and global handlers (1) | TBD-WEB-082a | ✅ |
 | REQ-WEB-090 | WS 连接与重连 | AJ:1167-1187、AJ:1259-1261。 | app-comms::websocket messages (1) | TBD-WEB-090a | ✅ |
-| REQ-WEB-091 | WS 12 类消息处理 | AJ:1168-1185、SB:2832-2868。 | app-comms::websocket messages (1)；app-edge::defensive render branches (1)；app-ui::live state rendering (1)；demo::fake WebSocket (1) | TBD-WEB-091a、TBD-WEB-091b、TBD-WEB-091c | ✅ |
+| REQ-WEB-091 | WS 11 类 payload+未知忽略（12 条契约）消息处理 | AJ:1168-1185、SB:2832-2868。 | app-comms::websocket messages (1)；app-edge::defensive render branches (1)；app-ui::live state rendering (1)；demo::fake WebSocket (1) | TBD-WEB-091a、TBD-WEB-091b、TBD-WEB-091c | ✅ |
 | REQ-WEB-092 | WS 发送消息形状 | AJ:741、AJ:850、AJ:861-864、SB:2843-2866。 | app-ui::live state rendering (1)；app-ui::suggestions and favourites (1)；app-ui::display toggles and global handlers (2)；widgets::plain buttons and controls (1) | TBD-WEB-092a、TBD-WEB-092b、TBD-WEB-092c | ✅ |
 | REQ-WEB-093 | api() 语义与错误降级 | AJ:1160-1165。 | app-comms::websocket messages (1)；app-edge::server api edge cases (1)；app-map::map interaction (1) | TBD-WEB-093a、TBD-WEB-093b、TBD-WEB-093c | ✅ |
 | REQ-WEB-094 | HTTP 调用清单与启动期请求 | AJ:172、AJ:277、AJ:289、AJ:1259、AJ:1261、§2.3。 | app-map::page load data (1) | TBD-WEB-094a | ✅ |
@@ -283,3 +283,4 @@
 3. WP7/其它 WP 完成 P1 测试后，把对应 §3 缺口行的负责方/状态改为实际测试引用；若发现本草案与实现不符，以 P2 评审结论为准并回填 REQ 文档。
 4. 新增 REQ 编号顺延（REQ-WEB-123 起），不复用已删除编号；新增测试必须回填 §1 与 §2。
 5. 抽查规则：随机抽 5 条 REQ，按 §2 映射能定位到至少 1 个测试；随机抽 5 个测试，按 §1 能定位到至少 1 条 REQ。
+## 5. P2 修订记录（task-109）,,| 修订项 | 影响 REQ | 变更 | 依据 | 状态 |,|---|---|---|---|---|,| buttons 默认定稿 | REQ-WEB-061、REQ-WEB-110、§1 默认布局、§2.6 | 10→12（engine/light/hblight/flasher4way/lblinker/rblinker/wipers/parkingbrake/cruiectrl/horn/parking_cams/beacon）；REQ-WEB 不再定义默认值 | REQ-UIAPI §2.2；服务端 DEFAULT_SETTINGS | fixed |,| settings 权威去重 | REQ-WEB-071、§2.6 | schema/默认值权威=REQ-UIAPI §2.2；§2.6 改为客户端采集/使用点视图（44 行默认值删除） | REQ-UIAPI §2.2 | fixed |,| HTTP 计数 | §2.3 | 18→21 项（客户端使用 19 含 connect + 契约补齐 meta/suggest） | REQ-UIAPI §6.1 | fixed |,| WS 计数 | REQ-WEB-091、§2.4 | 12 类→11 类 payload+未知忽略（12 条契约） | REQ-UIAPI §2.7 | fixed |,,> §1/§2 的 P1 用例映射不变；TBD-WEB-071a/091a..l 的 P3 断言按新口径。
