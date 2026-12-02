@@ -10,5 +10,5 @@ import (
 
 func main() {
 	ctx := context.Background()
-	os.Exit(cli.Main(ctx, os.Args[1:], cli.Deps{Version: "1.0.4"}))
+	os.Exit(cli.Main(ctx, os.Args[1:], cli.Deps{Version: "1.0.4", RunServer: runServer}))
 }
