@@ -2,17 +2,21 @@ package dashboard
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
 
+	"ats-co-driver/internal/mapdata"
 	"ats-co-driver/internal/protocol"
 	"ats-co-driver/internal/server/persistence"
 	"ats-co-driver/internal/server/routing"
@@ -47,6 +51,8 @@ type Config struct {
 	SpriteDir   string
 	TileDir     string
 	ParserDir   string
+	GeoJSONPath string
+	TileGen     *tiles.Generator
 	Voices      []string
 	Clock       Clock
 }
@@ -96,6 +102,19 @@ func New(cfg Config) *Server {
 }
 
 func (s *Server) loadWorld() {
+	if s.cfg.ParserDir != "" {
+		if md, err := mapdata.LoadAll(s.cfg.ParserDir); err == nil {
+			for token, c := range md.Cities {
+				s.cities = append(s.cities, City{Token: token, Name: c.Name})
+			}
+			for uid, c := range md.Companies {
+				s.companies = append(s.companies, Company{Token: fmt.Sprintf("%x", uid), Name: c.Token})
+			}
+		}
+	}
+	if len(s.cities) > 0 {
+		return
+	}
 	if s.cfg.ParserDir == "" {
 		return
 	}
@@ -174,7 +193,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/suggestion/accept", s.handleSuggestionAccept)
 	mux.HandleFunc("/api/suggestion/dismiss", s.handleSuggestionDismiss)
 	mux.HandleFunc("/api/suggest", s.handleSuggest)
-	mux.Handle("/tiles/", s.Tiles.Handler(s.cfg.TileDir))
+	mux.HandleFunc("/tiles/", s.handleTiles)
 	mux.HandleFunc("/sprites", s.handleSprites)
 	mux.HandleFunc("/sprites/", s.handleSprites)
 	mux.HandleFunc("/ws", s.Hub.ServeHTTP)
@@ -429,6 +448,32 @@ func (s *Server) handleSuggestionDismiss(w http.ResponseWriter, r *http.Request)
 
 func (s *Server) handleSuggest(w http.ResponseWriter, r *http.Request) {
 	apiJSON(w, http.StatusOK, map[string]any{"suggestion": s.Suggest.Current()})
+}
+
+func (s *Server) handleTiles(w http.ResponseWriter, r *http.Request) {
+	if s.cfg.TileGen != nil {
+		parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/tiles/"), "/")
+		if len(parts) == 3 {
+			z, err1 := strconv.Atoi(parts[0])
+			x, err2 := strconv.Atoi(parts[1])
+			y, err3 := strconv.Atoi(strings.TrimSuffix(parts[2], ".pbf"))
+			if err1 == nil && err2 == nil && err3 == nil {
+				if data, err := s.cfg.TileGen.Generate(z, x, y); err == nil && len(data) > 0 {
+					sum := sha256.Sum256(data)
+					etag := fmt.Sprintf("%x", sum[:8])
+					w.Header().Set("Content-Type", "application/x-protobuf")
+					w.Header().Set("ETag", "\""+etag+"\"")
+					if r.Header.Get("If-None-Match") == "\""+etag+"\"" {
+						w.WriteHeader(http.StatusNotModified)
+						return
+					}
+					_, _ = w.Write(data)
+					return
+				}
+			}
+		}
+	}
+	s.Tiles.Handler(s.cfg.TileDir).ServeHTTP(w, r)
 }
 
 func (s *Server) handleSprites(w http.ResponseWriter, r *http.Request) {

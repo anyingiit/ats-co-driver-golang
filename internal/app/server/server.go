@@ -13,6 +13,7 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"ats-co-driver/internal/nav"
@@ -20,6 +21,7 @@ import (
 	"ats-co-driver/internal/server/dashboard"
 	"ats-co-driver/internal/server/routing"
 	"ats-co-driver/internal/server/telemetry"
+	"ats-co-driver/internal/server/tiles"
 )
 
 // Config configures the runtime.
@@ -37,6 +39,9 @@ type Config struct {
 	Voices        []string
 	Port          int
 	PluginWS      string
+	GameLogPath   string
+	DLCInterval   time.Duration
+	GeoJSONPath   string
 	StateInterval time.Duration
 	ReadyWriter   io.Writer
 	Clock         dashboard.Clock
@@ -44,16 +49,18 @@ type Config struct {
 
 // Runtime is one server instance.
 type Runtime struct {
-	cfg     Config
-	API     *dashboard.Server
-	httpSrv *http.Server
-	ln      net.Listener
-	mu      sync.Mutex
-	started bool
-	cancel  context.CancelFunc
-	bridge  *telemetry.Bridge
-	wg      sync.WaitGroup
-	ready   string
+	cfg         Config
+	API         *dashboard.Server
+	httpSrv     *http.Server
+	ln          net.Listener
+	mu          sync.Mutex
+	started     bool
+	cancel      context.CancelFunc
+	bridge      *telemetry.Bridge
+	wg          sync.WaitGroup
+	ready       string
+	dlcRebuilds int64
+	dlcCancel   context.CancelFunc
 }
 
 // New builds a Runtime without listening.
@@ -71,7 +78,11 @@ func New(cfg Config) *Runtime {
 		Version: cfg.Version, Home: cfg.Home, DataDir: cfg.DataDir,
 		WebDir: cfg.WebDir, MapLibreDir: cfg.MapLibreDir, SpriteDir: cfg.SpriteDir,
 		TileDir: cfg.TileDir, ParserDir: cfg.ParserDir, Voices: cfg.Voices, Clock: cfg.Clock,
+		GeoJSONPath: cfg.GeoJSONPath,
 	})
+	if cfg.GeoJSONPath != "" {
+		api.TileGen = tiles.NewGenerator(cfg.GeoJSONPath, tiles.DefaultPlan())
+	}
 	if cfg.ParserDir != "" {
 		if ng, err := routing.LoadNavGraph(cfg.ParserDir, cfg.GraphDir); err == nil {
 			api.Routes = routing.New(routing.NewNavExecutor(ng, nav.Fastest))
@@ -98,6 +109,15 @@ func (r *Runtime) Start(ctx context.Context) error {
 		r.bridge = telemetry.NewBridge(r.cfg.PluginWS)
 		r.bridge.SetFrameHandler(func(raw []byte) { _ = r.FeedFrame(raw) })
 		go r.bridge.Run(runCtx)
+	}
+	if r.cfg.GameLogPath != "" {
+		interval := r.cfg.DLCInterval
+		if interval <= 0 {
+			interval = 30 * time.Second
+		}
+		watchCtx, watchCancel := context.WithCancel(runCtx)
+		r.dlcCancel = watchCancel
+		go r.watchDLC(watchCtx, interval)
 	}
 	r.wg.Add(2)
 	go func() {
@@ -168,6 +188,9 @@ func (r *Runtime) Shutdown(ctx context.Context) error {
 	if r.bridge != nil {
 		r.bridge.Close()
 	}
+	if r.dlcCancel != nil {
+		r.dlcCancel()
+	}
 	var err error
 	if r.httpSrv != nil {
 		err = r.httpSrv.Shutdown(ctx)
@@ -197,6 +220,35 @@ func (r *Runtime) BridgeMetrics() telemetry.BridgeMetrics {
 		return telemetry.BridgeMetrics{}
 	}
 	return r.bridge.Metrics()
+}
+
+// DLCRebuilds returns the DLC hot-reload counter (REQ-MAP-028/029).
+func (r *Runtime) DLCRebuilds() int64 { return atomic.LoadInt64(&r.dlcRebuilds) }
+
+func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
+	var lastMod time.Time
+	if info, err := os.Stat(r.cfg.GameLogPath); err == nil {
+		lastMod = info.ModTime()
+	}
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			info, err := os.Stat(r.cfg.GameLogPath)
+			if err != nil || !info.ModTime().After(lastMod) {
+				continue
+			}
+			lastMod = info.ModTime()
+			atomic.AddInt64(&r.dlcRebuilds, 1)
+			if r.API.TileGen != nil {
+				r.API.TileGen.Rebuild()
+			}
+			r.API.Hub.Broadcast(map[string]any{"type": "mapdata", "reason": "dlc-changed"})
+		}
+	}
 }
 
 // Validate is a startup sanity check (map/tile dirs optional in W6).
