@@ -1,0 +1,103 @@
+{
+  "schema": "p4-audit-summary/v1",
+  "generated": "2026-12-03",
+  "reqs": {
+    "defined": 1309,
+    "taskCardCount": 1312,
+    "deltaNote": "clean-room current requirements 1309; task card 1312 main-repo snapshot",
+    "categories": {
+      "NA": 18,
+      "P5": 215,
+      "partial": 8,
+      "implementedTested": 976,
+      "P6": 29,
+      "contract": 61,
+      "notImpl": 2
+    }
+  },
+  "matrixSnapshot": {
+    "total": 1266,
+    "covered": 1001,
+    "p5": 217,
+    "p6": 29,
+    "na": 19,
+    "missing": 0,
+    "note": "stale vs current docs 1309"
+  },
+  "tests": {
+    "topPass": 1472,
+    "topSkip": 1,
+    "topFail": 0,
+    "subPass": 3390,
+    "subFail": 0,
+    "p3RedMarkers": 0,
+    "productTests": 4863,
+    "skipTest": "TestParserRealArchiveStreaming"
+  },
+  "interface": {
+    "total": 1876,
+    "mapped": 159,
+    "missing": 1717,
+    "mappingRate": 8.48,
+    "byReason": {
+      "type-only (structural; Go layout may differ)": 1041,
+      "philosophy (data/constant lives in mapdata/appendix tables)": 249,
+      "not-implemented (no matching Go export)": 64,
+      "platform-specific": 13,
+      "plugin ABI/C shim (ADR-015 B2; not Go exported symbol)": 157,
+      "asset/browser (P5 static web, not a Go library)": 193
+    },
+    "staleG6": {
+      "mapped": 41,
+      "missing": 1835
+    }
+  },
+  "gate": {
+    "gates": {
+      "G0": "pass",
+      "G1": "fail",
+      "G2": "partial",
+      "G3": "skip",
+      "G4": "partial",
+      "G5": "pass",
+      "G6": "partial",
+      "G7": "partial"
+    },
+    "strictOk": false,
+    "coverage": {
+      "statements": {
+        "total": 8035,
+        "covered": 6804,
+        "exempt": 0,
+        "effective_pct": 84.68
+      },
+      "blocks": {
+        "total": 5309,
+        "covered": 4312,
+        "exempt": 0,
+        "effective_pct": 81.22
+      },
+      "issues": [
+        "statements/lines 84.68% < 100%",
+        "functions 0.00% < 100% (uncovered 0)",
+        "blocks 81.22% < 95%",
+        "packages with gaps: 43"
+      ],
+      "packageGaps": 43
+    },
+    "interface": {
+      "mapped": 159,
+      "missing": 1717
+    },
+    "handoff": {
+      "binary": true,
+      "version": "ATS Co-Driver dev",
+      "help_ok": true,
+      "cross_windows": true,
+      "server_smoke": "error",
+      "sigterm": "skip",
+      "ok": true
+    }
+  },
+  "conclusion": "NO-GO for 100% implementation/interface claim; functional tests green but G1/G2/G4/G6/G7 not strict-pass; 10 REQ partial/not-implemented, 61 contract-only, 1717 interface declarations unmapped (with reasons)."
+}
