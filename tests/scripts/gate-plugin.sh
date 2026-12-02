@@ -29,6 +29,18 @@ pass=$(awk '/"Action":"pass"/ && /"Test":/{n++} END{print n+0}' "$R/plugin-green
 fail=$(awk '/"Action":"fail"/ && /"Test":/{n++} END{print n+0}' "$R/plugin-green-run.json")
 skip=$(awk '/"Action":"skip"/ && /"Test":/{n++} END{print n+0}' "$R/plugin-green-run.json")
 [[ "$pass" -eq 85 && "$fail" -eq 0 && "$skip" -eq 0 ]] || ok=0
+echo "[G4a] internal/plugin unit coverage (target 100%)" | tee -a "$LOG"
+go test -cover ./internal/plugin/... > "$R/internal-coverage.txt" 2>&1 || ok=0
+if awk '/coverage:/ && !/100.0%/ && !/no statements/ {found=1} END{exit found?0:1}' "$R/internal-coverage.txt"; then ok=0; fi
+cat "$R/internal-coverage.txt" | tee -a "$LOG"
+echo "[G4b] shim C coverage (clang llvm-cov)" | tee -a "$LOG"
+bash plugin-shim/coverage.sh >>"$LOG" 2>&1 || ok=0
+SHIM_LINE=0; SHIM_BRANCH=0
+if [ -f "$R/shim-coverage-summary.json" ]; then
+  SHIM_LINE=$(grep -o '"percent": [0-9.]*' "$R/shim-coverage-summary.json" | head -1 | awk '{print $2}')
+  SHIM_BRANCH=$(grep -o '"percent": [0-9.]*' "$R/shim-coverage-summary.json" | tail -1 | awk '{print $2}')
+fi
+echo "shim lines=$SHIM_LINE% branches=$SHIM_BRANCH% (target 95/85; gap recorded)" | tee -a "$LOG"
 echo "[G4] go coverage (sidecar -cover + GOCOVERDIR)" | tee -a "$LOG"
 COV=0
 if go tool covdata textfmt -i="$R/coverdata" -o="$R/plugin-coverage.out" >>"$LOG" 2>&1; then
