@@ -48,9 +48,19 @@ func runServer(ctx context.Context, p cli.Parsed) (int, error) {
 		}
 		port = n
 	}
+	if port == 0 {
+		if os.Getenv("CODRIVER_TEST_MODE") == "" {
+			return 2, fmt.Errorf("--port 0 requires CODRIVER_TEST_MODE=1")
+		}
+		fp, err := freePort()
+		if err != nil {
+			return 1, err
+		}
+		port = fp
+	}
 	home := flagOr(p, "home", defaultHome())
 	config := appserver.Config{
-		Version:     "1.0.4",
+		Version:     version,
 		Home:        home,
 		DataDir:     flagOr(p, "data-dir", envOr("CODRIVER_DATA_DIR", "")),
 		WebDir:      flagOr(p, "web-dir", envOr("CODRIVER_WEB_DIR", "")),
@@ -58,6 +68,7 @@ func runServer(ctx context.Context, p cli.Parsed) (int, error) {
 		SpriteDir:   flagOr(p, "sprite-dir", envOr("CODRIVER_SPRITE_DIR", "")),
 		TileDir:     flagOr(p, "tile-dir", envOr("CODRIVER_TILE_DIR", "")),
 		ParserDir:   flagOr(p, "map-dir", envOr("CODRIVER_MAP_DIR", "")),
+		GameDocs:    flagOr(p, "game-docs", envOr("CODRIVER_GAME_DOCS", "")),
 		GraphDir:    flagOr(p, "graph-dir", envOr("CODRIVER_GRAPH_DIR", "")),
 		Port:        port,
 		PluginWS:    flagOr(p, "plugin-ws", envOr("CODRIVER_PLUGIN_WS", "ws://127.0.0.1:25555/ws")),
