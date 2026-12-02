@@ -1,0 +1,24 @@
+# P3-WP2 libs (base/io/map) red baseline (generated, sealed golden v1)
+
+- command: go test ./tests/libs/... -count=1 -json
+- expected tests: 113
+- ran: 113, fail: 113, pass: 0, skip: 0
+- failure classes: {"P3-RED-UNIMPLEMENTED": 113}
+- sealed golden v1: manifest=True, files=79 (assets/golden)
+- go test exit: 1 (expected non-zero)
+- red_ok: True
+- artifacts: red-baseline-libs.json, red-baseline-libs.log, red-baseline-libs.run.json
+
+## sample failures
+- TestGoTestLibs_Base_Array_ReferenceAndOrderSemantics :: array_map_test.go:116: P3-RED-UNIMPLEMENTED: TBD-LIB-011 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Array_RotateFromIndex :: array_map_test.go:47: P3-RED-UNIMPLEMENTED: TBD-LIB-011 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Array_RotateRight :: array_map_test.go:24: P3-RED-UNIMPLEMENTED: TBD-LIB-011 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Assert_Assert :: assert_precon_test.go:24: P3-RED-UNIMPLEMENTED: TBD-LIB-012 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Assert_AssertExists :: assert_precon_test.go:47: P3-RED-UNIMPLEMENTED: TBD-LIB-012 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Errors_ExitCodeClassification :: assert_precon_test.go:139: P3-RED-UNIMPLEMENTED: TBD-LIB-013 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Errors_MessageGold :: assert_precon_test.go:116: P3-RED-UNIMPLEMENTED: TBD-LIB-012 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Geom_Add :: geom_transform_test.go:47: P3-RED-UNIMPLEMENTED: TBD-LIB-007 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Geom_AngleBetweenPoints :: geom_angle_test.go:24: P3-RED-UNIMPLEMENTED: TBD-LIB-009 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Geom_AngleBetweenVectors :: geom_angle_test.go:47: P3-RED-UNIMPLEMENTED: TBD-LIB-009 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Geom_Centroid :: geom_distance_test.go:70: P3-RED-UNIMPLEMENTED: TBD-LIB-008 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)
+- TestGoTestLibs_Base_Geom_ContainsGrow :: geom_spline_extent_test.go:70: P3-RED-UNIMPLEMENTED: TBD-LIB-010 (libs P3-WP2 skeleton; implementation pending, see docs/refactor/phase-3-plan.md WP1/WP2)

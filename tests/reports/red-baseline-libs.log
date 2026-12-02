@@ -1,0 +1,10 @@
+[G0] go build ./...
+[G1] go vet ./tests/libs/... ./tests/testutil/...
+[G2] gofmt check (tests/libs + tests/testutil)
+gofmt PASS
+[G3] golden v1 sealed check: assets/golden/MANIFEST.json
+sealed golden v1 present
+[G4] red run: go test ./tests/libs/... (expect all fail)
+go test exit=1 (expected non-zero)
+G4 red-baseline check PASS (all skeleton tests red)
+[gate] PASS
