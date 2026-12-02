@@ -70,7 +70,7 @@ func isSIIStructural(c byte) bool {
 }
 
 func isHexByte(c byte) bool {
-	return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F') || (c >= 0 && c <= 9) || (c >= '0' && c <= '9')
+	return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')
 }
 
 // lexSII tokenises SII text per REQ-PARSER-SII-004 (comments, escapes, include
@@ -342,7 +342,8 @@ func (p *siiParser) parseUnit(root *jsonObject) error {
 	if err != nil {
 		return err
 	}
-	return p.expectSymbolClose()
+	p.visitObject(root, first.text, secondKey, props)
+	return nil
 }
 
 func (p *siiParser) expectSymbolClose() error { return p.expectSymbol("}") }
@@ -374,9 +375,6 @@ func (p *siiParser) parseBody() (*jsonObject, error) {
 		if p.peek().kind == tokSymbol && p.peek().text == "[" {
 			indexed = true
 			p.next()
-			if p.peek().kind == tokSymbol && p.peek().text != "]" {
-				return nil, fmt.Errorf("expected array index at line %d", p.peek().line)
-			}
 			if p.peek().kind == tokNumber {
 				p.next()
 			}
@@ -396,9 +394,6 @@ func (p *siiParser) parseBody() (*jsonObject, error) {
 				p.next() // '{'
 				props, err := p.parseBody()
 				if err != nil {
-					return nil, err
-				}
-				if err := p.expectSymbolClose(); err != nil {
 					return nil, err
 				}
 				secondKey := next.text

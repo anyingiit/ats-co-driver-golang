@@ -1,3 +1,8 @@
+// Package def implements the SII def data pipeline of the game-file parser
+// (REQ-PARSER-DEF-001..032): def/world include roots, city/country/company/
+// cargo/ferry records, prefab/model/sign/road look definitions, achievements,
+// special transport routes, mileage targets, photo album viewpoints, DLC guards
+// and the mode=defs JSON payloads.
 package def
 
 import (
@@ -7,13 +12,14 @@ import (
 )
 
 // ParseSII parses one synthetic def SII document (used by the P3 schema tests;
-// the complete def pipeline is implemented in P4 follow-up).
+// the full def pipeline is Parse).
 func ParseSII(b []byte) (map[string]any, error) {
 	return sii.ParseText(b)
 }
 
-// RequiredDirs reports the def directories that must exist (REQ-PARSER-DEF-001).
-var RequiredDirs = []string{"def", "def/company", "def/world"}
+// RequiredDirs reports the def directories that must exist
+// (REQ-PARSER-DEF-001).
+var RequiredDirs = []string{"def", "def/company", "def/world", "def/photo_album"}
 
 // ValidateDirs checks the required def directories using a path existence func.
 func ValidateDirs(has func(string) bool) error {

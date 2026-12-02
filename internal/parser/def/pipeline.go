@@ -28,10 +28,10 @@ type Options struct {
 }
 
 var (
-	defMainFilePattern       = regexp.MustCompile("^(city|country|company|cargo|ferry)\.")
-	worldFilePattern         = regexp.MustCompile("^(prefab|road_look|sign|model)\.")
-	achievementsFilePattern  = regexp.MustCompile("^achievements\.(\w+\.)?sii$")
-	routeFilePattern         = regexp.MustCompile("^route\.(\w+\.)?sii$")
+	defMainFilePattern      = regexp.MustCompile(`^(city|country|company|cargo|ferry)\.`)
+	worldFilePattern        = regexp.MustCompile(`^(prefab|road_look|sign|model)\.`)
+	achievementsFilePattern = regexp.MustCompile(`^achievements\.(\w+\.)?sii$`)
+	routeFilePattern        = regexp.MustCompile(`^route\.(\w+\.)?sii$`)
 )
 
 type pipeline struct {
@@ -265,6 +265,3 @@ func (p *pipeline) logCounts() {
 	infof(p.log, "parsed %d achievements", r.Achievements.Len())
 	infof(p.log, "parsed %d special transport routes", r.Routes.Len())
 }
-
-// defaultLogger returns the effective logger (never nil for helpers).
-func (p *pipeline) logger() *logger.Logger { return p.log }

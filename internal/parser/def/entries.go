@@ -2,7 +2,6 @@ package def
 
 import (
 	"fmt"
-	"path"
 	"sync"
 
 	"ats-co-driver/internal/parser/scs"
@@ -128,4 +127,3 @@ func fileExists(entries Entries, p string) bool {
 	return err == nil
 }
 
-var _ = path.Join

@@ -196,3 +196,46 @@ func sortedKeys[T any](m map[string]T) []string {
 	sort.Strings(out)
 	return out
 }
+
+// rootGet returns obj[key] or nil when absent.
+func rootGet(obj *jsonObject, key string) any {
+	if obj == nil {
+		return nil
+	}
+	v, _ := obj.Get(key)
+	return v
+}
+
+// firstKey returns the first insertion-ordered key of obj.
+func firstKey(obj *jsonObject) (string, bool) {
+	if obj == nil || obj.Len() == 0 {
+		return "", false
+	}
+	return obj.Keys()[0], true
+}
+
+// requiredString reads a required string property.
+func requiredString(obj *jsonObject, key string) (string, error) {
+	value, ok := obj.Get(key)
+	if !ok {
+		return "", fmt.Errorf("missing required property %s", key)
+	}
+	s, ok := asOptionalString(value)
+	if !ok {
+		return "", fmt.Errorf("property %s must be a string", key)
+	}
+	return s, nil
+}
+
+// requiredFloat reads a required number property.
+func requiredFloat(obj *jsonObject, key string) (float64, error) {
+	value, ok := obj.Get(key)
+	if !ok {
+		return 0, fmt.Errorf("missing required property %s", key)
+	}
+	f, ok := asFloat(value)
+	if !ok {
+		return 0, fmt.Errorf("property %s must be a number", key)
+	}
+	return f, nil
+}

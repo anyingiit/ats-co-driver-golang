@@ -114,7 +114,7 @@ func (r *ppdReader) token(off int) (string, error) {
 // NUL + 0-9a-z_ (REQ-PARSER 附录 B; restructure-helpers token64).
 func decodeToken64(n uint64) string {
 	alphabet := []byte("\x000123456789abcdefghijklmnopqrstuvwxyz_")
-	var buf [11]byte
+	var buf [14]byte
 	pos := len(buf)
 	for {
 		pos--
