@@ -452,14 +452,14 @@ func (s *Server) handleSuggest(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleTiles(w http.ResponseWriter, r *http.Request) {
-	if s.cfg.TileGen != nil {
+	if s.TileGen != nil {
 		parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/tiles/"), "/")
 		if len(parts) == 3 {
 			z, err1 := strconv.Atoi(parts[0])
 			x, err2 := strconv.Atoi(parts[1])
 			y, err3 := strconv.Atoi(strings.TrimSuffix(parts[2], ".pbf"))
 			if err1 == nil && err2 == nil && err3 == nil {
-				if data, err := s.cfg.TileGen.Generate(z, x, y); err == nil && len(data) > 0 {
+				if data, err := s.TileGen.Generate(z, x, y); err == nil && len(data) > 0 {
 					sum := sha256.Sum256(data)
 					etag := fmt.Sprintf("%x", sum[:8])
 					w.Header().Set("Content-Type", "application/x-protobuf")
