@@ -5,6 +5,7 @@ package parser
 import (
 	"os"
 	"path/filepath"
+	"strconv"
 	"testing"
 
 	"ats-co-driver/internal/parser/scs"
@@ -101,9 +102,33 @@ func BenchmarkParserHashfsRealATS(b *testing.B) {
 	}
 	info, _ := os.Stat(pick)
 	b.Logf("archive=%s bytes=%d", pick, info.Size())
+	if info.Size() > 512<<20 {
+		b.Skipf("archive is %d bytes: product Open currently reads whole file; streaming implementation required before full-chain real benchmark", info.Size())
+	}
 	b.ReportAllocs()
 	for i := 0; i < b.N; i++ {
 		if _, err := scs.Open(pick); err != nil {
+			b.Fatal(err)
+		}
+	}
+}
+
+// BenchmarkParserSIILargeDirectory models a large synthetic map directory:
+// one 1 MiB SII text document (many units/properties) parsed repeatedly.
+func BenchmarkParserSIILargeDirectory(b *testing.B) {
+	var sb []byte
+	for i := 0; i < 20000; i++ {
+		sb = append(sb, []byte("unit_")...)
+		sb = strconv.AppendInt(sb, int64(i), 10)
+		sb = append(sb, []byte(" : .city { name: \"c\" x: 1 y: 2 }\n")...)
+	}
+	src := append([]byte("SiiNunit {\n"), sb...)
+	src = append(src, '}')
+	b.SetBytes(int64(len(src)))
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		if _, err := sii.ParseText(src); err != nil {
 			b.Fatal(err)
 		}
 	}

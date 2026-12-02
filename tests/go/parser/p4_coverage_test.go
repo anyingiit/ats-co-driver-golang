@@ -19,11 +19,11 @@ import (
 	"ats-co-driver/internal/parser/scs"
 	"ats-co-driver/internal/parser/sector"
 	"ats-co-driver/internal/parser/sii"
-	"ats-co-driver/tests/testutil"
+	parsertest "ats-co-driver/tests/testutil/parsertest"
 )
 
 func TestParserP4CoverageHashfsBranches(t *testing.T) {
-	basic := testutil.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")
+	basic := parsertest.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")
 	cases := []struct {
 		name string
 		mut  func([]byte) []byte
@@ -78,7 +78,7 @@ func TestParserP4CoverageHashfsBranches(t *testing.T) {
 
 func TestParserP4CoverageHashfsDataBranches(t *testing.T) {
 	basicPath := t.TempDir() + "/basic.scs"
-	if err := writeFile(basicPath, testutil.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")); err != nil {
+	if err := writeFile(basicPath, parsertest.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")); err != nil {
 		t.Fatal(err)
 	}
 	a, err := scs.Open(basicPath)
@@ -149,7 +149,7 @@ func TestParserP4CoverageHashfsDataBranches(t *testing.T) {
 }
 
 func TestParserP4CoverageHashfsMetaTypes(t *testing.T) {
-	basic := testutil.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")
+	basic := parsertest.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")
 	metaOff := int(binary.LittleEndian.Uint64(basic[36:]))
 	entryOff := int(binary.LittleEndian.Uint64(basic[28:]))
 	for _, typ := range []byte{0, 1, 2, 5, 6, 99} {
@@ -309,7 +309,7 @@ func writeFile(path string, b []byte) error {
 
 func TestParserP4CoverageHashfsMore(t *testing.T) {
 	// compressed table decompresses fewer bytes than the declared raw size.
-	ct := testutil.LoadParserFixture(t, "assets/golden/G-07/hashfs/compressed-tables.scs")
+	ct := parsertest.LoadParserFixture(t, "assets/golden/G-07/hashfs/compressed-tables.scs")
 	c := clone(ct)
 	binary.LittleEndian.PutUint32(c[12:], binary.LittleEndian.Uint32(c[12:])+1)
 	path := t.TempDir() + "/ct.scs"
@@ -328,7 +328,7 @@ func TestParserP4CoverageHashfsMore(t *testing.T) {
 }
 
 func TestParserP4CoverageHashfsMetaMutations(t *testing.T) {
-	basic := testutil.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")
+	basic := parsertest.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")
 	entryOff := int(binary.LittleEndian.Uint64(basic[28:]))
 	metaOff := int(binary.LittleEndian.Uint64(basic[36:]))
 	cases := []struct {
@@ -380,7 +380,7 @@ func TestParserP4CoverageHashfsReadDataMutations(t *testing.T) {
 }
 
 func TestParserP4CoverageHashfsReadTableBranches(t *testing.T) {
-	basic := testutil.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")
+	basic := parsertest.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")
 	cases := map[string]func([]byte){
 		"entry_raw_truncated": func(c []byte) {
 			binary.LittleEndian.PutUint64(c[28:], uint64(len(c)-4))

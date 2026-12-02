@@ -5,14 +5,14 @@
 // TBD: TBD-IF-BIN-001..TBD-IF-BIN-002
 // GOLDEN: PG-08
 //
-// P3 red baseline: every test calls testutil.RunParserSkeleton, which validates the
+// P3 red baseline: every test calls parsertest.RunParserSkeleton, which validates the
 // sealed golden registry then fails with P3-RED-UNIMPLEMENTED (P4 replaces bodies).
 package parser
 
 import (
 	"testing"
 
-	"ats-co-driver/tests/testutil"
+	parsertest "ats-co-driver/tests/testutil/parsertest"
 )
 
 // REQ: REQ-PARSER-BIN-001
@@ -20,7 +20,7 @@ import (
 // TBD: TBD-IF-BIN-001
 // GOLDEN: PG-08
 func TestParserBIN_001(t *testing.T) {
-	testutil.RunParserSkeleton(t, "REQ-PARSER-BIN-001", "TBD-IF-BIN-001", []string{"PG-08"}, []string{"valid_bytes", "truncated_or_invalid_bytes"})
+	parsertest.RunParserSkeleton(t, "REQ-PARSER-BIN-001", "TBD-IF-BIN-001", []string{"PG-08"}, []string{"valid_bytes", "truncated_or_invalid_bytes"})
 }
 
 // REQ: REQ-PARSER-BIN-002
@@ -28,5 +28,5 @@ func TestParserBIN_001(t *testing.T) {
 // TBD: TBD-IF-BIN-002
 // GOLDEN: PG-08
 func TestParserBIN_002(t *testing.T) {
-	testutil.RunParserSkeleton(t, "REQ-PARSER-BIN-002", "TBD-IF-BIN-002", []string{"PG-08"}, []string{"valid_bytes", "truncated_or_invalid_bytes"})
+	parsertest.RunParserSkeleton(t, "REQ-PARSER-BIN-002", "TBD-IF-BIN-002", []string{"PG-08"}, []string{"valid_bytes", "truncated_or_invalid_bytes"})
 }
