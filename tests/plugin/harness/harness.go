@@ -25,6 +25,24 @@ import (
 	"time"
 )
 
+// syncBuffer is a concurrency-safe bytes.Buffer for child process output.
+type syncBuffer struct {
+	mu sync.Mutex
+	b  bytes.Buffer
+}
+
+func (s *syncBuffer) Write(p []byte) (int, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.b.Write(p)
+}
+
+func (s *syncBuffer) String() string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.b.String()
+}
+
 var (
 	rootOnce sync.Once
 	rootDir  string
@@ -101,7 +119,7 @@ type Sidecar struct {
 	IPC  string
 	HTTP string
 	cmd  *exec.Cmd
-	log  *bytes.Buffer
+	log  *syncBuffer
 }
 
 func freePort(t *testing.T) int {
@@ -119,7 +137,7 @@ func Start(t *testing.T) *Sidecar {
 	home := t.TempDir()
 	ipc := filepath.Join(home, "plugin.sock")
 	port := freePort(t)
-	s := &Sidecar{T: t, Home: home, IPC: ipc, HTTP: fmt.Sprintf("127.0.0.1:%d", port), log: &bytes.Buffer{}}
+	s := &Sidecar{T: t, Home: home, IPC: ipc, HTTP: fmt.Sprintf("127.0.0.1:%d", port), log: &syncBuffer{}}
 	s.cmd = exec.Command(sidecarPath(t), "-ipc", "unix:"+ipc, "-http", s.HTTP, "-home", home)
 	s.cmd.Stdout = s.log
 	s.cmd.Stderr = s.log
@@ -325,9 +343,9 @@ func Rounds(t *testing.T, n int) string {
 	return string(out)
 }
 
-func (s *Sidecar) StartHostRun(secs int) (*exec.Cmd, *bytes.Buffer) {
+func (s *Sidecar) StartHostRun(secs int) (*exec.Cmd, *syncBuffer) {
 	s.T.Helper()
-	buf := &bytes.Buffer{}
+	buf := &syncBuffer{}
 	cmd := exec.Command(fakehostBin(s.T, "host_run"), shimPath(s.T), "--run", fmt.Sprintf("%d", secs))
 	cmd.Env = append(os.Environ(), "CODRIVER_PLUGIN_IPC=unix:"+s.IPC)
 	cmd.Stdout = buf
@@ -348,7 +366,7 @@ func (s *Sidecar) HostRun(secs int) string {
 	return buf.String()
 }
 
-func waitContains(t *testing.T, buf *bytes.Buffer, want string, timeout time.Duration) bool {
+func waitContains(t *testing.T, buf *syncBuffer, want string, timeout time.Duration) bool {
 	t.Helper()
 	deadline := time.Now().Add(timeout)
 	for time.Now().Before(deadline) {
