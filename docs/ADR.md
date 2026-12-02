@@ -171,3 +171,11 @@
 - 门禁：G1 构建静态 / G2 全绿 / G3 -race / G4 覆盖率 / G5 golden+资产 / G6 接口完整 / G7 P5 黑盒交接 / G8 报告+tag；新增 gate-p4.sh（含 cl-verify/cl-wp/gate-coverage/gate-fixtures/gate-handoff）。P4 完成 = P3 测试全绿 + 覆盖/接口/golden 达标 + P5 可黑盒启动；tag p4-complete。
 - 启动条件：P3 gate PASS + tag p3-complete。W0 由 lead/P4 owner 完成后再并行 W1/W3/W5。
 - 依据：docs/refactor/phase-4-plan.md；ADR-018/019/020/021；phase-3-plan；W3 acceptance。
+## ADR-023 RawRoute.distance/duration 语义裁定（P4），golden G-03 v1.1 重生成，P5 有意差异
+
+- 事实（p4-spike-libs.md §2 实测）：G-03 sealed golden 的 payload distance/duration = route[] 全部边求和 **减去最后一条边**（P1 `reconstructPath` 差一错误：终点入边未计入）；route[] 元素本身与 graph 边一致，score 为全边加权和（正确）。
+- 裁定：**RawRoute.distance/duration = 整条路线全量总计**（route[1..n-1] 所有边求和）；单位 distance=**game unit**、duration=**real second**、score=mode 加权和；不得用 map metre/物理米定义（ADR-017）。P4-W2 step totals 按全量总计实现，ARRIVE 步 0/0 不改变合计。
+- golden v1.1（P4 前置）：G-03 重生成——payload distance/duration 改为全量总计（fastest 300/10、shortest 200/20、smallRoads 200/20、guard allowed 42/1），每 case 带 per-case 上下文（enabledDlcGuards/图变体），修 tie-break case 7（缺边/自相矛盾），可选输出 distanceEdgesSum/durationEdgesSum。G-03 golden sha 将变化，旧 golden 不再作为 P4 断言。
+- P5 影响：P1 的“少最后一条边”修正后显示里程/ETA 会变长（一条 graph 边，约 100–1000 game unit，折合 2–20 km map metre 量级）→ 登记为**有意差异**（缺陷修复），不属于回归；P5 对照按新契约或标注差异。
+- 需求文本冲突：REQ-NAV 行 141/790 的 “distance=物理米（=map metre）” 与 IFACE gameMeters/REQ-MAP-017/ADR-017 冲突 → 以本裁定为准，主仓库 REQ-NAV 由 lead 修订（P2-fix 补充），clean-room docs 随下次 refresh 同步。
+- 依据：docs/refactor/reports/p4-spike-libs.md §2；navigation.ts RawRouteSuccess；REQ-MAP-017；ADR-017；G-03 数据。

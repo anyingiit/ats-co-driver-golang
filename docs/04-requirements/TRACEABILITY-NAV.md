@@ -158,12 +158,14 @@
 
 | 问题 | 状态 | 说明 |
 |---|---|---|
-| P0-001/002 单位体系（NAV 侧） | ✅ RESOLVED | REQ-NAV §0.3/§1 及 REQ-NAV-004/018/025/032/033/038/041/054 相关条目已补唯一链注记：route/step distance=物理米（=map metre）、duration=真实秒、MAP_SCALE=20 仅显示标称、lngLat metre 为显示层近似；删除“1 物理米=20 游戏米”定义式表述。REQ 编号/P1 映射不变；新增 P3 TBD-NAV-046b/032c（单位链回归，与 TBD-MAP-046b 对应）。 |
+| P0-001/002 单位体系（NAV 侧） | ✅ RESOLVED | REQ-NAV §0.3/§1 及 REQ-NAV-004/018/025/032/033/038/041/054 相关条目已补唯一链注记：RawRoute/Neighbor/RouteStep/ActiveRoute distance=**game unit**（RawRoute 全量总计，ADR-023）、duration=real second；MAP_SCALE=20 仅服务端显示标称；lngLat metre 为显示层近似；删除“1 物理米=20 游戏米”定义式表述。REQ 编号/P1 映射不变；新增 P3 TBD-NAV-046b/032c（单位链回归，与 TBD-MAP-046b 对应）。 |
 | P0-008 map 部（state 字段边界） | ⚪ 不涉及（分类 UIAPI/TEL） | state 快照字段权威属 REQ-UIAPI/REQ-TEL；NAV 只引用 state.nav 显示字段（已在 §0.3/REQ-NAV-032/054 标注显示口径）。 |
+| ADR-023 RawRoute 单位/全量总计 | ✅ RESOLVED（P4-prep task-134） | REQ-NAV §2.2/§2.4/§2.5/§2.7（line 141/155/184/187/790 等）已改为 RawRoute/Neighbor/RouteStep/ActiveRoute distance=**game unit**、duration=real second；RawRoute.distance/duration 按 route[1..n-1] 全量总计（legacy 少末端入边=缺陷）；显示换算仅在 server。golden G-03 升 **v1.1**（sha 224c74cc…，全量总计/per-case context/tie-break 修复），P5 按 ADR-023 登记有意差异。 |
 
 ### 修订记录
 
 | 日期 | 内容 |
 |---|---|
 | 2026-12-03 task-90 | 按 ADR-017 改写 REQ-NAV 单位约定（§0.3/§1）与 route/steps/进度/ETA/显示字段注记（REQ-NAV-004/018/025/032/033/038/041/054）；公式中 MAP_SCALE 标注显示标称；样例改为物理米=map metre；P1 测试映射无变化。 |
+| 2026-12-03 task-134 | ADR-023：RawRoute/Neighbor 单位改为 game unit、RawRoute 全量总计；G-03 golden v1.1；同步 §2.2/§2.4/§2.7/§3.1 行 141/155/184/187/323/790 与 revision；P1 映射无变化。 |
 

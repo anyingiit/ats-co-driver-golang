@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha1"
 	"encoding/base64"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"net"
@@ -72,7 +73,7 @@ func (s *Server) handleStats(w http.ResponseWriter, r *http.Request) {
 	out, _ := json.Marshal(map[string]any{
 		"received": s.m.Received.Load(), "samples": s.m.Samples.Load(), "sessions": s.m.Sessions.Load(),
 		"panics": s.m.Panics.Load(), "malformed": s.m.Malformed.Load(), "oversized": s.m.Oversized.Load(),
-		"presses": s.m.Presses.Load(), "seq": seq, "payload_bytes": len(raw),
+		"presses": s.m.Presses.Load(), "configs": s.m.Configs.Load(), "events": s.m.Events.Load(), "seq": seq, "payload_bytes": len(raw),
 	})
 	w.Header().Set("Content-Type", "application/json")
 	w.Write(out)
@@ -217,8 +218,23 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "not found", http.StatusNotFound)
 		return
 	}
+	sum := sha1.Sum(b)
+	etag := fmt.Sprintf("%q", hex.EncodeToString(sum[:]))
+	if r.Header.Get("If-None-Match") == etag {
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
 	w.Header().Set("Content-Type", mime(p))
+	w.Header().Set("ETag", etag)
+	w.Header().Set("Cache-Control", cacheControl(p))
 	w.Write(b)
+}
+
+func cacheControl(p string) string {
+	if strings.HasSuffix(strings.ToLower(p), ".html") {
+		return "no-cache"
+	}
+	return "public, max-age=3600"
 }
 
 func mime(p string) string {

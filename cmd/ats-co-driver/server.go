@@ -3,45 +3,78 @@ package main
 import (
 	"context"
 	"fmt"
-	"net"
-	"net/http"
 	"os"
 	"strconv"
 	"time"
 
+	appserver "ats-co-driver/internal/app/server"
 	"ats-co-driver/internal/cli"
-	"ats-co-driver/internal/server/dashboard"
 )
 
-// runServer is the minimal W8a server wiring: the dashboard static/page
-// handler on --port / CODRIVER_PORT (default 8080). Full server lifecycle
-// (tiles, WS, telemetry, graceful shutdown) is implemented by the server WPs.
-func runServer(_ context.Context, p cli.Parsed) (int, error) {
-	port := 8080
-	if v := os.Getenv("CODRIVER_PORT"); v != "" {
-		if n, err := strconv.Atoi(v); err == nil {
-			port = n
-		}
+func envOr(key, def string) string {
+	if v := os.Getenv(key); v != "" {
+		return v
 	}
-	if v, ok := p.Flags["port"]; ok && v != "" {
+	return def
+}
+
+func defaultHome() string {
+	if v := os.Getenv("CODRIVER_HOME"); v != "" {
+		return v
+	}
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ".ats-co-driver"
+	}
+	return home + "/.ats-co-driver"
+}
+
+func flagOr(p cli.Parsed, key, def string) string {
+	if v, ok := p.Flags[key]; ok && v != "" {
+		return v
+	}
+	return def
+}
+
+// runServer wires the parsed server CLI/env contract (ADR-013) to the runtime:
+// ready line, --port/CODRIVER_* env, plugin WS injection and graceful shutdown
+// on ctx cancellation (SIGINT/SIGTERM handled by cli.Main's caller).
+func runServer(ctx context.Context, p cli.Parsed) (int, error) {
+	port := 8080
+	if v := flagOr(p, "port", envOr("CODRIVER_PORT", "")); v != "" {
 		n, err := strconv.Atoi(v)
 		if err != nil || n < 0 || n > 65535 {
 			return 2, fmt.Errorf("invalid --port %q", v)
 		}
 		port = n
 	}
-	cfg := dashboard.StaticConfig{
-		WebDir:      os.Getenv("CODRIVER_WEB_DIR"),
-		MaplibreDir: os.Getenv("CODRIVER_MAPLIBRE_DIR"),
+	home := flagOr(p, "home", defaultHome())
+	config := appserver.Config{
+		Version:     "1.0.4",
+		Home:        home,
+		DataDir:     flagOr(p, "data-dir", envOr("CODRIVER_DATA_DIR", "")),
+		WebDir:      flagOr(p, "web-dir", envOr("CODRIVER_WEB_DIR", "")),
+		MapLibreDir: flagOr(p, "maplibre-dir", envOr("CODRIVER_MAPLIBRE_DIR", "")),
+		SpriteDir:   flagOr(p, "sprite-dir", envOr("CODRIVER_SPRITE_DIR", "")),
+		TileDir:     flagOr(p, "tile-dir", envOr("CODRIVER_TILE_DIR", "")),
+		ParserDir:   flagOr(p, "map-dir", envOr("CODRIVER_MAP_DIR", "")),
+		Port:        port,
+		PluginWS:    flagOr(p, "plugin-ws", envOr("CODRIVER_PLUGIN_WS", "ws://127.0.0.1:25555/ws")),
 	}
-	ln, err := net.Listen("tcp", fmt.Sprintf(":%d", port))
-	if err != nil {
-		return 1, fmt.Errorf("listen :%d: %w", port, err)
+	rt := appserver.New(config)
+	if err := rt.Validate(); err != nil {
+		fmt.Fprintln(os.Stderr, "ats-co-driver:", err)
+		return 1, err
 	}
-	actual := ln.Addr().(*net.TCPAddr).Port
-	fmt.Printf("%s ready: open http://127.0.0.1:%d\n", time.Now().Format("15:04:05"), actual)
-	if err := http.Serve(ln, dashboard.NewStatic(cfg)); err != nil {
-		return 1, fmt.Errorf("serve: %w", err)
+	if err := rt.Start(ctx); err != nil {
+		fmt.Fprintln(os.Stderr, "ats-co-driver: start:", err)
+		return 1, err
+	}
+	<-ctx.Done()
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := rt.Shutdown(shutdownCtx); err != nil {
+		return 1, err
 	}
 	return 0, nil
 }

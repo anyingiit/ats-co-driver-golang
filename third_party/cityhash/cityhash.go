@@ -1,4 +1,5 @@
-package scs
+// Vendored CityHash64 port (MIT). Clean-room Go implementation of CityHash 1.0.2; see LICENSE/NOTICE.
+package cityhash
 
 import "encoding/binary"
 
@@ -94,7 +95,7 @@ func hashLen33to64(s []byte) uint64 {
 	r := shiftMix((vf+ws)*ck2 + (wf+vs)*ck0)
 	return shiftMix(r*ck0+vs) * ck2
 }
-func cityHash64(s []byte) uint64 {
+func CityHash64(s []byte) uint64 {
 	length := len(s)
 	if length <= 32 {
 		if length <= 16 {

@@ -1,20 +1,13 @@
 {
   "$schema": "cleanroom-goldens/v1",
-  "description": "Golden fixtures v1 for P3/P4 clean-room. Generated in the main repository (allowed to read src); language-neutral data only (no TS source). ADR-016/ADR-020.",
+  "description": "Golden fixtures v1 for P3/P4 clean-room; G-03 is v1.1 per ADR-023 (full-route RawRoute totals; per-case context; fixed tie-break). Generated in the main repository (allowed to read src); language-neutral data only (no TS source). ADR-016/ADR-020/ADR-023.",
   "sourceRepository": "ats-co-driver",
   "sourceBranch": "golang-rebuild",
-  "sourceHead": "b95d449a1774667b78e0be066d59174587b83df5",
+  "sourceHead": "92f521c67ecbe36792d4287e8f91982046d96557",
   "generatedAt": "2026-12-03",
-  "generatedBy": "app-server agent (P3-prep task-97)",
+  "generatedBy": "app-server agent (P3-prep task-97); web agent (P4-prep task-134, G-03 v1.1)",
   "tolerances": "per-group (see groups[].tolerance); defaults: exact bytes for JSON/hash, 1e-9/1e-12 for numeric vectors",
   "realDataPolicy": "No raw game archives are sealed. G-02/G-04/G-09/fixtures contain only tiny derived samples (city coords, 4 prefab descriptions, sanitized user telemetry) under ADR-020 D2 user-consent principle; do not redistribute beyond the clean-room/P5 usage. Real PPD/PMG parser-level goldens are deferred to local/P5 generation.",
-  "toolVersions": {
-    "node": "v23.9.0",
-    "geojsonVt": "4.0.3",
-    "vtPbf": "3.1.3",
-    "turfBearing": "7.3.3",
-    "cityhashAddon": "P1 build/Release/cityhash.node"
-  },
   "sealBudget": {
     "limitBytes": 5242880,
     "fixturesBytes": 288775,
@@ -31,8 +24,7 @@
       "generator": "tools/gen-g01-g02.mts (uid/jsnum), tools/gen-cprintf.mjs (cprintf)",
       "tolerance": "exact strings",
       "files": 3,
-      "bytes": 15532,
-      "sha256": "6a68f853fb17b30aca13512dbf81519771054759cf6d4521e39fd3d994313ce1"
+      "bytes": 15532
     },
     {
       "id": "G-02",
@@ -44,8 +36,7 @@
       "generator": "tools/gen-g01-g02.mts",
       "tolerance": "game units 1e-9; degrees 1e-12",
       "files": 1,
-      "bytes": 30252,
-      "sha256": "041a83c69b1bc15bc48f87dcf9a220e8c6fc738479437ee8e8cb6025cc55a096"
+      "bytes": 30252
     },
     {
       "id": "G-03",
@@ -53,12 +44,11 @@
       "title": "A* routing vectors (synthetic graph)",
       "realData": false,
       "license": "project-generated synthetic graph",
-      "method": "legacy libs/map/routing.ts findRouteFromKey over a synthetic 8-node graph; fastest/shortest/smallRoads, unreachable, one-way, DLC-guard filtering and tie-break cases.",
-      "generator": "tools/gen-g03-g04.mts",
-      "tolerance": "distance/duration/score 1e-9; route node sequence exact (tie-break sensitive)",
+      "method": "v1.1 (ADR-023): legacy libs/map/routing.ts findRouteFromKey over a synthetic 8-node graph; RawRoute distance/duration are full-route totals over route[1..n-1] (legacy dropped the destination in-edge); per-case context records enabledDlcGuards + graph variant (base/tie); tie-break case fixed with explicit tie graph. Units: distance=game unit, duration=real second, score=mode weighted sum. fastest/shortest/smallRoads, unreachable, one-way, DLC-guard filtering.",
+      "generator": "tools/gen-g03-v11.mts",
+      "tolerance": "distance/duration/score 1e-9; route node sequence exact (tie-break sensitive); v1.1 distance/duration = full-route totals",
       "files": 1,
-      "bytes": 7127,
-      "sha256": "a2485269203667b4232271f696cb220cd432acd37da17ea1c091ec2e8c19142e"
+      "bytes": 14023
     },
     {
       "id": "G-04",
@@ -70,8 +60,7 @@
       "generator": "tools/gen-g03-g04.mts",
       "tolerance": "coordinates 0 (ULP review per libs-map §13.1)",
       "files": 6,
-      "bytes": 14990,
-      "sha256": "9d3b16443d2673664e966fe3720197777ac107d1a18ac9789c08359f66cadcd5"
+      "bytes": 14990
     },
     {
       "id": "G-05",
@@ -83,8 +72,7 @@
       "generator": "tools/gen-g05-g06.mts",
       "tolerance": "graph/geojson exact bytes; tile layers semantic + MVT bytes exact for the encoded layer",
       "files": 6,
-      "bytes": 16224,
-      "sha256": "44c6f4befd55dadf793853f32d7138be311f24ce98eb0e503e02a2321a13be91"
+      "bytes": 16224
     },
     {
       "id": "G-06",
@@ -96,8 +84,7 @@
       "generator": "tools/gen-g05-g06.mts",
       "tolerance": "coordinates JSON exact bytes; PNG pixel content exact",
       "files": 4,
-      "bytes": 30233,
-      "sha256": "6ddb1e83f81e140247242d98beba264c80f25b18a98bee1224218c15f6649607"
+      "bytes": 30233
     },
     {
       "id": "G-07",
@@ -109,8 +96,7 @@
       "generator": "tools/gen-g07-09.mts",
       "tolerance": "exact bytes/hashes",
       "files": 4,
-      "bytes": 8069,
-      "sha256": "4c9abad2072dc82c0f799ab8657a93e50adf1aad81d06eba6337265ad5305346"
+      "bytes": 8069
     },
     {
       "id": "G-08",
@@ -122,8 +108,7 @@
       "generator": "tools/gen-g07-09.mts",
       "tolerance": "SII JSON exact; DDS/PNG pixel hash exact; PPD/PMG bytes exact (opaque)",
       "files": 14,
-      "bytes": 4187,
-      "sha256": "5147160c2d8e69cbf2e1796954b5f99dca4d6302b0d1ccca77c1d2708634396d"
+      "bytes": 4187
     },
     {
       "id": "G-09",
@@ -135,8 +120,7 @@
       "generator": "tools/gen-g07-09.mts (+ tools/gen-cprintf.mjs)",
       "tolerance": "state JSON exact field values; WS frame bytes exact; log text sanitized (paths redacted)",
       "files": 9,
-      "bytes": 12581,
-      "sha256": "b26d46871757b5491106fff3ffcdf5ae78817514751d6dcb41b318107fbf7a0b"
+      "bytes": 12581
     },
     {
       "id": "fixtures",
@@ -148,26 +132,12 @@
       "generator": "tools/gen-g05-g06.mts (mini map), tools/gen-g07-09.mts (telemetry)",
       "tolerance": "exact JSON",
       "files": 29,
-      "bytes": 288775,
-      "sha256": "1c85760e3ce3c302681f5b67d13a99aa21d6b57bcd6caacbf2223d4ac1cddc7c"
-    },
-    {
-      "id": "tools",
-      "dir": "tools",
-      "title": "one-off golden generator + verifier scripts (authoring, main repo only)",
-      "realData": false,
-      "license": "project code (ATS Co-Driver); not shipped to clean-room",
-      "method": "Node/tsx scripts executed in the main repository; copy of the generators used for v1 plus verify-goldens.mjs.",
-      "generator": "n/a",
-      "tolerance": "n/a",
-      "files": 7,
-      "bytes": 51424,
-      "sha256": "8647df4d72be9fa9b7b73edd13fa44701785769bcff819621ffee176cabafacb"
+      "bytes": 288775
     }
   ],
   "totals": {
-    "files": 84,
-    "bytes": 479394
+    "files": 77,
+    "bytes": 434866
   },
   "files": [
     {
@@ -337,8 +307,8 @@
     },
     {
       "path": "G-03/routing-vectors.json",
-      "bytes": 7127,
-      "sha256": "f768ca1e4a7fdd4ad86f9f3b2387b65d0d21eaaca322f4c6174d81a9e0e49ad4"
+      "bytes": 14023,
+      "sha256": "224c74cc2b8f62327abf04a472b01c04a566416770a599682f8d4231ab79b37e"
     },
     {
       "path": "G-04/linestring-cases.json",
@@ -554,41 +524,6 @@
       "path": "G-09/plugin/ws-frames.json",
       "bytes": 1800,
       "sha256": "4c7d94af7c1ec91d2096ca869cbd75f1f9d949c1705d842128ab7be5bdee1378"
-    },
-    {
-      "path": "tools/gen-cprintf.mjs",
-      "bytes": 936,
-      "sha256": "7b0bb513149185a9ec0d39a958a5df637b1744251c46f33366a08866c4bbc104"
-    },
-    {
-      "path": "tools/gen-g01-g02.mts",
-      "bytes": 4754,
-      "sha256": "90bede9937788f3594a81e9118740a2579c2f8e8c9d37021f6ce5e63046c97c1"
-    },
-    {
-      "path": "tools/gen-g03-g04.mts",
-      "bytes": 10771,
-      "sha256": "4805caa32b25665ea9f60db80f938ac50300f3753fe16451e45e5ed5553a6582"
-    },
-    {
-      "path": "tools/gen-g05-g06.mts",
-      "bytes": 9934,
-      "sha256": "ec1e937e9cc5f993639401a76512c7c8e6d22a6359a44c1741b5a5a8e7a3523b"
-    },
-    {
-      "path": "tools/gen-g07-09.mts",
-      "bytes": 15130,
-      "sha256": "ca147dea505176892d248d10a8e775d7041554e0f905ecaf77be47a558d614af"
-    },
-    {
-      "path": "tools/gen-manifest.mjs",
-      "bytes": 7989,
-      "sha256": "94e629671764598734db82e7b501258d46815ba81e5772cac4acae0f41c68f8e"
-    },
-    {
-      "path": "tools/verify-goldens.mjs",
-      "bytes": 1910,
-      "sha256": "b964225b14aab2fe0be8c3f7eeda39dfeee2ac60bb27c6148f2a1aaeacf759b8"
     }
   ]
 }

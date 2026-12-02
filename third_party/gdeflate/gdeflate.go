@@ -1,4 +1,6 @@
-package scs
+// Vendored GDeflate (DEFLATE64 variant) decoder (Apache-2.0 spec; MIT libdeflate reference semantics).
+// Clean-room Go port for ATS Co-Driver; see NOTICE/LICENSE.
+package gdeflate
 
 import (
 	"encoding/binary"
@@ -162,7 +164,7 @@ func staticCodes() (lit, off *huff, ok bool) {
 
 // gdeflateDecompressPage decodes one GDEFLATE page into exactly outSize bytes.
 // Return codes follow libdeflate: 0 success, 1 bad data, 2 short output, 3 insufficient space.
-func gdeflateDecompressPage(in []byte, outSize int) ([]byte, int) {
+func DecompressPage(in []byte, outSize int) ([]byte, int) {
 	s := newBitReader(in)
 	outPos := 0
 	for n := 0; n < gdNumStreams; n++ {
@@ -455,7 +457,7 @@ func gdeflateDecompressPage(in []byte, outSize int) ([]byte, int) {
 	return out, 0
 }
 
-func gdeflateDecompressTileStream(stream []byte, uncompressedSize int) ([]byte, error) {
+func DecompressTileStream(stream []byte, uncompressedSize int) ([]byte, error) {
 	if len(stream) < 12 {
 		return nil, fmt.Errorf("gdeflate stream too short")
 	}
@@ -483,7 +485,7 @@ func gdeflateDecompressTileStream(stream []byte, uncompressedSize int) ([]byte, 
 		}
 		pageData := make([]byte, end-start+4)
 		copy(pageData, data[start:end])
-		page, code := gdeflateDecompressPage(pageData, 65536)
+		page, code := DecompressPage(pageData, 65536)
 		if code != 0 {
 			return nil, fmt.Errorf("gdeflate error: %d", code)
 		}

@@ -134,11 +134,11 @@
 
 ### 2.2 Neighbor / Route（路由器输出）
 
-- Neighbor：{ nodeUid: bigint, distance: number（米）, duration: number（秒）, direction: 'forward'|'backward'（到达该点后应使用的方向）, dlcGuard: number, isOneLaneRoad?: true, isFerry?: true }（libs/map/types.ts:871-901）。
+- Neighbor：{ nodeUid: bigint, distance: number（**game unit**；P1 字段名 distanceMeters 为遗留命名）, duration: number（**real second**）, direction: 'forward'|'backward'（到达该点后应使用的方向）, dlcGuard: number, isOneLaneRoad?: true, isFerry?: true }（libs/map/types.ts:871-901；ADR-023）。
 - Route 成功：{ success:true, key, mode, route: Neighbor[]（首项为起点伪邻居，末项为终点）, distance, duration, score }；失败：{ success:false, key, mode, numIters }（RT:20-30）。
 - 起点伪邻居：nodeUid=起点、distance=0、duration=0、direction=请求方向、dlcGuard=-1（RT:161-167）。
 - 若起点=终点：route 长度为 2，两个元素都是起点伪邻居，distance/duration=0（RT:260-262）。
-- term/单位：distance=**物理米（=map metre）**、duration=**真实秒**、score 为所选 mode 的代价（fastest=秒、shortest=物理米、smallRoads=加权物理米）；显示到 UI 时按 REQ-MAP-048 的 MAP_SCALE 标称换算（ADR-017）。
+- term/单位（ADR-023 裁定）：**RawRoute.distance = 整条路线全量总计（route[1..n-1] 所有边求和，game unit）**、**duration = real second**、score 为所选 mode 的代价（fastest=real second、shortest=game unit、smallRoads=加权 game unit）；legacy `reconstructPath` 少最后一条边（P1 缺陷）不再作为契约。显示到 UI 时由 server 按 REQ-MAP-048 的 MAP_SCALE 标称换算（game unit→显示英里/秒），路由层不得用 map metre/物理米定义 RawRoute。
 
 ### 2.3 RouteWithLookup（生成器输出）
 
@@ -152,7 +152,7 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
 - RouteStep：
   - maneuver：{ direction: number（BranchType）, lonLat:[lng,lat]（maneuver 点）, banner?:{icon?,text?}, thenHint?:{direction}, laneHint?:{lanes:{branches:number[],activeBranch?:number}[]} 或环岛 {roundaboutExitNumber:number} }；
   - geometry：polyline 编码的 [lng,lat] 序列（calculateSteps 输出前编码）；
-  - distanceMeters（米，到下一步）、duration（秒）、nodesTraveled（不含下一步起点的节点数）、arrowPoints?（画箭头用的几何点数）、trafficIcons:[{type:'stop'|'trafficLight',lonLat}]。
+  - distanceMeters（**game unit**，到下一步；P1 字段名遗留）、duration（**real second**）、nodesTraveled（不含下一步起点的节点数）、arrowPoints?（画箭头用的几何点数）、trafficIcons:[{type:'stop'|'trafficLight',lonLat}]；RawRoute 来源的 distance/duration 必须为全量总计（ADR-023）。
 - RouteSegment：{ key: RouteKey, steps: RouteStep[]（非空）, strategy: Mode, distanceMeters（步和）, duration（步和）, score }。
 - Route：{ id, segments, distanceMeters（段和）, duration（段和）, detour?:{distanceMeters,duration,lngLat} }。
 - 到达步：路线末尾追加一个 ARRIVE step，distanceMeters=0、duration=0、nodesTraveled=0、geometry 为 [lonLat,lonLat] polyline、banner.text = 目的公司名 / 服务区描述（空则 "Service Area"）/ "Waypoint"（NAV-ACTOR/generate-routes.ts:619-696）。
@@ -181,10 +181,10 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
 ### 2.7 服务端导航状态（SB，P4/P5 需要保持的外部可观察形状）
 
 - Destination：{id,name,kind:'point'|'job'|'fuel'|'rest'|'service'|'favourite', nodeUid:bigint, lngLat}（SB:669-675）。
-- ActiveRoute（内存）：stops[]、stopEnd[]（每段路线末端在 line 的下标）、traffic[]（{idx,type}）、destination、line（经纬度折线）、lineMetres、physPerLine、cum[]（累计经纬度米；显示层近似，ADR-017）、onRoute[]（沿途停靠点+下标）、stepStart[]、steps[]（direction 字符串、banner、lngLat、distance=物理米（=map metre）、duration=真实秒、exit、then、lanes）、distance/duration（物理米/真实秒）、createdAt（SB:676-700）。
-- state.nav（10 Hz 快照字段）：remaining（显示游戏米=物理米×MAP_SCALE 标称）、eta（显示游戏秒=真实秒×MAP_SCALE，ADR-017）、next、after、nextIndex、toNext（物理米=map metre）、offRoute（布尔）、progressIndex、progress（0..1）、plan（tripPlan）、timing、restPlan、clockTz（SB:2297-2350）。
+- ActiveRoute（内存）：stops[]、stopEnd[]（每段路线末端在 line 的下标）、traffic[]（{idx,type}）、destination、line（经纬度折线）、lineMetres、physPerLine、cum[]（累计经纬度米；显示层近似，ADR-017）、onRoute[]（沿途停靠点+下标）、stepStart[]、steps[]（direction 字符串、banner、lngLat、distance=**game unit**、duration=**real second**、exit、then、lanes）、distance/duration（**game unit/real second**）、createdAt（SB:676-700；ADR-023）。
+- state.nav（10 Hz 快照字段）：remaining（显示游戏米=**game unit×MAP_SCALE 标称**，服务端换算）、eta（显示游戏秒=**real second×MAP_SCALE**，ADR-017）、next、after、nextIndex、toNext（**game unit**；显示换算由 server）、offRoute（布尔）、progressIndex、progress（0..1）、plan（tripPlan）、timing、restPlan、clockTz（SB:2297-2350；ADR-023）。
 - pos（每插件帧）：{type:'pos', p:[lng,lat], h:grid heading, v:m/s}（SB:2352-2368）。
-- route 消息：routeForClient() 形状（destination、stops、hasJob、finalIsJob、line、steps、distance（显示游戏米=物理米×MAP_SCALE）、duration（显示游戏秒=真实秒×MAP_SCALE）；存储/算法口径为物理米/真实秒）（SB:1190-1211,989；ADR-017）。
+- route 消息：routeForClient() 形状（destination、stops、hasJob、finalIsJob、line、steps、distance（显示游戏米=**game unit×MAP_SCALE 标称**）、duration（显示游戏秒=**real second×MAP_SCALE 标称**）；**存储/算法口径为 game unit/real second**）（SB:1190-1211,989；ADR-017/ADR-023）。
 
 ### 2.8 行程/交付/休息计划（SB 输出）
 
@@ -320,7 +320,7 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
   - 按摩规则：若 !graph.has(nodeUid)：取 tsMapData.nodes.get(uid)，再取 graphNodeRTree.findClosest(node.x, node.y).node.uid 作为替代（NAV-ACTOR/generate-routes.ts:126-168）。
   - 合并规则：combineRoutes 把各 route 的 segments 顺序拼接、lookup.nodeUids 顺序拼接、distance/duration 求和，并断言“段一致”（REQ-NAV-010）。
   - 成功条件：route.success === true。
-- **样例**（构造）：键 <code>1-2-forward-shortest-usa</code> → routing 返回 2 节点路径、距离 100 物理米（=map metre） → 得到 1 段 1 个 step + ARRIVE 步，lookup.nodeUidsFlat=[1,2]，route.distanceMeters=100。若 key 起点=0x99（不在 graph）而 nodes 中存在且最近 graph 节点=1 → 实际请求键变为 <code>1-…</code>。
+- **样例**（构造）：键 <code>1-2-forward-shortest-usa</code> → routing 返回 2 节点路径、RawRoute 全量距离 100 **game unit** → 得到 1 段 1 个 step + ARRIVE 步，lookup.nodeUidsFlat=[1,2]，route.distance=100。若 key 起点=0x99（不在 graph）而 nodes 中存在且最近 graph 节点=1 → 实际请求键变为 <code>1-…</code>。显示层换算由 server 负责（ADR-023）。
 - **平台差异**：无；地图字段 usa/europe 决定后续投影函数。
 - **验收测试映射**：P1-WP3 <code>wp3-generate-routes.test.ts</code>：builds a route with an arrive waypoint step / uses the destination company name… / falls back to service area text… / uses a service area description… / projects arrive positions for europe maps / throws when segment key maps do not match… / throws for malformed route keys / massages unknown start and end nodes… / ignores failed routes and throws when no route succeeds。P3：TBD-NAV-004a..004f。
 - **依据**：NAV-ACTOR/generate-routes.ts:79-186,619-696。
@@ -787,8 +787,8 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
 - **公式/常量**：
   - 有效终点：finalDest ?? (settings.autoRouteJob && !jobRouteOff ? jobDest : null)（SB:732-734）。
   - 停靠点排序 orderStops（SB:736-801）：cost(seq)=Σ metres(prev, w) + (final ? metres(last, final) : 0)；metres 为 haversine：k=π/180；dLat=(b.lat-a.lat)k；dLng=(b.lng-a.lng)k·cos(meanLat·k)；距离=√(dLat²+dLng²)·6371000（SB:1213-1219）。≤7 个路点：全排列取最小；>7：最近邻构造初始解 + 2-opt（区间反转，改进>1e-6）循环至无改进。
-  - 道路合成（SB:891-976）：line = 各 step polyline 解码后顺序拼接；stepStart[i]=该步首个 line 下标；stopEnd[i]=该段末 line 下标；cum 为累计经纬度米（显示层近似，ADR-017）；lineMetres=cum 末值；physPerLine = lineMetres>0 ? route.distance/lineMetres : 1/MAP_SCALE（兜底启发式，MAP_SCALE 仅显示标称；ADR-017）；duration=Σleg.duration（真实秒）；distance=Σleg.distanceMeters（物理米=map metre）；traffic 图标按“该步几何内最近 line 点”定位。
-  - 沿途停靠点 stopsAlong（SB:999-1042）：line 包围盒外扩 0.05°；只考虑含 parking_ico/gas_ico/service_ico 的服务区；最近 line 顶点距离×physPerLine<150 物理米；按 line 下标升序。
+  - 道路合成（SB:891-976）：line = 各 step polyline 解码后顺序拼接；stepStart[i]=该步首个 line 下标；stopEnd[i]=该段末 line 下标；cum 为累计经纬度米（显示层近似，ADR-017）；lineMetres=cum 末值；physPerLine = lineMetres>0 ? route.distance/lineMetres : 1/MAP_SCALE（**game unit / 经纬度米**的换算因子；MAP_SCALE 仅服务端显示标称，ADR-017/ADR-023）；duration=Σleg.duration（**real second**）；distance=Σleg.distanceMeters（**game unit；RawRoute 全量总计**）；traffic 图标按“该步几何内最近 line 点”定位。显示换算仅 server。
+  - 沿途停靠点 stopsAlong（SB:999-1042）：line 包围盒外扩 0.05°；只考虑含 parking_ico/gas_ico/service_ico 的服务区；最近 line 顶点距离×physPerLine<150 **game unit**（阈值口径随 P4-W2/P5 校准）；按 line 下标升序。
 - **样例**（构造）：卡车位置到 2 个路点 + 最终终点的直线距离分别为 1000/800/1200/900 米；6 种顺序中（w2→w1→final）总里程最小 → 采用该顺序。7 个以上路点时用 NN+2-opt（结果不保证全局最优）。某段不可达 → 广播 notice 且该段被跳过。
 - **平台差异**：无（haversine 与地图无关；固定 'usa' 传给 createRouteKey，SB:826）。
 - **验收测试映射**：P1 无（SB 域；WP7 app-server 测试负责，当前并行进行中）。P3：TBD-NAV-031a（≤7 全排列）、031b（>7 NN+2-opt）、031c（legFrom 方向延续/服务区翻转）、031d（replan 合并/错误文本/skipped notice）。
@@ -798,17 +798,17 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
 
 - **行为**：把卡车经纬度投影到当前路线折线上，得到最近段/沿线距离、剩余物理米、剩余游戏 ETA、下一 maneuver 与偏航距离。
 - **输入**：route（ActiveRoute）、truckLngLat()（来自 telemetry placement）。
-- **输出**：{offRouteMeters（物理米=map metre）, remaining（物理米）, eta（真实秒：remaining*avg）, next（下一步下标）, toNext（物理米，到下一步起点）, nearestIndex（最近段起点下标）} 或 null；line/cum 的经纬度米为显示层近似（haversine，ADR-017）；结果按 route.createdAt+位置缓存。
+- **输出**：{offRouteMeters（由 line 米×physPerLine 得 **game unit**；阈值口径随 P4-W2/P5 校准）, remaining（**game unit**，RawRoute 全量总计派生）, eta（**real second**：remaining*avg）, next（下一步下标）, toNext（**game unit**，到下一步起点）, nearestIndex（最近段起点下标）} 或 null；line/cum 的经纬度米为显示层近似（haversine，ADR-017）；结果按 route.createdAt+位置缓存。显示换算仅 server（ADR-023）。
 - **边界与错误**：无 route 或无卡车位置 → null；路线折线 <2 点 → 固定返回 {offRouteMeters:0,remaining:0,eta:0,next:steps.length-1,toNext:0,nearestIndex:0}。
 - **公式/常量**（SB:1221-1312）：
   - 投影：kx=cos(lat·π/180)·111320，ky=110540；对线段 ab 求 t=clamp(-(a·d)/(d·d),0,1)，最近距离 d=|a+t·d|；搜索窗口 [lastSeg-40, lastSeg+800]；若窗口结果 dist·physPerLine>60 米 → 全线段扫描 [0,line.length)。
   - along = cum[seg] + t·(cum[seg+1]-cum[seg])；remaining = cum[last]-along。
   - next = 第一个 stepStart[s]>seg 的 s；否则 steps.length-1；toNext = max(0, cum[min(stepStart[next], last)] - along)。
-  - avg = route.distance>0 ? route.duration/route.distance : 0.05（秒/物理米）；eta = remaining·physPerLine·avg。
+  - avg = route.distance>0 ? route.duration/route.distance : 0.05（**real second / game unit**）；eta = remaining·physPerLine·avg。
   - offRouteMeters = 最近距离×physPerLine。
   - 缓存：key = route.createdAt + '|' + pos[0] + '|' + pos[1]（SB:1227-1239）。
   - state.nav：remaining×MAP_SCALE（显示游戏米）、eta×MAP_SCALE（显示游戏秒；MAP_SCALE 仅为显示标称，ADR-017）、offRoute=offRouteSince>0、progressIndex、progress（REQ-NAV-042）、nextIndex、toNext（SB:2318-2332）。
-- **样例**：路线折线 1000 经纬度米（显示层近似）、physPerLine=1、duration/distance=0.05 真实秒/物理米；卡车在 400 米处 → remaining=600 物理米（=map metre）、eta=30 真实秒、offRouteMeters≈0；state.nav.remaining=12000 显示游戏米（600×20）、eta=600 显示游戏秒（30×20，ADR-017）。若卡车距线 50 物理米 → offRouteMeters=50（>40 → 偏航状态）。
+- **样例**：路线折线 1000 经纬度米（显示层近似）、physPerLine=1、duration/distance=0.05 **real second/game unit**；卡车在 400 米处 → remaining=600 **game unit**、eta=30 真实秒、offRouteMeters≈0；state.nav.remaining=12000 显示游戏米（600×20）、eta=600 显示游戏秒（30×20，ADR-017）。若卡车距线 50（game unit 派生）→ offRouteMeters=50；偏航阈值 40 的显示/原始口径由 P4-W2/P5 校准。
 - **平台差异**：无。
 - **验收测试映射**：P1 无（SB 域，WP7）。P3：TBD-NAV-032a（投影/窗口/全扫）、032b（remaining/toNext/next）、032c（缓存失效/新路线）、032d（<2 点退化）。
 - **依据**：SB:1221-1312,2318-2332。
@@ -828,7 +828,7 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
   - 停留 stayFor：终点→0；fuel→15；service→25；rest→settings.rest.durationMin(600)；其他→pointStopMin(0)。arriveMin=t（到达时刻），随后 t+=stay，stopMin+=stay。
   - totalMin = t - 最后一个停靠点的 stayMin（到达终点即结束，不算终点停留）。
   - 校准：etaCal = etaCal·0.9 + ratio·0.1，ratio = (navTime/60)/ours。
-- **样例**：只到终点、剩余 5000 物理米（=map metre）、duration/distance=0.06 真实秒/物理米、etaCal=1、1 个交通灯 + 1 个停车标志 → drive=5000·0.06·20/60=100 游戏分钟（×20 为显示标称）；wait=((15+4)·3)/60=0.95；totalMin=100.95。若 navTime=7200 游戏秒（120 分钟）、ours=100.95 → ratio≈1.1887 ∈(0.4,2.5) → etaCal=0.9+0.1189=1.0189。若 navTime 对应 30 分钟（ratio≈0.297）→ 不更新。
+- **样例**：只到终点、剩余 5000 **game unit**、duration/distance=0.06 **real second/game unit**、etaCal=1、1 个交通灯 + 1 个停车标志 → drive=5000·0.06·20/60=100 游戏分钟（×20 为显示标称）；wait=((15+4)·3)/60=0.95；totalMin=100.95。若 navTime=7200 游戏秒（120 分钟）、ours=100.95 → ratio≈1.1887 ∈(0.4,2.5) → etaCal=0.9+0.1189=1.0189。若 navTime 对应 30 分钟（ratio≈0.297）→ 不更新。
 - **平台差异**：无。
 - **验收测试映射**：P1 无（SB 域，WP7）。P3：TBD-NAV-033a（分段驱动/等待/停留）、033b（totalMin 不含终点停留）、033c（校准边界 ratio/ours/offRoute）、033d（红绿灯计数）。
 - **依据**：SB:1044-1150；settings.eta 默认值 SB:116-125；settings.rest.durationMin SB:95。
@@ -977,7 +977,7 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
 
 - **行为**：为前端 junction view 提供每步的 lanes/then/exit 数据，前端按速度与距离阈值决定放大、显示车道、震动与 banner 状态。
 - **输入**：route steps（服务端）；state.nav.next/after/toNext/nextIndex（客户端）。
-- **输出**：服务端 steps 字段：direction（数字字符串）、banner、lngLat、distance（物理米）、duration、exit、then、lanes[{branches:number[],active?:number}]；ARRIVE 步 banner 对中途停靠点为 'Stop N: name'，终点为目的地名（SB:921-951）。
+- **输出**：服务端 steps 字段：direction（数字字符串）、banner、lngLat、distance（**game unit**；P1 字段名遗留）、duration（**real second**）、exit、then、lanes[{branches:number[],active?:number}]；ARRIVE 步 banner 对中途停靠点为 'Stop N: name'，终点为目的地名（SB:921-951；ADR-023）。
 - **边界与错误**：
   - 无 nav 或 nav.offRoute → 客户端不做 junction 判定（info=null）。
   - direction 为 -2(DEPART)/-4(FERRY) → 不触发 junction view。
@@ -1301,3 +1301,5 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
 |---|---|---|
 | 2026-12-03 | task-90（ADR-017，P0-001/002） | 唯一单位链落地：§0.3 单位表按 game unit→LCC 每轴 map metre（19.6470/19.6884）→physical metre=map metre 改写，MAP_SCALE 仅显示、lngLat metre 近似、禁止“1 物理米=20 游戏米”定义；§1 常量 MAP_SCALE 语义；term/边界与 ActiveRoute/state.nav/route/client/进度/ETA/交付等条目补单位注记；公式中 MAP_SCALE 标注显示标称；jobProgress 标注 job 里程口径待 P5；样例改为物理米=map metre 表述。REQ 编号/P1 映射不变；新增 P3 TBD-NAV-046b/032c 单位链回归（与 TBD-MAP-046b 对应）。 |
 
+
+| 2026-12-03 | task-134（ADR-023，P4-prep） | RawRoute/Neighbor/RouteStep/ActiveRoute/route 消息的 distance 单位改为 **game unit**（RawRoute 全量总计 route[1..n-1]；legacy 少末端边为 P1 缺陷），duration=real second；显示换算仅 server；G-03 golden 升 v1.1。REQ 编号/P1 映射不变。 |

@@ -69,13 +69,13 @@ static int connect_ipc() {
     struct sockaddr_in a; memset(&a,0,sizeof a); a.sin_family=AF_INET;
     const char *hp=g_ipc+4; const char *c=strchr(hp,':'); if(!c){close(s);return -1;}
     std::string host(hp,(size_t)(c-hp)); int port=atoi(c+1); inet_pton(AF_INET,host.c_str(),&a.sin_addr); a.sin_port=htons((uint16_t)port);
-    if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){close(s);return -1;}
+    if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){fprintf(stderr,"uds connect %s errno=%d",path,errno); putchar(10); close(s);return -1;}
     int one=1; setsockopt(s,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof one); return s;
   }
   const char *path = strncmp(g_ipc,"unix:",5)==0 ? g_ipc+5 : g_ipc;
   int s=socket(AF_UNIX,SOCK_STREAM,0); if(s<0) return -1;
   struct sockaddr_un a; memset(&a,0,sizeof a); a.sun_family=AF_UNIX; strncpy(a.sun_path,path,sizeof(a.sun_path)-1);
-  if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){close(s);return -1;}
+  if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){fprintf(stderr,"uds connect %s errno=%d",path,errno); putchar(10); close(s);return -1;}
   int one=1; setsockopt(s,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof one); return s;
 }
 static void put_u64(std::string &h, uint64_t v) { for(int i=7;i>=0;i--) h += (char)((v>>(i*8))&0xff); }
@@ -178,18 +178,27 @@ static void on_event(uint32_t e, const void *info, scs_context_t ctx) {
 EXPORT scs_result_t scs_telemetry_init(uint32_t version, const scs_telemetry_init_params_v100_t *p) {
   if(!p) return -2; if(version!=0x00010000u && version!=0x00010001u) return -1;
   g_log=p->common.log; if(p->common.game_id) g_game=std::string(p->common.game_id)+" 1.8";
-  const char *ipc=getenv("CODRIVER_PLUGIN_IPC"); if(ipc&&*ipc){strncpy(g_ipc,ipc,sizeof(g_ipc)-1);}
+  const char *ipc=getenv("CODRIVER_PLUGIN_IPC"); if(ipc&&*ipc){strncpy(g_ipc,ipc,sizeof(g_ipc)-1);} fprintf(stderr,"shim ipc=%s",g_ipc); putchar(10);
   for(int i=0;i<43;i++) if(p->register_for_channel) p->register_for_channel(CH[i].name,0xFFFFFFFFu,5u,2u,on_channel,(scs_context_t)(intptr_t)i);
   if(p->register_for_event) for(uint32_t e=1;e<=6;e++) p->register_for_event(e,on_event,nullptr);
   if(!g_run.exchange(1)){ pthread_create(&g_thread,nullptr,sender,nullptr); }
   return 0;
 }
 EXPORT void scs_telemetry_shutdown(void) { if(g_run.exchange(0)) pthread_join(g_thread,nullptr); }
+static scs_result_t input_event_cb(scs_input_event_t *const ev, const uint32_t count, const scs_context_t ctx) {
+  (void)count; (void)ctx;
+  pthread_mutex_lock(&g_press_lock);
+  if (g_press.empty()) { pthread_mutex_unlock(&g_press_lock); return -5; }
+  std::pair<int,int> p = g_press.front(); g_press.erase(g_press.begin());
+  pthread_mutex_unlock(&g_press_lock);
+  ev->input_index = (uint32_t)p.first; ev->value_float = (float)p.second;
+  return 0;
+}
 EXPORT scs_result_t scs_input_init(uint32_t version, const scs_input_init_params_v100_t *p) {
   if(!p) return -2; if(version!=0x00010000u) return -1;
   static scs_input_device_input_t d[53];
   for(int i=0;i<53;i++){ d[i].name=MIXES[i]; d[i].display_name=MIXES[i]; d[i].value_type=1; d[i]._padding=0; }
-  scs_input_device_t dev; memset(&dev,0,sizeof dev); dev.name="ats_codriver"; dev.display_name="ATS Co Driver"; dev.type=2; dev.input_count=53; dev.inputs=d;
+  scs_input_device_t dev; memset(&dev,0,sizeof dev); dev.name="ats_codriver"; dev.display_name="ATS Co Driver"; dev.type=2; dev.input_count=53; dev.inputs=d; dev.input_event_callback=(void*)input_event_cb;
   return p->register_device?p->register_device(&dev):-7;
 }
 EXPORT void scs_input_shutdown(void) {}

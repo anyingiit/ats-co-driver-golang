@@ -9,7 +9,7 @@
     },
     "golden-evidence": {
       "files": 79,
-      "bytes": 457271
+      "bytes": 463259
     },
     "icons": {
       "files": 4,
@@ -415,8 +415,8 @@
     },
     {
       "path": "assets/golden/G-03/routing-vectors.json",
-      "sha256": "f768ca1e4a7fdd4ad86f9f3b2387b65d0d21eaaca322f4c6174d81a9e0e49ad4",
-      "size": 7127,
+      "sha256": "224c74cc2b8f62327abf04a472b01c04a566416770a599682f8d4231ab79b37e",
+      "size": 14023,
       "source": "docs/refactor/evidence/golden/G-03/routing-vectors.json",
       "category": "golden-evidence",
       "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
@@ -767,16 +767,16 @@
     },
     {
       "path": "assets/golden/MANIFEST.json",
-      "sha256": "0729689233b85d0664c24c6308b2a3ac66164a1d22cc7b99f661fac66b98b449",
-      "size": 22736,
+      "sha256": "0ddaca46b778b3c8d7938d3c7c75f0867e620cd2500b696fed934d44f2282717",
+      "size": 20552,
       "source": "docs/refactor/evidence/golden/MANIFEST.json",
       "category": "golden-evidence",
       "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
     },
     {
       "path": "assets/golden/README.md",
-      "sha256": "2bb609f610f6be360c28e16caa092dfd828c0b410f95dfb67c9c5ff2f20a74c9",
-      "size": 6565,
+      "sha256": "d0590cc75d1c81e6440fb81d3367b5fd839f9afb309367680b4ae9969e796413",
+      "size": 7841,
       "source": "docs/refactor/evidence/golden/README.md",
       "category": "golden-evidence",
       "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"

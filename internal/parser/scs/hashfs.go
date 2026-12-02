@@ -9,6 +9,9 @@ import (
 	"fmt"
 	"io"
 	"os"
+
+	"ats-co-driver/third_party/cityhash"
+	"ats-co-driver/third_party/gdeflate"
 )
 
 const (
@@ -172,7 +175,7 @@ func parseHashfs(path string) (*Archive, error) {
 	return a, nil
 }
 
-func (a *Archive) lookup(path string) *Entry { return a.ByHash[cityHash64([]byte(path))] }
+func (a *Archive) lookup(path string) *Entry { return a.ByHash[cityhash.CityHash64([]byte(path))] }
 
 func (a *Archive) rawData(p PlainMeta) ([]byte, error) {
 	if p.Offset < 0 || p.Offset+int64(p.CompressedSize) > int64(len(a.Bytes)) {
@@ -213,7 +216,7 @@ func (a *Archive) readData(p PlainMeta) ([]byte, error) {
 		}
 		return buf, nil
 	case 3:
-		return gdeflateDecompressTileStream(raw, p.Size)
+		return gdeflate.DecompressTileStream(raw, p.Size)
 	default:
 		return nil, fmt.Errorf("unsupported compression type %d", p.Compression)
 	}

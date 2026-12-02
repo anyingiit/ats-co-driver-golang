@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"flag"
 	"fmt"
@@ -96,6 +97,14 @@ func main() {
 							}
 							st.SetTelemetry(payload)
 							m.Samples.Add(1)
+						case ipc.TypeEvent:
+							if bytes.Contains(payload, []byte("config")) {
+								st.SetConfig(payload)
+								m.Configs.Add(1)
+							} else {
+								st.AddEvent(payload)
+								m.Events.Add(1)
+							}
 						case ipc.TypeLog:
 							m.Logs.Add(1)
 						}

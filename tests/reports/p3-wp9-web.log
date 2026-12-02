@@ -2,4 +2,4 @@
 [G1] red baseline
 [G2] fixture precheck
 [G4] report
-[gate] PASS
+[gate] FAIL

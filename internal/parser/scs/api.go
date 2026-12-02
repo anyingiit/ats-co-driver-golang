@@ -1,6 +1,11 @@
 package scs
 
-import "fmt"
+import (
+	"fmt"
+
+	"ats-co-driver/third_party/cityhash"
+	"ats-co-driver/third_party/gdeflate"
+)
 
 // Open parses a hashfs v2 archive from disk. Invalid archives still return an
 // Archive with Header populated and a descriptive error (P1 semantics: the
@@ -10,7 +15,7 @@ func Open(path string) (*Archive, error) {
 }
 
 // CityHash64 is the pure-Go CityHash 1.0.2 port (PG-02; MIT).
-func CityHash64(b []byte) uint64 { return cityHash64(b) }
+func CityHash64(b []byte) uint64 { return cityhash.CityHash64(b) }
 
 // Lookup returns the entry for a lowercase logical path.
 func (a *Archive) Lookup(path string) *Entry { return a.lookup(path) }
@@ -54,12 +59,12 @@ func TobjToDDS(img ImageMeta, raw []byte) ([]byte, error) { return tobjToDDS(img
 
 // GDeflatePage decodes one 64KiB GDEFLATE page. Kept for PG-03/P4-M1 tests.
 func GDeflatePage(in []byte, outSize int) ([]byte, int) {
-	return gdeflateDecompressPage(in, outSize)
+	return gdeflate.DecompressPage(in, outSize)
 }
 
 // GDeflateStream decodes a GDEFLATE tile stream into uncompressedSize bytes.
 func GDeflateStream(in []byte, uncompressedSize int) ([]byte, error) {
-	return gdeflateDecompressTileStream(in, uncompressedSize)
+	return gdeflate.DecompressTileStream(in, uncompressedSize)
 }
 
 // EntryPaths returns the entry paths known to the archive (hash order).
