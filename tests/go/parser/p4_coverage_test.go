@@ -9,6 +9,7 @@ import (
 	"encoding/binary"
 	"math"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -139,7 +140,7 @@ func TestParserP4CoverageHashfsDataBranches(t *testing.T) {
 	if _, err := a.PlainFor(&scs.Entry{Metas: []scs.Meta{{Type: 1}}}); err == nil {
 		t.Fatal("entry without plain metadata must fail")
 	}
-	if _, err := a.RawData(scs.PlainMeta{Offset: int64(len(a.Bytes)), CompressedSize: 1}); err == nil {
+	if _, err := a.RawData(scs.PlainMeta{Offset: 1 << 40, CompressedSize: 1}); err == nil {
 		t.Fatal("raw data out of range must fail")
 	}
 	// readData branches: size mismatch / zlib failure / unsupported compression.
@@ -524,4 +525,80 @@ func TestParserP4CoverageSIIBranchesMore(t *testing.T) {
 		t.Fatalf("missing u: %v", m)
 	}
 	_ = math.Float64bits(1)
+}
+
+func TestParserP4CoverageStreamingBranches(t *testing.T) {
+	if _, err := scs.Open(t.TempDir()); err == nil {
+		t.Fatal("opening a directory must fail")
+	}
+	path := t.TempDir() + "/trunc.scs"
+	if err := writeFile(path, parsertest.LoadParserFixture(t, "assets/golden/G-07/hashfs/basic.scs")); err != nil {
+		t.Fatal(err)
+	}
+	a, err := scs.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := a.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := a.Close(); err != nil {
+		t.Fatal(err)
+	}
+	// Re-open and truncate the file after Open: rawData passes its size check,
+	// then the ReadAt error path must be returned (not panic).
+	a2, err := scs.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Truncate(path, 0); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := a2.Read("def/a.txt"); err == nil {
+		t.Fatal("expected ReadAt error after truncation")
+	}
+	_ = a2.Close()
+	// In-memory Archive bytes path.
+	mem := &scs.Archive{Bytes: []byte{1, 2, 3, 4}}
+	if _, err := mem.ReadPlain(scs.PlainMeta{Compression: 0, CompressedSize: 4, Size: 4, Offset: 0}); err != nil {
+		t.Fatal(err)
+	}
+	// Corrupt compressed table checksum: zlib reader must report read error.
+	ct := parsertest.LoadParserFixture(t, "assets/golden/G-07/hashfs/compressed-tables.scs")
+	c := clone(ct)
+	eo := int(binary.LittleEndian.Uint64(c[28:]))
+	ec := int(binary.LittleEndian.Uint32(c[16:]))
+	c[eo+ec-1] ^= 0xFF
+	bad := t.TempDir() + "/checksum.scs"
+	if err := writeFile(bad, c); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := scs.Open(bad); err == nil {
+		t.Fatal("expected corrupt table error")
+	}
+}
+
+func TestParserRealArchiveStreaming(t *testing.T) {
+	dir := os.Getenv("CODRIVER_ATS_DIR")
+	if dir == "" {
+		t.Skip("CODRIVER_ATS_DIR not set")
+	}
+	for _, name := range []string{"base.scs", "base_map.scs"} {
+		p := filepath.Join(dir, name)
+		if _, err := os.Stat(p); err != nil {
+			continue
+		}
+		a, err := scs.Open(p)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		if len(a.Entries) < 1000 {
+			t.Fatalf("%s entries %d", name, len(a.Entries))
+		}
+		if err := a.Close(); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	t.Skip("no ATS archive found")
 }

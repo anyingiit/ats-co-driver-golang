@@ -102,14 +102,16 @@ func BenchmarkParserHashfsRealATS(b *testing.B) {
 	}
 	info, _ := os.Stat(pick)
 	b.Logf("archive=%s bytes=%d", pick, info.Size())
-	if info.Size() > 512<<20 {
-		b.Skipf("archive is %d bytes: product Open currently reads whole file; streaming implementation required before full-chain real benchmark", info.Size())
-	}
 	b.ReportAllocs()
 	for i := 0; i < b.N; i++ {
-		if _, err := scs.Open(pick); err != nil {
+		a, err := scs.Open(pick)
+		if err != nil {
 			b.Fatal(err)
 		}
+		if len(a.Entries) == 0 {
+			b.Fatal("no entries parsed from real archive")
+		}
+		_ = a.Close()
 	}
 }
 

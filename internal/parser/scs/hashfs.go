@@ -3,7 +3,6 @@ package scs
 import (
 	"bytes"
 	"compress/zlib"
-	"encoding/binary"
 	"fmt"
 	"io"
 	"os"
@@ -56,73 +55,117 @@ type HashfsHeader struct {
 	MetadataTableOffset         uint64
 }
 
+// Archive is a streaming hashfs v2 reader. The archive file is opened once and
+// table/data reads use ReadAt, so multi-GB archives (real ATS base.scs) do not
+// need to fit in memory. Bytes is only used by test-only in-memory archives.
 type Archive struct {
 	Path    string
 	Bytes   []byte
 	Header  HashfsHeader
 	Entries []*Entry
 	ByHash  map[uint64]*Entry
+	file    *os.File
+	size    int64
 }
 
-func u32(b []byte, off int) uint32 { return binary.LittleEndian.Uint32(b[off:]) }
-func u64(b []byte, off int) uint64 { return binary.LittleEndian.Uint64(b[off:]) }
+func u32(b []byte, off int) uint32 { return binaryLE.Uint32(b[off:]) }
+func u64(b []byte, off int) uint64 { return binaryLE.Uint64(b[off:]) }
 
-func readTable(data []byte, off uint64, storedSize, rawSize int) ([]byte, error) {
-	if off > uint64(len(data)) {
-		return nil, fmt.Errorf("table offset out of range")
+func (a *Archive) readAt(off int64, size int) ([]byte, error) {
+	if a.Bytes != nil {
+		return a.Bytes[off : off+int64(size)], nil
 	}
-	if storedSize == rawSize {
-		if off+uint64(storedSize) > uint64(len(data)) {
-			return nil, fmt.Errorf("table truncated")
-		}
-		return data[off : off+uint64(storedSize)], nil
-	}
-	if off+uint64(storedSize) > uint64(len(data)) {
-		return nil, fmt.Errorf("compressed table truncated")
-	}
-	zr, err := zlib.NewReader(bytes.NewReader(data[off : off+uint64(storedSize)]))
-	if err != nil {
-		return nil, err
-	}
-	defer zr.Close()
-	buf := make([]byte, rawSize)
-	if _, err := io.ReadFull(zr, buf); err != nil {
+	buf := make([]byte, size)
+	if _, err := a.file.ReadAt(buf, off); err != nil {
 		return nil, err
 	}
 	return buf, nil
 }
 
-func parseHashfs(path string) (*Archive, error) {
-	b, err := os.ReadFile(path)
+func (a *Archive) fileSize() int64 {
+	if a.Bytes != nil {
+		return int64(len(a.Bytes))
+	}
+	return a.size
+}
+
+// readTable reads a table section and returns its uncompressed bytes.
+// Real archives declare a metadata table size that is smaller than the actual
+// zlib output; therefore compressed tables are always decoded to their actual
+// length instead of trusting the header's raw size.
+func (a *Archive) readTable(off uint64, storedSize, rawSize int) ([]byte, error) {
+	if int64(off) > a.fileSize() {
+		return nil, fmt.Errorf("table offset out of range")
+	}
+	if storedSize == rawSize {
+		if int64(off)+int64(storedSize) > a.fileSize() {
+			return nil, fmt.Errorf("table truncated")
+		}
+		return a.readAt(int64(off), storedSize)
+	}
+	if int64(off)+int64(storedSize) > a.fileSize() {
+		return nil, fmt.Errorf("compressed table truncated")
+	}
+	raw, _ := a.readAt(int64(off), storedSize)
+	zr, err := zlib.NewReader(bytes.NewReader(raw))
 	if err != nil {
 		return nil, err
 	}
-	if len(b) < 53 {
+	defer zr.Close()
+	buf, err := io.ReadAll(zr)
+	if err != nil {
+		return nil, err
+	}
+	if len(buf) < rawSize {
+		return nil, fmt.Errorf("short table: got %d want >=%d", len(buf), rawSize)
+	}
+	return buf, nil
+}
+
+// Open opens a hashfs v2 archive without reading the whole file.
+func Open(path string) (*Archive, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	st, _ := f.Stat()
+	var size int64
+	if st != nil {
+		size = st.Size()
+	}
+	a := &Archive{Path: path, file: f, size: size}
+	if st.Size() < 53 {
+		f.Close()
 		return nil, fmt.Errorf("too short")
 	}
-	h := HashfsHeader{
-		Magic: string(b[0:4]), Version: int16(u32(b, 4) & 0xffff), HashMethod: string(b[8:12]),
-		EntryCount: int(u32(b, 12)), EntryTableCompressedSize: int(u32(b, 16)),
-		MetadataTableSize: int(u32(b, 20)), MetadataTableCompressedSize: int(u32(b, 24)),
-		EntryTableOffset: u64(b, 28), MetadataTableOffset: u64(b, 36),
+	head, err := a.readAt(0, 53)
+	if err != nil {
+		f.Close()
+		return nil, err
 	}
-	if h.Magic != "SCS#" || h.Version != 2 || h.HashMethod != "CITY" {
-		return &Archive{Path: path, Bytes: b, Header: h}, fmt.Errorf("invalid hashfs archive")
+	a.Header = HashfsHeader{
+		Magic: string(head[0:4]), Version: int16(u32(head, 4) & 0xffff), HashMethod: string(head[8:12]),
+		EntryCount: int(u32(head, 12)), EntryTableCompressedSize: int(u32(head, 16)),
+		MetadataTableSize: int(u32(head, 20)), MetadataTableCompressedSize: int(u32(head, 24)),
+		EntryTableOffset: u64(head, 28), MetadataTableOffset: u64(head, 36),
 	}
-	entryTable, err := readTable(b, h.EntryTableOffset, h.EntryTableCompressedSize, 16*h.EntryCount)
+	if a.Header.Magic != "SCS#" || a.Header.Version != 2 || a.Header.HashMethod != "CITY" {
+		return a, fmt.Errorf("invalid hashfs archive")
+	}
+	entryTable, err := a.readTable(a.Header.EntryTableOffset, a.Header.EntryTableCompressedSize, 16*a.Header.EntryCount)
 	if err != nil {
 		return nil, fmt.Errorf("entry table: %w", err)
 	}
-	metaTable, err := readTable(b, h.MetadataTableOffset, h.MetadataTableCompressedSize, h.MetadataTableSize)
+	metaTable, err := a.readTable(a.Header.MetadataTableOffset, a.Header.MetadataTableCompressedSize, a.Header.MetadataTableSize)
 	if err != nil {
 		return nil, fmt.Errorf("metadata table: %w", err)
 	}
-	a := &Archive{Path: path, Bytes: b, Header: h, ByHash: map[uint64]*Entry{}}
-	for i := 0; i < h.EntryCount; i++ {
+	a.ByHash = map[uint64]*Entry{}
+	for i := 0; i < a.Header.EntryCount; i++ {
 		base := i * 16
 		e := &Entry{Hash: u64(entryTable, base)}
 		metaIndex := int(u32(entryTable, base+8))
-		metaCount := int(binary.LittleEndian.Uint16(entryTable[base+12:]))
+		metaCount := int(binaryLE.Uint16(entryTable[base+12:]))
 		e.IsDir = entryTable[base+14]&1 != 0
 		for j := 0; j < metaCount; j++ {
 			slot := 4 * (metaIndex + j)
@@ -144,19 +187,19 @@ func parseHashfs(path string) (*Archive, error) {
 				if desc+8 > len(metaTable) {
 					return nil, fmt.Errorf("image meta out of range")
 				}
-				w := int(binary.LittleEndian.Uint16(metaTable[desc:])) + 1
-				hh := int(binary.LittleEndian.Uint16(metaTable[desc+2:])) + 1
+				w := int(binaryLE.Uint16(metaTable[desc:])) + 1
+				hh := int(binaryLE.Uint16(metaTable[desc+2:])) + 1
 				n := u32(metaTable, desc+4)
 				m.Img = ImageMeta{Width: w, Height: hh, Format: int((n >> 4) & 0xff), MipmapCount: 1 + int(n&0xf)}
 			case tobjTypeSample:
 				if desc+4 > len(metaTable) {
 					return nil, fmt.Errorf("sample meta out of range")
 				}
-			case 5: // PMA_INFO (32 bytes; parsed but unused)
+			case 5:
 				if desc+32 > len(metaTable) {
 					return nil, fmt.Errorf("pma info out of range")
 				}
-			case 6: // PMG_INFO (8 bytes; parsed but unused)
+			case 6:
 				if desc+8 > len(metaTable) {
 					return nil, fmt.Errorf("pmg info out of range")
 				}
@@ -168,18 +211,26 @@ func parseHashfs(path string) (*Archive, error) {
 		a.Entries = append(a.Entries, e)
 		a.ByHash[e.Hash] = e
 	}
-	// Two-pass: map hashes back to paths using directory listings (also validates directory entries).
-	// The sealed fixtures use direct logical paths (no root entry); we look up expected paths by hash.
 	return a, nil
+}
+
+// Close releases the archive file handle. It is idempotent.
+func (a *Archive) Close() error {
+	if a.file != nil {
+		err := a.file.Close()
+		a.file = nil
+		return err
+	}
+	return nil
 }
 
 func (a *Archive) lookup(path string) *Entry { return a.ByHash[cityhash.CityHash64([]byte(path))] }
 
 func (a *Archive) rawData(p PlainMeta) ([]byte, error) {
-	if p.Offset < 0 || p.Offset+int64(p.CompressedSize) > int64(len(a.Bytes)) {
+	if p.Offset < 0 || p.Offset+int64(p.CompressedSize) > a.fileSize() {
 		return nil, fmt.Errorf("data out of range")
 	}
-	return a.Bytes[p.Offset : p.Offset+int64(p.CompressedSize)], nil
+	return a.readAt(p.Offset, p.CompressedSize)
 }
 
 func (a *Archive) plainFor(e *Entry) (PlainMeta, error) {
@@ -246,7 +297,7 @@ func decodeDirectoryListing(data []byte) (files, subdirs []string, err error) {
 }
 
 func (a *Archive) readFile(e *Entry) ([]byte, error) {
-	if len(e.Metas) == 3 { // TOBJ
+	if len(e.Metas) == 3 {
 		var img *ImageMeta
 		var tail *PlainMeta
 		for i := range e.Metas {

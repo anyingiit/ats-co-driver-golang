@@ -7,13 +7,6 @@ import (
 	"ats-co-driver/third_party/gdeflate"
 )
 
-// Open parses a hashfs v2 archive from disk. Invalid archives still return an
-// Archive with Header populated and a descriptive error (P1 semantics: the
-// caller may warn+ignore).
-func Open(path string) (*Archive, error) {
-	return parseHashfs(path)
-}
-
 // CityHash64 is the pure-Go CityHash 1.0.2 port (PG-02; MIT).
 func CityHash64(b []byte) uint64 { return cityhash.CityHash64(b) }
 
