@@ -1,0 +1,19 @@
+[G0] build shim + fakehost + sidecar
+built /Users/user_laptop/Workspace/ats-co-driver-golang/plugin-shim/out/libats_codriver_shim.dylib
+built
+[G1] fakehost selfcheck
+{"assert":"dlopen","ok":true}
+{"assert":"export_telemetry_init","ok":true}
+{"assert":"export_telemetry_shutdown","ok":true}
+{"assert":"export_input_init","ok":true}
+{"assert":"export_input_shutdown","ok":true}
+{"assert":"telemetry_init_1_01","ok":true}
+{"assert":"input_init_1_00","ok":true}
+{"assert":"shutdown_calls","ok":true}
+{"assert":"dlclose","ok":true}
+SELFCHECK_RESULT: PASS (failures=0)
+[G1b] unload 200 rounds
+ROUNDS_RESULT: 200/200 ok
+[G2] vet/build
+[G3] tests (expect 85 pass / 0 fail)
+[gate] PASS
