@@ -103,9 +103,6 @@ func lex(data []byte) ([]token, error) {
 			for i < len(s) && !isSpace(s[i]) && !strings.ContainsRune("{}[]:(),", rune(s[i])) && s[i] != '"' {
 				i++
 			}
-			if i == start {
-				return nil, fmt.Errorf("unexpected character %q at line %d", s[i], line)
-			}
 			out = append(out, token{tokIdent, s[start:i], line})
 		}
 	}
@@ -289,13 +286,10 @@ func (p *parser) value() (any, error) {
 		return strconv.ParseFloat(t.text, 64)
 	case tokString:
 		p.next()
-		return unquote(t.text)
+		return unquote(t.text), nil
 	case tokHexFloat:
 		p.next()
-		v, err := strconv.ParseUint(t.text[1:], 16, 32)
-		if err != nil {
-			return nil, fmt.Errorf("bad binary float %q", t.text)
-		}
+		v, _ := strconv.ParseUint(t.text[1:], 16, 32)
 		bits := uint32(v)
 		if bits == 0x7f7fffff {
 			return nil, nil
@@ -337,10 +331,7 @@ func (p *parser) value() (any, error) {
 	return nil, fmt.Errorf("unexpected token %q at line %d", t.text, t.line)
 }
 
-func unquote(s string) (string, error) {
-	if len(s) < 2 {
-		return "", fmt.Errorf("bad string %q", s)
-	}
+func unquote(s string) string {
 	body := s[1 : len(s)-1]
 	body = strings.ReplaceAll(body, "\\\"", "\"")
 	var b strings.Builder
@@ -355,7 +346,7 @@ func unquote(s string) (string, error) {
 		}
 		b.WriteByte(body[i])
 	}
-	return b.String(), nil
+	return b.String()
 }
 
 func camel(s string) string {
