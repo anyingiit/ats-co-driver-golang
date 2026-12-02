@@ -58,6 +58,7 @@ func runServer(ctx context.Context, p cli.Parsed) (int, error) {
 		SpriteDir:   flagOr(p, "sprite-dir", envOr("CODRIVER_SPRITE_DIR", "")),
 		TileDir:     flagOr(p, "tile-dir", envOr("CODRIVER_TILE_DIR", "")),
 		ParserDir:   flagOr(p, "map-dir", envOr("CODRIVER_MAP_DIR", "")),
+		GraphDir:    flagOr(p, "graph-dir", envOr("CODRIVER_GRAPH_DIR", "")),
 		Port:        port,
 		PluginWS:    flagOr(p, "plugin-ws", envOr("CODRIVER_PLUGIN_WS", "ws://127.0.0.1:25555/ws")),
 	}

@@ -69,6 +69,11 @@ func New(cfg Config) *Runtime {
 		WebDir: cfg.WebDir, MapLibreDir: cfg.MapLibreDir, SpriteDir: cfg.SpriteDir,
 		TileDir: cfg.TileDir, ParserDir: cfg.ParserDir, Voices: cfg.Voices, Clock: cfg.Clock,
 	})
+	if cfg.ParserDir != "" {
+		if ng, err := routing.LoadNavGraph(cfg.ParserDir, cfg.GraphDir); err == nil {
+			api.Routes = routing.New(routing.NewNavExecutor(ng, nav.Fastest))
+		}
+	}
 	return &Runtime{cfg: cfg, API: api}
 }
 
