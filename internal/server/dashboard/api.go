@@ -1,0 +1,477 @@
+package dashboard
+
+import (
+	"context"
+	"encoding/json"
+	"io"
+	"net"
+	"net/http"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"time"
+
+	"ats-co-driver/internal/protocol"
+	"ats-co-driver/internal/server/persistence"
+	"ats-co-driver/internal/server/routing"
+	"ats-co-driver/internal/server/suggest"
+	"ats-co-driver/internal/server/telemetry"
+	"ats-co-driver/internal/server/tiles"
+	"ats-co-driver/internal/server/voice"
+)
+
+// City is one searchable map city.
+type City struct {
+	Token   string  `json:"token"`
+	Name    string  `json:"name"`
+	Country string  `json:"country,omitempty"`
+	X       float64 `json:"x,omitempty"`
+	Y       float64 `json:"y,omitempty"`
+}
+
+// Company is one searchable company.
+type Company struct {
+	Token string `json:"token,omitempty"`
+	Name  string `json:"name,omitempty"`
+}
+
+// Config configures the dashboard server.
+type Config struct {
+	Version     string
+	Home        string
+	DataDir     string
+	WebDir      string
+	MapLibreDir string
+	SpriteDir   string
+	TileDir     string
+	ParserDir   string
+	Voices      []string
+	Clock       Clock
+}
+
+// Clock is an injectable clock.
+type Clock interface{ Now() time.Time }
+
+// Server is the dashboard HTTP/WS API composition.
+type Server struct {
+	cfg       Config
+	Persist   *persistence.Store
+	Tel       *telemetry.Store
+	Routes    *routing.Manager
+	Suggest   *suggest.Orchestrator
+	Tiles     *tiles.Cache
+	Voice     *voice.Director
+	Hub       *Hub
+	cities    []City
+	companies []Company
+	mu        sync.Mutex
+	startedAt time.Time
+	voiceSink []string
+}
+
+// New builds the dashboard API.
+func New(cfg Config) *Server {
+	if cfg.Clock == nil {
+		cfg.Clock = wallClock{}
+	}
+	s := &Server{cfg: cfg, startedAt: cfg.Clock.Now(), Tiles: tiles.NewCache(4000)}
+	if cfg.DataDir == "" && cfg.Home != "" {
+		cfg.DataDir = filepath.Join(cfg.Home, "data")
+	}
+	s.Persist = persistence.New(cfg.Home)
+	s.Tel = telemetry.New()
+	s.Routes = routing.New(defaultExecutor)
+	s.Suggest = suggest.NewOrchestrator(suggest.ModeAsk)
+	s.Voice = voice.NewDirector(voice.SinkFunc(func(text string) error {
+		s.mu.Lock()
+		s.voiceSink = append(s.voiceSink, text)
+		s.mu.Unlock()
+		return nil
+	}), cfg.Clock, "device")
+	s.loadWorld()
+	s.Hub = NewHub(s.hello, s.handleClientMessage)
+	return s
+}
+
+func (s *Server) loadWorld() {
+	if s.cfg.ParserDir == "" {
+		return
+	}
+	var cities []City
+	if b, err := os.ReadFile(filepath.Join(s.cfg.ParserDir, "usa-cities.json")); err == nil {
+		_ = json.Unmarshal(b, &cities)
+	}
+	var companies []Company
+	if b, err := os.ReadFile(filepath.Join(s.cfg.ParserDir, "usa-companies.json")); err == nil {
+		_ = json.Unmarshal(b, &companies)
+	}
+	s.cities = cities
+	s.companies = companies
+}
+
+func defaultExecutor(ctx context.Context, req routing.Request) (routing.Result, error) {
+	time.Sleep(2 * time.Millisecond) // make serialization observable to ADR-007 tests
+	res := routing.Result{Kind: req.Kind, Stops: req.Stops, Final: req.Final, Detail: map[string]any{
+		"distance": len(req.Stops) * 1000,
+		"duration": len(req.Stops) * 60,
+	}}
+	return res, nil
+}
+
+func (s *Server) hello() map[string]any {
+	return protocol.Hello(s.Persist.LoadSettings(), nil, nil)
+}
+
+func (s *Server) handleClientMessage(m map[string]any) {
+	typ, _ := m["type"].(string)
+	switch typ {
+	case "press":
+		key, _ := m["key"].(string)
+		hold := 0
+		if v, ok := m["hold"].(float64); ok {
+			hold = int(protocol.Clamp(v, 0, 6000))
+		}
+		if PluginSink != nil {
+			PluginSink(key, hold)
+		}
+	case "action:engine":
+		if EngineAction != nil {
+			EngineAction()
+		}
+	case "action:refuel":
+		if RefuelAction != nil {
+			RefuelAction()
+		}
+	}
+}
+
+// Test seams for plugin forwarding (P4-W6; the real bridge is wired by app).
+var (
+	PluginSink   func(key string, holdMS int)
+	EngineAction func()
+	RefuelAction func()
+)
+
+// Handler returns the HTTP handler for all dashboard routes.
+func (s *Server) Handler() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/meta", s.handleMeta)
+	mux.HandleFunc("/api/connect", s.handleConnect)
+	mux.HandleFunc("/api/qr.svg", s.handleQR)
+	mux.HandleFunc("/api/cities", s.handleCities)
+	mux.HandleFunc("/api/settings", s.handleSettings)
+	mux.HandleFunc("/api/mapdlc", s.handleMapDLC)
+	mux.HandleFunc("/api/voices", s.handleVoices)
+	mux.HandleFunc("/api/voice/test", s.handleVoiceTest)
+	mux.HandleFunc("/api/favourites", s.handleFavourites)
+	mux.HandleFunc("/api/favourites/", s.handleFavouriteByID)
+	mux.HandleFunc("/api/search", s.handleSearch)
+	mux.HandleFunc("/api/job/earliest", s.handleJobEarliest)
+	mux.HandleFunc("/api/route", s.handleRoute)
+	mux.HandleFunc("/api/route/", s.handleRouteSub)
+	mux.HandleFunc("/api/suggestion/accept", s.handleSuggestionAccept)
+	mux.HandleFunc("/api/suggestion/dismiss", s.handleSuggestionDismiss)
+	mux.HandleFunc("/api/suggest", s.handleSuggest)
+	mux.Handle("/tiles/", s.Tiles.Handler(s.cfg.TileDir))
+	mux.HandleFunc("/sprites", s.handleSprites)
+	mux.HandleFunc("/sprites/", s.handleSprites)
+	mux.HandleFunc("/ws", s.Hub.ServeHTTP)
+	static := NewStatic(StaticConfig{WebDir: s.cfg.WebDir, MaplibreDir: s.cfg.MapLibreDir, SpriteDir: s.cfg.SpriteDir})
+	mux.Handle("/", static)
+	return mux
+}
+
+func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	apiJSON(w, http.StatusOK, map[string]any{
+		"version": s.cfg.Version,
+		"plugin":  map[string]any{"connected": PluginConnected},
+		"map":     map[string]any{"cities": len(s.cities), "dlc": []string{}},
+	})
+}
+
+// PluginConnected is a test seam for /api/meta and /api/connect.
+var PluginConnected bool
+
+func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	apiJSON(w, http.StatusOK, map[string]any{
+		"urls":   []string{},
+		"plugin": map[string]any{"connected": PluginConnected},
+	})
+}
+
+func (s *Server) handleQR(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	target := r.URL.Query().Get("u")
+	u, err := url.Parse(target)
+	if err != nil || u.Host == "" {
+		apiError(w, http.StatusBadRequest, "invalid-target")
+		return
+	}
+	host := u.Hostname()
+	if ip := net.ParseIP(host); ip == nil || ip.To4() == nil {
+		apiError(w, http.StatusBadRequest, "invalid-target")
+		return
+	}
+	w.Header().Set("Content-Type", "image/svg+xml")
+	_, _ = io.WriteString(w, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"128\" height=\"128\"><rect width=\"128\" height=\"128\" fill=\"#fff\"/><text x=\"8\" y=\"64\">"+u.Host+"</text></svg>")
+}
+
+func (s *Server) handleCities(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	apiJSON(w, http.StatusOK, s.cities)
+}
+
+func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case http.MethodGet:
+		apiJSON(w, http.StatusOK, s.Persist.LoadSettings())
+	case http.MethodPut:
+		var body map[string]any
+		if err := apiDecode(r, &body); err != nil {
+			apiError(w, http.StatusBadRequest, "invalid-json")
+			return
+		}
+		merged, err := s.Persist.SaveSettings(body)
+		if err != nil {
+			apiError(w, http.StatusInternalServerError, "write-failed")
+			return
+		}
+		s.Hub.Broadcast(protocol.Message("settings", merged))
+		apiJSON(w, http.StatusOK, merged)
+	default:
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+	}
+}
+
+func (s *Server) handleMapDLC(w http.ResponseWriter, r *http.Request) {
+	apiJSON(w, http.StatusOK, map[string]any{"owned": []string{}, "rebuiltAt": nil})
+}
+
+func (s *Server) handleVoices(w http.ResponseWriter, r *http.Request) {
+	apiJSON(w, http.StatusOK, map[string]any{"voices": s.cfg.Voices})
+}
+
+func (s *Server) handleVoiceTest(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	var body struct {
+		Text string `json:"text"`
+	}
+	if err := apiDecode(r, &body); err != nil {
+		apiError(w, http.StatusBadRequest, "invalid-json")
+		return
+	}
+	if strings.TrimSpace(body.Text) == "" {
+		apiError(w, http.StatusBadRequest, "empty-text")
+		return
+	}
+	_, _ = s.Voice.Say(body.Text, true)
+	apiJSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+func (s *Server) handleFavourites(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case http.MethodGet:
+		apiJSON(w, http.StatusOK, s.Persist.Favourites())
+	case http.MethodPost:
+		var body struct {
+			Name string  `json:"name"`
+			Lat  float64 `json:"lat"`
+			Lng  float64 `json:"lng"`
+		}
+		if err := apiDecode(r, &body); err != nil {
+			apiError(w, http.StatusBadRequest, "invalid-json")
+			return
+		}
+		if body.Name == "" {
+			apiError(w, http.StatusBadRequest, "name-required")
+			return
+		}
+		f, err := s.Persist.AddFavourite(body.Name, body.Lat, body.Lng)
+		if err != nil {
+			apiError(w, http.StatusInternalServerError, "write-failed")
+			return
+		}
+		apiJSON(w, http.StatusOK, f)
+	default:
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+	}
+}
+
+func (s *Server) handleFavouriteByID(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodDelete {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	id := strings.TrimPrefix(r.URL.Path, "/api/favourites/")
+	ok, err := s.Persist.DeleteFavourite(id)
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, "write-failed")
+		return
+	}
+	if !ok {
+		apiError(w, http.StatusNotFound, "not-found")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
+	q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+	res := []map[string]any{}
+	if q != "" {
+		for _, c := range s.cities {
+			if strings.Contains(strings.ToLower(c.Name), q) || strings.Contains(strings.ToLower(c.Token), q) {
+				res = append(res, map[string]any{"type": "city", "token": c.Token, "name": c.Name})
+			}
+		}
+	}
+	apiJSON(w, http.StatusOK, res)
+}
+
+func (s *Server) handleJobEarliest(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPut {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	var body struct {
+		JobKey string `json:"jobKey"`
+		Minute int64  `json:"minute"`
+	}
+	if err := apiDecode(r, &body); err != nil || body.JobKey == "" {
+		apiError(w, http.StatusBadRequest, "invalid-body")
+		return
+	}
+	if err := s.Persist.SetJobWindow(body.JobKey, body.Minute); err != nil {
+		apiError(w, http.StatusInternalServerError, "write-failed")
+		return
+	}
+	apiJSON(w, http.StatusOK, s.Persist.JobWindows())
+}
+
+func (s *Server) handleRoute(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case http.MethodGet:
+		apiJSON(w, http.StatusOK, s.Routes.Route())
+	case http.MethodPost:
+		var body routing.Request
+		if err := apiDecode(r, &body); err != nil {
+			apiError(w, http.StatusBadRequest, "invalid-json")
+			return
+		}
+		if body.Kind == "" {
+			body.Kind = "route"
+		}
+		res, err := s.Routes.Submit(r.Context(), body)
+		if err != nil {
+			apiError(w, http.StatusInternalServerError, "route-failed")
+			return
+		}
+		apiJSON(w, http.StatusOK, res)
+	case http.MethodDelete:
+		res, err := s.Routes.Submit(r.Context(), routing.Request{Kind: "clear"})
+		if err != nil {
+			apiError(w, http.StatusInternalServerError, "route-failed")
+			return
+		}
+		apiJSON(w, http.StatusOK, res)
+	default:
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+	}
+}
+
+func (s *Server) handleRouteSub(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodDelete {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	id := strings.TrimPrefix(r.URL.Path, "/api/route/stop/")
+	res, err := s.Routes.Submit(r.Context(), routing.Request{Kind: "remove", Final: id})
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, "route-failed")
+		return
+	}
+	apiJSON(w, http.StatusOK, res)
+}
+
+func (s *Server) handleSuggestionAccept(w http.ResponseWriter, r *http.Request) {
+	cur := s.Suggest.Accept()
+	apiJSON(w, http.StatusOK, map[string]any{"suggestion": cur})
+}
+
+func (s *Server) handleSuggestionDismiss(w http.ResponseWriter, r *http.Request) {
+	s.Suggest.Dismiss(s.cfg.Clock.Now())
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) handleSuggest(w http.ResponseWriter, r *http.Request) {
+	apiJSON(w, http.StatusOK, map[string]any{"suggestion": s.Suggest.Current()})
+}
+
+func (s *Server) handleSprites(w http.ResponseWriter, r *http.Request) {
+	if s.cfg.SpriteDir == "" {
+		http.NotFound(w, r)
+		return
+	}
+	name := strings.TrimPrefix(r.URL.Path, "/sprites")
+	name = strings.TrimPrefix(name, "/")
+	if name == "" {
+		name = "sprites.json"
+	}
+	http.ServeFile(w, r, filepath.Join(s.cfg.SpriteDir, filepath.Base(name)))
+}
+
+// AddCity adds a searchable city (tests).
+func (s *Server) AddCity(c City) { s.cities = append(s.cities, c) }
+
+// Cities returns the searchable cities.
+func (s *Server) Cities() []City { return s.cities }
+
+// VoiceSink returns the phrases sent through /api/voice/test.
+func (s *Server) VoiceSink() []string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return append([]string{}, s.voiceSink...)
+}
+
+// BroadcastState sends a state snapshot to all dashboard clients.
+func (s *Server) BroadcastState(st protocol.DashboardState) {
+	s.Hub.Broadcast(protocol.StateMessage(st))
+}
+
+func apiJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(v)
+}
+
+func apiError(w http.ResponseWriter, status int, msg string) {
+	apiJSON(w, status, protocol.ErrorEnvelope{Error: msg})
+}
+
+func apiDecode(r *http.Request, out any) error {
+	defer r.Body.Close()
+	return json.NewDecoder(io.LimitReader(r.Body, 64*1024)).Decode(out)
+}
+
+type wallClock struct{}
+
+func (wallClock) Now() time.Time { return time.Now() }

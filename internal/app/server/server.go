@@ -1,0 +1,188 @@
+// Package server is the P4-W6 server composition root: config, startup phases,
+// runtime lifecycle (ready line, 10 Hz snapshot ticker, graceful shutdown) and
+// the dashboard HTTP/WS API (REQ-TEL/UIAPI/LAUNCH; 06-go-design/server.md).
+package server
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"os"
+	"strings"
+	"sync"
+	"time"
+
+	"ats-co-driver/internal/protocol"
+	"ats-co-driver/internal/server/dashboard"
+)
+
+// Config configures the runtime.
+type Config struct {
+	Version       string
+	Home          string
+	DataDir       string
+	WebDir        string
+	MapLibreDir   string
+	SpriteDir     string
+	TileDir       string
+	ParserDir     string
+	GameDocs      string
+	Voices        []string
+	Port          int
+	PluginWS      string
+	StateInterval time.Duration
+	ReadyWriter   io.Writer
+	Clock         dashboard.Clock
+}
+
+// Runtime is one server instance.
+type Runtime struct {
+	cfg     Config
+	API     *dashboard.Server
+	httpSrv *http.Server
+	ln      net.Listener
+	mu      sync.Mutex
+	started bool
+	cancel  context.CancelFunc
+	wg      sync.WaitGroup
+	ready   string
+}
+
+// New builds a Runtime without listening.
+func New(cfg Config) *Runtime {
+	if cfg.Port == 0 {
+		cfg.Port = 8080
+	}
+	if cfg.StateInterval <= 0 {
+		cfg.StateInterval = 100 * time.Millisecond
+	}
+	if cfg.ReadyWriter == nil {
+		cfg.ReadyWriter = os.Stdout
+	}
+	api := dashboard.New(dashboard.Config{
+		Version: cfg.Version, Home: cfg.Home, DataDir: cfg.DataDir,
+		WebDir: cfg.WebDir, MapLibreDir: cfg.MapLibreDir, SpriteDir: cfg.SpriteDir,
+		TileDir: cfg.TileDir, ParserDir: cfg.ParserDir, Voices: cfg.Voices, Clock: cfg.Clock,
+	})
+	return &Runtime{cfg: cfg, API: api}
+}
+
+// Handler returns the dashboard HTTP handler.
+func (r *Runtime) Handler() http.Handler { return r.API.Handler() }
+
+// Start listens on 127.0.0.1:<port> (0 = ephemeral), starts the 10 Hz snapshot
+// ticker and prints the ready line (ADR-013).
+func (r *Runtime) Start(ctx context.Context) error {
+	ln, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", r.cfg.Port))
+	if err != nil {
+		return err
+	}
+	r.ln = ln
+	r.httpSrv = &http.Server{Handler: r.Handler()}
+	runCtx, cancel := context.WithCancel(ctx)
+	r.cancel = cancel
+	r.wg.Add(2)
+	go func() {
+		defer r.wg.Done()
+		_ = r.httpSrv.Serve(ln)
+	}()
+	go func() {
+		defer r.wg.Done()
+		ticker := time.NewTicker(r.cfg.StateInterval)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-runCtx.Done():
+				return
+			case <-ticker.C:
+				r.API.BroadcastState(r.Snapshot())
+			}
+		}
+	}()
+	r.mu.Lock()
+	r.started = true
+	r.ready = fmt.Sprintf("ready: open http://%s/", r.Addr())
+	r.mu.Unlock()
+	_, _ = io.WriteString(r.cfg.ReadyWriter, r.ready+"\n")
+	return nil
+}
+
+// Addr returns host:port of the listener (or configured port before start).
+func (r *Runtime) Addr() string {
+	if r.ln != nil {
+		return r.ln.Addr().String()
+	}
+	return fmt.Sprintf("127.0.0.1:%d", r.cfg.Port)
+}
+
+// ReadyLine returns the stdout ready line printed at startup.
+func (r *Runtime) ReadyLine() string { r.mu.Lock(); defer r.mu.Unlock(); return r.ready }
+
+// Started reports whether Start succeeded.
+func (r *Runtime) Started() bool { r.mu.Lock(); defer r.mu.Unlock(); return r.started }
+
+// FeedFrame ingests one plugin telemetry frame and broadcasts a changed pos.
+func (r *Runtime) FeedFrame(raw []byte) error {
+	if err := r.API.Tel.Ingest(raw); err != nil {
+		return err
+	}
+	if pos, ok := r.API.Tel.Pos(); ok {
+		r.API.Hub.Broadcast(map[string]any{
+			"type": "pos", "lngLat": pos.LngLat, "h": pos.H, "b": pos.B, "v": pos.V,
+		})
+	}
+	return nil
+}
+
+// Snapshot builds the current dashboard state.
+func (r *Runtime) Snapshot() protocol.DashboardState {
+	return r.API.Tel.Snapshot(r.API.Persist.LoadSettings())
+}
+
+// BroadcastStateNow sends one state snapshot immediately.
+func (r *Runtime) BroadcastStateNow() { r.API.BroadcastState(r.Snapshot()) }
+
+// Shutdown stops the ticker, HTTP server and closes the listener (<= ctx).
+func (r *Runtime) Shutdown(ctx context.Context) error {
+	if r.cancel != nil {
+		r.cancel()
+	}
+	var err error
+	if r.httpSrv != nil {
+		err = r.httpSrv.Shutdown(ctx)
+	}
+	r.wg.Wait()
+	r.mu.Lock()
+	r.started = false
+	r.mu.Unlock()
+	if err != nil && !errors.Is(err, context.Canceled) {
+		return err
+	}
+	return nil
+}
+
+// SetPluginConnected updates plugin connectivity as seen by /api/meta.
+func (r *Runtime) SetPluginConnected(v bool) { dashboard.PluginConnected = v }
+
+// PluginWSURL returns the configured plugin WS URL.
+func (r *Runtime) PluginWSURL() string { return r.cfg.PluginWS }
+
+// Version returns the configured product version.
+func (r *Runtime) Version() string { return r.cfg.Version }
+
+// Validate is a startup sanity check (map/tile dirs optional in W6).
+func (r *Runtime) Validate() error {
+	if r.cfg.Home == "" {
+		return errors.New("server: Home (CODRIVER_HOME) is required")
+	}
+	if r.cfg.Port <= 0 || r.cfg.Port > 65535 {
+		return fmt.Errorf("server: invalid port %d", r.cfg.Port)
+	}
+	if !strings.HasPrefix(r.cfg.PluginWS, "ws://") && r.cfg.PluginWS != "" {
+		return fmt.Errorf("server: CODRIVER_PLUGIN_WS must be a ws:// URL")
+	}
+	return nil
+}
