@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"sort"
 	"sync"
 )
 
@@ -125,8 +126,13 @@ func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
 	for _, f := range fc.Features {
 		ef := encFeature{geomType: geomTypeCode(f.Geometry.Type)}
 		tags := []int{}
-		for k, v := range f.Properties {
-			tags = append(tags, getKey(k), getVal(v))
+		propKeys := make([]string, 0, len(f.Properties))
+		for k := range f.Properties {
+			propKeys = append(propKeys, k)
+		}
+		sort.Strings(propKeys)
+		for _, k := range propKeys {
+			tags = append(tags, getKey(k), getVal(f.Properties[k]))
 		}
 		ef.tags = tags
 		geom, err := encodeGeometry(f.Geometry, z, x, y, ext)

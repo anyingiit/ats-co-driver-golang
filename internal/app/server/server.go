@@ -16,6 +16,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"ats-co-driver/internal/mapdata"
 	"ats-co-driver/internal/nav"
 	"ats-co-driver/internal/protocol"
 	"ats-co-driver/internal/server/dashboard"
@@ -61,6 +62,8 @@ type Runtime struct {
 	ready       string
 	dlcRebuilds int64
 	dlcCancel   context.CancelFunc
+	mapDataMu   sync.RWMutex
+	mapData     *mapdata.MappedData
 }
 
 // New builds a Runtime without listening.
@@ -88,7 +91,13 @@ func New(cfg Config) *Runtime {
 			api.Routes = routing.New(routing.NewNavExecutor(ng, nav.Fastest))
 		}
 	}
-	return &Runtime{cfg: cfg, API: api}
+	rt := &Runtime{cfg: cfg, API: api}
+	if cfg.ParserDir != "" {
+		if md, err := mapdata.LoadAll(cfg.ParserDir); err == nil {
+			rt.mapData = md
+		}
+	}
+	return rt
 }
 
 // Handler returns the dashboard HTTP handler.
@@ -225,6 +234,13 @@ func (r *Runtime) BridgeMetrics() telemetry.BridgeMetrics {
 // DLCRebuilds returns the DLC hot-reload counter (REQ-MAP-028/029).
 func (r *Runtime) DLCRebuilds() int64 { return atomic.LoadInt64(&r.dlcRebuilds) }
 
+// MapData returns the latest reloaded parser data set (REQ-MAP-028/029).
+func (r *Runtime) MapData() *mapdata.MappedData {
+	r.mapDataMu.RLock()
+	defer r.mapDataMu.RUnlock()
+	return r.mapData
+}
+
 func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
 	var lastMod time.Time
 	var lastSize int64
@@ -248,6 +264,13 @@ func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
 			atomic.AddInt64(&r.dlcRebuilds, 1)
 			if r.API.TileGen != nil {
 				r.API.TileGen.Rebuild()
+			}
+			if r.cfg.ParserDir != "" {
+				if md, err := mapdata.LoadAll(r.cfg.ParserDir); err == nil {
+					r.mapDataMu.Lock()
+					r.mapData = md
+					r.mapDataMu.Unlock()
+				}
 			}
 			r.API.Hub.Broadcast(map[string]any{"type": "mapdata", "reason": "dlc-changed"})
 		}
