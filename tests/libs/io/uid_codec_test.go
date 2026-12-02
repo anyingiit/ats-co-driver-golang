@@ -75,7 +75,7 @@ func TestGoTestLibs_IO_UID_InvalidValuesError(t *testing.T) {
 	}
 }
 
-// REQ: REQ-LIB-070
+// REQ: REQ-LIB-006, REQ-LIB-070
 // IFACE: docs/05-interfaces/libs.ts#writeGraphFile
 // TBD: TBD-LIB-002
 func TestGoTestLibs_IO_UID_WriteBigintHex(t *testing.T) {
