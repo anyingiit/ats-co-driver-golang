@@ -59,5 +59,7 @@ func TestBroadcast(t *testing.T) {
 	got := 0
 	s.Subscribe(func(b []byte) { got++ })
 	s.Broadcast([]byte("x"))
-	if got != 1 { t.Fatalf("broadcast=%d", got) }
+	if got != 1 {
+		t.Fatalf("broadcast=%d", got)
+	}
 }

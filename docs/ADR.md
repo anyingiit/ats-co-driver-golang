@@ -185,3 +185,11 @@
 - 依据：ADR-021 D6 / ADR-015 B2 要求 Windows IPC；W7b 已用 go-winio 实现 Go 侧 owner-only ACL pipe 并通过 GOOS=windows build/vet。
 - 要求：go.mod/go.sum 固定版本、tests/scripts/deps-allowlist.txt 登记、THIRD-PARTY-NOTICES 增补 MIT/BSD 文本、许可证报告（P4-W9b notices 测试）纳入；C++ shim 侧 Windows named-pipe 客户端在 P4-W7c 实现并仅 Windows 编译。
 - 依据：docs/refactor/reports/p4-wp7b-plugin-hardening.md §6；ADR-019 依赖政策（stdlib 优先、逐项批准）。
+## ADR-025 P4 门禁口径补充（G2/G3/G4/G6）
+
+- **G4 覆盖范围**：P4 G4 = Go `internal/**` + `cmd/**` statements/lines/functions 100%、branch block ≥95%+豁免（ADR-022）；**C/C++ shim 覆盖率不属于 P4 G4**，按 ADR-021 D2 目标（line≥95%/branch≥85%）由 P6 CI 的 llvm-cov（macOS）+ Windows CI 统计并门禁；P4 记录实测值（当前 line 84.8%/branch 62.4%，见 p4-wp7c-plugin-final.md）作为 P6 起点，不视为 P4 未达标。
+- **G2 skip 政策**：允许 **env-gated 环境依赖测试** skip（如 TestParserRealArchiveStreaming 需要真实 ATS 目录、real-map server smoke）；必须登记在 tests/reports/p4-skip-registry.json（test ID/reason/env），gate 只接受 registry 内 skip，其余 skip=FAIL。
+- **G3 race**：PR/常规门禁跑 product 测试 `-race`（排除 30min soak 等 slow 用例）；nightly 跑全量含 slow。
+- **G6 接口口径**：使用 implementable/design-only 政策（docs/refactor/reports/p4-interface-policy.md）：implementable 215 目标 100%；design-only 1661 按 ADR 理由豁免，不进入分母。
+- **G1 依赖 allowlist**：go-winio v0.6.2 + golang.org/x/sys v0.10.0（ADR-024）已批准；其他第三方须逐项 ADR。
+- 依据：docs/refactor/reports/p4-completion-audit.md（v2）、p4-interface-policy.md、p4-wp7c-plugin-final.md、W5b/W6f-1 覆盖率口径。

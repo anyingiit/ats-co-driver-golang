@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "p5-ui-run-result",
+  "type": "object",
+  "required": [
+    "schema",
+    "case",
+    "req",
+    "layer",
+    "target",
+    "status",
+    "assertions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "p5-ui-run-result/v1"
+    },
+    "case": {
+      "type": "string"
+    },
+    "req": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "layer": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "target": {
+      "enum": [
+        "go",
+        "legacy"
+      ]
+    },
+    "browser": {
+      "type": "string"
+    },
+    "os": {
+      "type": "string"
+    },
+    "startedAt": {
+      "type": "string"
+    },
+    "durationMs": {
+      "type": "number"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "skip",
+        "flaky",
+        "infra"
+      ]
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "pass"
+        ]
+      }
+    },
+    "artifacts": {
+      "type": "object"
+    },
+    "fixture": {
+      "type": "object"
+    },
+    "command": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "p5 fixture manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "seed",
+    "root",
+    "files"
+  ],
+  "properties": {
+    "schema": {
+      "const": "p5-fixtures/v1"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "root": {
+      "type": "string"
+    },
+    "httpPort": {
+      "type": "integer"
+    },
+    "shimDir": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shimLog": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fileCount": {
+      "type": "integer"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

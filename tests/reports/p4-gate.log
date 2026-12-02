@@ -1,30 +1,29 @@
 [G0] clean-room sync/check
-CLEANROOM CHECK: FAIL (2 problem(s))
+CLEANROOM CHECK: FAIL (23 problem(s))
   - doc drift (sha256 differs from main repo): docs/ADR.md
-  - forbidden top-level path: trace
+  - missing doc: docs/evidence/p5/build/README.md
+  - missing doc: docs/evidence/p5/build/schemas/container-unpack.schema.json
+  - missing doc: docs/evidence/p5/build/schemas/diff-go-checklist.schema.json
+  - missing doc: docs/evidence/p5/build/schemas/sign-normalize.schema.json
+  - missing doc: docs/evidence/p5/build/schemas/tree-digest.schema.json
+  - missing doc: docs/evidence/p5/build/schemas/version-derive.schema.json
+  - missing doc: docs/evidence/p5/platform-launcher/.gitkeep
+  - missing doc: docs/evidence/p5/platform-launcher/README.md
+  - missing doc: docs/evidence/p5/platform-launcher/schema/fixtures.schema.json
+  - missing doc: docs/evidence/p5/platform-launcher/schema/fs-manifest.schema.json
+  - missing doc: docs/evidence/p5/platform-launcher/schema/process-trace.schema.json
+  - missing doc: docs/evidence/p5/platform-launcher/schema/shim-record.schema.json
+  - missing doc: docs/evidence/p5/platform-launcher/schema/tape-diff.schema.json
+  - missing doc: docs/evidence/p5/platform-launcher/schema/verdict.schema.json
+  - missing doc: docs/evidence/p5/README.md
+  - missing doc: docs/evidence/p5/schemas/behavior-diff.schema.json
+  - missing doc: docs/evidence/p5/schemas/wire-contract-diff.schema.json
+  - missing doc: docs/evidence/p5/ui/baselines/.gitkeep
+  - missing doc: docs/evidence/p5/ui/device-matrix.json
+  - missing doc: docs/evidence/p5/ui/fixtures/.gitkeep
+  - missing doc: docs/evidence/p5/ui/README.md
+  - missing doc: docs/evidence/p5/ui/schema/run.schema.json
   WARN drift (non-fatal in report mode)
 [G1] static/build/cl-verify
-[cl-verify] FAIL: gofmt diff in: internal/parser/def/types.go
-internal/plugin/state/state_test.go
-  FAIL
+  PASS
 [G2] full test state (P4 gate: all green)
-{
-  "schema": "p4-test-state/v1",
-  "state": "green",
-  "green": true,
-  "top": {
-    "pass": 1070,
-    "fail": 0,
-    "skip": 0
-  },
-  "sub": {
-    "pass": 2226,
-    "fail": 0,
-    "skip": 0
-  },
-  "product_tests": 3296,
-  "p3_red_markers": 0,
-  "infra_selftest_pass": 1,
-  "failing_sample": []
-}
-  PASS (all green)

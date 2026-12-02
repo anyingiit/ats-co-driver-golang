@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ats-co-driver.local/p5/version-derive.schema.json",
+  "title": "P5 version derive",
+  "type": "object",
+  "required": [
+    "$schema",
+    "status",
+    "checks",
+    "errors"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "p5/version-derive/v1"
+    },
+    "version": {},
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "checks": {
+      "type": "array"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

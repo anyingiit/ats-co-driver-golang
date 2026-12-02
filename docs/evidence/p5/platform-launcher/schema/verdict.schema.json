@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "p5 verdict",
+  "type": "object",
+  "required": [
+    "case",
+    "verdict",
+    "req",
+    "reasons"
+  ],
+  "properties": {
+    "case": {
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail",
+        "pending-runner",
+        "skip"
+      ]
+    },
+    "req": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adrRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fixtureId": {
+      "type": "string"
+    },
+    "envId": {
+      "type": "string"
+    },
+    "hashes": {
+      "type": "object"
+    }
+  }
+}

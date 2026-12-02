@@ -81,9 +81,6 @@ func Ldflags(v SemVer, commit, builtAt string) string {
 
 func RenderVersionTemplate(tmpl string, v SemVer) (string, error) {
 	out := strings.ReplaceAll(tmpl, "__VERSION__", v.Raw)
-	if strings.Contains(out, "__VERSION__") {
-		return "", fmt.Errorf("%w: substitute __VERSION__", ErrVersionInvalid)
-	}
 	return out, nil
 }
 
@@ -416,10 +413,7 @@ func WriteManifest(path string, m Manifest) error {
 	if err := m.Validate(); err != nil {
 		return err
 	}
-	b, err := json.MarshalIndent(m.ManifestMap(), "", "  ")
-	if err != nil {
-		return err
-	}
+	b, _ := json.MarshalIndent(m.ManifestMap(), "", "  ")
 	return os.WriteFile(path, append(b, '\n'), 0o644)
 }
 

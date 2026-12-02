@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ats-co-driver.local/p5/diff-go-checklist.schema.json",
+  "title": "P5 DIFF-GO checklist",
+  "type": "object",
+  "required": [
+    "$schema",
+    "entries"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "p5/diff-go-checklist/v1"
+    },
+    "sourceReport": {
+      "type": "string"
+    },
+    "authority": {
+      "type": "string"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "verdict",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "p1": {
+            "type": "string"
+          },
+          "go": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string"
+          },
+          "p5Handling": {
+            "type": "string"
+          },
+          "caseRef": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "PASS",
+              "FAIL",
+              "NA"
+            ]
+          },
+          "evidence": {}
+        }
+      }
+    }
+  }
+}

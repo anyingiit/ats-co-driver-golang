@@ -11,6 +11,31 @@ import (
 	"ats-co-driver/internal/cli"
 )
 
+// Test seams (P4-G4b): home lookup and the runtime lifecycle are injected so
+// runServer branches (validate/start/shutdown errors) can be tested directly.
+var (
+	userHomeDir = os.UserHomeDir
+	serverRun   = runServerRuntime
+)
+
+// runServerRuntime is the production server lifecycle: validate, start, wait
+// for ctx cancellation, then graceful shutdown.
+func runServerRuntime(ctx context.Context, cfg appserver.Config) error {
+	rt := appserver.New(cfg)
+	if err := rt.Validate(); err != nil {
+		fmt.Fprintln(stderrW, "ats-co-driver:", err)
+		return err
+	}
+	if err := rt.Start(ctx); err != nil {
+		fmt.Fprintln(stderrW, "ats-co-driver: start:", err)
+		return err
+	}
+	<-ctx.Done()
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	return rt.Shutdown(shutdownCtx)
+}
+
 func envOr(key, def string) string {
 	if v := os.Getenv(key); v != "" {
 		return v
@@ -22,7 +47,7 @@ func defaultHome() string {
 	if v := os.Getenv("CODRIVER_HOME"); v != "" {
 		return v
 	}
-	home, err := os.UserHomeDir()
+	home, err := userHomeDir()
 	if err != nil {
 		return ".ats-co-driver"
 	}
@@ -73,19 +98,7 @@ func runServer(ctx context.Context, p cli.Parsed) (int, error) {
 		Port:        port,
 		PluginWS:    flagOr(p, "plugin-ws", envOr("CODRIVER_PLUGIN_WS", "ws://127.0.0.1:25555/ws")),
 	}
-	rt := appserver.New(config)
-	if err := rt.Validate(); err != nil {
-		fmt.Fprintln(os.Stderr, "ats-co-driver:", err)
-		return 1, err
-	}
-	if err := rt.Start(ctx); err != nil {
-		fmt.Fprintln(os.Stderr, "ats-co-driver: start:", err)
-		return 1, err
-	}
-	<-ctx.Done()
-	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-	if err := rt.Shutdown(shutdownCtx); err != nil {
+	if err := serverRun(ctx, config); err != nil {
 		return 1, err
 	}
 	return 0, nil

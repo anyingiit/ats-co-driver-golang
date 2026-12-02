@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ats-co-driver.local/p5/wire-contract-diff.schema.json",
+  "title": "P5 wire-contract-diff result",
+  "type": "object",
+  "required": [
+    "$schema",
+    "rulesVersion",
+    "legacy",
+    "candidate",
+    "status",
+    "checks",
+    "summary",
+    "differences"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "p5/wire-contract-diff/v1"
+    },
+    "rulesVersion": {
+      "type": "string"
+    },
+    "generatedBy": {
+      "type": "string"
+    },
+    "legacy": {
+      "type": "string"
+    },
+    "candidate": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "total",
+          "diffs"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "http",
+              "ws",
+              "cli",
+              "plugin",
+              "home"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "diffs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/diff"
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "http",
+        "ws",
+        "cli",
+        "plugin",
+        "home",
+        "totalChecks",
+        "differences"
+      ],
+      "properties": {
+        "http": {
+          "const": 21
+        },
+        "ws": {
+          "type": "integer"
+        },
+        "cli": {
+          "type": "integer"
+        },
+        "plugin": {
+          "const": 1
+        },
+        "home": {
+          "const": 3
+        },
+        "totalChecks": {
+          "type": "integer"
+        },
+        "differences": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diff"
+      }
+    }
+  },
+  "$defs": {
+    "diff": {
+      "type": "object",
+      "required": [
+        "path",
+        "reason"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "legacy": {},
+        "candidate": {},
+        "abs": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

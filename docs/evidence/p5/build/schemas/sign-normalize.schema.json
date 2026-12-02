@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ats-co-driver.local/p5/sign-normalize.schema.json",
+  "title": "P5 sign normalize",
+  "type": "object",
+  "required": [
+    "$schema",
+    "platform",
+    "status"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "p5/sign-normalize/v1"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "deferred",
+        "error"
+      ]
+    },
+    "shaOriginal": {
+      "type": "string"
+    },
+    "verify": {},
+    "unsigned": {},
+    "normalizedEqual": {
+      "type": "boolean"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "signature": {},
+    "reason": {
+      "type": "string"
+    }
+  }
+}

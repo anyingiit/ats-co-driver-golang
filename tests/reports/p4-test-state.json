@@ -3,7 +3,7 @@
   "state": "skip-only",
   "green": false,
   "top": {
-    "pass": 1581,
+    "pass": 1595,
     "fail": 0,
     "skip": 2
   },
@@ -12,8 +12,15 @@
     "fail": 0,
     "skip": 0
   },
-  "product_tests": 4992,
+  "product_tests": 5006,
   "p3_red_markers": 0,
   "infra_selftest_pass": 1,
-  "failing_sample": []
+  "failing_sample": [],
+  "skips": [
+    "TestParserRealArchiveStreaming",
+    "TestSectorRealArchiveSample"
+  ],
+  "unexpected_skips": [
+    "TestSectorRealArchiveSample"
+  ]
 }

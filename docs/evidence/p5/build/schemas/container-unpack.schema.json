@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ats-co-driver.local/p5/container-unpack.schema.json",
+  "title": "P5 container unpack",
+  "type": "object",
+  "required": [
+    "$schema",
+    "kind"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "p5/container-unpack/v1"
+    },
+    "kind": {
+      "enum": [
+        "zip",
+        "inno"
+      ]
+    },
+    "status": {
+      "type": "string"
+    },
+    "entries": {},
+    "digest": {
+      "type": "string"
+    },
+    "tree": {
+      "type": "object"
+    },
+    "compare": {
+      "type": "object"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "array"
+    }
+  }
+}

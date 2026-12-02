@@ -98,7 +98,7 @@ func (p *pipeline) parseRoutes() error {
 			if err != nil {
 				return err
 			}
-			route := &Route{Token: token, FromCity: fromCity, ToCity: toCity}
+			route := &Route{Token: token, FromCity: fromCity, ToCity: toCity, raw: propertiesToKVList(value)}
 			for _, offerKey := range offers.Keys() {
 				offer := asObject(offers.values[offerKey])
 				if asString(rootGet(offer, "route")) != key {

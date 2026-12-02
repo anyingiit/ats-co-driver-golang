@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "p5 fs manifest entry",
+  "type": "object",
+  "required": [
+    "path",
+    "type"
+  ],
+  "properties": {
+    "path": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "file",
+        "dir",
+        "symlink"
+      ]
+    },
+    "mode": {
+      "type": "integer"
+    },
+    "size": {
+      "type": "integer"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "jsonCanonicalHash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target": {
+      "type": "string"
+    }
+  }
+}

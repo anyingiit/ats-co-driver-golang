@@ -371,10 +371,14 @@ func (p *MapPoint) jsonValue() jsonx.KVList {
 func (r *Result) RoutesJSON() []any {
 	out := make([]any, 0, r.Routes.Len())
 	r.Routes.Range(func(_ string, rt *Route) bool {
-		out = append(out, jsonx.KVList{
-			kv("token", rt.Token), kv("fromCity", rt.FromCity), kv("toCity", rt.ToCity),
-			kv("cargoTokens", jsonStrings(rt.CargoTokens)),
-		})
+		entry := jsonx.KVList{kv("token", rt.Token)}
+		if rt.raw != nil {
+			entry = append(entry, rt.raw...)
+		} else {
+			entry = append(entry, kv("fromCity", rt.FromCity), kv("toCity", rt.ToCity))
+		}
+		entry = append(entry, kv("cargoTokens", jsonStrings(rt.CargoTokens)))
+		out = append(out, entry)
 		return true
 	})
 	return out

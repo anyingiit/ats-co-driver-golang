@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "p5 shim record",
+  "type": "object",
+  "required": [
+    "schema",
+    "ts",
+    "cmd",
+    "argv",
+    "cwd",
+    "env",
+    "exit"
+  ],
+  "properties": {
+    "schema": {
+      "const": "p5-shim-record/v1"
+    },
+    "ts": {
+      "type": "string"
+    },
+    "cmd": {
+      "type": "string"
+    },
+    "argv": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cwd": {
+      "type": "string"
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "exit": {
+      "type": "integer"
+    },
+    "stdout_sha256": {
+      "type": "string"
+    },
+    "stderr_sha256": {
+      "type": "string"
+    },
+    "fixtureRoot": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

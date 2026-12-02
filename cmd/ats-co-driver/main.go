@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
 	"os"
 	"os/signal"
 	"syscall"
@@ -20,14 +21,32 @@ var (
 	buildTime = ""
 )
 
-func main() {
-	if err := assets.Verify(); err != nil {
-		fmt.Fprintln(os.Stderr, "ats-co-driver: assets:", err)
-		os.Exit(1)
+// Test seams (P4-G4b): main is a thin wrapper over run so the full dispatch
+// (assets verify + cli.Main + exit code) is covered without os.Exit.
+var (
+	verifyAssets           = assets.Verify
+	exitFn                 = os.Exit
+	mainStdout   io.Writer = os.Stdout
+	mainStderr   io.Writer = os.Stderr
+	mainArgs     []string
+)
+
+func run(ctx context.Context, args []string) int {
+	if err := verifyAssets(); err != nil {
+		fmt.Fprintln(mainStderr, "ats-co-driver: assets:", err)
+		return 1
 	}
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	deps := cli.Deps{Version: version, Stdout: os.Stdout, Stderr: os.Stderr,
+	deps := cli.Deps{Version: version, Stdout: mainStdout, Stderr: mainStderr,
 		RunLauncher: runLauncher, RunServer: runServer, RunTools: runTools}
-	os.Exit(cli.Main(ctx, os.Args[1:], deps))
+	return cli.Main(ctx, args, deps)
+}
+
+func main() {
+	args := mainArgs
+	if args == nil {
+		args = os.Args[1:]
+	}
+	exitFn(run(context.Background(), args))
 }

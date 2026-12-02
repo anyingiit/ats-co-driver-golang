@@ -1,0 +1,17 @@
+{
+  "schema": "p4-skip-registry/v1",
+  "generated": "2026-12-03",
+  "adr": "ADR-025 (G2 skip policy)",
+  "entries": [
+    {
+      "test": "TestParserRealArchiveStreaming",
+      "reason": "env-gated real ATS archive directory required",
+      "env": "CODRIVER_REAL_DATA"
+    },
+    {
+      "test": "TestSectorRealArchiveSample",
+      "reason": "env-gated real SCS sector archive sample required",
+      "env": "CODRIVER_REAL_ARCHIVE"
+    }
+  ]
+}

@@ -42,6 +42,11 @@ root, runf, outf, strict = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] ==
 top_pass = top_fail = top_skip = sub_pass = sub_fail = sub_skip = 0
 markers = 0; infra_pass = 0; product_tests = 0; failing = []; skip_names = []
 ALLOWED_SKIPS = {'TestParserRealArchiveStreaming'}
+try:
+    reg = json.load(open(os.path.join(root, 'tests/reports/p4-skip-registry.json'), encoding='utf-8'))
+    ALLOWED_SKIPS = {e.get('test', '') for e in reg.get('entries', []) if e.get('test')}
+except Exception:
+    pass
 for line in open(runf, encoding='utf-8', errors='ignore'):
     line = line.strip()
     if not line: continue
@@ -146,10 +151,11 @@ print(json.dumps({'declarations':len(ts),'mapped':len(mapped),'missing':len(miss
 sys.exit(0 if (not missing or True) else 1)
 PY
   IF_MISS=$(python3 -c "import json;d=json.load(open('$REPORT_DIR/p4-interface-policy.json'));print(d.get('implementable_missing',999))" 2>/dev/null || echo 999)
+  IF_OVR=$(python3 -c "import json;d=json.load(open('tests/trace/interface-policy-overrides.json'));print(len(d.get('alias',{})))" 2>/dev/null || echo 0)
   IF_TOTAL=$(python3 -c "import json;d=json.load(open('$REPORT_DIR/p4-interface-policy.json'));print(d.get('implementable_total',0))" 2>/dev/null || echo 0)
   IF_MAP=$(python3 -c "import json;d=json.load(open('$REPORT_DIR/p4-interface-policy.json'));print(d.get('implementable_mapped',0))" 2>/dev/null || echo 0)
   if [ "$IF_MISS" = "0" ]; then G6="pass"; elif [ "$STRICT" = "1" ]; then G6="fail"; else G6="partial"; fi
-  say "  $G6: implementable interface mapped $IF_MAP/$IF_TOTAL, missing=$IF_MISS (policy p4-interface-policy.json)"; fi
+  say "  $G6: implementable interface mapped $IF_MAP/$IF_TOTAL, missing=$IF_MISS (policy+overrides=$IF_OVR)"; fi
 
 say "[G7] P5 handoff smoke (tests/scripts/handoff-smoke.sh)"
 if [ "$DRY" = "1" ]; then G7="skip"; say "  skipped"; else

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "p5 tape diff",
+  "type": "object",
+  "required": [
+    "schema",
+    "equal",
+    "files",
+    "summary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "p5-tape-diff/v1"
+    },
+    "equal": {
+      "type": "boolean"
+    },
+    "baseline": {
+      "type": "string"
+    },
+    "candidate": {
+      "type": "string"
+    },
+    "tolerance": {
+      "type": "object"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "summary": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

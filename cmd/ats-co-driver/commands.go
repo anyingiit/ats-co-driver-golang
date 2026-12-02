@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"os"
@@ -20,10 +21,23 @@ import (
 	parsercli "ats-co-driver/internal/parser/cli"
 )
 
+// Test seams (P4-G4b): process/listener/IO/exec are injected so headless and
+// setup errors can be exercised without spawning real server binaries.
+var (
+	osExecutable                 = os.Executable
+	listenTCP                    = net.Listen
+	getenv                       = os.Getenv
+	setenv                       = os.Setenv
+	stdoutW            io.Writer = os.Stdout
+	stderrW            io.Writer = os.Stderr
+	serverReadyTimeout           = 30 * time.Second
+	serverExitTimeout            = 5 * time.Second
+)
+
 const parserHelp = "ATS Co-Driver parser\nUsage: ats-co-driver tools parser -i <game-dir> -o <out-dir> [-m defs|icons|all] [--no-includeDlc] [--dryRun]"
 
 func freePort() (int, error) {
-	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	ln, err := listenTCP("tcp", "127.0.0.1:0")
 	if err != nil {
 		return 0, err
 	}
@@ -46,7 +60,7 @@ func newSetupServer(home string) http.Handler {
 // Full interactive first-run flow is owned by W5b (task-141).
 func runLauncher(ctx context.Context, p cli.Parsed) (int, error) {
 	home := flagOr(p, "home", defaultHome())
-	headless := p.Flags["headless"] == "1" || os.Getenv("CODRIVER_HEADLESS") != ""
+	headless := p.Flags["headless"] == "1" || getenv("CODRIVER_HEADLESS") != ""
 	if headless {
 		return runHeadless(ctx, p, home)
 	}
@@ -65,7 +79,7 @@ func runLauncher(ctx context.Context, p cli.Parsed) (int, error) {
 		}
 		port = fp
 	}
-	ln, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", port))
+	ln, err := listenTCP("tcp", fmt.Sprintf("127.0.0.1:%d", port))
 	if err != nil {
 		return 1, err
 	}
@@ -80,7 +94,7 @@ func runLauncher(ctx context.Context, p cli.Parsed) (int, error) {
 }
 
 func runHeadless(ctx context.Context, p cli.Parsed, home string) (int, error) {
-	self, err := os.Executable()
+	self, err := osExecutable()
 	if err != nil {
 		return 1, err
 	}
@@ -90,7 +104,7 @@ func runHeadless(ctx context.Context, p cli.Parsed, home string) (int, error) {
 			args = append(args, "--"+k, v)
 		}
 	}
-	if _, ok := p.Flags["port"]; !ok && os.Getenv("CODRIVER_PORT") == "" {
+	if _, ok := p.Flags["port"]; !ok && getenv("CODRIVER_PORT") == "" {
 		port, perr := freePort()
 		if perr != nil {
 			return 1, perr
@@ -98,11 +112,12 @@ func runHeadless(ctx context.Context, p cli.Parsed, home string) (int, error) {
 		args = append(args, "--port", strconv.Itoa(port))
 		os.Setenv("CODRIVER_TEST_MODE", "1")
 	}
-	cmd := exec.Command(self, args...)
-	cmd.Env = append(os.Environ(), "CODRIVER_HOME="+home)
-	out, _ := cmd.StdoutPipe()
-	cmd.Stderr = os.Stderr
-	if err := cmd.Start(); err != nil {
+	proc, err := newServerProcess(self, args, append(os.Environ(), "CODRIVER_HOME="+home))
+	if err != nil {
+		return 1, err
+	}
+	out, _ := proc.StdoutPipe()
+	if err := proc.Start(); err != nil {
 		return 1, err
 	}
 	ready := make(chan struct{}, 1)
@@ -111,7 +126,7 @@ func runHeadless(ctx context.Context, p cli.Parsed, home string) (int, error) {
 		sc := bufio.NewScanner(out)
 		for sc.Scan() {
 			line := sc.Text()
-			fmt.Fprintln(os.Stdout, line)
+			fmt.Fprintln(stdoutW, line)
 			if strings.Contains(line, "ready: open") {
 				select {
 				case ready <- struct{}{}:
@@ -120,7 +135,7 @@ func runHeadless(ctx context.Context, p cli.Parsed, home string) (int, error) {
 			}
 		}
 	}()
-	go func() { exit <- cmd.Wait() }()
+	go func() { exit <- proc.Wait() }()
 	select {
 	case <-ready:
 	case err := <-exit:
@@ -128,20 +143,20 @@ func runHeadless(ctx context.Context, p cli.Parsed, home string) (int, error) {
 			return 1, fmt.Errorf("launcher: server exited before ready: %w", err)
 		}
 		return 0, nil
-	case <-time.After(30 * time.Second):
-		_ = cmd.Process.Signal(syscall.SIGTERM)
+	case <-time.After(serverReadyTimeout):
+		_ = proc.Signal(syscall.SIGTERM)
 		return 1, errors.New("launcher: server did not become ready (30s)")
 	case <-ctx.Done():
 	}
-	_ = cmd.Process.Signal(syscall.SIGTERM)
+	_ = proc.Signal(syscall.SIGTERM)
 	select {
 	case err := <-exit:
 		if err == nil {
 			return 0, nil
 		}
 		return 1, nil
-	case <-time.After(5 * time.Second):
-		_ = cmd.Process.Kill()
+	case <-time.After(serverExitTimeout):
+		_ = proc.Kill()
 		return 1, errors.New("launcher: server did not exit within 5s")
 	}
 }
@@ -150,16 +165,16 @@ func runTools(ctx context.Context, p cli.Parsed) (int, error) {
 	switch p.Tool {
 	case "parser":
 		if len(p.Args) == 0 || hasArg(p.Args, "--help") || hasArg(p.Args, "-h") {
-			fmt.Fprintln(os.Stdout, parserHelp)
+			fmt.Fprintln(stdoutW, parserHelp)
 			return 0, nil
 		}
 		if _, errs := parsercli.ParseOptions(p.Args); len(errs) > 0 {
 			for _, e := range errs {
-				fmt.Fprintln(os.Stderr, "parser:", e)
+				fmt.Fprintln(stderrW, "parser:", e)
 			}
 			return parsercli.ExitCode(errs), nil
 		}
-		fmt.Fprintln(os.Stderr, "parser: pipeline integration pending P4-W3b (task-137)")
+		fmt.Fprintln(stderrW, "parser: pipeline integration pending P4-W3b (task-137)")
 		return 2, nil
 	case "generator":
 		return gencli.New(os.Stdout, os.Stderr).Run(p.Args), nil
@@ -167,6 +182,30 @@ func runTools(ctx context.Context, p cli.Parsed) (int, error) {
 		fmt.Fprintf(os.Stderr, "unknown tool %q (want parser|generator)\n", p.Tool)
 		return 2, nil
 	}
+}
+
+// serverProcess abstracts the child server binary for headless mode tests.
+type serverProcess interface {
+	StdoutPipe() (io.ReadCloser, error)
+	Start() error
+	Wait() error
+	Signal(os.Signal) error
+	Kill() error
+}
+
+type execServerProcess struct{ cmd *exec.Cmd }
+
+func (p execServerProcess) StdoutPipe() (io.ReadCloser, error) { return p.cmd.StdoutPipe() }
+func (p execServerProcess) Start() error                       { return p.cmd.Start() }
+func (p execServerProcess) Wait() error                        { return p.cmd.Wait() }
+func (p execServerProcess) Signal(sig os.Signal) error         { return p.cmd.Process.Signal(sig) }
+func (p execServerProcess) Kill() error                        { return p.cmd.Process.Kill() }
+
+var newServerProcess = func(self string, args, env []string) (serverProcess, error) {
+	cmd := exec.Command(self, args...)
+	cmd.Env = env
+	cmd.Stderr = stderrW
+	return execServerProcess{cmd}, nil
 }
 
 func hasArg(args []string, want string) bool {

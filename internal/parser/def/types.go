@@ -412,6 +412,9 @@ type Route struct {
 	FromCity    string
 	ToCity      string
 	CargoTokens []string
+	// raw keeps the schema-validated SII property order for the {route, cargoTokens}
+	// spread semantics of REQ-PARSER-DEF-028 (e.g. escortFrontTags).
+	raw jsonx.KVList
 }
 
 // DeliveryCompany is one company condition target of a delivery achievement.
