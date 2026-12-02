@@ -169,6 +169,3 @@ func (s *SetupServer) Close() error {
 	}
 	return s.srv.Close()
 }
-
-// CloseAllConnections is a compatibility shim for the handoff sequence.
-func (s *SetupServer) CloseAllConnections() {}

@@ -116,6 +116,9 @@ func New(cfg Config) *Runtime {
 	return &Runtime{kind: k, home: home, env: env, ex: ex, temp: tmp, prog: cfg.ProgramDir, policy: PolicyReject}
 }
 
+// osExecutable is a test seam for the fallback branch.
+var osExecutable = os.Executable
+
 // WithUnsupportedPolicy sets the behavior for unsupported platforms.
 func (r *Runtime) WithUnsupportedPolicy(p UnsupportedPolicy) *Runtime { r.policy = p; return r }
 
@@ -166,7 +169,7 @@ func (r *Runtime) ProgramDir() string {
 	if r.prog != "" {
 		return r.prog
 	}
-	if exe, err := os.Executable(); err == nil {
+	if exe, err := osExecutable(); err == nil {
 		return filepath.Dir(exe)
 	}
 	return "."

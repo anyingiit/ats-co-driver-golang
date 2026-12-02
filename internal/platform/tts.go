@@ -93,9 +93,6 @@ func ScaleWavPCM(data []byte, volumePct float64) []byte {
 		return out
 	}
 	end := start + dataLen
-	if end > len(out) {
-		end = len(out)
-	}
 	for i := start; i+1 < end; i += 2 {
 		s := int16(binary.LittleEndian.Uint16(out[i : i+2]))
 		v := int(math.Round(float64(s) * k))
@@ -280,9 +277,6 @@ func (t *PcTts) Speak(text string, urgent bool, prefs VoicePrefs) error {
 	}
 	sel := SelectVoice(prefs.PcVoice, t.ModelsOrNil(), t.VoicesOrNil())
 	voice := sel.Name
-	if t.SpeakFn == nil {
-		return nil
-	}
 	return t.SpeakFn(text, urgent, prefs.Rate, prefs.Volume, voice)
 }
 

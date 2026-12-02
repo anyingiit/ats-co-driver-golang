@@ -11,9 +11,6 @@ func (r *Runtime) UserDataDir() (string, error) {
 	if v := r.Getenv("CODRIVER_HOME"); v != "" {
 		return v, nil
 	}
-	if !r.Supported() {
-		return "", r.EnsureSupported("user-data-dir")
-	}
 	switch r.kind {
 	case KindDarwin:
 		return filepath.Join(r.home, "Library", "Application Support", "ATS Co-Driver"), nil
@@ -23,8 +20,9 @@ func (r *Runtime) UserDataDir() (string, error) {
 			base = filepath.Join(r.home, "AppData", "Local")
 		}
 		return filepath.Join(base, "ATS Co-Driver"), nil
+	default:
+		return "", r.EnsureSupported("user-data-dir")
 	}
-	return "", fmtUnsupported("user-data-dir", r.kind)
 }
 
 // DocumentsDir resolves the user's Documents folder. Windows uses the
@@ -62,10 +60,7 @@ func (r *Runtime) DefaultGameDocs() (string, error) {
 	if r.IsMac() {
 		return filepath.Join(r.home, "Library", "Application Support", "American Truck Simulator"), nil
 	}
-	docs, err := r.DocumentsDir()
-	if err != nil {
-		return "", err
-	}
+	docs, _ := r.DocumentsDir()
 	return filepath.Join(docs, "American Truck Simulator"), nil
 }
 

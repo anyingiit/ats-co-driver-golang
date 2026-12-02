@@ -54,12 +54,15 @@ func str(m map[string]any, k string) string {
 	return ""
 }
 
+// findProcess is a test seam for the FindProcess error branch.
+var findProcess = os.FindProcess
+
 // IsPIDAlive reports whether pid is a live process.
 func IsPIDAlive(pid int) bool {
 	if pid <= 0 {
 		return false
 	}
-	p, err := os.FindProcess(pid)
+	p, err := findProcess(pid)
 	if err != nil {
 		return false
 	}

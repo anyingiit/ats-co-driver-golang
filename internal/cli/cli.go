@@ -6,7 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
+	"os/signal"
 	"strconv"
+	"syscall"
 )
 
 // Parsed is the result of command-line parsing.
@@ -110,14 +113,21 @@ type Deps struct {
 
 const helpText = "ATS Co-Driver\n\nUsage: ats-co-driver [command]\n\nCommands:\n  launcher (default)\n  server\n  tools parser|generator <args>\n  version\n  help"
 
-// Main parses and runs; returns the process exit code.
-func Main(ctx context.Context, args []string, deps Deps) int {
+// Main parses and runs; returns the process exit code. A panic in any command
+// runner is recovered and mapped to exit code 1.
+func Main(ctx context.Context, args []string, deps Deps) (code int) {
 	if deps.Stdout == nil {
 		deps.Stdout = io.Discard
 	}
 	if deps.Stderr == nil {
 		deps.Stderr = io.Discard
 	}
+	defer func() {
+		if r := recover(); r != nil {
+			fmt.Fprintf(deps.Stderr, "panic: %v\n", r)
+			code = 1
+		}
+	}()
 	p, err := Parse(args)
 	if err != nil {
 		fmt.Fprintln(deps.Stderr, err)
@@ -135,7 +145,6 @@ func Main(ctx context.Context, args []string, deps Deps) int {
 		fmt.Fprintln(deps.Stdout, helpText)
 		return 0
 	}
-	var code int
 	switch p.Command {
 	case "launcher":
 		if deps.RunLauncher == nil {
@@ -152,12 +161,22 @@ func Main(ctx context.Context, args []string, deps Deps) int {
 			return 1
 		}
 		code, err = deps.RunTools(ctx, p)
-	default:
-		return 1
 	}
 	if err != nil {
 		fmt.Fprintln(deps.Stderr, err)
 		return 1
+	}
+	return code
+}
+
+// RunWithSignals runs Main with SIGINT/SIGTERM handling. When a signal
+// interrupts the command, the returned exit code is 130 (REQ-LAUNCH-GO-008).
+func RunWithSignals(args []string, deps Deps) int {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	code := Main(ctx, args, deps)
+	if ctx.Err() != nil && code == 0 {
+		return 130
 	}
 	return code
 }

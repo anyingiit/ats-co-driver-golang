@@ -16,11 +16,17 @@ const (
 	VoiceBaseURL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/"
 )
 
+// voiceBaseURL is a test seam; production uses VoiceBaseURL.
+var voiceBaseURL = VoiceBaseURL
+
 // Downloader downloads files atomically through a .part file.
 type Downloader struct {
 	Client     *http.Client
 	OnProgress func(fraction float64)
 }
+
+// downloadCreatePart is a test seam for part-file write/close errors.
+var downloadCreatePart = func(path string) (io.WriteCloser, error) { return os.Create(path) }
 
 // Download fetches url into to (REQ-LAUNCH-VOICE-003).
 func (d Downloader) Download(ctx context.Context, url, to string) error {
@@ -42,7 +48,7 @@ func (d Downloader) Download(ctx context.Context, url, to string) error {
 	}
 	total := res.ContentLength
 	part := to + ".part"
-	out, err := os.Create(part)
+	out, err := downloadCreatePart(part)
 	if err != nil {
 		return err
 	}
@@ -95,10 +101,10 @@ func EnsureVoice(ctx context.Context, voiceDir string, dl Downloader) (string, s
 	if err := os.MkdirAll(voiceDir, 0o755); err != nil {
 		return "warn", fallbackMessage(err)
 	}
-	if err := dl.Download(ctx, VoiceBaseURL+VoiceName+".onnx.json", jsonPath); err != nil {
+	if err := dl.Download(ctx, voiceBaseURL+VoiceName+".onnx.json", jsonPath); err != nil {
 		return "warn", fallbackMessage(err)
 	}
-	if err := dl.Download(ctx, VoiceBaseURL+VoiceName+".onnx", onnx); err != nil {
+	if err := dl.Download(ctx, voiceBaseURL+VoiceName+".onnx", onnx); err != nil {
 		return "warn", fallbackMessage(err)
 	}
 	return "ok", "Amy is ready"
