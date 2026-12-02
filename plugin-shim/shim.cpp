@@ -52,8 +52,10 @@ static std::atomic<int> g_run(0);
 static std::atomic<uint64_t> g_seq(0), g_frames(0), g_reconnects(0), g_cb_n(0), g_cb_us(0), g_cb_max_us(0);
 static std::atomic<int> g_connected(0);
 static int g_fd = -1;
+static pthread_mutex_t g_send_lock = PTHREAD_MUTEX_INITIALIZER;
 static char g_ipc[256] = "/tmp/ats-codriver-plugin.sock";
 static pthread_t g_thread;
+static pthread_t g_reader_th; static std::atomic<int> g_reader_on(0);
 static std::string g_game = "ats 1.8";
 static std::atomic<int> g_paused(1);
 static unsigned char g_raw[43][40];
@@ -69,23 +71,26 @@ static int connect_ipc() {
     struct sockaddr_in a; memset(&a,0,sizeof a); a.sin_family=AF_INET;
     const char *hp=g_ipc+4; const char *c=strchr(hp,':'); if(!c){close(s);return -1;}
     std::string host(hp,(size_t)(c-hp)); int port=atoi(c+1); inet_pton(AF_INET,host.c_str(),&a.sin_addr); a.sin_port=htons((uint16_t)port);
-    if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){fprintf(stderr,"uds connect %s errno=%d",path,errno); putchar(10); close(s);return -1;}
+    if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){close(s);return -1;}
     int one=1; setsockopt(s,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof one); return s;
   }
   const char *path = strncmp(g_ipc,"unix:",5)==0 ? g_ipc+5 : g_ipc;
   int s=socket(AF_UNIX,SOCK_STREAM,0); if(s<0) return -1;
   struct sockaddr_un a; memset(&a,0,sizeof a); a.sun_family=AF_UNIX; strncpy(a.sun_path,path,sizeof(a.sun_path)-1);
-  if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){fprintf(stderr,"uds connect %s errno=%d",path,errno); putchar(10); close(s);return -1;}
+  if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){close(s);return -1;}
   int one=1; setsockopt(s,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof one); return s;
 }
 static void put_u64(std::string &h, uint64_t v) { for(int i=7;i>=0;i--) h += (char)((v>>(i*8))&0xff); }
 static bool send_frame(uint8_t type, const std::string &payload) {
   if(g_fd<0) return false;
+  pthread_mutex_lock(&g_send_lock);
   std::string h; h.reserve(26); h += (char)(MAGIC>>24); h += (char)(MAGIC>>16); h += (char)(MAGIC>>8); h += (char)MAGIC; h += (char)VERSION; h += (char)type;
   put_u64(h,g_seq.fetch_add(1)); put_u64(h,now_ns()); uint32_t len=(uint32_t)payload.size(); h += (char)(len>>24); h += (char)(len>>16); h += (char)(len>>8); h += (char)len;
-  size_t off=0; while(off<h.size()){ssize_t n=send(g_fd,h.data()+off,h.size()-off,0); if(n<=0) return false; off+=(size_t)n;}
-  off=0; while(off<payload.size()){ssize_t n=send(g_fd,payload.data()+off,payload.size()-off,0); if(n<=0) return false; off+=(size_t)n;}
-  return true;
+  bool ok=true;
+  size_t off=0; while(off<h.size()){ssize_t n=send(g_fd,h.data()+off,h.size()-off,0); if(n<=0){ok=false;break;} off+=(size_t)n;}
+  if(ok){off=0; while(off<payload.size()){ssize_t n=send(g_fd,payload.data()+off,payload.size()-off,0); if(n<=0){ok=false;break;} off+=(size_t)n;}}
+  pthread_mutex_unlock(&g_send_lock);
+  return ok;
 }
 static std::string json_quote(const char *s) {
   std::string o; o += (char)34;
@@ -123,11 +128,17 @@ static void build_telemetry(std::string &o) {
     add_chan_value(o, CH[i].kind, g_raw[i]);
   }
   pthread_mutex_unlock(&g_lock);
-  o += R"(},"events":[]})";
+  o += "}}";
 }
 static void *sender(void*) {
   while(g_run.load()){
-  send_frame(T_HELLO, R"({"shim":"b2"})");
+    if(g_fd<0){
+      g_fd=connect_ipc();
+      if(g_fd<0){ g_reconnects.fetch_add(1); sleep_ms(300); continue; }
+      g_connected.store(1);
+      send_frame(T_HELLO, R"({"shim":"b2"})");
+      log_line("[ATS Co-Driver] telemetry ready (port 25555, this PC only)");
+    }
     std::string body; build_telemetry(body);
     if(!send_frame(T_TELEMETRY,body)){ close(g_fd); g_fd=-1; g_connected.store(0); g_reconnects.fetch_add(1); sleep_ms(300); continue; }
     g_frames.fetch_add(1);
@@ -146,7 +157,9 @@ static void *reader(void*) {
     if(len>65536) continue;
     std::string b(len,0); size_t off=0; while(off<len){ssize_t n=recv(g_fd,b.data()+off,len-off,0); if(n<=0) break; off+=(size_t)n;}
     if(off<len) continue;
-    int mix=-1,hold=0; if(sscanf(b.c_str(), R"({"mix":%d,"hold":%d})", &mix, &hold) >= 1 && mix >= 0) { pthread_mutex_lock(&g_press_lock); g_press.push_back({mix,hold}); pthread_mutex_unlock(&g_press_lock); }
+    const char *mp = strstr(b.c_str(), "mix"); const char *hp = strstr(b.c_str(), "hold"); int mix=-1,hold=0;
+    if (mp) mix = atoi(mp + 5); if (hp) hold = atoi(hp + 6);
+    if(mix>=0){ pthread_mutex_lock(&g_press_lock); g_press.push_back({mix,hold}); pthread_mutex_unlock(&g_press_lock); }
   }
   return nullptr;
 }
@@ -178,13 +191,14 @@ static void on_event(uint32_t e, const void *info, scs_context_t ctx) {
 EXPORT scs_result_t scs_telemetry_init(uint32_t version, const scs_telemetry_init_params_v100_t *p) {
   if(!p) return -2; if(version!=0x00010000u && version!=0x00010001u) return -1;
   g_log=p->common.log; if(p->common.game_id) g_game=std::string(p->common.game_id)+" 1.8";
-  const char *ipc=getenv("CODRIVER_PLUGIN_IPC"); if(ipc&&*ipc){strncpy(g_ipc,ipc,sizeof(g_ipc)-1);} fprintf(stderr,"shim ipc=%s",g_ipc); putchar(10);
-  for(int i=0;i<43;i++) if(p->register_for_channel) p->register_for_channel(CH[i].name,0xFFFFFFFFu,5u,2u,on_channel,(scs_context_t)(intptr_t)i);
+  const char *ipc=getenv("CODRIVER_PLUGIN_IPC"); if(ipc&&*ipc){strncpy(g_ipc,ipc,sizeof(g_ipc)-1);}
+  for(int i=0;i<43;i++){ g_cb[i]=on_channel; if(p->register_for_channel) p->register_for_channel(CH[i].name,0xFFFFFFFFu,5u,2u,on_channel,(scs_context_t)(intptr_t)i); }
   if(p->register_for_event) for(uint32_t e=1;e<=6;e++) p->register_for_event(e,on_event,nullptr);
   if(!g_run.exchange(1)){ pthread_create(&g_thread,nullptr,sender,nullptr); }
+  if(!g_reader_on.exchange(1)){ pthread_create(&g_reader_th,nullptr,reader,nullptr); }
   return 0;
 }
-EXPORT void scs_telemetry_shutdown(void) { if(g_run.exchange(0)) pthread_join(g_thread,nullptr); }
+EXPORT void scs_telemetry_shutdown(void) { if(g_run.exchange(0)) pthread_join(g_thread,nullptr); if(g_reader_on.exchange(0)) pthread_join(g_reader_th,nullptr); }
 static scs_result_t input_event_cb(scs_input_event_t *const ev, const uint32_t count, const scs_context_t ctx) {
   (void)count; (void)ctx;
   pthread_mutex_lock(&g_press_lock);

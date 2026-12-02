@@ -108,6 +108,7 @@ func (s *Server) handleWS(w http.ResponseWriter, r *http.Request) {
 	brw.Flush()
 	s.mu.Lock()
 	s.ws[c] = true
+	_ = writeText(c, []byte(`{"type":"hello","settings":{},"route":null,"suggestion":null}`))
 	s.mu.Unlock()
 	go s.readWS(c)
 }

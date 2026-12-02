@@ -30,13 +30,9 @@ func (s *Store) SetTelemetry(b []byte) {
 }
 
 func (s *Store) SetConfig(payload []byte) {
-	start := bytes.Index(payload, []byte("items:"))
-	if start < 0 {
-		return
-	}
-	start += len("items:")
+	start := bytes.IndexByte(payload, '[')
 	end := bytes.LastIndexByte(payload, ']')
-	if end <= start {
+	if start < 0 || end <= start {
 		return
 	}
 	cfg := make([]byte, end-start+1)
@@ -74,13 +70,13 @@ func (s *Store) snapshotLocked() []byte {
 	}
 	var out bytes.Buffer
 	out.Write(s.raw[:len(s.raw)-1])
-	out.WriteString(`"cfg":`)
+	out.WriteString(`,"cfg":`)
 	if s.cfg != nil {
 		out.Write(s.cfg)
 	} else {
 		out.WriteString("{}")
 	}
-	out.WriteString(`"events":`)
+	out.WriteString(`,"events":`)
 	if n := len(s.events); n > 0 {
 		if n > 5 {
 			n = 5

@@ -99,6 +99,11 @@ int main(int argc, char **argv) {
   }
   int frames = 0; int press_seen_prev = 0;
   for (int t = 0; t < secs * 60; t++) {
+    if (t == 5 && ev) { /* REINJECT after IPC connect */ 
+      scs_named_value_t a2[1]; memset(a2, 0, sizeof a2); a2[0].name = "brand"; a2[0].value_type = 12; strncpy(a2[0].value_string, "Kenworth", 63);
+      scs_telemetry_configuration_t c2[2]; memset(c2, 0, sizeof c2); c2[0].id = "truck"; c2[0].attributes = a2; c2[0].attribute_count = 1; c2[1].id = NULL;
+      ev(0, c2); ev(20, "job.delivered"); ev(21, "player.fined");
+    }
     emit_values();
     if (g_in_ev) {
       scs_input_event_t e; memset(&e, 0, sizeof e);

@@ -5,8 +5,6 @@ import (
 	"encoding/binary"
 	"errors"
 	"net"
-	"os"
-	"strings"
 )
 
 const (
@@ -24,33 +22,6 @@ type Conn struct {
 	c net.Conn
 	r *bufio.Reader
 }
-
-type Listener struct{ l net.Listener }
-
-func Listen(addr string) (*Listener, error) {
-	var l net.Listener
-	var err error
-	if strings.HasPrefix(addr, "tcp:") {
-		l, err = net.Listen("tcp", strings.TrimPrefix(addr, "tcp:"))
-	} else {
-		path := strings.TrimPrefix(addr, "unix:")
-		os.Remove(path)
-		l, err = net.Listen("unix", path)
-	}
-	if err != nil {
-		return nil, err
-	}
-	return &Listener{l: l}, nil
-}
-
-func (l *Listener) Accept() (*Conn, error) {
-	c, err := l.l.Accept()
-	if err != nil {
-		return nil, err
-	}
-	return &Conn{c: c, r: bufio.NewReader(c)}, nil
-}
-func (l *Listener) Close() error { return l.l.Close() }
 
 func (c *Conn) ReadFrame() (byte, []byte, error) {
 	hdr := make([]byte, 26)
@@ -99,3 +70,5 @@ func readFull(r *bufio.Reader, b []byte) (int, error) {
 	}
 	return got, nil
 }
+
+func newConn(c net.Conn) *Conn { return &Conn{c: c, r: bufio.NewReader(c)} }
