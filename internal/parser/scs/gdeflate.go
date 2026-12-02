@@ -128,10 +128,10 @@ func (h *huff) decode(s *bitReader) (int, bool) {
 }
 
 var (
-	lengthBase  = [29]int{3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258}
-	extraLen    = [29]int{0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0}
-	offsetBase  = [30]int{1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577}
-	extraOff    = [30]int{0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13}
+	lengthBase  = [31]int{3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 3, 3, 3}
+	extraLen    = [31]int{0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 16, 16, 16}
+	offsetBase  = [32]int{1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577, 32769, 49153}
+	extraOff    = [32]int{0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14}
 	precodePerm = [19]int{16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15}
 )
 
@@ -183,6 +183,13 @@ func gdeflateDecompressPage(in []byte, outSize int) ([]byte, int) {
 		btype, ok := s.pop(2)
 		if !ok {
 			return gdFail(s, 1, outPos)
+		}
+		// C template: ENSURE_BITS(LOW_WATERMARK_BITS) right after BFINAL/BTYPE.
+		if !s.ensure(gdNumStreams) {
+			return gdFail(s, 1, outPos)
+		}
+		if os.Getenv("GD_TRACE") != "" {
+			fmt.Fprintf(os.Stderr, "blockstart bfinal=%d btype=%d idx=%d left=%d pos=%d\n", bfinal, btype, s.idx, s.left[s.idx], s.pos)
 		}
 		var litH, offH *huff
 		if btype == 2 { // dynamic
@@ -350,7 +357,7 @@ func gdeflateDecompressPage(in []byte, outSize int) ([]byte, int) {
 					break
 				}
 				lb := sym - 257
-				if lb < 0 || lb >= 29 {
+				if lb < 0 || lb >= 31 {
 					if os.Getenv("GD_TRACE") != "" {
 						fmt.Fprintf(os.Stderr, "invalid length sym=%d outPos=%d idx=%d left=%d pos=%d\n", sym, outPos, s.idx, s.left[s.idx], s.pos)
 					}
@@ -379,7 +386,7 @@ func gdeflateDecompressPage(in []byte, outSize int) ([]byte, int) {
 			if !ok {
 				return gdFail(s, 1, outPos)
 			}
-			if sym < 0 || sym >= 30 {
+			if sym < 0 || sym >= 32 {
 				return gdFail(s, 1, outPos)
 			}
 			ev, ok := s.pop(extraOff[sym])

@@ -14,6 +14,7 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"unsafe"
 
 	"ats-co-driver/internal/parser/binary"
 	parsercli "ats-co-driver/internal/parser/cli"
@@ -138,9 +139,6 @@ func checkSCS(t *testing.T, invalid bool) {
 			t.Fatalf("%s entry count %d", name, a.Header.EntryCount)
 		}
 		for _, e := range exp.Archives[name].Entries {
-			if e.Path == "comp/one-tile.bin" || e.Path == "comp/two-tiles.bin" {
-				continue // GDeflate valid-stream decode is P4-M1 gate (task-120)
-			}
 			data, err := a.Read(e.Path)
 			if err != nil {
 				t.Fatalf("%s read %s: %v", name, e.Path, err)
@@ -242,6 +240,21 @@ func checkBinary(t *testing.T, invalid bool) {
 			t.Fatalf("%s header %+v", d.file, h)
 		}
 	}
+	// Valid synthetic PMG header: version byte + gmP magic + bbox floats.
+	pmg := make([]byte, 72)
+	pmg[0] = 21
+	copy(pmg[1:4], "gmP")
+	for i, f := range []float32{1, 2, 3, 10, 20, 30, 11, 21, 31} {
+		bits := mathFloat32bits(f)
+		binaryLEPutUint32(pmg[28+i*4:], bits)
+	}
+	m, err := binary.ParsePMG(pmg)
+	if err != nil {
+		t.Fatalf("valid synthetic PMG rejected: %v", err)
+	}
+	if m.Height != 1 {
+		t.Fatalf("PMG height %v", m.Height)
+	}
 }
 
 func checkDef(t *testing.T, invalid bool) {
@@ -328,6 +341,15 @@ func checkOutput(t *testing.T, invalid bool) {
 	if _, err := output.MarshalIndentedJSON(v); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := output.MarshalJSON(v); err != nil {
+		t.Fatal(err)
+	}
+	if got := output.VersionFile("usa"); got != "usa-version.txt" {
+		t.Fatalf("version file %s", got)
+	}
+	if keys := output.SortedKeys(v); len(keys) != 2 || keys[0] != "nodes" || keys[1] != "roads" {
+		t.Fatalf("sorted keys %v", keys)
+	}
 }
 
 func checkAddon(t *testing.T, invalid bool) {
@@ -395,4 +417,19 @@ func checkCleanup(t *testing.T) {
 	if !bytes.Equal(readGolden(t, "assets/golden/G-08/pmg/synthetic-pmg.bin"), []byte("pmg-data")) {
 		t.Fatal("opaque PMG golden drift")
 	}
+}
+
+func mathFloat32bits(f float32) uint32 {
+	return uint32(float32Bits(f))
+}
+
+func float32Bits(f float32) uint32 {
+	return *(*uint32)(unsafe.Pointer(&f))
+}
+
+func binaryLEPutUint32(b []byte, v uint32) {
+	b[0] = byte(v)
+	b[1] = byte(v >> 8)
+	b[2] = byte(v >> 16)
+	b[3] = byte(v >> 24)
 }

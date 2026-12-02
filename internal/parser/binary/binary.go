@@ -19,7 +19,7 @@ func ParsePMG(b []byte) (*ModelDescription, error) {
 	if len(b) < 72 {
 		return nil, fmt.Errorf("pmg too short: %d", len(b))
 	}
-	if string(b[0:3]) != "gmP" {
+	if string(b[1:4]) != "gmP" {
 		return nil, fmt.Errorf("bad pmg magic")
 	}
 	version := b[0]
