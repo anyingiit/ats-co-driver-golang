@@ -1,0 +1,141 @@
+{
+  "generated": "2026-12-02T21:34:54.534Z",
+  "env": {
+    "go": "go version go1.27.4 darwin/arm64",
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "summary": {
+    "expected": 158,
+    "fail": 158,
+    "pass": 0,
+    "skip": 0,
+    "missing": 0,
+    "unexpected": 0,
+    "markers": 957,
+    "files": 28,
+    "functions": 161,
+    "reqCovered": 158,
+    "cov": {
+      "PLAT": 72,
+      "LAUNCH": 86
+    },
+    "unknownReqIds": [],
+    "subtestFail": 957,
+    "subtestPass": 0
+  },
+  "files": {
+    "tests/app/launcher/launch_cli_test.go": {
+      "funcs": 4,
+      "reqs": 4
+    },
+    "tests/app/launcher/launch_flow_test.go": {
+      "funcs": 7,
+      "reqs": 7
+    },
+    "tests/app/launcher/launch_game_test.go": {
+      "funcs": 5,
+      "reqs": 5
+    },
+    "tests/app/launcher/launch_go_contract_test.go": {
+      "funcs": 10,
+      "reqs": 10
+    },
+    "tests/app/launcher/launch_home_test.go": {
+      "funcs": 3,
+      "reqs": 3
+    },
+    "tests/app/launcher/launch_instance_test.go": {
+      "funcs": 1,
+      "reqs": 1
+    },
+    "tests/app/launcher/launch_map_build_test.go": {
+      "funcs": 12,
+      "reqs": 12
+    },
+    "tests/app/launcher/launch_map_failure_test.go": {
+      "funcs": 9,
+      "reqs": 9
+    },
+    "tests/app/launcher/launch_plugin_test.go": {
+      "funcs": 9,
+      "reqs": 9
+    },
+    "tests/app/launcher/launch_server_handoff_test.go": {
+      "funcs": 5,
+      "reqs": 5
+    },
+    "tests/app/launcher/launch_setup_http_test.go": {
+      "funcs": 7,
+      "reqs": 7
+    },
+    "tests/app/launcher/launch_setup_page_test.go": {
+      "funcs": 5,
+      "reqs": 5
+    },
+    "tests/app/launcher/launch_signals_test.go": {
+      "funcs": 1,
+      "reqs": 1
+    },
+    "tests/app/launcher/launch_status_test.go": {
+      "funcs": 4,
+      "reqs": 4
+    },
+    "tests/app/launcher/launch_voice_test.go": {
+      "funcs": 4,
+      "reqs": 4
+    },
+    "tests/app/platform/platform_controls_test.go": {
+      "funcs": 7,
+      "reqs": 7
+    },
+    "tests/app/platform/platform_factory_test.go": {
+      "funcs": 2,
+      "reqs": 2
+    },
+    "tests/app/platform/platform_game_test.go": {
+      "funcs": 7,
+      "reqs": 7
+    },
+    "tests/app/platform/platform_kind_test.go": {
+      "funcs": 4,
+      "reqs": 4
+    },
+    "tests/app/platform/platform_open_test.go": {
+      "funcs": 3,
+      "reqs": 3
+    },
+    "tests/app/platform/platform_paths_test.go": {
+      "funcs": 4,
+      "reqs": 4
+    },
+    "tests/app/platform/platform_piper_test.go": {
+      "funcs": 14,
+      "reqs": 14
+    },
+    "tests/app/platform/platform_plugin_test.go": {
+      "funcs": 6,
+      "reqs": 6
+    },
+    "tests/app/platform/platform_process_test.go": {
+      "funcs": 1,
+      "reqs": 1
+    },
+    "tests/app/platform/platform_voice_mac_test.go": {
+      "funcs": 8,
+      "reqs": 8
+    },
+    "tests/app/platform/platform_voice_test.go": {
+      "funcs": 8,
+      "reqs": 8
+    },
+    "tests/app/platform/platform_voice_win_test.go": {
+      "funcs": 8,
+      "reqs": 8
+    },
+    "tests/app/platform/platform_windows_test.go": {
+      "funcs": 3,
+      "reqs": 3
+    }
+  }
+}
