@@ -12,6 +12,11 @@
       "test": "TestSectorRealArchiveSample",
       "reason": "env-gated real SCS sector archive sample required",
       "env": "CODRIVER_REAL_ARCHIVE"
+    },
+    {
+      "test": "TestParserRealFullChain",
+      "reason": "env-gated full-chain parser test requires real ATS archive dir",
+      "env": "CODRIVER_REAL_DATA"
     }
   ]
 }

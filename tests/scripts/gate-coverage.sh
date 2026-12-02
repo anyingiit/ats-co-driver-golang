@@ -56,11 +56,9 @@ for fn in sorted(os.listdir(parts)):
         if cur is None or count > cur[1]:
             blocks[loc] = (nstmt, count)
 with open(out, 'w', encoding='utf-8') as f:
-    f.write('mode: atomic
-')
+    f.write('mode: atomic' + chr(10))
     for loc, (nstmt, count) in sorted(blocks.items()):
-        f.write('%s %d %d
-' % (loc, nstmt, count))
+        f.write('%s %d %d' % (loc, nstmt, count) + chr(10))
 print('merged blocks:', len(blocks))
 PY
 go list ./internal/... ./cmd/... > "$REPORT_DIR/p4-coverage-packages.txt" 2>/dev/null

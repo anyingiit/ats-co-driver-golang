@@ -1,36 +1,42 @@
 {
   "schema": "p4-gate/v1",
-  "generated": "2026-12-02T23:00:32.540533+00:00",
-  "mode": "strict",
+  "generated": "2026-12-02T23:23:55.436417+00:00",
+  "mode": "report-only",
   "with_race": false,
   "gates": {
-    "G0": "fail",
-    "G1": "fail",
-    "G2": "fail",
+    "G0": "pass",
+    "G1": "pass",
+    "G2": "pass",
     "G3": "skip",
-    "G4": "fail",
+    "G4": "partial",
     "G5": "pass",
-    "G6": "fail",
+    "G6": "pass",
     "G7": "pass"
   },
   "test_state": {
     "schema": "p4-test-state/v1",
-    "state": "skip-only",
-    "green": false,
+    "state": "green",
+    "green": true,
     "top": {
-      "pass": 1581,
+      "pass": 1441,
       "fail": 0,
-      "skip": 2
+      "skip": 3
     },
     "sub": {
-      "pass": 3409,
+      "pass": 3434,
       "fail": 0,
       "skip": 0
     },
-    "product_tests": 4992,
+    "product_tests": 4878,
     "p3_red_markers": 0,
     "infra_selftest_pass": 1,
-    "failing_sample": []
+    "failing_sample": [],
+    "skips": [
+      "TestParserRealArchiveStreaming",
+      "TestParserRealFullChain",
+      "TestSectorRealArchiveSample"
+    ],
+    "unexpected_skips": []
   },
   "coverage": {
     "schema": "p4-coverage/v2",
@@ -768,8 +774,8 @@
   "interface": {
     "schema": "p4-interface-map/v1",
     "total": 1876,
-    "mapped": 164,
-    "missing": 1712,
+    "mapped": 166,
+    "missing": 1710,
     "missing_list": [
       "build.ts#FilePath",
       "build.ts#Bytes",
@@ -1217,8 +1223,6 @@
       "libs.ts#MapDataExitCode",
       "libs.ts#assertExists",
       "libs.ts#assert",
-      "libs.ts#Preconditions",
-      "libs.ts#UnreachableError",
       "libs.ts#translate",
       "libs.ts#add",
       "libs.ts#subtract",
@@ -2523,6 +2527,8 @@
       "libs.ts#LibErrorCode": "internal/libs/base/base.go",
       "libs.ts#LibError": "internal/libs/base/base.go",
       "libs.ts#ERROR_MESSAGES": "internal/libs/base/base.go",
+      "libs.ts#Preconditions": "internal/libs/base/compat_w1e.go",
+      "libs.ts#UnreachableError": "internal/libs/base/compat_w1e.go",
       "libs.ts#SplinePoint": "internal/libs/geom/geom.go",
       "libs.ts#LogLevel": "internal/libs/ioutil/ioutil.go",
       "libs.ts#Logger": "internal/parser/logger/logger.go",
@@ -2665,7 +2671,7 @@
       },
       "libs.ts": {
         "total": 112,
-        "mapped": 30
+        "mapped": 32
       },
       "map-data-appendix.ts": {
         "total": 48,
@@ -2710,23 +2716,140 @@
     }
   },
   "handoff": {
-    "binary": true,
-    "version": "ATS Co-Driver dev",
-    "help_ok": true,
-    "cross_windows": true,
-    "server_smoke": "pass/pass",
-    "sigterm": "pass",
-    "handoff": "pass",
-    "handoff_summary": {
-      "real_data": "real_map",
-      "perf": {
-        "startup_s": 7.14,
-        "rss_kib": 915472,
-        "meta_s": 0.00052,
-        "cities_code": "200"
-      }
+    "schema": "p4-handoff-smoke/v1",
+    "binary": "/var/folders/z7/9fr77yfd4lzcb2mhpqbtcncw0000gn/T/tmp.o2KEyrlH0R/bin/ats-co-driver",
+    "real_data": "real_map",
+    "perf": {
+      "startup_s": 6.94,
+      "rss_kib": 915376,
+      "meta_s": 0.000659,
+      "cities_code": "200"
     },
-    "ok": true
+    "checks": [
+      {
+        "name": "build",
+        "status": "pass",
+        "detail": "scripts/build.sh host"
+      },
+      {
+        "name": "binary",
+        "status": "pass",
+        "detail": "/var/folders/z7/9fr77yfd4lzcb2mhpqbtcncw0000gn/T/tmp.o2KEyrlH0R/bin/ats-co-driver"
+      },
+      {
+        "name": "version",
+        "status": "pass",
+        "detail": "ATS Co-Driver handoff-smoke"
+      },
+      {
+        "name": "help",
+        "status": "pass",
+        "detail": "usage"
+      },
+      {
+        "name": "unknown-subcommand",
+        "status": "pass",
+        "detail": "exit=1"
+      },
+      {
+        "name": "tools-parser-help",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "tools-generator-help",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "tools-generator-map-help",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "tools-parser-dryrun",
+        "status": "pass",
+        "detail": "missing input rejected exit=2"
+      },
+      {
+        "name": "tools-unknown",
+        "status": "pass",
+        "detail": "exit=2"
+      },
+      {
+        "name": "server-ready",
+        "status": "pass",
+        "detail": "http://127.0.0.1:55754"
+      },
+      {
+        "name": "api-meta",
+        "status": "pass",
+        "detail": "200 {\"map\":{\"cities\":2,\"dlc\":[]},\"plugin\":{\"connected\":false},\"version\":\"handoff-smoke\"}"
+      },
+      {
+        "name": "ws-hello",
+        "status": "pass",
+        "detail": "{\"type\": \"hello\", \"keys\": [\"route\", \"settings\", \"suggestion\", \"type\"]}"
+      },
+      {
+        "name": "sigterm",
+        "status": "pass",
+        "detail": "exit=0 in 0.03 s"
+      },
+      {
+        "name": "port-released",
+        "status": "pass",
+        "detail": "port 55754"
+      },
+      {
+        "name": "launcher-setup",
+        "status": "pass",
+        "detail": "GET /setup/status 200"
+      },
+      {
+        "name": "launcher-sigterm",
+        "status": "pass",
+        "detail": "exit=0"
+      },
+      {
+        "name": "launcher-headless",
+        "status": "pass",
+        "detail": "child server ready"
+      },
+      {
+        "name": "launcher-headless-sigterm",
+        "status": "pass",
+        "detail": "exit=0"
+      },
+      {
+        "name": "fail-port0-no-testmode",
+        "status": "pass",
+        "detail": "exit=1 (runner errors map to 1)"
+      },
+      {
+        "name": "fail-invalid-port",
+        "status": "pass",
+        "detail": "exit=1"
+      },
+      {
+        "name": "fail-missing-home",
+        "status": "skip",
+        "detail": "CLI defaultHome() always non-empty; no missing-home failure path (implementation contract)"
+      },
+      {
+        "name": "fail-port-occupied",
+        "status": "pass",
+        "detail": "exit=1"
+      },
+      {
+        "name": "real-map-meta",
+        "status": "pass",
+        "detail": "200 startup=6.94 s rss=915376 KiB meta=0.000659 s cities=200"
+      }
+    ],
+    "pass": 23,
+    "fail": 0,
+    "skip": 1
   },
   "strict_ok": false
 }

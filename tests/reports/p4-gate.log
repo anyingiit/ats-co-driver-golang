@@ -1,29 +1,109 @@
 [G0] clean-room sync/check
-CLEANROOM CHECK: FAIL (23 problem(s))
-  - doc drift (sha256 differs from main repo): docs/ADR.md
-  - missing doc: docs/evidence/p5/build/README.md
-  - missing doc: docs/evidence/p5/build/schemas/container-unpack.schema.json
-  - missing doc: docs/evidence/p5/build/schemas/diff-go-checklist.schema.json
-  - missing doc: docs/evidence/p5/build/schemas/sign-normalize.schema.json
-  - missing doc: docs/evidence/p5/build/schemas/tree-digest.schema.json
-  - missing doc: docs/evidence/p5/build/schemas/version-derive.schema.json
-  - missing doc: docs/evidence/p5/platform-launcher/.gitkeep
-  - missing doc: docs/evidence/p5/platform-launcher/README.md
-  - missing doc: docs/evidence/p5/platform-launcher/schema/fixtures.schema.json
-  - missing doc: docs/evidence/p5/platform-launcher/schema/fs-manifest.schema.json
-  - missing doc: docs/evidence/p5/platform-launcher/schema/process-trace.schema.json
-  - missing doc: docs/evidence/p5/platform-launcher/schema/shim-record.schema.json
-  - missing doc: docs/evidence/p5/platform-launcher/schema/tape-diff.schema.json
-  - missing doc: docs/evidence/p5/platform-launcher/schema/verdict.schema.json
-  - missing doc: docs/evidence/p5/README.md
-  - missing doc: docs/evidence/p5/schemas/behavior-diff.schema.json
-  - missing doc: docs/evidence/p5/schemas/wire-contract-diff.schema.json
-  - missing doc: docs/evidence/p5/ui/baselines/.gitkeep
-  - missing doc: docs/evidence/p5/ui/device-matrix.json
-  - missing doc: docs/evidence/p5/ui/fixtures/.gitkeep
-  - missing doc: docs/evidence/p5/ui/README.md
-  - missing doc: docs/evidence/p5/ui/schema/run.schema.json
-  WARN drift (non-fatal in report mode)
+CLEANROOM CHECK: PASS
+  target:  /Users/user_laptop/Workspace/ats-co-driver-golang
+  docs:    189/189 files match main repository (sha256)
+  assets:  148/148 files match asset-manifest (sha256/size)
+  files:   1102 total; no forbidden source / path / TypeScript outside interfaces
+  PASS
 [G1] static/build/cl-verify
   PASS
 [G2] full test state (P4 gate: all green)
+{
+  "schema": "p4-test-state/v1",
+  "state": "green",
+  "green": true,
+  "top": {
+    "pass": 1441,
+    "fail": 0,
+    "skip": 3
+  },
+  "sub": {
+    "pass": 3434,
+    "fail": 0,
+    "skip": 0
+  },
+  "product_tests": 4878,
+  "p3_red_markers": 0,
+  "infra_selftest_pass": 1,
+  "failing_sample": [],
+  "skips": [
+    "TestParserRealArchiveStreaming",
+    "TestParserRealFullChain",
+    "TestSectorRealArchiveSample"
+  ],
+  "unexpected_skips": []
+}
+  PASS (all green)
+[G3] race (--with-race; nightly/CI strict)
+  skipped (use --with-race)
+[G4] coverage (gate-coverage)
+[coverage] per-group union: tests/libs, navigation, parser, generator, app, plugin, web, map, build, integration, cmd
+  group libs rc=0
+  group navigation rc=0
+  group parser rc=0
+  group generator rc=0
+  group app rc=0
+  group plugin rc=0
+  group web rc=0
+  group map rc=0
+  group build rc=0
+  group integration rc=0
+  group cmd rc=0
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: ''
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: ''
+  coverage: ok=False statements=64/142 functions=81.82% blocks=None% issues=5
+      coverage: ok=False statements=64/142 functions=81.82% blocks=None% issues=5
+[G5] assets manifest sha256
+{"assets": 148, "missing": 0, "bad": 0}
+  PASS
+[G6] interface map (05-interfaces -> Go exports)
+{"declarations": 1876, "mapped": 166, "missing": 1710, "missing_sample": ["build.ts#FilePath", "build.ts#Bytes", "build.ts#Sha256Hex", "build.ts#Iso8601Utc", "build.ts#Url", "build.ts#Glob", "build.ts#BuildPlatform", "build.ts#CpuArch", "build.ts#BuildVariant", "build.ts#BuildStage"]}
+  pass: implementable interface mapped 214/214, missing=0 (policy+overrides=43)
+[G7] P5 handoff smoke (tests/scripts/handoff-smoke.sh)
+[handoff-smoke] bin=/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver real_data=/Users/user_laptop/Library/Application Support/ATS Co-Driver/map
+  PASS build (scripts/build.sh host)
+  PASS binary (/var/folders/z7/9fr77yfd4lzcb2mhpqbtcncw0000gn/T/tmp.o2KEyrlH0R/bin/ats-co-driver)
+  PASS version (ATS Co-Driver handoff-smoke)
+  PASS help (usage)
+  PASS unknown-subcommand (exit=1)
+  PASS tools-parser-help ()
+  PASS tools-generator-help ()
+  PASS tools-generator-map-help ()
+  PASS tools-parser-dryrun (missing input rejected exit=2)
+  PASS tools-unknown (exit=2)
+  PASS server-ready (http://127.0.0.1:55754)
+  PASS api-meta (200 {"map":{"cities":2,"dlc":[]},"plugin":{"connected":false},"version":"handoff-smoke"})
+  PASS ws-hello ({"type": "hello", "keys": ["route", "settings", "suggestion", "type"]})
+  PASS sigterm (exit=0 in 0.03 s)
+  PASS port-released (port 55754)
+  PASS launcher-setup (GET /setup/status 200)
+  PASS launcher-sigterm (exit=0)
+  PASS launcher-headless (child server ready)
+  PASS launcher-headless-sigterm (exit=0)
+  PASS fail-port0-no-testmode (exit=1 (runner errors map to 1))
+  PASS fail-invalid-port (exit=1)
+  SKIP fail-missing-home (CLI defaultHome() always non-empty; no missing-home failure path (implementation contract))
+  PASS fail-port-occupied (exit=1)
+  PASS real-map-meta (200 startup=6.94 s rss=915376 KiB meta=0.000659 s cities=200)
+[handoff-smoke] pass=23 fail=0 skip=1 real_data=real_map -> /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-handoff.json
+  PASS (handoff-smoke)
+[G8] report
+{
+  "gates": {
+    "G0": "pass",
+    "G1": "pass",
+    "G2": "pass",
+    "G3": "skip",
+    "G4": "partial",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "pass"
+  },
+  "strict_ok": false
+}
+  wrote /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.json, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.md, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.log
+[gate-p4] report-only OK

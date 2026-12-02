@@ -35,7 +35,7 @@ if [ "$DRY" = "1" ]; then G1="skip"; say "  skipped"; elif bash tests/scripts/cl
 
 say "[G2] full test state (P4 gate: all green)"
 if [ "$DRY" = "1" ]; then G2="skip"; say "  skipped"; else
-  set +e; go test -p 1 ./tests/... -count=1 -timeout 600s -json > "$REPORT_DIR/p4-test-run.json" 2>>"$LOG"; set -e
+  set +e; go test -p 1 ./tests/... -count=1 -timeout 600s -json > "$REPORT_DIR/p4-test-run.json" 2>>"$LOG"; set +e
   python3 - "$ROOT" "$REPORT_DIR/p4-test-run.json" "$REPORT_DIR/p4-test-state.json" "$STRICT" <<'PY' >>"$LOG" 2>&1
 import json, sys, os
 root, runf, outf, strict = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == '1'

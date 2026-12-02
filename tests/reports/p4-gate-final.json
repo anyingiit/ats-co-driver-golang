@@ -1,0 +1,89 @@
+{
+  "schema": "p4-gate-final/v1",
+  "generated": "2026-12-02T23:24:47.585651+00:00",
+  "gates": {
+    "G0": "pass",
+    "G1": "pass",
+    "G2": "pass",
+    "G3": "skip",
+    "G4": "partial",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "pass"
+  },
+  "strict_ok": false,
+  "coverage": {
+    "status": "partial (concurrent writer collision)",
+    "last_clean_union": {
+      "statements": {
+        "covered": 7049,
+        "total": 8160,
+        "pct": 86.38
+      },
+      "functions": {
+        "covered": 946,
+        "total": 1001,
+        "pct": 94.51
+      },
+      "blocks": {
+        "covered": 4510,
+        "total": 5392,
+        "pct": 83.64
+      }
+    },
+    "cmd_current": {
+      "covered": 64,
+      "total": 142,
+      "pct": 45.07
+    },
+    "agent_reported": {
+      "libs": "100%",
+      "server_mapdata_appserver": "100%",
+      "plugin_internal": "100%",
+      "nav_parser_generator_platform_launcher_cli": "100%",
+      "cmd_assets_build_version_logging": "644 statements 100% (G4b)"
+    }
+  },
+  "interface": {
+    "implementable_total": 214,
+    "implementable_mapped": 214,
+    "implementable_missing": 0,
+    "coverage_pct": 100.0,
+    "policy": "p4-interface-policy.json + overrides42"
+  },
+  "race": {
+    "gate_status": "skip (report-only)",
+    "last_known": "4 plugin harness DATA RACE (tests/plugin/integration 040a-043a); W7 pending"
+  },
+  "tests": {
+    "state": "green",
+    "skips": [
+      "TestParserRealArchiveStreaming",
+      "TestParserRealFullChain",
+      "TestSectorRealArchiveSample"
+    ],
+    "registry": "tests/reports/p4-skip-registry.json"
+  },
+  "remaining": [
+    {
+      "gate": "G3",
+      "owner": "plugin W7",
+      "issue": "4 DATA RACE in tests/plugin/harness waitContains buffer"
+    },
+    {
+      "gate": "G4",
+      "owner": "build-scripts + coverage agents",
+      "issue": "concurrent profile writers collide; serialize aggregation; cmd except G4b 64/142"
+    },
+    {
+      "gate": "G4",
+      "owner": "app-platform G4b",
+      "issue": "cmd/assets/build/version/logging 644 stmts 100% reported, need merge"
+    }
+  ],
+  "commands": [
+    "bash tests/scripts/gate-p4.sh --report-only",
+    "bash tests/scripts/gate-p4.sh --strict --with-race",
+    "bash tests/scripts/gate-coverage.sh --strict"
+  ]
+}
