@@ -14,7 +14,8 @@ while [ $# -gt 0 ]; do case "$1" in
   *) echo "unknown arg: $1" >&2; exit 2 ;;
 esac; done
 mkdir -p "$REPORT_DIR"
-PARTS="$REPORT_DIR/coverage-parts"; rm -rf "$PARTS"; mkdir -p "$PARTS"
+MERGED="$REPORT_DIR/coverage.out"; TXT="$REPORT_DIR/p4-coverage.txt"; JSON="$REPORT_DIR/p4-coverage.json"; MD="$REPORT_DIR/p4-coverage.md"; GAPS="$REPORT_DIR/p4-coverage-gaps.json"; GAPSMD="$REPORT_DIR/p4-coverage-gaps.md"
+PARTS="${P4_COV_PARTS_DIR:-/tmp/p4cov-parts-$}" ; rm -rf "$PARTS"; mkdir -p "$PARTS"; echo "[coverage] parts=$PARTS"
 COVER="./internal/...,./cmd/..."
 TEST_RC=0
 run_group() {

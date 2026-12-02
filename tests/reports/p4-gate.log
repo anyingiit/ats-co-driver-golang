@@ -3,7 +3,7 @@ CLEANROOM CHECK: PASS
   target:  /Users/user_laptop/Workspace/ats-co-driver-golang
   docs:    189/189 files match main repository (sha256)
   assets:  148/148 files match asset-manifest (sha256/size)
-  files:   1102 total; no forbidden source / path / TypeScript outside interfaces
+  files:   1106 total; no forbidden source / path / TypeScript outside interfaces
   PASS
 [G1] static/build/cl-verify
   PASS
@@ -13,16 +13,16 @@ CLEANROOM CHECK: PASS
   "state": "green",
   "green": true,
   "top": {
-    "pass": 1441,
+    "pass": 1443,
     "fail": 0,
     "skip": 3
   },
   "sub": {
-    "pass": 3434,
+    "pass": 3370,
     "fail": 0,
     "skip": 0
   },
-  "product_tests": 4878,
+  "product_tests": 4816,
   "p3_red_markers": 0,
   "infra_selftest_pass": 1,
   "failing_sample": [],
@@ -35,12 +35,56 @@ CLEANROOM CHECK: PASS
 }
   PASS (all green)
 [G3] race (--with-race; nightly/CI strict)
-  skipped (use --with-race)
+ok  	ats-co-driver/tests/app/launcher	4.267s
+ok  	ats-co-driver/tests/app/platform	2.760s
+ok  	ats-co-driver/tests/app/server	6.208s
+ok  	ats-co-driver/tests/app/suggest	1.358s
+ok  	ats-co-driver/tests/build	1.412s
+ok  	ats-co-driver/tests/go/generator	5.112s
+ok  	ats-co-driver/tests/go/generator/commands	2.541s
+ok  	ats-co-driver/tests/go/parser	3.190s
+ok  	ats-co-driver/tests/integration/generator	2.169s
+ok  	ats-co-driver/tests/libs/base	1.375s
+ok  	ats-co-driver/tests/libs/io	1.520s
+ok  	ats-co-driver/tests/libs/map	1.411s
+ok  	ats-co-driver/tests/map	1.518s
+ok  	ats-co-driver/tests/navigation/adr007	1.307s
+ok  	ats-co-driver/tests/navigation/bearing	1.659s
+ok  	ats-co-driver/tests/navigation/constants	1.356s
+ok  	ats-co-driver/tests/navigation/contracts	1.370s
+ok  	ats-co-driver/tests/navigation/events	1.366s
+ok  	ats-co-driver/tests/navigation/guidance	1.326s
+?   	ats-co-driver/tests/navigation/internal/navtest	[no test files]
+ok  	ats-co-driver/tests/navigation/junction	1.305s
+ok  	ats-co-driver/tests/navigation/lookup	1.369s
+ok  	ats-co-driver/tests/navigation/mapconsume	1.343s
+ok  	ats-co-driver/tests/navigation/navcover	1.354s
+ok  	ats-co-driver/tests/navigation/routekey	1.346s
+ok  	ats-co-driver/tests/navigation/routes	1.378s
+ok  	ats-co-driver/tests/navigation/routing	1.334s
+ok  	ats-co-driver/tests/navigation/scoreline	1.317s
+ok  	ats-co-driver/tests/navigation/search	1.365s
+ok  	ats-co-driver/tests/navigation/session	1.313s
+ok  	ats-co-driver/tests/navigation/startdirection	1.315s
+ok  	ats-co-driver/tests/navigation/voice	1.304s
+ok  	ats-co-driver/tests/plugin/contracts	1.530s
+?   	ats-co-driver/tests/plugin/harness	[no test files]
+ok  	ats-co-driver/tests/plugin/integration	101.241s
+?   	ats-co-driver/tests/plugin/internal/reqimpl	[no test files]
+?   	ats-co-driver/tests/testutil	[no test files]
+ok  	ats-co-driver/tests/testutil/apptest	1.348s
+?   	ats-co-driver/tests/testutil/parsertest	[no test files]
+ok  	ats-co-driver/tests/trace	1.316s
+ok  	ats-co-driver/tests/web	1.370s
+ok  	ats-co-driver/cmd/ats-co-driver	1.705s
+?   	ats-co-driver/cmd/plugin-sidecar	[no test files]
+  PASS
 [G4] coverage (gate-coverage)
+[coverage] parts=/tmp/p4cov-parts-$
 [coverage] per-group union: tests/libs, navigation, parser, generator, app, plugin, web, map, build, integration, cmd
   group libs rc=0
   group navigation rc=0
-  group parser rc=0
+  group parser rc=1
   group generator rc=0
   group app rc=0
   group plugin rc=0
@@ -49,14 +93,10 @@ CLEANROOM CHECK: PASS
   group build rc=0
   group integration rc=0
   group cmd rc=0
-Traceback (most recent call last):
-  File "<stdin>", line 19, in <module>
-FileNotFoundError: [Errno 2] No such file or directory: ''
-Traceback (most recent call last):
-  File "<stdin>", line 20, in <module>
-FileNotFoundError: [Errno 2] No such file or directory: ''
-  coverage: ok=False statements=64/142 functions=81.82% blocks=None% issues=5
-      coverage: ok=False statements=64/142 functions=81.82% blocks=None% issues=5
+merged blocks: 6950
+coverage: statements 9250/10402 (88.93%), functions 1142/1201 (95.09%), blocks 6013/6950 (86.52%), gaps 39, ok=False
+  coverage: ok=False statements=9250/10402 functions=95.09% blocks=None% issues=5
+      coverage: ok=False statements=9250/10402 functions=95.09% blocks=None% issues=5
 [G5] assets manifest sha256
 {"assets": 148, "missing": 0, "bad": 0}
   PASS
@@ -66,7 +106,7 @@ FileNotFoundError: [Errno 2] No such file or directory: ''
 [G7] P5 handoff smoke (tests/scripts/handoff-smoke.sh)
 [handoff-smoke] bin=/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver real_data=/Users/user_laptop/Library/Application Support/ATS Co-Driver/map
   PASS build (scripts/build.sh host)
-  PASS binary (/var/folders/z7/9fr77yfd4lzcb2mhpqbtcncw0000gn/T/tmp.o2KEyrlH0R/bin/ats-co-driver)
+  PASS binary (/var/folders/z7/9fr77yfd4lzcb2mhpqbtcncw0000gn/T/tmp.fu8z6yBgAK/bin/ats-co-driver)
   PASS version (ATS Co-Driver handoff-smoke)
   PASS help (usage)
   PASS unknown-subcommand (exit=1)
@@ -75,11 +115,11 @@ FileNotFoundError: [Errno 2] No such file or directory: ''
   PASS tools-generator-map-help ()
   PASS tools-parser-dryrun (missing input rejected exit=2)
   PASS tools-unknown (exit=2)
-  PASS server-ready (http://127.0.0.1:55754)
+  PASS server-ready (http://127.0.0.1:63826)
   PASS api-meta (200 {"map":{"cities":2,"dlc":[]},"plugin":{"connected":false},"version":"handoff-smoke"})
   PASS ws-hello ({"type": "hello", "keys": ["route", "settings", "suggestion", "type"]})
   PASS sigterm (exit=0 in 0.03 s)
-  PASS port-released (port 55754)
+  PASS port-released (port 63826)
   PASS launcher-setup (GET /setup/status 200)
   PASS launcher-sigterm (exit=0)
   PASS launcher-headless (child server ready)
@@ -88,7 +128,7 @@ FileNotFoundError: [Errno 2] No such file or directory: ''
   PASS fail-invalid-port (exit=1)
   SKIP fail-missing-home (CLI defaultHome() always non-empty; no missing-home failure path (implementation contract))
   PASS fail-port-occupied (exit=1)
-  PASS real-map-meta (200 startup=6.94 s rss=915376 KiB meta=0.000659 s cities=200)
+  PASS real-map-meta (200 startup=6.78 s rss=907280 KiB meta=0.000423 s cities=200)
 [handoff-smoke] pass=23 fail=0 skip=1 real_data=real_map -> /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-handoff.json
   PASS (handoff-smoke)
 [G8] report
@@ -97,8 +137,8 @@ FileNotFoundError: [Errno 2] No such file or directory: ''
     "G0": "pass",
     "G1": "pass",
     "G2": "pass",
-    "G3": "skip",
-    "G4": "partial",
+    "G3": "pass",
+    "G4": "fail",
     "G5": "pass",
     "G6": "pass",
     "G7": "pass"
@@ -106,4 +146,3 @@ FileNotFoundError: [Errno 2] No such file or directory: ''
   "strict_ok": false
 }
   wrote /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.json, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.md, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.log
-[gate-p4] report-only OK
