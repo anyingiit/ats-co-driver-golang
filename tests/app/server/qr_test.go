@@ -63,7 +63,10 @@ func TestQRHTTP_Endpoint(t *testing.T) {
 	var b struct {
 		Error string `json:"error"`
 	}
-	resp2, _ := http.Get(ts.URL + "/api/qr.svg?u=not-a-url")
+	resp2, err := http.Get(ts.URL + "/api/qr.svg?u=not-a-url")
+	if err != nil {
+		t.Fatalf("invalid target request err=%v", err)
+	}
 	defer resp2.Body.Close()
 	if resp2.StatusCode != 400 {
 		t.Fatalf("invalid target status=%d", resp2.StatusCode)

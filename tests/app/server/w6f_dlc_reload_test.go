@@ -9,6 +9,7 @@ import (
 	"time"
 
 	appserver "ats-co-driver/internal/app/server"
+	"ats-co-driver/internal/mapdata"
 )
 
 func TestW6f_DLCFullMapDataReload(t *testing.T) {
@@ -39,6 +40,9 @@ func TestW6f_DLCFullMapDataReload(t *testing.T) {
 	if before == nil || len(before.Loaded) == 0 {
 		t.Fatalf("initial MapData not loaded: %+v", before)
 	}
+	// Let the watcher record its initial file stat before changing the log so
+	// the mutation is always observed (the goroutine starts asynchronously).
+	time.Sleep(100 * time.Millisecond)
 	if err := os.WriteFile(logPath, []byte("mounted: base.scs, dlc_arizona.scs"+string(rune(10))), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -49,7 +53,16 @@ func TestW6f_DLCFullMapDataReload(t *testing.T) {
 	if rt.DLCRebuilds() == 0 {
 		t.Fatal("no DLC rebuild")
 	}
-	after := rt.MapData()
+	// The rebuild counter is bumped before the (slower) full mapdata reload, so
+	// wait for the swapped pointer instead of racing the watcher goroutine.
+	var after *mapdata.MappedData
+	for time.Now().Before(deadline) {
+		after = rt.MapData()
+		if after != nil && after != before {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
 	if after == nil || len(after.Loaded) == 0 {
 		t.Fatal("MapData not reloaded after DLC change")
 	}
