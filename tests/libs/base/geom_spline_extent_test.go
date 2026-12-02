@@ -11,7 +11,7 @@ import (
 // TBD: TBD-LIB-010
 func TestGoTestLibs_Base_Geom_ToSplinePoints(t *testing.T) {
 	// Straight line, explicit steps: equally spaced points.
-	line := ToSplinePoints(SplinePoint{Position{0, 0}, 0}, SplinePoint{Position{4, 0}, 0}, 4)
+	line := ToSplinePoints(SplinePoint{Position: Position{0, 0}, Rotation: 0}, SplinePoint{Position: Position{4, 0}, Rotation: 0}, 4)
 	if len(line) != 5 {
 		t.Fatalf("steps=4 must yield 5 points, got %d", len(line))
 	}
@@ -19,12 +19,12 @@ func TestGoTestLibs_Base_Geom_ToSplinePoints(t *testing.T) {
 		posEqual(t, p, Position{float64(i), 0}, 1e-12, "straight spline")
 	}
 	// Zero rotation difference uses the default step formula (min 8 cap): 2 points.
-	def := ToSplinePoints(SplinePoint{Position{0, 0}, 0}, SplinePoint{Position{10, 0}, 0}, 0)
+	def := ToSplinePoints(SplinePoint{Position: Position{0, 0}, Rotation: 0}, SplinePoint{Position: Position{10, 0}, Rotation: 0}, 0)
 	if len(def) != 2 {
 		t.Fatalf("default steps for equal rotations: got %d points, want 2", len(def))
 	}
 	// Rotated start: default steps capped at 8 -> 9 points.
-	rot := ToSplinePoints(SplinePoint{Position{0, 0}, 0}, SplinePoint{Position{10, 0}, math.Pi / 2}, 0)
+	rot := ToSplinePoints(SplinePoint{Position: Position{0, 0}, Rotation: 0}, SplinePoint{Position: Position{10, 0}, Rotation: math.Pi / 2}, 0)
 	if len(rot) != 9 {
 		t.Fatalf("default steps for pi/2 rotation: got %d, want 9", len(rot))
 	}

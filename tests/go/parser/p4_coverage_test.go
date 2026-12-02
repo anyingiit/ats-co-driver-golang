@@ -256,8 +256,8 @@ func TestParserP4CoverageSectorBranches(t *testing.T) {
 	b := make([]byte, 12)
 	binary.LittleEndian.PutUint32(b, 907)
 	binary.LittleEndian.PutUint32(b[4:], 2)
-	if _, err := sector.Parse(b); err == nil {
-		t.Fatal("sector table overflow")
+	if n, err := sector.Parse(b); err != nil || n != 2 {
+		t.Fatalf("sector top-level count %d %v", n, err)
 	}
 }
 

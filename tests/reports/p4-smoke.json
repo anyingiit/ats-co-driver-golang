@@ -1,0 +1,8 @@
+{
+  "schema": "p4-smoke/v1",
+  "binary": "bin/ats-co-driver",
+  "pass": 4,
+  "fail": 0,
+  "skip": 1,
+  "ok": true
+}

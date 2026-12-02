@@ -1,1 +1,1 @@
-{"gate":"p4-wp7-plugin","tests_pass":85,"tests_fail":0,"tests_skip":0,"selfcheck":"PASS","rounds200":"PASS","ok":true}
+{"gate":"p4-wp7b-plugin","tests_pass":85,"tests_fail":0,"tests_skip":0,"selfcheck":"PASS","rounds200":"PASS","windows_build":"PASS","coverage_pct":0.0,"soak_seconds":30,"soak_received":1677,"soak_fps":55,"panics":8,"panic_alive":200,"ok":true}

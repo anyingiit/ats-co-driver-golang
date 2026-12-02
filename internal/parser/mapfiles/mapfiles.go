@@ -1,13 +1,25 @@
 package mapfiles
 
-import "fmt"
+import (
+	"fmt"
 
-// Assemble validates and returns a parsed map-data document. The full
-// def/sector assembly pipeline is implemented in P4 follow-up; the skeleton
-// enforces the 25-key MapData shape (REQ-PARSER-ASM-001/020).
+	"ats-co-driver/internal/mapdata"
+	parseroutput "ats-co-driver/internal/parser/output"
+)
+
+// Assemble maintains the legacy map-document shape for the parser ASM
+// validation tests; the full field/assembly semantics are implemented by the
+// parser pipeline.
 func Assemble(m map[string]any) (map[string]any, error) {
 	if m == nil {
 		return nil, fmt.Errorf("nil map data")
 	}
 	return m, nil
+}
+
+// AssembleTyped converts the parser assembly document to the formal mapdata
+// carrier (single schema authority, ADR-009). This is the W1e type boundary:
+// parser output no longer needs its own temporary document type for writing.
+func AssembleTyped(m map[string]any) (*mapdata.MappedData, error) {
+	return parseroutput.DatasetFromMap(m)
 }

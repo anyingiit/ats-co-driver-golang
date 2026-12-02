@@ -1,354 +1,354 @@
-{"Time":"2026-12-03T06:02:37.525836+08:00","Action":"start","Package":"ats-co-driver/tests/plugin/contracts"}
-{"Time":"2026-12-03T06:02:37.526014+08:00","Action":"start","Package":"ats-co-driver/tests/plugin/harness"}
-{"Time":"2026-12-03T06:02:37.526041+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/harness","Output":"?   \tats-co-driver/tests/plugin/harness\t[no test files]\n"}
-{"Time":"2026-12-03T06:02:37.526063+08:00","Action":"skip","Package":"ats-co-driver/tests/plugin/harness","Elapsed":0}
-{"Time":"2026-12-03T06:02:37.526049+08:00","Action":"start","Package":"ats-co-driver/tests/plugin/integration"}
-{"Time":"2026-12-03T06:02:37.526098+08:00","Action":"start","Package":"ats-co-driver/tests/plugin/internal/reqimpl"}
-{"Time":"2026-12-03T06:02:37.526123+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/internal/reqimpl","Output":"?   \tats-co-driver/tests/plugin/internal/reqimpl\t[no test files]\n"}
-{"Time":"2026-12-03T06:02:37.526135+08:00","Action":"skip","Package":"ats-co-driver/tests/plugin/internal/reqimpl","Elapsed":0}
-{"Time":"2026-12-03T06:02:37.677008+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_070a"}
-{"Time":"2026-12-03T06:02:37.677136+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_070a","Output":"=== RUN   TestGoTestPlugin_070a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.677015+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_01"}
-{"Time":"2026-12-03T06:02:37.677251+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_01","Output":"=== RUN   TestGoTestPlugin_IF_01\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.689794+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_01","Output":"--- PASS: TestGoTestPlugin_IF_01 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.689877+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_01","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.689898+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_02"}
-{"Time":"2026-12-03T06:02:37.689918+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_02","Output":"=== RUN   TestGoTestPlugin_IF_02\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.702528+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_02","Output":"--- PASS: TestGoTestPlugin_IF_02 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.702602+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_02","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.702618+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_03"}
-{"Time":"2026-12-03T06:02:37.702626+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_03","Output":"=== RUN   TestGoTestPlugin_IF_03\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.71407+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_03","Output":"--- PASS: TestGoTestPlugin_IF_03 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.714131+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_03","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.714142+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_04"}
-{"Time":"2026-12-03T06:02:37.714147+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_04","Output":"=== RUN   TestGoTestPlugin_IF_04\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.724923+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_04","Output":"--- PASS: TestGoTestPlugin_IF_04 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.725036+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_04","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.725051+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_05"}
-{"Time":"2026-12-03T06:02:37.725058+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_05","Output":"=== RUN   TestGoTestPlugin_IF_05\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.736115+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_05","Output":"--- PASS: TestGoTestPlugin_IF_05 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.73619+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_05","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.736203+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_06"}
-{"Time":"2026-12-03T06:02:37.73621+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_06","Output":"=== RUN   TestGoTestPlugin_IF_06\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.745232+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_06","Output":"--- PASS: TestGoTestPlugin_IF_06 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.745277+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_06","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.745287+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_07"}
-{"Time":"2026-12-03T06:02:37.745292+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_07","Output":"=== RUN   TestGoTestPlugin_IF_07\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.754456+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_07","Output":"--- PASS: TestGoTestPlugin_IF_07 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.754502+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_07","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.754511+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_08"}
-{"Time":"2026-12-03T06:02:37.754516+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_08","Output":"=== RUN   TestGoTestPlugin_IF_08\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.763574+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_08","Output":"--- PASS: TestGoTestPlugin_IF_08 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.763627+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_08","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.763638+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_09"}
-{"Time":"2026-12-03T06:02:37.763645+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_09","Output":"=== RUN   TestGoTestPlugin_IF_09\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.773402+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_09","Output":"--- PASS: TestGoTestPlugin_IF_09 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.773439+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_09","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.773455+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_10"}
-{"Time":"2026-12-03T06:02:37.773461+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_10","Output":"=== RUN   TestGoTestPlugin_IF_10\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.782182+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_10","Output":"--- PASS: TestGoTestPlugin_IF_10 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.782215+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_10","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.782223+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_11"}
-{"Time":"2026-12-03T06:02:37.782228+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_11","Output":"=== RUN   TestGoTestPlugin_IF_11\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.791749+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_11","Output":"--- PASS: TestGoTestPlugin_IF_11 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.791783+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_11","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.791791+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_12"}
-{"Time":"2026-12-03T06:02:37.791796+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_12","Output":"=== RUN   TestGoTestPlugin_IF_12\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.800442+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_12","Output":"--- PASS: TestGoTestPlugin_IF_12 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.800495+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_12","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.800519+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_13"}
-{"Time":"2026-12-03T06:02:37.800527+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_13","Output":"=== RUN   TestGoTestPlugin_IF_13\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.810009+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_13","Output":"--- PASS: TestGoTestPlugin_IF_13 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.810059+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_13","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.81007+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_14"}
-{"Time":"2026-12-03T06:02:37.810075+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_14","Output":"=== RUN   TestGoTestPlugin_IF_14\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.818154+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_14","Output":"--- PASS: TestGoTestPlugin_IF_14 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.818195+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_14","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.818205+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_15"}
-{"Time":"2026-12-03T06:02:37.818213+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_15","Output":"=== RUN   TestGoTestPlugin_IF_15\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.827309+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_15","Output":"--- PASS: TestGoTestPlugin_IF_15 (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.827334+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_15","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.827342+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Output":"PASS\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.828084+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Output":"ok  \tats-co-driver/tests/plugin/contracts\t0.302s\n"}
-{"Time":"2026-12-03T06:02:37.829335+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Elapsed":0.303}
-{"Time":"2026-12-03T06:02:37.859256+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_070a","Output":"--- PASS: TestGoTestPlugin_070a (0.18s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.8593+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_070a","Elapsed":0.18}
-{"Time":"2026-12-03T06:02:37.859314+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_071a"}
-{"Time":"2026-12-03T06:02:37.859319+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_071a","Output":"=== RUN   TestGoTestPlugin_071a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.870989+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_071a","Output":"--- PASS: TestGoTestPlugin_071a (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.871039+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_071a","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.871052+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_072a"}
-{"Time":"2026-12-03T06:02:37.871057+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_072a","Output":"=== RUN   TestGoTestPlugin_072a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.882049+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_072a","Output":"--- PASS: TestGoTestPlugin_072a (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.882077+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_072a","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.882092+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_073a"}
-{"Time":"2026-12-03T06:02:37.882096+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_073a","Output":"=== RUN   TestGoTestPlugin_073a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.894424+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_073a","Output":"--- PASS: TestGoTestPlugin_073a (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.89446+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_073a","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.894469+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_074a"}
-{"Time":"2026-12-03T06:02:37.894474+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_074a","Output":"=== RUN   TestGoTestPlugin_074a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.905609+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_074a","Output":"--- PASS: TestGoTestPlugin_074a (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:37.90565+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_074a","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:37.905661+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_080a"}
-{"Time":"2026-12-03T06:02:37.905666+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_080a","Output":"=== RUN   TestGoTestPlugin_080a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.375698+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_080a","Output":"--- PASS: TestGoTestPlugin_080a (0.47s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.375784+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_080a","Elapsed":0.47}
-{"Time":"2026-12-03T06:02:38.375805+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_081a"}
-{"Time":"2026-12-03T06:02:38.375818+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_081a","Output":"=== RUN   TestGoTestPlugin_081a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.479266+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_081a","Output":"--- PASS: TestGoTestPlugin_081a (0.10s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.479326+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_081a","Elapsed":0.1}
-{"Time":"2026-12-03T06:02:38.479344+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_082a"}
-{"Time":"2026-12-03T06:02:38.479356+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_082a","Output":"=== RUN   TestGoTestPlugin_082a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.58662+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_082a","Output":"--- PASS: TestGoTestPlugin_082a (0.11s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.58669+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_082a","Elapsed":0.11}
-{"Time":"2026-12-03T06:02:38.586706+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL01"}
-{"Time":"2026-12-03T06:02:38.586716+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL01","Output":"=== RUN   TestGoTestPlugin_CL01\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.587973+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL01","Output":"--- PASS: TestGoTestPlugin_CL01 (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.587989+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL01","Elapsed":0}
-{"Time":"2026-12-03T06:02:38.58801+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL02"}
-{"Time":"2026-12-03T06:02:38.588019+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL02","Output":"=== RUN   TestGoTestPlugin_CL02\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588163+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL02","Output":"--- PASS: TestGoTestPlugin_CL02 (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588173+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL02","Elapsed":0}
-{"Time":"2026-12-03T06:02:38.588181+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL03"}
-{"Time":"2026-12-03T06:02:38.588188+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL03","Output":"=== RUN   TestGoTestPlugin_CL03\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.58827+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL03","Output":"--- PASS: TestGoTestPlugin_CL03 (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588279+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL03","Elapsed":0}
-{"Time":"2026-12-03T06:02:38.588286+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL04"}
-{"Time":"2026-12-03T06:02:38.588302+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL04","Output":"=== RUN   TestGoTestPlugin_CL04\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588399+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL04","Output":"--- PASS: TestGoTestPlugin_CL04 (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588407+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL04","Elapsed":0}
-{"Time":"2026-12-03T06:02:38.588413+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL05"}
-{"Time":"2026-12-03T06:02:38.588419+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL05","Output":"=== RUN   TestGoTestPlugin_CL05\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588499+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL05","Output":"--- PASS: TestGoTestPlugin_CL05 (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588507+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL05","Elapsed":0}
-{"Time":"2026-12-03T06:02:38.588513+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL06"}
-{"Time":"2026-12-03T06:02:38.588519+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL06","Output":"=== RUN   TestGoTestPlugin_CL06\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588602+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL06","Output":"--- PASS: TestGoTestPlugin_CL06 (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588611+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL06","Elapsed":0}
-{"Time":"2026-12-03T06:02:38.588617+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL07"}
-{"Time":"2026-12-03T06:02:38.588622+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL07","Output":"=== RUN   TestGoTestPlugin_CL07\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588703+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL07","Output":"--- PASS: TestGoTestPlugin_CL07 (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588712+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL07","Elapsed":0}
-{"Time":"2026-12-03T06:02:38.588718+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL08"}
-{"Time":"2026-12-03T06:02:38.588724+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL08","Output":"=== RUN   TestGoTestPlugin_CL08\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588812+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL08","Output":"--- PASS: TestGoTestPlugin_CL08 (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.588821+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL08","Elapsed":0}
-{"Time":"2026-12-03T06:02:38.588827+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT01"}
-{"Time":"2026-12-03T06:02:38.588833+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT01","Output":"=== RUN   TestGoTestPlugin_EXT01\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.630864+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT01","Output":"--- PASS: TestGoTestPlugin_EXT01 (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.630895+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT01","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:38.630917+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT02"}
-{"Time":"2026-12-03T06:02:38.630923+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT02","Output":"=== RUN   TestGoTestPlugin_EXT02\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.672447+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT02","Output":"--- PASS: TestGoTestPlugin_EXT02 (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.672522+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT02","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:38.672533+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT03"}
-{"Time":"2026-12-03T06:02:38.672537+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT03","Output":"=== RUN   TestGoTestPlugin_EXT03\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.712364+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT03","Output":"--- PASS: TestGoTestPlugin_EXT03 (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.712428+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT03","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:38.71244+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT04"}
-{"Time":"2026-12-03T06:02:38.712454+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT04","Output":"=== RUN   TestGoTestPlugin_EXT04\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.752724+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT04","Output":"--- PASS: TestGoTestPlugin_EXT04 (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.752814+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT04","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:38.752831+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT05"}
-{"Time":"2026-12-03T06:02:38.75284+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT05","Output":"=== RUN   TestGoTestPlugin_EXT05\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.790481+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT05","Output":"--- PASS: TestGoTestPlugin_EXT05 (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.790524+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT05","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:38.790534+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT06"}
-{"Time":"2026-12-03T06:02:38.79054+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT06","Output":"=== RUN   TestGoTestPlugin_EXT06\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.825534+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT06","Output":"--- PASS: TestGoTestPlugin_EXT06 (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.825566+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT06","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:38.825575+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT07"}
-{"Time":"2026-12-03T06:02:38.825581+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT07","Output":"=== RUN   TestGoTestPlugin_EXT07\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.860368+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT07","Output":"--- PASS: TestGoTestPlugin_EXT07 (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.860408+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT07","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:38.860417+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT08"}
-{"Time":"2026-12-03T06:02:38.860423+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT08","Output":"=== RUN   TestGoTestPlugin_EXT08\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.897067+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT08","Output":"--- PASS: TestGoTestPlugin_EXT08 (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.897103+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT08","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:38.897112+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_036a"}
-{"Time":"2026-12-03T06:02:38.897117+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_036a","Output":"=== RUN   TestGoTestPlugin_036a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.922969+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_036a","Output":"--- PASS: TestGoTestPlugin_036a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.923001+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_036a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:38.92301+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_037a"}
-{"Time":"2026-12-03T06:02:38.923015+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_037a","Output":"=== RUN   TestGoTestPlugin_037a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.94898+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_037a","Output":"--- PASS: TestGoTestPlugin_037a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.949003+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_037a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:38.949011+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_038a"}
-{"Time":"2026-12-03T06:02:38.949016+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_038a","Output":"=== RUN   TestGoTestPlugin_038a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.974668+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_038a","Output":"--- PASS: TestGoTestPlugin_038a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:38.974695+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_038a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:38.974703+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_039a"}
-{"Time":"2026-12-03T06:02:38.974708+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_039a","Output":"=== RUN   TestGoTestPlugin_039a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.000359+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_039a","Output":"--- PASS: TestGoTestPlugin_039a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.000383+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_039a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:39.000392+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_040a"}
-{"Time":"2026-12-03T06:02:39.000405+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_040a","Output":"=== RUN   TestGoTestPlugin_040a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.106882+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_040a","Output":"--- PASS: TestGoTestPlugin_040a (0.11s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.106921+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_040a","Elapsed":0.11}
-{"Time":"2026-12-03T06:02:39.106931+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_041a"}
-{"Time":"2026-12-03T06:02:39.106937+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_041a","Output":"=== RUN   TestGoTestPlugin_041a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.216938+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_041a","Output":"--- PASS: TestGoTestPlugin_041a (0.11s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.217055+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_041a","Elapsed":0.11}
-{"Time":"2026-12-03T06:02:39.21708+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_042a"}
-{"Time":"2026-12-03T06:02:39.217095+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_042a","Output":"=== RUN   TestGoTestPlugin_042a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.333586+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_042a","Output":"--- PASS: TestGoTestPlugin_042a (0.12s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.333696+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_042a","Elapsed":0.12}
-{"Time":"2026-12-03T06:02:39.333727+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_043a"}
-{"Time":"2026-12-03T06:02:39.333746+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_043a","Output":"=== RUN   TestGoTestPlugin_043a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.451576+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_043a","Output":"--- PASS: TestGoTestPlugin_043a (0.12s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.451674+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_043a","Elapsed":0.12}
-{"Time":"2026-12-03T06:02:39.451707+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_001a"}
-{"Time":"2026-12-03T06:02:39.451725+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_001a","Output":"=== RUN   TestGoTestPlugin_001a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.496218+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_001a","Output":"--- PASS: TestGoTestPlugin_001a (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.496275+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_001a","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:39.496295+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_002a"}
-{"Time":"2026-12-03T06:02:39.496305+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_002a","Output":"=== RUN   TestGoTestPlugin_002a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.533314+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_002a","Output":"--- PASS: TestGoTestPlugin_002a (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.53339+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_002a","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:39.533403+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_003a"}
-{"Time":"2026-12-03T06:02:39.53341+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_003a","Output":"=== RUN   TestGoTestPlugin_003a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.57112+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_003a","Output":"--- PASS: TestGoTestPlugin_003a (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.571166+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_003a","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:39.571196+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_004a"}
-{"Time":"2026-12-03T06:02:39.571204+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_004a","Output":"=== RUN   TestGoTestPlugin_004a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.606694+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_004a","Output":"--- PASS: TestGoTestPlugin_004a (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.606728+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_004a","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:39.606737+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_005a"}
-{"Time":"2026-12-03T06:02:39.606741+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_005a","Output":"=== RUN   TestGoTestPlugin_005a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.641982+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_005a","Output":"--- PASS: TestGoTestPlugin_005a (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.642025+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_005a","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:39.642038+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_006a"}
-{"Time":"2026-12-03T06:02:39.642045+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_006a","Output":"=== RUN   TestGoTestPlugin_006a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.677042+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_006a","Output":"--- PASS: TestGoTestPlugin_006a (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.677076+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_006a","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:39.677086+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_007a"}
-{"Time":"2026-12-03T06:02:39.677102+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_007a","Output":"=== RUN   TestGoTestPlugin_007a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.711412+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_007a","Output":"--- PASS: TestGoTestPlugin_007a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.711447+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_007a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:39.711455+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_008a"}
-{"Time":"2026-12-03T06:02:39.71146+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_008a","Output":"=== RUN   TestGoTestPlugin_008a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.746159+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_008a","Output":"--- PASS: TestGoTestPlugin_008a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.746195+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_008a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:39.746203+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_009a"}
-{"Time":"2026-12-03T06:02:39.746208+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_009a","Output":"=== RUN   TestGoTestPlugin_009a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.779936+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_009a","Output":"--- PASS: TestGoTestPlugin_009a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.779956+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_009a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:39.779963+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_010a"}
-{"Time":"2026-12-03T06:02:39.779967+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_010a","Output":"=== RUN   TestGoTestPlugin_010a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.812935+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_010a","Output":"--- PASS: TestGoTestPlugin_010a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.812953+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_010a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:39.81296+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_050a"}
-{"Time":"2026-12-03T06:02:39.812964+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_050a","Output":"=== RUN   TestGoTestPlugin_050a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.837256+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_050a","Output":"--- PASS: TestGoTestPlugin_050a (0.02s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.83728+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_050a","Elapsed":0.02}
-{"Time":"2026-12-03T06:02:39.837289+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_051a"}
-{"Time":"2026-12-03T06:02:39.837294+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_051a","Output":"=== RUN   TestGoTestPlugin_051a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.861739+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_051a","Output":"--- PASS: TestGoTestPlugin_051a (0.02s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.861775+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_051a","Elapsed":0.02}
-{"Time":"2026-12-03T06:02:39.861785+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_052a"}
-{"Time":"2026-12-03T06:02:39.86179+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_052a","Output":"=== RUN   TestGoTestPlugin_052a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.886412+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_052a","Output":"--- PASS: TestGoTestPlugin_052a (0.02s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.886438+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_052a","Elapsed":0.02}
-{"Time":"2026-12-03T06:02:39.886445+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_053a"}
-{"Time":"2026-12-03T06:02:39.886461+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_053a","Output":"=== RUN   TestGoTestPlugin_053a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.911454+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_053a","Output":"--- PASS: TestGoTestPlugin_053a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.911492+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_053a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:39.911504+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_060a"}
-{"Time":"2026-12-03T06:02:39.911512+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_060a","Output":"=== RUN   TestGoTestPlugin_060a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.923129+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_060a","Output":"--- PASS: TestGoTestPlugin_060a (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.923174+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_060a","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:39.923189+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_061a"}
-{"Time":"2026-12-03T06:02:39.923197+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_061a","Output":"=== RUN   TestGoTestPlugin_061a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.933571+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_061a","Output":"--- PASS: TestGoTestPlugin_061a (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.933623+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_061a","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:39.933652+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_062a"}
-{"Time":"2026-12-03T06:02:39.933661+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_062a","Output":"=== RUN   TestGoTestPlugin_062a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.944226+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_062a","Output":"--- PASS: TestGoTestPlugin_062a (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.944278+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_062a","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:39.94429+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_063a"}
-{"Time":"2026-12-03T06:02:39.944297+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_063a","Output":"=== RUN   TestGoTestPlugin_063a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.954839+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_063a","Output":"--- PASS: TestGoTestPlugin_063a (0.01s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.955417+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_063a","Elapsed":0.01}
-{"Time":"2026-12-03T06:02:39.955441+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_090a"}
-{"Time":"2026-12-03T06:02:39.955448+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_090a","Output":"=== RUN   TestGoTestPlugin_090a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.981714+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_090a","Output":"--- PASS: TestGoTestPlugin_090a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:39.98176+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_090a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:39.981768+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_091a"}
-{"Time":"2026-12-03T06:02:39.981774+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_091a","Output":"=== RUN   TestGoTestPlugin_091a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.007957+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_091a","Output":"--- PASS: TestGoTestPlugin_091a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.007999+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_091a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:40.008009+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_092a"}
-{"Time":"2026-12-03T06:02:40.008015+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_092a","Output":"=== RUN   TestGoTestPlugin_092a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.034332+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_092a","Output":"--- PASS: TestGoTestPlugin_092a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.034358+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_092a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:40.034367+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_093a"}
-{"Time":"2026-12-03T06:02:40.034374+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_093a","Output":"=== RUN   TestGoTestPlugin_093a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.060345+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_093a","Output":"--- PASS: TestGoTestPlugin_093a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.060368+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_093a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:40.060377+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_020a"}
-{"Time":"2026-12-03T06:02:40.060382+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_020a","Output":"=== RUN   TestGoTestPlugin_020a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.14741+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_020a","Output":"--- PASS: TestGoTestPlugin_020a (0.09s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.147448+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_020a","Elapsed":0.09}
-{"Time":"2026-12-03T06:02:40.147456+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_021a"}
-{"Time":"2026-12-03T06:02:40.147461+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_021a","Output":"=== RUN   TestGoTestPlugin_021a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.235345+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_021a","Output":"--- PASS: TestGoTestPlugin_021a (0.09s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.235432+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_021a","Elapsed":0.09}
-{"Time":"2026-12-03T06:02:40.235446+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_022a"}
-{"Time":"2026-12-03T06:02:40.235452+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_022a","Output":"=== RUN   TestGoTestPlugin_022a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.325437+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_022a","Output":"--- PASS: TestGoTestPlugin_022a (0.09s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.325557+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_022a","Elapsed":0.09}
-{"Time":"2026-12-03T06:02:40.32558+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_023a"}
-{"Time":"2026-12-03T06:02:40.325593+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_023a","Output":"=== RUN   TestGoTestPlugin_023a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.42245+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_023a","Output":"--- PASS: TestGoTestPlugin_023a (0.10s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.42257+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_023a","Elapsed":0.1}
-{"Time":"2026-12-03T06:02:40.422597+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_024a"}
-{"Time":"2026-12-03T06:02:40.422611+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_024a","Output":"=== RUN   TestGoTestPlugin_024a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.519234+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_024a","Output":"--- PASS: TestGoTestPlugin_024a (0.10s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.519436+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_024a","Elapsed":0.1}
-{"Time":"2026-12-03T06:02:40.519511+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_025a"}
-{"Time":"2026-12-03T06:02:40.519557+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_025a","Output":"=== RUN   TestGoTestPlugin_025a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.61455+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_025a","Output":"--- PASS: TestGoTestPlugin_025a (0.10s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.614667+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_025a","Elapsed":0.1}
-{"Time":"2026-12-03T06:02:40.614694+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_026a"}
-{"Time":"2026-12-03T06:02:40.614713+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_026a","Output":"=== RUN   TestGoTestPlugin_026a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.708211+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_026a","Output":"--- PASS: TestGoTestPlugin_026a (0.09s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.708278+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_026a","Elapsed":0.09}
-{"Time":"2026-12-03T06:02:40.708301+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_027a"}
-{"Time":"2026-12-03T06:02:40.708313+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_027a","Output":"=== RUN   TestGoTestPlugin_027a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.799628+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_027a","Output":"--- PASS: TestGoTestPlugin_027a (0.09s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.799725+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_027a","Elapsed":0.09}
-{"Time":"2026-12-03T06:02:40.799763+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_028a"}
-{"Time":"2026-12-03T06:02:40.799775+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_028a","Output":"=== RUN   TestGoTestPlugin_028a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.891035+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_028a","Output":"--- PASS: TestGoTestPlugin_028a (0.09s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.891108+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_028a","Elapsed":0.09}
-{"Time":"2026-12-03T06:02:40.891126+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_029a"}
-{"Time":"2026-12-03T06:02:40.891137+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_029a","Output":"=== RUN   TestGoTestPlugin_029a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.983138+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_029a","Output":"--- PASS: TestGoTestPlugin_029a (0.09s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:40.983218+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_029a","Elapsed":0.09}
-{"Time":"2026-12-03T06:02:40.983241+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_030a"}
-{"Time":"2026-12-03T06:02:40.983258+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_030a","Output":"=== RUN   TestGoTestPlugin_030a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.019931+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_030a","Output":"--- PASS: TestGoTestPlugin_030a (0.04s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.020326+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_030a","Elapsed":0.04}
-{"Time":"2026-12-03T06:02:41.020371+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_031a"}
-{"Time":"2026-12-03T06:02:41.020378+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_031a","Output":"=== RUN   TestGoTestPlugin_031a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.045711+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_031a","Output":"--- PASS: TestGoTestPlugin_031a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.045755+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_031a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:41.045809+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_032a"}
-{"Time":"2026-12-03T06:02:41.045818+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_032a","Output":"=== RUN   TestGoTestPlugin_032a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.070694+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_032a","Output":"--- PASS: TestGoTestPlugin_032a (0.02s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.07074+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_032a","Elapsed":0.02}
-{"Time":"2026-12-03T06:02:41.070753+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_033a"}
-{"Time":"2026-12-03T06:02:41.070759+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_033a","Output":"=== RUN   TestGoTestPlugin_033a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.096069+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_033a","Output":"--- PASS: TestGoTestPlugin_033a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.096113+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_033a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:41.096124+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_034a"}
-{"Time":"2026-12-03T06:02:41.096129+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_034a","Output":"=== RUN   TestGoTestPlugin_034a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.122229+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_034a","Output":"--- PASS: TestGoTestPlugin_034a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.122276+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_034a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:41.122288+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_035a"}
-{"Time":"2026-12-03T06:02:41.122303+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_035a","Output":"=== RUN   TestGoTestPlugin_035a\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.147741+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_035a","Output":"--- PASS: TestGoTestPlugin_035a (0.03s)\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.147816+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_035a","Elapsed":0.03}
-{"Time":"2026-12-03T06:02:41.147827+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Output":"PASS\n","OutputType":"frame"}
-{"Time":"2026-12-03T06:02:41.148837+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Output":"ok  \tats-co-driver/tests/plugin/integration\t3.623s\n"}
-{"Time":"2026-12-03T06:02:41.153022+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Elapsed":3.627}
+{"Time":"2026-12-03T06:37:30.766105+08:00","Action":"start","Package":"ats-co-driver/tests/plugin/contracts"}
+{"Time":"2026-12-03T06:37:30.766271+08:00","Action":"start","Package":"ats-co-driver/tests/plugin/harness"}
+{"Time":"2026-12-03T06:37:30.766308+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/harness","Output":"?   \tats-co-driver/tests/plugin/harness\t[no test files]\n"}
+{"Time":"2026-12-03T06:37:30.766323+08:00","Action":"start","Package":"ats-co-driver/tests/plugin/integration"}
+{"Time":"2026-12-03T06:37:30.766329+08:00","Action":"skip","Package":"ats-co-driver/tests/plugin/harness","Elapsed":0}
+{"Time":"2026-12-03T06:37:30.766363+08:00","Action":"start","Package":"ats-co-driver/tests/plugin/internal/reqimpl"}
+{"Time":"2026-12-03T06:37:30.766399+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/internal/reqimpl","Output":"?   \tats-co-driver/tests/plugin/internal/reqimpl\t[no test files]\n"}
+{"Time":"2026-12-03T06:37:30.766411+08:00","Action":"skip","Package":"ats-co-driver/tests/plugin/internal/reqimpl","Elapsed":0}
+{"Time":"2026-12-03T06:37:30.919233+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_070a"}
+{"Time":"2026-12-03T06:37:30.919321+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_070a","Output":"=== RUN   TestGoTestPlugin_070a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.919371+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_01"}
+{"Time":"2026-12-03T06:37:30.919392+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_01","Output":"=== RUN   TestGoTestPlugin_IF_01\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.931273+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_01","Output":"--- PASS: TestGoTestPlugin_IF_01 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.932476+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_01","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:30.932503+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_02"}
+{"Time":"2026-12-03T06:37:30.932512+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_02","Output":"=== RUN   TestGoTestPlugin_IF_02\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.941561+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_02","Output":"--- PASS: TestGoTestPlugin_IF_02 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.941592+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_02","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:30.941602+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_03"}
+{"Time":"2026-12-03T06:37:30.941608+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_03","Output":"=== RUN   TestGoTestPlugin_IF_03\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.951673+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_03","Output":"--- PASS: TestGoTestPlugin_IF_03 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.951711+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_03","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:30.951733+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_04"}
+{"Time":"2026-12-03T06:37:30.951747+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_04","Output":"=== RUN   TestGoTestPlugin_IF_04\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.96087+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_04","Output":"--- PASS: TestGoTestPlugin_IF_04 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.960906+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_04","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:30.960914+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_05"}
+{"Time":"2026-12-03T06:37:30.960919+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_05","Output":"=== RUN   TestGoTestPlugin_IF_05\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.970064+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_05","Output":"--- PASS: TestGoTestPlugin_IF_05 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.970105+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_05","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:30.970116+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_06"}
+{"Time":"2026-12-03T06:37:30.970121+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_06","Output":"=== RUN   TestGoTestPlugin_IF_06\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.97807+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_06","Output":"--- PASS: TestGoTestPlugin_IF_06 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.978097+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_06","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:30.978107+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_07"}
+{"Time":"2026-12-03T06:37:30.978111+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_07","Output":"=== RUN   TestGoTestPlugin_IF_07\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.986742+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_07","Output":"--- PASS: TestGoTestPlugin_IF_07 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.986773+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_07","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:30.986782+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_08"}
+{"Time":"2026-12-03T06:37:30.986788+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_08","Output":"=== RUN   TestGoTestPlugin_IF_08\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.995704+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_08","Output":"--- PASS: TestGoTestPlugin_IF_08 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:30.995747+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_08","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:30.995758+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_09"}
+{"Time":"2026-12-03T06:37:30.995768+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_09","Output":"=== RUN   TestGoTestPlugin_IF_09\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.004577+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_09","Output":"--- PASS: TestGoTestPlugin_IF_09 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.004609+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_09","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:31.004619+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_10"}
+{"Time":"2026-12-03T06:37:31.004625+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_10","Output":"=== RUN   TestGoTestPlugin_IF_10\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.01352+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_10","Output":"--- PASS: TestGoTestPlugin_IF_10 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.013551+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_10","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:31.013559+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_11"}
+{"Time":"2026-12-03T06:37:31.013562+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_11","Output":"=== RUN   TestGoTestPlugin_IF_11\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.022412+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_11","Output":"--- PASS: TestGoTestPlugin_IF_11 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.022444+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_11","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:31.022453+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_12"}
+{"Time":"2026-12-03T06:37:31.022458+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_12","Output":"=== RUN   TestGoTestPlugin_IF_12\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.031566+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_12","Output":"--- PASS: TestGoTestPlugin_IF_12 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.031596+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_12","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:31.031619+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_13"}
+{"Time":"2026-12-03T06:37:31.031624+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_13","Output":"=== RUN   TestGoTestPlugin_IF_13\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.040313+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_13","Output":"--- PASS: TestGoTestPlugin_IF_13 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.040336+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_13","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:31.040345+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_14"}
+{"Time":"2026-12-03T06:37:31.040359+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_14","Output":"=== RUN   TestGoTestPlugin_IF_14\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.048634+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_14","Output":"--- PASS: TestGoTestPlugin_IF_14 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.048671+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_14","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:31.048681+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_15"}
+{"Time":"2026-12-03T06:37:31.048686+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_15","Output":"=== RUN   TestGoTestPlugin_IF_15\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.056674+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_15","Output":"--- PASS: TestGoTestPlugin_IF_15 (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.056698+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Test":"TestGoTestPlugin_IF_15","Elapsed":0.01}
+{"Time":"2026-12-03T06:37:31.056705+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:37:31.057427+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/contracts","Output":"ok  \tats-co-driver/tests/plugin/contracts\t0.291s\n"}
+{"Time":"2026-12-03T06:37:31.058366+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/contracts","Elapsed":0.292}
+{"Time":"2026-12-03T06:38:19.008637+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_070a","Output":"--- PASS: TestGoTestPlugin_070a (48.09s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:19.00869+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_070a","Elapsed":48.09}
+{"Time":"2026-12-03T06:38:19.008702+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_071a"}
+{"Time":"2026-12-03T06:38:19.008707+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_071a","Output":"=== RUN   TestGoTestPlugin_071a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:20.240458+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_071a","Output":"--- PASS: TestGoTestPlugin_071a (1.23s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:20.240511+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_071a","Elapsed":1.23}
+{"Time":"2026-12-03T06:38:20.240523+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_072a"}
+{"Time":"2026-12-03T06:38:20.24053+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_072a","Output":"=== RUN   TestGoTestPlugin_072a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:21.77629+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_072a","Output":"--- PASS: TestGoTestPlugin_072a (1.54s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:21.776323+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_072a","Elapsed":1.54}
+{"Time":"2026-12-03T06:38:21.776339+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_073a"}
+{"Time":"2026-12-03T06:38:21.776348+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_073a","Output":"=== RUN   TestGoTestPlugin_073a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:23.008624+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_073a","Output":"--- PASS: TestGoTestPlugin_073a (1.23s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:23.00868+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_073a","Elapsed":1.23}
+{"Time":"2026-12-03T06:38:23.008691+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_074a"}
+{"Time":"2026-12-03T06:38:23.008697+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_074a","Output":"=== RUN   TestGoTestPlugin_074a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.248583+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_074a","Output":"--- PASS: TestGoTestPlugin_074a (1.24s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.249607+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_074a","Elapsed":1.24}
+{"Time":"2026-12-03T06:38:24.249837+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_080a"}
+{"Time":"2026-12-03T06:38:24.250026+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_080a","Output":"=== RUN   TestGoTestPlugin_080a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.701791+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_080a","Output":"--- PASS: TestGoTestPlugin_080a (0.45s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.701835+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_080a","Elapsed":0.45}
+{"Time":"2026-12-03T06:38:24.701845+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_081a"}
+{"Time":"2026-12-03T06:38:24.701849+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_081a","Output":"=== RUN   TestGoTestPlugin_081a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.801398+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_081a","Output":"--- PASS: TestGoTestPlugin_081a (0.10s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.801429+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_081a","Elapsed":0.1}
+{"Time":"2026-12-03T06:38:24.801439+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_082a"}
+{"Time":"2026-12-03T06:38:24.801444+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_082a","Output":"=== RUN   TestGoTestPlugin_082a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.901915+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_082a","Output":"--- PASS: TestGoTestPlugin_082a (0.10s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.90194+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_082a","Elapsed":0.1}
+{"Time":"2026-12-03T06:38:24.901948+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL01"}
+{"Time":"2026-12-03T06:38:24.901954+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL01","Output":"=== RUN   TestGoTestPlugin_CL01\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902149+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL01","Output":"--- PASS: TestGoTestPlugin_CL01 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902155+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL01","Elapsed":0}
+{"Time":"2026-12-03T06:38:24.902164+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL02"}
+{"Time":"2026-12-03T06:38:24.902169+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL02","Output":"=== RUN   TestGoTestPlugin_CL02\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902237+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL02","Output":"--- PASS: TestGoTestPlugin_CL02 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902244+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL02","Elapsed":0}
+{"Time":"2026-12-03T06:38:24.902249+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL03"}
+{"Time":"2026-12-03T06:38:24.902252+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL03","Output":"=== RUN   TestGoTestPlugin_CL03\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902299+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL03","Output":"--- PASS: TestGoTestPlugin_CL03 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902303+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL03","Elapsed":0}
+{"Time":"2026-12-03T06:38:24.902307+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL04"}
+{"Time":"2026-12-03T06:38:24.902316+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL04","Output":"=== RUN   TestGoTestPlugin_CL04\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902371+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL04","Output":"--- PASS: TestGoTestPlugin_CL04 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902375+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL04","Elapsed":0}
+{"Time":"2026-12-03T06:38:24.90238+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL05"}
+{"Time":"2026-12-03T06:38:24.902383+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL05","Output":"=== RUN   TestGoTestPlugin_CL05\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902434+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL05","Output":"--- PASS: TestGoTestPlugin_CL05 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902439+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL05","Elapsed":0}
+{"Time":"2026-12-03T06:38:24.902443+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL06"}
+{"Time":"2026-12-03T06:38:24.902446+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL06","Output":"=== RUN   TestGoTestPlugin_CL06\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902494+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL06","Output":"--- PASS: TestGoTestPlugin_CL06 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.9025+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL06","Elapsed":0}
+{"Time":"2026-12-03T06:38:24.902505+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL07"}
+{"Time":"2026-12-03T06:38:24.902507+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL07","Output":"=== RUN   TestGoTestPlugin_CL07\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902563+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL07","Output":"--- PASS: TestGoTestPlugin_CL07 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902578+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL07","Elapsed":0}
+{"Time":"2026-12-03T06:38:24.902586+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL08"}
+{"Time":"2026-12-03T06:38:24.90259+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL08","Output":"=== RUN   TestGoTestPlugin_CL08\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902624+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL08","Output":"--- PASS: TestGoTestPlugin_CL08 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.902631+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_CL08","Elapsed":0}
+{"Time":"2026-12-03T06:38:24.902638+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT01"}
+{"Time":"2026-12-03T06:38:24.902647+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT01","Output":"=== RUN   TestGoTestPlugin_EXT01\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.937608+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT01","Output":"--- PASS: TestGoTestPlugin_EXT01 (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.937634+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT01","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:24.93765+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT02"}
+{"Time":"2026-12-03T06:38:24.937655+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT02","Output":"=== RUN   TestGoTestPlugin_EXT02\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.972028+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT02","Output":"--- PASS: TestGoTestPlugin_EXT02 (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:24.972055+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT02","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:24.972064+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT03"}
+{"Time":"2026-12-03T06:38:24.972069+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT03","Output":"=== RUN   TestGoTestPlugin_EXT03\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.005587+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT03","Output":"--- PASS: TestGoTestPlugin_EXT03 (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.005618+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT03","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.005628+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT04"}
+{"Time":"2026-12-03T06:38:25.005633+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT04","Output":"=== RUN   TestGoTestPlugin_EXT04\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.039426+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT04","Output":"--- PASS: TestGoTestPlugin_EXT04 (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.039465+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT04","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.039474+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT05"}
+{"Time":"2026-12-03T06:38:25.03948+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT05","Output":"=== RUN   TestGoTestPlugin_EXT05\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.072252+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT05","Output":"--- PASS: TestGoTestPlugin_EXT05 (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.072289+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT05","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.0723+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT06"}
+{"Time":"2026-12-03T06:38:25.072308+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT06","Output":"=== RUN   TestGoTestPlugin_EXT06\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.105079+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT06","Output":"--- PASS: TestGoTestPlugin_EXT06 (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.105106+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT06","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.105116+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT07"}
+{"Time":"2026-12-03T06:38:25.105122+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT07","Output":"=== RUN   TestGoTestPlugin_EXT07\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.138095+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT07","Output":"--- PASS: TestGoTestPlugin_EXT07 (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.138123+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT07","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.13813+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT08"}
+{"Time":"2026-12-03T06:38:25.138134+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT08","Output":"=== RUN   TestGoTestPlugin_EXT08\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.171659+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT08","Output":"--- PASS: TestGoTestPlugin_EXT08 (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.171683+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_EXT08","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.171689+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_036a"}
+{"Time":"2026-12-03T06:38:25.171693+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_036a","Output":"=== RUN   TestGoTestPlugin_036a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.197444+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_036a","Output":"--- PASS: TestGoTestPlugin_036a (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.197474+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_036a","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.197482+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_037a"}
+{"Time":"2026-12-03T06:38:25.197487+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_037a","Output":"=== RUN   TestGoTestPlugin_037a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.223504+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_037a","Output":"--- PASS: TestGoTestPlugin_037a (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.223524+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_037a","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.223531+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_038a"}
+{"Time":"2026-12-03T06:38:25.223535+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_038a","Output":"=== RUN   TestGoTestPlugin_038a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.249621+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_038a","Output":"--- PASS: TestGoTestPlugin_038a (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.249643+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_038a","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.249652+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_039a"}
+{"Time":"2026-12-03T06:38:25.249657+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_039a","Output":"=== RUN   TestGoTestPlugin_039a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.274913+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_039a","Output":"--- PASS: TestGoTestPlugin_039a (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.274945+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_039a","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:25.274957+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_040a"}
+{"Time":"2026-12-03T06:38:25.274972+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_040a","Output":"=== RUN   TestGoTestPlugin_040a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.895554+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_040a","Output":"--- PASS: TestGoTestPlugin_040a (0.62s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:25.895659+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_040a","Elapsed":0.62}
+{"Time":"2026-12-03T06:38:25.895685+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_041a"}
+{"Time":"2026-12-03T06:38:25.895707+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_041a","Output":"=== RUN   TestGoTestPlugin_041a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:26.519622+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_041a","Output":"--- PASS: TestGoTestPlugin_041a (0.62s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:26.519745+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_041a","Elapsed":0.62}
+{"Time":"2026-12-03T06:38:26.519769+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_042a"}
+{"Time":"2026-12-03T06:38:26.519783+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_042a","Output":"=== RUN   TestGoTestPlugin_042a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.145664+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_042a","Output":"--- PASS: TestGoTestPlugin_042a (0.63s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.145824+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_042a","Elapsed":0.63}
+{"Time":"2026-12-03T06:38:27.145866+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_043a"}
+{"Time":"2026-12-03T06:38:27.14588+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_043a","Output":"=== RUN   TestGoTestPlugin_043a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.770852+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_043a","Output":"--- PASS: TestGoTestPlugin_043a (0.63s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.770984+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_043a","Elapsed":0.63}
+{"Time":"2026-12-03T06:38:27.771041+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_001a"}
+{"Time":"2026-12-03T06:38:27.771062+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_001a","Output":"=== RUN   TestGoTestPlugin_001a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.817351+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_001a","Output":"--- PASS: TestGoTestPlugin_001a (0.05s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.817392+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_001a","Elapsed":0.05}
+{"Time":"2026-12-03T06:38:27.817408+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_002a"}
+{"Time":"2026-12-03T06:38:27.817413+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_002a","Output":"=== RUN   TestGoTestPlugin_002a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.856929+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_002a","Output":"--- PASS: TestGoTestPlugin_002a (0.04s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.856986+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_002a","Elapsed":0.04}
+{"Time":"2026-12-03T06:38:27.856997+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_003a"}
+{"Time":"2026-12-03T06:38:27.857002+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_003a","Output":"=== RUN   TestGoTestPlugin_003a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.895978+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_003a","Output":"--- PASS: TestGoTestPlugin_003a (0.04s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.896043+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_003a","Elapsed":0.04}
+{"Time":"2026-12-03T06:38:27.896056+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_004a"}
+{"Time":"2026-12-03T06:38:27.896064+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_004a","Output":"=== RUN   TestGoTestPlugin_004a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.9347+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_004a","Output":"--- PASS: TestGoTestPlugin_004a (0.04s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.934747+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_004a","Elapsed":0.04}
+{"Time":"2026-12-03T06:38:27.934759+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_005a"}
+{"Time":"2026-12-03T06:38:27.934792+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_005a","Output":"=== RUN   TestGoTestPlugin_005a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.971683+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_005a","Output":"--- PASS: TestGoTestPlugin_005a (0.04s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:27.971712+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_005a","Elapsed":0.04}
+{"Time":"2026-12-03T06:38:27.97172+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_006a"}
+{"Time":"2026-12-03T06:38:27.971724+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_006a","Output":"=== RUN   TestGoTestPlugin_006a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.008419+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_006a","Output":"--- PASS: TestGoTestPlugin_006a (0.04s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.008449+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_006a","Elapsed":0.04}
+{"Time":"2026-12-03T06:38:28.008457+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_007a"}
+{"Time":"2026-12-03T06:38:28.008461+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_007a","Output":"=== RUN   TestGoTestPlugin_007a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.044498+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_007a","Output":"--- PASS: TestGoTestPlugin_007a (0.04s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.044525+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_007a","Elapsed":0.04}
+{"Time":"2026-12-03T06:38:28.044536+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_008a"}
+{"Time":"2026-12-03T06:38:28.044541+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_008a","Output":"=== RUN   TestGoTestPlugin_008a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.080444+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_008a","Output":"--- PASS: TestGoTestPlugin_008a (0.04s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.080492+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_008a","Elapsed":0.04}
+{"Time":"2026-12-03T06:38:28.080504+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_009a"}
+{"Time":"2026-12-03T06:38:28.080512+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_009a","Output":"=== RUN   TestGoTestPlugin_009a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.116285+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_009a","Output":"--- PASS: TestGoTestPlugin_009a (0.04s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.116319+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_009a","Elapsed":0.04}
+{"Time":"2026-12-03T06:38:28.116327+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_010a"}
+{"Time":"2026-12-03T06:38:28.116331+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_010a","Output":"=== RUN   TestGoTestPlugin_010a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.150757+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_010a","Output":"--- PASS: TestGoTestPlugin_010a (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:28.150791+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_010a","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:28.150803+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_050a"}
+{"Time":"2026-12-03T06:38:28.150808+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_050a","Output":"=== RUN   TestGoTestPlugin_050a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:29.386242+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_050a","Output":"--- PASS: TestGoTestPlugin_050a (1.23s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:29.39053+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_050a","Elapsed":1.23}
+{"Time":"2026-12-03T06:38:29.390592+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_051a"}
+{"Time":"2026-12-03T06:38:29.390605+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_051a","Output":"=== RUN   TestGoTestPlugin_051a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:30.599379+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_051a","Output":"--- PASS: TestGoTestPlugin_051a (1.21s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:30.599411+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_051a","Elapsed":1.21}
+{"Time":"2026-12-03T06:38:30.59942+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_052a"}
+{"Time":"2026-12-03T06:38:30.599437+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_052a","Output":"=== RUN   TestGoTestPlugin_052a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:31.810204+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_052a","Output":"--- PASS: TestGoTestPlugin_052a (1.21s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:31.810239+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_052a","Elapsed":1.21}
+{"Time":"2026-12-03T06:38:31.810249+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_053a"}
+{"Time":"2026-12-03T06:38:31.810263+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_053a","Output":"=== RUN   TestGoTestPlugin_053a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.024884+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_053a","Output":"--- PASS: TestGoTestPlugin_053a (1.21s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.024909+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_053a","Elapsed":1.21}
+{"Time":"2026-12-03T06:38:33.024918+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_060a"}
+{"Time":"2026-12-03T06:38:33.024922+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_060a","Output":"=== RUN   TestGoTestPlugin_060a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.033421+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_060a","Output":"--- PASS: TestGoTestPlugin_060a (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.033582+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_060a","Elapsed":0.01}
+{"Time":"2026-12-03T06:38:33.033593+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_061a"}
+{"Time":"2026-12-03T06:38:33.033598+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_061a","Output":"=== RUN   TestGoTestPlugin_061a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.04134+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_061a","Output":"--- PASS: TestGoTestPlugin_061a (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.043577+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_061a","Elapsed":0.01}
+{"Time":"2026-12-03T06:38:33.043604+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_062a"}
+{"Time":"2026-12-03T06:38:33.04361+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_062a","Output":"=== RUN   TestGoTestPlugin_062a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.050072+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_062a","Output":"--- PASS: TestGoTestPlugin_062a (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.052812+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_062a","Elapsed":0.01}
+{"Time":"2026-12-03T06:38:33.052834+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_063a"}
+{"Time":"2026-12-03T06:38:33.05284+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_063a","Output":"=== RUN   TestGoTestPlugin_063a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.058644+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_063a","Output":"--- PASS: TestGoTestPlugin_063a (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.060676+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_063a","Elapsed":0.01}
+{"Time":"2026-12-03T06:38:33.060705+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_090a"}
+{"Time":"2026-12-03T06:38:33.060711+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_090a","Output":"=== RUN   TestGoTestPlugin_090a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.089362+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_090a","Output":"--- PASS: TestGoTestPlugin_090a (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.089402+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_090a","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:33.089413+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_091a"}
+{"Time":"2026-12-03T06:38:33.089419+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_091a","Output":"=== RUN   TestGoTestPlugin_091a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.121334+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_091a","Output":"--- PASS: TestGoTestPlugin_091a (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.121361+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_091a","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:33.12137+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_092a"}
+{"Time":"2026-12-03T06:38:33.121376+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_092a","Output":"=== RUN   TestGoTestPlugin_092a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.151326+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_092a","Output":"--- PASS: TestGoTestPlugin_092a (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.151353+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_092a","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:33.151362+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_093a"}
+{"Time":"2026-12-03T06:38:33.151367+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_093a","Output":"=== RUN   TestGoTestPlugin_093a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.180305+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_093a","Output":"--- PASS: TestGoTestPlugin_093a (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:33.180331+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_093a","Elapsed":0.03}
+{"Time":"2026-12-03T06:38:33.180351+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_020a"}
+{"Time":"2026-12-03T06:38:33.180357+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_020a","Output":"=== RUN   TestGoTestPlugin_020a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:35.490108+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_020a","Output":"--- PASS: TestGoTestPlugin_020a (2.31s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:35.490136+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_020a","Elapsed":2.31}
+{"Time":"2026-12-03T06:38:35.490146+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_021a"}
+{"Time":"2026-12-03T06:38:35.490152+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_021a","Output":"=== RUN   TestGoTestPlugin_021a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:37.839204+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_021a","Output":"--- PASS: TestGoTestPlugin_021a (2.35s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:37.839256+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_021a","Elapsed":2.35}
+{"Time":"2026-12-03T06:38:37.839269+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_022a"}
+{"Time":"2026-12-03T06:38:37.839277+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_022a","Output":"=== RUN   TestGoTestPlugin_022a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:40.210105+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_022a","Output":"--- PASS: TestGoTestPlugin_022a (2.37s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:40.210234+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_022a","Elapsed":2.37}
+{"Time":"2026-12-03T06:38:40.210264+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_023a"}
+{"Time":"2026-12-03T06:38:40.21028+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_023a","Output":"=== RUN   TestGoTestPlugin_023a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:42.583765+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_023a","Output":"--- PASS: TestGoTestPlugin_023a (2.37s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:42.583818+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_023a","Elapsed":2.37}
+{"Time":"2026-12-03T06:38:42.583835+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_024a"}
+{"Time":"2026-12-03T06:38:42.583845+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_024a","Output":"=== RUN   TestGoTestPlugin_024a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:44.947866+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_024a","Output":"--- PASS: TestGoTestPlugin_024a (2.36s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:44.947947+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_024a","Elapsed":2.36}
+{"Time":"2026-12-03T06:38:44.947972+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_025a"}
+{"Time":"2026-12-03T06:38:44.947984+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_025a","Output":"=== RUN   TestGoTestPlugin_025a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:47.303077+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_025a","Output":"--- PASS: TestGoTestPlugin_025a (2.36s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:47.303154+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_025a","Elapsed":2.36}
+{"Time":"2026-12-03T06:38:47.303177+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_026a"}
+{"Time":"2026-12-03T06:38:47.303191+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_026a","Output":"=== RUN   TestGoTestPlugin_026a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:49.649298+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_026a","Output":"--- PASS: TestGoTestPlugin_026a (2.35s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:49.649336+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_026a","Elapsed":2.35}
+{"Time":"2026-12-03T06:38:49.649346+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_027a"}
+{"Time":"2026-12-03T06:38:49.649352+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_027a","Output":"=== RUN   TestGoTestPlugin_027a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:51.9965+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_027a","Output":"--- PASS: TestGoTestPlugin_027a (2.35s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:51.996534+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_027a","Elapsed":2.35}
+{"Time":"2026-12-03T06:38:51.996552+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_028a"}
+{"Time":"2026-12-03T06:38:51.996558+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_028a","Output":"=== RUN   TestGoTestPlugin_028a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:54.356581+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_028a","Output":"--- PASS: TestGoTestPlugin_028a (2.36s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:54.356703+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_028a","Elapsed":2.36}
+{"Time":"2026-12-03T06:38:54.356731+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_029a"}
+{"Time":"2026-12-03T06:38:54.356746+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_029a","Output":"=== RUN   TestGoTestPlugin_029a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:56.72467+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_029a","Output":"--- PASS: TestGoTestPlugin_029a (2.37s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:56.724843+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_029a","Elapsed":2.37}
+{"Time":"2026-12-03T06:38:56.724897+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_030a"}
+{"Time":"2026-12-03T06:38:56.724926+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_030a","Output":"=== RUN   TestGoTestPlugin_030a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:57.969019+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_030a","Output":"--- PASS: TestGoTestPlugin_030a (1.24s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:57.96908+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_030a","Elapsed":1.24}
+{"Time":"2026-12-03T06:38:57.969096+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_031a"}
+{"Time":"2026-12-03T06:38:57.969103+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_031a","Output":"=== RUN   TestGoTestPlugin_031a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:59.202758+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_031a","Output":"--- PASS: TestGoTestPlugin_031a (1.23s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:38:59.202812+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_031a","Elapsed":1.23}
+{"Time":"2026-12-03T06:38:59.202825+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_032a"}
+{"Time":"2026-12-03T06:38:59.202832+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_032a","Output":"=== RUN   TestGoTestPlugin_032a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:39:00.440445+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_032a","Output":"--- PASS: TestGoTestPlugin_032a (1.24s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:39:00.44057+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_032a","Elapsed":1.24}
+{"Time":"2026-12-03T06:39:00.440598+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_033a"}
+{"Time":"2026-12-03T06:39:00.440611+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_033a","Output":"=== RUN   TestGoTestPlugin_033a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:39:01.651734+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_033a","Output":"--- PASS: TestGoTestPlugin_033a (1.21s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:39:01.651819+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_033a","Elapsed":1.21}
+{"Time":"2026-12-03T06:39:01.651838+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_034a"}
+{"Time":"2026-12-03T06:39:01.651852+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_034a","Output":"=== RUN   TestGoTestPlugin_034a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:39:02.848053+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_034a","Output":"--- PASS: TestGoTestPlugin_034a (1.20s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:39:02.848178+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_034a","Elapsed":1.2}
+{"Time":"2026-12-03T06:39:02.848352+08:00","Action":"run","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_035a"}
+{"Time":"2026-12-03T06:39:02.848363+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_035a","Output":"=== RUN   TestGoTestPlugin_035a\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:39:04.052965+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_035a","Output":"--- PASS: TestGoTestPlugin_035a (1.20s)\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:39:04.053024+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Test":"TestGoTestPlugin_035a","Elapsed":1.2}
+{"Time":"2026-12-03T06:39:04.05304+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-03T06:39:04.054688+08:00","Action":"output","Package":"ats-co-driver/tests/plugin/integration","Output":"ok  \tats-co-driver/tests/plugin/integration\t93.285s\n"}
+{"Time":"2026-12-03T06:39:04.061771+08:00","Action":"pass","Package":"ats-co-driver/tests/plugin/integration","Elapsed":93.295}

@@ -1,7 +1,7 @@
-[G0] build shim + fakehost + sidecar
+[G0] build
 built /Users/user_laptop/Workspace/ats-co-driver-golang/plugin-shim/out/libats_codriver_shim.dylib
 built
-[G1] fakehost selfcheck
+[G1] selfcheck + 200 rounds
 {"assert":"dlopen","ok":true}
 {"assert":"export_telemetry_init","ok":true}
 {"assert":"export_telemetry_shutdown","ok":true}
@@ -12,8 +12,10 @@ built
 {"assert":"shutdown_calls","ok":true}
 {"assert":"dlclose","ok":true}
 SELFCHECK_RESULT: PASS (failures=0)
-[G1b] unload 200 rounds
 ROUNDS_RESULT: 200/200 ok
-[G2] vet/build
-[G3] tests (expect 85 pass / 0 fail)
-[gate] PASS
+[G2] windows build/vet
+[G3] 85 tests
+[G4] go coverage (sidecar -cover + GOCOVERDIR)
+warning: no applicable files found in input directories
+coverage=0.0% target Go 100%/95% branch (gap recorded)
+[G5] soak smoke 30 seconds
