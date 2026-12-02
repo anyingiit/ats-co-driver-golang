@@ -1,6 +1,7 @@
 package routing
 
 import (
+	"encoding/json"
 	"testing"
 
 	"ats-co-driver/internal/nav"
@@ -83,6 +84,58 @@ func runCase(t *testing.T, id string) {
 		if !r1.Success || !r2.Success || r1.Distance != r2.Distance || r1.Duration != r2.Duration {
 			t.Fatalf("repeat route must be deterministic")
 		}
+		// G-03 v1.1 golden: every case carries full-edge totals + per-case context/graph variant.
+		var golden struct {
+			GraphVariants map[string]json.RawMessage `json:"graphVariants"`
+			Cases         []struct {
+				Label            string
+				Key              string
+				Success          bool
+				Score            float64
+				Distance         float64
+				Duration         float64
+				DistanceEdgesSum float64
+				DurationEdgesSum float64
+				Context          struct {
+					EnabledDlcGuards []int `json:"enabledDlcGuards"`
+					Graph            string
+				} `json:"context"`
+			} `json:"cases"`
+		}
+		if err := navtest.LoadJSON(navtest.Golden("G-03/routing-vectors.json"), &golden); err != nil {
+			t.Fatal(err)
+		}
+		if len(golden.Cases) == 0 || len(golden.GraphVariants) == 0 {
+			t.Fatalf("G-03 v1.1 must provide cases + graphVariants")
+		}
+		for _, c := range golden.Cases {
+			if c.Success && (c.Distance != c.DistanceEdgesSum || c.Duration != c.DurationEdgesSum) {
+				t.Fatalf("%s: v1.1 totals are not full-edge sums (%v/%v vs %v/%v)", c.Label, c.Distance, c.Duration, c.DistanceEdgesSum, c.DurationEdgesSum)
+			}
+			en := map[int]bool{}
+			for _, gd := range c.Context.EnabledDlcGuards {
+				en[gd] = true
+			}
+			for _, gd := range c.Context.EnabledDlcGuards {
+				en[gd] = true
+			}
+			variant, ok := golden.GraphVariants[c.Context.Graph]
+			if !ok {
+				t.Fatalf("%s: unknown graph variant %q", c.Label, c.Context.Graph)
+			}
+			vg, vlut, err := nav.LoadGraph(variant)
+			if err != nil {
+				t.Fatalf("%s: load variant: %v", c.Label, err)
+			}
+			r := nav.FindRouteFromKey(c.Key, vg, vlut, en)
+			if r.Success != c.Success {
+				t.Fatalf("%s: success %v want %v", c.Label, r.Success, c.Success)
+			}
+			if c.Success && (r.Distance != c.Distance || r.Duration != c.Duration || r.Score != c.Score) {
+				t.Fatalf("%s: got %v/%v/%v want %v/%v/%v", c.Label, r.Distance, r.Duration, r.Score, c.Distance, c.Duration, c.Score)
+			}
+		}
+		t.Logf("G-03 v1.1: %d cases asserted across %d graph variants", len(golden.Cases), len(golden.GraphVariants))
 	default:
 		t.Fatalf("unmapped case %s", id)
 	}
