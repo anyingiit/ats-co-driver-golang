@@ -3,7 +3,6 @@
 package jsonx
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -20,6 +19,7 @@ func UIDToHex(uid uint64) string { return strconv.FormatUint(uid, 16) }
 
 // UIDFromHex parses canonical lowercase hex; strict per REQ-LIB-004.
 func UIDFromHex(s string) (uint64, error) {
+	s = strings.TrimPrefix(strings.TrimPrefix(s, "0x"), "0X")
 	if !UIDHexPattern.MatchString(s) {
 		return 0, &HexError{Input: s}
 	}
@@ -254,25 +254,57 @@ func NewEncoderNoHTML() *JSONWriter { return &JSONWriter{} }
 // MarshalIndent renders v with two-space indentation and no HTML escaping, and
 // without a trailing newline (P1 JSON.stringify(x, null, 2) contract).
 func (JSONWriter) MarshalIndent(v any, prefix, indent string) ([]byte, error) {
-	var buf bytes.Buffer
-	enc := json.NewEncoder(&buf)
-	enc.SetEscapeHTML(false)
-	enc.SetIndent(prefix, indent)
-	if err := enc.Encode(v); err != nil {
-		return nil, err
+	// Use the ordered/ECMA renderer so KVList and JS number semantics are kept
+	// (P1 JSON.stringify(x, null, 2); REQ-LIB-066/067).
+	return []byte(marshalJSON(v, 0)), nil
+}
+
+func marshalCompact(v any) string {
+	switch x := v.(type) {
+	case nil:
+		return "null"
+	case bool:
+		if x {
+			return "true"
+		}
+		return "false"
+	case float64:
+		if math.IsNaN(x) || math.IsInf(x, 0) {
+			return "null"
+		}
+		return NumberToString(x)
+	case int:
+		return strconv.Itoa(x)
+	case int64:
+		return strconv.FormatInt(x, 10)
+	case uint64:
+		return strconv.FormatUint(x, 10)
+	case string:
+		return QuoteJSON(x)
+	case []any:
+		parts := make([]string, len(x))
+		for i, it := range x {
+			parts[i] = marshalCompact(it)
+		}
+		return "[" + strings.Join(parts, ",") + "]"
+	case KVList:
+		parts := make([]string, len(x))
+		for i, e := range x {
+			parts[i] = QuoteJSON(e.Key) + ":" + marshalCompact(e.Value)
+		}
+		return "{" + strings.Join(parts, ",") + "}"
+	default:
+		b, err := json.Marshal(v)
+		if err != nil {
+			panic(err)
+		}
+		return string(b)
 	}
-	return bytes.TrimRight(buf.Bytes(), "\n"), nil
 }
 
 // MarshalCompact renders v with no indentation and no HTML escaping.
 func (JSONWriter) MarshalCompact(v any) ([]byte, error) {
-	var buf bytes.Buffer
-	enc := json.NewEncoder(&buf)
-	enc.SetEscapeHTML(false)
-	if err := enc.Encode(v); err != nil {
-		return nil, err
-	}
-	return bytes.TrimRight(buf.Bytes(), "\n"), nil
+	return []byte(marshalCompact(v)), nil
 }
 
 // MarshalCompact is a package-level compact encoder.

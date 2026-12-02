@@ -1,5 +1,5 @@
 // Code generated from clean-room docs/04-requirements/APPENDIX-DATA.md (D-PG-08). DO NOT EDIT.
-package maplib
+package libsmap
 
 var AtsDlcGuards = map[int][]string{
 	0:  {},

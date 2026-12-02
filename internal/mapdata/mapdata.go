@@ -4,7 +4,6 @@
 package mapdata
 
 import (
-	"fmt"
 	"math"
 	"os"
 	"path"
@@ -48,6 +47,7 @@ type Prefab struct {
 	OriginNodeIndex int
 	X, Y            float64
 	Hidden          bool
+	Secret          bool
 	FerryLinkUID    *uint64
 }
 
@@ -373,7 +373,7 @@ func dist2(x1, y1, x2, y2 float64) float64 {
 // ReadMapData loads the requested parser JSON keys (REQ-LIB-052..065).
 func ReadMapData(src ioutil.FileSource, mapKind string, opts Options) (*MappedData, error) {
 	if len(opts.Keys) == 0 {
-		panic(&base.LibError{Code: base.CodePreconditionFailed, Message: "mapDataKeys must be non-empty"})
+		return nil, &base.LibError{Code: base.CodePreconditionFailed, Message: "mapDataKeys must be non-empty"}
 	}
 	m := &MappedData{Map: mapKind, Nodes: map[uint64]*Node{}, Roads: map[uint64]*Road{}, Prefabs: map[uint64]*Prefab{}, Companies: map[uint64]*Company{}, Ferries: map[string]*Ferry{}, RoadLooks: map[string]*RoadLook{}, PrefabDescriptions: map[string]*PrefabDescription{}, Cities: map[string]*City{}, Countries: map[string]*Country{}, Raw: map[string][]any{}, Loaded: map[string]bool{}}
 
@@ -408,7 +408,7 @@ func ReadMapData(src ioutil.FileSource, mapKind string, opts Options) (*MappedDa
 			for _, oRaw := range asList(s) {
 				o := asMap(oRaw)
 				if str(o["type"]) != "forceSecret" {
-					panic(&base.LibError{Code: base.CodeUnsupportedKey, Message: "unsupported override type"})
+					return nil, &base.LibError{Code: base.CodeUnsupportedKey, Message: "unsupported override type"}
 				}
 				for _, u := range uids(o["roadAndPrefabUids"]) {
 					forceSecret[u] = true
@@ -439,7 +439,7 @@ func ReadMapData(src ioutil.FileSource, mapKind string, opts Options) (*MappedDa
 			focusCoords = opts.Focus.Coords
 			hasFocus = true
 		default:
-			panic(&base.LibError{Code: base.CodeUnsupportedKey, Message: "unsupported focus type"})
+			return nil, &base.LibError{Code: base.CodeUnsupportedKey, Message: "unsupported focus type"}
 		}
 	}
 	inFocus := func(x, y float64, pad float64) bool {
@@ -489,15 +489,15 @@ func ReadMapData(src ioutil.FileSource, mapKind string, opts Options) (*MappedDa
 			}
 			for _, raw := range list {
 				r := parseRoad(raw)
+				if forceSecret[r.UID] {
+					r.Hidden = false
+					r.Secret = true
+				}
 				if !opts.IncludeHiddenRoadsAndPrefabs && r.Hidden {
 					continue
 				}
 				if !inFocus(r.X, r.Y, 0) {
 					continue
-				}
-				if forceSecret[r.UID] {
-					r.Hidden = false
-					r.Secret = true
 				}
 				m.Roads[r.UID] = r
 				addRef(r.StartNodeUID)
@@ -510,6 +510,10 @@ func ReadMapData(src ioutil.FileSource, mapKind string, opts Options) (*MappedDa
 			}
 			for _, raw := range list {
 				p := parsePrefabFull(raw)
+				if forceSecret[p.UID] {
+					p.Hidden = false
+					p.Secret = true
+				}
 				if !opts.IncludeHiddenRoadsAndPrefabs && p.Hidden && !companyPrefabs[p.UID] {
 					continue
 				}
@@ -689,12 +693,20 @@ func (g *GraphData) Lookup() map[uint64]*GraphNode {
 }
 
 func ReadGraphData(src ioutil.FileSource, mapKind string) (*GraphData, error) {
-	list, err := readArray(src, mapKind+"-graph.json")
+	text, err := src.ReadUTF8(mapKind + "-graph.json")
 	if err != nil {
 		return nil, err
 	}
-	_ = list
-	return nil, fmt.Errorf("graph data uses object root; use ReadGraphDataJSON")
+	return ReadGraphDataJSON(text)
+}
+
+// ReadRoundaboutsData reads <map>-roundabouts.json through a FileSource.
+func ReadRoundaboutsData(src ioutil.FileSource, mapKind string) (*RoundaboutsData, error) {
+	text, err := src.ReadUTF8(mapKind + "-roundabouts.json")
+	if err != nil {
+		return nil, err
+	}
+	return ReadRoundaboutsDataJSON(text)
 }
 
 func ReadGraphDataJSON(text string) (*GraphData, error) {
@@ -864,7 +876,7 @@ func neighborJSON(list []*Neighbor) []any {
 		entry := jsonx.KVList{
 			{Key: "nodeUid", Value: jsonx.UIDToHex(n.NodeUID)},
 			{Key: "distance", Value: rounded2(n.Distance)},
-			{Key: "duration", Value: rounded2(n.Duration)},
+			{Key: "duration", Value: n.Duration},
 		}
 		if n.IsOneLaneRoad {
 			entry = append(entry, jsonx.KV{Key: "isOneLaneRoad", Value: true})

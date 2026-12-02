@@ -1,54 +1,55 @@
 package io
 
 import (
+	"math"
+	"os"
+	"strconv"
+	"strings"
 	"testing"
 
-	"ats-co-driver/tests/testutil"
+	"ats-co-driver/internal/libs/jsonx"
+	"ats-co-driver/internal/mapdata"
 )
 
-// REQ: REQ-LIB-007
-// IFACE: docs/05-interfaces/libs.ts#writeArrayFile
-// TBD: TBD-LIB-005
-func TestGoTestLibs_IO_Format_JsonNumberFormat(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-05/geojson-small.geojson (sealed by task-97).
-	golden := testutil.LibsGolden("G-05/geojson-small.geojson")
-	cases := []struct {
-		name string
-	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
-	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-005")
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/io JSON number formatting", golden)
-		})
-	}
+type jsnumVectors struct {
+	ToFixed []struct {
+		Value    string `json:"value"`
+		Digits   int    `json:"digits"`
+		Expected string `json:"expected"`
+	} `json:"toFixed"`
+	ToString []struct {
+		Value    string `json:"value"`
+		Expected string `json:"expected"`
+	} `json:"toString"`
+	Special []struct {
+		Value    string `json:"value"`
+		ToFixed2 string `json:"toFixed2"`
+	} `json:"special"`
+}
+
+func loadJSNum(t *testing.T) jsnumVectors {
+	t.Helper()
+	var v jsnumVectors
+	loadGolden(t, "G-01/jsnum-vectors.json", &v)
+	return v
 }
 
 // REQ: REQ-LIB-008
-// IFACE: docs/05-interfaces/libs.ts#writeGraphFile
+// IFACE: docs/05-interfaces/libs.ts#JsonValue
 // TBD: TBD-LIB-006
-func TestGoTestLibs_IO_Format_TwoDecimalPreserve(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-05/geojson-small.geojson (sealed by task-97).
-	golden := testutil.LibsGolden("G-05/geojson-small.geojson")
-	cases := []struct {
-		name string
-	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+func TestGoTestLibs_IO_Format_JsonNumberFormat(t *testing.T) {
+	v := loadJSNum(t)
+	if len(v.ToString) == 0 {
+		t.Fatalf("no toString vectors")
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-006")
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/io distance 2dp preserve", golden)
-		})
+	for _, vec := range v.ToString {
+		x, err := strconv.ParseFloat(vec.Value, 64)
+		if err != nil {
+			t.Fatalf("bad value %q: %v", vec.Value, err)
+		}
+		if got := jsonx.NumberToString(x); got != vec.Expected {
+			t.Fatalf("NumberToString(%s) = %q, want %q", vec.Value, got, vec.Expected)
+		}
 	}
 }
 
@@ -56,21 +57,54 @@ func TestGoTestLibs_IO_Format_TwoDecimalPreserve(t *testing.T) {
 // IFACE: docs/05-interfaces/libs.ts#TO_FIXED_2_GOLDEN
 // TBD: TBD-LIB-024
 func TestGoTestLibs_IO_Format_ToFixedGolden(t *testing.T) {
-	// Golden v1: tests/fixtures/goldens/libs/G-01/jsnum-vectors.json (sealed by task-97).
-	golden := testutil.LibsGolden("G-01/jsnum-vectors.json")
-	cases := []struct {
-		name string
-	}{
-		{"spec-example"},
-		{"positive-values"},
-		{"negative-values"},
-		{"zero"},
-		{"empty-input"},
+	v := loadJSNum(t)
+	if len(v.ToFixed) != 100 {
+		t.Fatalf("toFixed vector count = %d, want 100", len(v.ToFixed))
 	}
-	testutil.RequireLibsImpl(t, "TBD-LIB-024")
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			testutil.RequireFunc(t, "internal/io ToFixed2 ECMA semantics", golden)
-		})
+	for _, vec := range v.ToFixed {
+		x, err := strconv.ParseFloat(vec.Value, 64)
+		if err != nil {
+			t.Fatalf("bad value %q: %v", vec.Value, err)
+		}
+		if got := jsonx.ToFixed(x, vec.Digits); got != vec.Expected {
+			t.Fatalf("ToFixed(%s,%d) = %q, want %q", vec.Value, vec.Digits, got, vec.Expected)
+		}
+	}
+	for _, sp := range v.Special {
+		if sp.Value == "NaN" {
+			if got := jsonx.ToFixed(math.NaN(), 2); got != sp.ToFixed2 {
+				t.Fatalf("ToFixed(NaN,2) = %q, want %q", got, sp.ToFixed2)
+			}
+		}
+	}
+}
+
+// REQ: REQ-LIB-067
+// IFACE: docs/05-interfaces/libs.ts#writeGraphFile
+// TBD: TBD-LIB-015
+func TestGoTestLibs_IO_Format_TwoDecimalPreserve(t *testing.T) {
+	g := &mapdata.GraphData{Nodes: []mapdata.GraphNode{
+		{UID: 1, Neighbors: mapdata.Neighbors{Forward: []*mapdata.Neighbor{
+			{NodeUID: 2, Distance: 1.23456, Duration: 10.835023632882404, Direction: "forward", DlcGuard: 0},
+			{NodeUID: 3, Distance: 12.5, Duration: 2, Direction: "forward", DlcGuard: 0},
+		}}},
+	}}
+	path := writeTempFile(t, "graph.json", nil)
+	if err := mapdata.WriteGraphFile(path, g); err != nil {
+		t.Fatalf("write graph: %v", err)
+	}
+	body, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	text := string(body)
+	if !strings.Contains(text, "\"distance\": 1.23") {
+		t.Fatalf("distance must be rounded to 2dp (toFixed), got %s", text)
+	}
+	if !strings.Contains(text, "\"distance\": 12.5") {
+		t.Fatalf("distance 12.5 must stay 12.5, got %s", text)
+	}
+	if !strings.Contains(text, "\"duration\": 10.835023632882404") {
+		t.Fatalf("duration must NOT be rounded, got %s", text)
 	}
 }

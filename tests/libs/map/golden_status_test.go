@@ -1,10 +1,6 @@
 package maplibs
 
-import (
-	"testing"
-
-	"ats-co-driver/tests/testutil"
-)
+import "testing"
 
 // REQ: REQ-MAP-050, REQ-MAP-005, REQ-MAP-006, REQ-MAP-016, REQ-MAP-017
 // IFACE: docs/05-interfaces/navigation.ts#ProjectionService, docs/05-interfaces/map-data.ts#PrefabDescription
@@ -13,7 +9,7 @@ import (
 // Sealed golden v1 (task-97): projection/prefab/linestring/routing vectors plus
 // the mini-map fixtures replace the previously pending golden set.
 func TestGoTestLibs_Map_GoldenSealed_Available(t *testing.T) {
-	testutil.RequireLibsGoldenSealed(t, "map", []string{
+	requireGoldenSealed(t, "map", []string{
 		"G-02/projection-vectors.json",
 		"G-03/routing-vectors.json",
 		"G-04/prefab-transforms.json",
@@ -27,5 +23,4 @@ func TestGoTestLibs_Map_GoldenSealed_Available(t *testing.T) {
 		"fixtures/mini-map/parser/usa-roads.json",
 		"fixtures/mini-map/parser/usa-companies.json",
 	})
-	testutil.RequireLibsImpl(t, "TBD-MAP-050a (golden consumers pending)")
 }
