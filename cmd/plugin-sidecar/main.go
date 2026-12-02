@@ -105,6 +105,8 @@ func main() {
 								st.AddEvent(payload)
 								m.Events.Add(1)
 							}
+						case ipc.TypeDash:
+							st.Broadcast(payload)
 						case ipc.TypeLog:
 							m.Logs.Add(1)
 						}

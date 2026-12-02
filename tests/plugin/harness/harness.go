@@ -369,6 +369,28 @@ func StaticHome(t *testing.T, s *Sidecar) {
 	os.WriteFile(filepath.Join(web, "app.css"), []byte("body{}"), 0o644)
 }
 
+func (s *Sidecar) SendFrames(typ byte, payloads [][]byte) error {
+	c, err := net.Dial("unix", s.IPC)
+	if err != nil {
+		return err
+	}
+	defer c.Close()
+	for _, payload := range payloads {
+		hdr := make([]byte, 26)
+		binary.BigEndian.PutUint32(hdr[0:4], 0x41434431)
+		hdr[4] = 1
+		hdr[5] = typ
+		binary.BigEndian.PutUint32(hdr[22:26], uint32(len(payload)))
+		if _, err := c.Write(hdr); err != nil {
+			return err
+		}
+		if _, err := c.Write(payload); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 func AssertTBD(t *testing.T, id string) {
 	t.Helper()
 	if strings.HasPrefix(id, "TBD-IF-PLUG-") {
@@ -440,6 +462,20 @@ func AssertTBD(t *testing.T, id string) {
 		hello := ReadText(c, r)
 		if !bytes.Contains(hello, []byte("hello")) {
 			t.Fatalf("first ws frame not hello: %s", hello)
+		}
+		types := []string{"hello", "state", "pos", "route", "suggestion", "settings", "events", "arrived", "notice", "mapdata", "say", "refuel"}
+		var batch [][]byte
+		for _, ty := range types {
+			batch = append(batch, []byte(`{"type":"`+ty+`"}`))
+		}
+		if err := s.SendFrames(6, batch); err != nil {
+			t.Fatalf("send dash batch: %v", err)
+		}
+		for _, ty := range types {
+			f := ReadText(c, r)
+			if !bytes.Contains(f, []byte(ty)) {
+				t.Fatalf("ws12 missing %s: %s", ty, f)
+			}
 		}
 		s.HostRun(1)
 		f := ReadText(c, r)
