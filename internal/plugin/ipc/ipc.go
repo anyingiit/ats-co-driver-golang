@@ -15,6 +15,7 @@ const (
 	TypePress     = 3
 	TypeLog       = 4
 	TypeHello     = 5
+	TypeDash      = 6
 	maxPayload    = 1 << 20
 )
 

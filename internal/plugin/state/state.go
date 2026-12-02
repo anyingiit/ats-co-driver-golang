@@ -69,8 +69,13 @@ func (s *Store) snapshotLocked() []byte {
 		return s.raw
 	}
 	var out bytes.Buffer
-	out.Write(s.raw[:len(s.raw)-1])
-	out.WriteString(`,"cfg":`)
+	prefix := s.raw[:len(s.raw)-1]
+	out.Write(prefix)
+	if bytes.HasSuffix(prefix, []byte("{")) {
+		out.WriteString(`"cfg":`)
+	} else {
+		out.WriteString(`,"cfg":`)
+	}
 	if s.cfg != nil {
 		out.Write(s.cfg)
 	} else {
@@ -97,3 +102,14 @@ func (s *Store) snapshotLocked() []byte {
 }
 
 func (s *Store) Subscribe(f func([]byte)) { s.mu.Lock(); s.subs = append(s.subs, f); s.mu.Unlock() }
+
+func (s *Store) Broadcast(b []byte) {
+	cp := make([]byte, len(b))
+	copy(cp, b)
+	s.mu.Lock()
+	subs := s.subs
+	s.mu.Unlock()
+	for _, f := range subs {
+		f(cp)
+	}
+}
