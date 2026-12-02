@@ -3,6 +3,7 @@
 package jsonx
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -234,4 +235,51 @@ func QuoteJSON(s string) string {
 	}
 	b.WriteByte('"')
 	return b.String()
+}
+
+// DecodeAny parses a JSON document into the generic value tree (float64 numbers).
+func DecodeAny(text string) (any, error) {
+	var v any
+	if err := json.Unmarshal([]byte(text), &v); err != nil {
+		return nil, err
+	}
+	return v, nil
+}
+
+// JSONWriter renders JSON with HTML escaping disabled (SetEscapeHTML(false)).
+type JSONWriter struct{}
+
+func NewEncoderNoHTML() *JSONWriter { return &JSONWriter{} }
+
+// MarshalIndent renders v with two-space indentation and no HTML escaping, and
+// without a trailing newline (P1 JSON.stringify(x, null, 2) contract).
+func (JSONWriter) MarshalIndent(v any, prefix, indent string) ([]byte, error) {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent(prefix, indent)
+	if err := enc.Encode(v); err != nil {
+		return nil, err
+	}
+	return bytes.TrimRight(buf.Bytes(), "\n"), nil
+}
+
+// MarshalCompact renders v with no indentation and no HTML escaping.
+func (JSONWriter) MarshalCompact(v any) ([]byte, error) {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	if err := enc.Encode(v); err != nil {
+		return nil, err
+	}
+	return bytes.TrimRight(buf.Bytes(), "\n"), nil
+}
+
+// MarshalCompact is a package-level compact encoder.
+func MarshalCompact(v any) string {
+	b, err := (JSONWriter{}).MarshalCompact(v)
+	if err != nil {
+		panic(err)
+	}
+	return string(b)
 }
