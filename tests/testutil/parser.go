@@ -155,7 +155,7 @@ func RunParserSkeleton(t *testing.T, reqID, tbdID string, goldenIDs, cases []str
 		name := name
 		t.Run(name, func(t *testing.T) {
 			t.Helper()
-			RequireParserImpl(t, reqID+"#"+name+" ("+tbdID+")")
+			runParserCheck(t, reqID, name)
 		})
 	}
 }
