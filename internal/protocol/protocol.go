@@ -247,9 +247,12 @@ func Hello(settings map[string]any, route, suggestion any) map[string]any {
 }
 
 // StateMessage wraps a state snapshot.
+// marshalState is a test seam for the nil-map fallback branch.
+var marshalState = json.Marshal
+
 func StateMessage(st DashboardState) map[string]any {
 	st.Type = "state"
-	b, _ := json.Marshal(st)
+	b, _ := marshalState(st)
 	var m map[string]any
 	_ = json.Unmarshal(b, &m)
 	if m == nil {
