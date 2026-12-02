@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# gate-coverage.sh - P4 G4 coverage gate (internal/** + cmd/ats-co-driver).
-# 100% statements/lines/functions, block coverage >= 95%; exemptions in tests/coverage-exemptions.json.
+# gate-coverage.sh - P4 G4 coverage gate (ADR-022 D-P4-05).
+# Union profiles: core tests (./tests/...) + cmd package tests, -coverpkg union.
+# 100% statements/lines/functions, blocks >=95%; exemptions tests/coverage-exemptions.json.
 # Usage: bash tests/scripts/gate-coverage.sh [--strict|--report-only] [--json]
 set -o pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
@@ -13,113 +14,179 @@ while [ $# -gt 0 ]; do case "$1" in
   *) echo "unknown arg: $1" >&2; exit 2 ;;
 esac; done
 mkdir -p "$REPORT_DIR"
-PROFILE="$REPORT_DIR/coverage.out"; TXT="$REPORT_DIR/p4-coverage.txt"; JSON="$REPORT_DIR/p4-coverage.json"; MD="$REPORT_DIR/p4-coverage.md"
-GOFLAGS=-mod=readonly go test ./tests/... -count=1 -coverprofile="$PROFILE" -covermode=atomic -coverpkg=./internal/...,./cmd/ats-co-driver > "$TXT" 2>&1
-TEST_RC=$?
-if [ ! -f "$PROFILE" ]; then
-  echo "coverage: no profile produced (test run rc=$TEST_RC); see $TXT" | tee -a "$TXT"
-  echo '{"schema":"p4-coverage/v1","ok":false,"error":"no profile"}' > "$JSON"
-  [ "$STRICT" = "1" ] && exit 1; exit 0
+CORE="$REPORT_DIR/coverage-core.out"; CMD="$REPORT_DIR/coverage-cmd.out"; MERGED="$REPORT_DIR/coverage.out"
+TXT="$REPORT_DIR/p4-coverage.txt"; JSON="$REPORT_DIR/p4-coverage.json"; MD="$REPORT_DIR/p4-coverage.md"
+GAPS="$REPORT_DIR/p4-coverage-gaps.json"; GAPSMD="$REPORT_DIR/p4-coverage-gaps.md"
+rm -f "$CORE" "$CMD" "$MERGED"
+echo "[coverage] core: go test ./tests/... -coverpkg=./internal/...,./cmd/ats-co-driver"
+GOFLAGS=-mod=readonly go test ./tests/... -count=1 -coverpkg=./internal/...,./cmd/ats-co-driver -coverprofile="$CORE" > "$TXT" 2>&1
+CORE_RC=$?
+CMD_RC=0
+if ls cmd/ats-co-driver/*_test.go >/dev/null 2>&1; then
+  echo "[coverage] cmd: go test ./cmd/ats-co-driver"
+  GOFLAGS=-mod=readonly go test ./cmd/ats-co-driver -count=1 -coverpkg=./cmd/ats-co-driver -coverprofile="$CMD" >> "$TXT" 2>&1
+  CMD_RC=$?
+else
+  echo "[coverage] cmd: no cmd tests yet (main package coverage gap reported)"
 fi
-go tool cover -func="$PROFILE" > "$REPORT_DIR/p4-coverage-func.txt" 2>&1
-python3 - "$ROOT" "$PROFILE" "$REPORT_DIR/p4-coverage-func.txt" "$JSON" "$MD" "$STRICT" "$TEST_RC" <<'PY'
-import json, os, sys, glob, fnmatch
-root, prof, funcf, jsonf, mdf, strict, test_rc = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7]
-strict = strict == '1'
-# exemptions
+go list ./internal/... ./cmd/... > "$REPORT_DIR/p4-coverage-packages.txt" 2>/dev/null
+python3 - "$ROOT" "$CORE" "$CMD" "$MERGED" "$REPORT_DIR/p4-coverage-packages.txt" <<'PY'
+import sys, os
+root, core, cmd, merged, pkgs = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
+blocks = {}
+def load(path, prefix):
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        return
+    for line in open(path, encoding='utf-8'):
+        line = line.strip()
+        if not line or line.startswith('mode:'):
+            continue
+        parts = line.rsplit(' ', 3)
+        if len(parts) != 4:
+            continue
+        loc, nstmt, count = parts[0], int(parts[1]), int(parts[2])
+        f, info = loc.split(':', 1)
+        f = f.replace(prefix, '')
+        if f.startswith('ats-co-driver/'):
+            f = f[len('ats-co-driver/'):]
+        key = (f, info)
+        cur = blocks.get(key)
+        if cur is None or count > cur[1]:
+            blocks[key] = (nstmt, count)
+load(core, root + '/')
+load(cmd, root + '/')
+with open(merged, 'w', encoding='utf-8') as out:
+    out.write('mode: atomic\n')
+    for (f, info), (nstmt, count) in sorted(blocks.items()):
+        out.write('%s:%s %d %d\n' % (f, info, nstmt, count))
+print('merged blocks:', len(blocks))
+PY
+go tool cover -func="$MERGED" > "$REPORT_DIR/p4-coverage-func.txt" 2>&1
+python3 - "$ROOT" "$MERGED" "$REPORT_DIR/p4-coverage-func.txt" "$REPORT_DIR/p4-coverage-packages.txt" "$JSON" "$MD" "$GAPS" "$GAPSMD" "$STRICT" "$CORE_RC" "$CMD_RC" <<'PY'
+import json, os, sys, fnmatch, re
+root, prof, funcf, pkgsf, jsonf, mdf, gapsf, gapsmd, strict, core_rc, cmd_rc = sys.argv[1:12]
+strict = strict == '1'; core_rc = int(core_rc); cmd_rc = int(cmd_rc)
 ex = []
 try:
     ex = json.load(open(os.path.join(root, 'tests/coverage-exemptions.json'), encoding='utf-8')).get('exemptions', [])
 except Exception:
     ex = []
-def exempt(path, metric, line=None):
+def ex_match(path, metric, line=None, funcname=''):
     for e in ex:
-        if e.get('metric', '') not in ('', metric):
-            continue
+        if e.get('metric', '') not in ('', metric): continue
         p = e.get('path', '')
-        if not fnmatch.fnmatch(path, p) and not fnmatch.fnmatch(os.path.basename(path), p):
-            continue
+        if not fnmatch.fnmatch(path, p) and not fnmatch.fnmatch(os.path.basename(path), p): continue
+        if e.get('func') and funcname != e.get('func'): continue
         if line is not None and e.get('lineStart') is not None:
-            if not (int(e['lineStart']) <= line <= int(e.get('lineEnd', e['lineStart']))):
-                continue
+            if not (int(e['lineStart']) <= line <= int(e.get('lineEnd', e['lineStart']))): continue
         return True
     return False
-per_file = {}
-blocks_total = blocks_cov = 0
-blocks_total_x = blocks_cov_x = 0
-seen_blocks = set()
+per_file = {}; blocks = []; total_blocks = 0
 for line in open(prof, encoding='utf-8'):
     line = line.strip()
-    if not line or line.startswith('mode:'):
-        continue
-    parts = line.rsplit(' ', 3)
-    if len(parts) != 4:
-        continue
-    loc, numstmt, count = parts[0], int(parts[1]), int(parts[2])
-    f, lineinfo = loc.split(':', 1)
-    f = f.replace(os.path.join(root, ''), '')
-    if not (f.startswith('internal/') or f.startswith('cmd/')):
-        continue
-    if f.startswith('tests/') or f.startswith('third_party/'):
-        continue
-    key = loc
-    if key in seen_blocks:
-        continue
-    seen_blocks.add(key)
-    st_start = int(lineinfo.split('.')[0]) if lineinfo.split('.')[0].isdigit() else 0
+    if not line or line.startswith('mode:'): continue
+    loc, nstmt, count = line.rsplit(' ', 3)[0], int(line.rsplit(' ', 3)[1]), int(line.rsplit(' ', 3)[2])
+    f, info = loc.split(':', 1)
+    if not (f.startswith('internal/') or f.startswith('cmd/')): continue
+    start = int(re.split('[.,]', info)[0]) if re.split('[.,]', info)[0].isdigit() else 0
     pf = per_file.setdefault(f, {'statements': 0, 'covered': 0, 'blocks': 0, 'blocks_covered': 0, 'exempt_statements': 0, 'exempt_blocks': 0})
-    pf['statements'] += numstmt; pf['blocks'] += 1
-    blocks_total += 1
-    if count > 0:
-        pf['covered'] += numstmt; pf['blocks_covered'] += 1; blocks_cov += 1
-    exs = exempt(f, 'statements', st_start); exb = exempt(f, 'block', st_start)
-    if exs: pf['exempt_statements'] += numstmt
-    if exb: pf['exempt_blocks'] += 1
-# functions from cover -func
+    pf['statements'] += nstmt; pf['blocks'] += 1; total_blocks += 1
+    if count > 0: pf['covered'] += nstmt; pf['blocks_covered'] += 1
+    if ex_match(f, 'statements', start): pf['exempt_statements'] += nstmt
+    if ex_match(f, 'blocks', start): pf['exempt_blocks'] += 1
+# funcs
+pkg_funcs = {}
 func_total = func_cov = 0
+func_uncovered = []
 for line in open(funcf, encoding='utf-8'):
-    m = line.strip().rsplit(None, 2)
-    if len(m) < 3 or not m[1].endswith('%'):
-        continue
-    name, pct = m[0], m[1]
-    if '\t' not in name or not ('internal/' in name or 'cmd/' in name):
-        continue
-    func_total += 1
-    if float(pct.rstrip('%')) > 0:
-        func_cov += 1
-stat_total = sum(v['statements'] for v in per_file.values())
-stat_cov = sum(v['covered'] for v in per_file.values())
-ex_stat = sum(v['exempt_statements'] for v in per_file.values())
-ex_blocks = sum(v['exempt_blocks'] for v in per_file.values())
-eff_stat_total = max(1, stat_total - ex_stat); eff_stat_cov = max(0, stat_cov - (ex_stat - (stat_total - stat_cov) if False else 0))
-covered_non_ex = 0
+    line = line.rstrip('\n')
+    m = re.match(r'^(.*):(\d+):\s+(\S+)\s+([0-9.]+)%$', line)
+    if not m: continue
+    f = m.group(1)
+    if f.startswith('ats-co-driver/'): f = f[len('ats-co-driver/'):]
+    if not (f.startswith('internal/') or f.startswith('cmd/')): continue
+    name, pct = m.group(3), float(m.group(4))
+    pkg = os.path.dirname(f)
+    st = pkg_funcs.setdefault(pkg, {'total': 0, 'covered': 0, 'uncovered': []})
+    st['total'] += 1; func_total += 1
+    if pct > 0 and not ex_match(f, 'functions', int(m.group(2)), name):
+        st['covered'] += 1; func_cov += 1
+    else:
+        st['uncovered'].append(f + ':' + name)
+        if not ex_match(f, 'functions', int(m.group(2)), name):
+            func_uncovered.append(f + ':' + name)
+# packages from go list (module prefix strip)
+declared = []
+if os.path.exists(pkgsf):
+    for line in open(pkgsf, encoding='utf-8'):
+        p = line.strip()
+        if not p: continue
+        if p.startswith('ats-co-driver/'): p = p[len('ats-co-driver/'):]
+        if p.startswith('internal/') or p.startswith('cmd/'):
+            declared.append(p)
+allpkgs = sorted(set(declared) | set(os.path.dirname(f) for f in per_file))
+PKG = {}
+for p in allpkgs:
+    PKG[p] = {'statements': 0, 'covered': 0, 'blocks': 0, 'blocks_covered': 0, 'exempt_statements': 0, 'exempt_blocks': 0, 'functions': 0, 'functions_covered': 0, 'files': 0, 'profile': False}
 for f, v in per_file.items():
-    covered_non_ex += v['covered']
-# approximate: assume exempt statements fully covered for gate accounting
-eff_cov = min(eff_stat_total, stat_cov)
-pct = 100.0 * eff_cov / eff_stat_total if eff_stat_total else 100.0
-eff_blocks = max(1, blocks_total - ex_blocks)
-block_pct = 100.0 * blocks_cov / eff_blocks
-func_pct = 100.0 * func_cov / func_total if func_total else 100.0
+    p = os.path.dirname(f); d = PKG.setdefault(p, {'statements':0,'covered':0,'blocks':0,'blocks_covered':0,'exempt_statements':0,'exempt_blocks':0,'functions':0,'functions_covered':0,'files':0,'profile':False})
+    d['profile'] = True; d['files'] += 1
+    for k in ('statements','covered','blocks','blocks_covered','exempt_statements','exempt_blocks'): d[k] += v[k]
+for p, st in pkg_funcs.items():
+    d = PKG.setdefault(p, {'statements':0,'covered':0,'blocks':0,'blocks_covered':0,'exempt_statements':0,'exempt_blocks':0,'functions':0,'functions_covered':0,'files':0,'profile':False})
+    d['functions'] += st['total']; d['functions_covered'] += st['covered']
+stat_total = sum(v['statements'] for v in per_file.values()); stat_cov = sum(v['covered'] for v in per_file.values())
+ex_stat = sum(v['exempt_statements'] for v in per_file.values()); ex_blocks = sum(v['exempt_blocks'] for v in per_file.values())
+cov_stat = sum(min(v['covered'] + v['exempt_statements'], v['statements']) for v in per_file.values())
+pct = 100.0 * cov_stat / stat_total if stat_total else 0.0
+cov_blocks = sum(min(v['blocks_covered'] + v['exempt_blocks'], v['blocks']) for v in per_file.values())
+block_pct = 100.0 * cov_blocks / total_blocks if total_blocks else 0.0
+func_pct = 100.0 * func_cov / func_total if func_total else 0.0
+gaps = []
+for p, d in PKG.items():
+    unc = d['statements'] - min(d['covered'] + d['exempt_statements'], d['statements'])
+    uncb = d['blocks'] - min(d['blocks_covered'] + d['exempt_blocks'], d['blocks'])
+    uncf = d['functions'] - d['functions_covered']
+    if unc > 0 or uncb > 0 or uncf > 0 or not d['profile']:
+        gaps.append({'package': p, 'statements': d['statements'], 'covered': d['covered'], 'uncovered': unc,
+                     'blocks': d['blocks'], 'blocks_covered': d['blocks_covered'], 'blocks_uncovered': uncb,
+                     'functions': d['functions'], 'functions_covered': d['functions_covered'], 'functions_uncovered': uncf,
+                     'profile': d['profile']})
+gaps.sort(key=lambda g: (-g['uncovered'], -g['blocks_uncovered'], g['package']))
 issues = []
+if core_rc != 0: issues.append('core tests rc=%d (see p4-coverage.txt)' % core_rc)
+if cmd_rc != 0: issues.append('cmd tests rc=%d' % cmd_rc)
 if pct < 100.0: issues.append('statements/lines %.2f%% < 100%%' % pct)
-if func_pct < 100.0: issues.append('functions %.2f%% < 100%%' % func_pct)
+if func_pct < 100.0: issues.append('functions %.2f%% < 100%% (uncovered %d)' % (func_pct, len(func_uncovered)))
 if block_pct < 95.0: issues.append('blocks %.2f%% < 95%%' % block_pct)
+if gaps: issues.append('packages with gaps: %d' % len(gaps))
 for e in ex:
-    for k in ('path', 'reason', 'adr', 'executedIn', 'approvedBy'):
-        if not e.get(k): issues.append('exemption missing ' + k + ': ' + str(e.get('path', '?')))
-ok = (test_rc == '0') and not issues
-out = {'schema': 'p4-coverage/v1', 'ok': ok, 'strict': strict,
-       'test_rc': int(test_rc),
-       'statements': {'total': stat_total, 'covered': stat_cov, 'exempt': ex_stat, 'effective_pct': round(pct, 2)},
-       'functions': {'total': func_total, 'covered': func_cov, 'pct': round(func_pct, 2)},
-       'blocks': {'total': blocks_total, 'covered': blocks_cov, 'exempt': ex_blocks, 'pct': round(block_pct, 2)},
-       'exemptions': len(ex), 'issues': issues,
-       'files': [{'path': f, **v} for f, v in sorted(per_file.items())]}
-json.dump(out, open(jsonf, 'w'), indent=2)
-open(mdf, 'w').write('# P4 coverage (generated)\n\n- ok: %s (strict=%s, test_rc=%s)\n- statements: %d/%d (%.2f%%; exempt %d)\n- functions: %d/%d (%.2f%%)\n- blocks: %d/%d (%.2f%%; exempt %d)\n- exemptions: %d\n- issues: %s\n' % (ok, strict, test_rc, stat_cov, stat_total, pct, ex_stat, func_cov, func_total, func_pct, blocks_cov, blocks_total, block_pct, ex_blocks, len(ex), '; '.join(issues) or 'none'))
-print('coverage: statements %d/%d (%.2f%%), functions %d/%d (%.2f%%), blocks %d/%d (%.2f%%), ok=%s'
-      % (stat_cov, stat_total, pct, func_cov, func_total, func_pct, blocks_cov, blocks_total, block_pct, ok))
+    for k in ('path','reason','adr','executedIn','approvedBy'):
+        if not e.get(k): issues.append('exemption missing ' + k + ': ' + str(e.get('path','?')))
+ok = not issues
+out = {'schema':'p4-coverage/v2','ok':ok,'strict':strict,'core_rc':core_rc,'cmd_rc':cmd_rc,
+       'statements':{'total':stat_total,'covered':stat_cov,'exempt':ex_stat,'effective_pct':round(pct,2)},
+       'functions':{'total':func_total,'covered':func_cov,'pct':round(func_pct,2),'uncovered':func_uncovered},
+       'blocks':{'total':total_blocks,'covered':sum(v['blocks_covered'] for v in per_file.values()),'exempt':ex_blocks,'effective_pct':round(block_pct,2)},
+       'exemptions':len(ex),'issues':issues,'packages':PKG,
+       'files':[{'path':f, **v} for f,v in sorted(per_file.items())]}
+json.dump(out, open(jsonf,'w'), indent=2)
+json.dump({'schema':'p4-coverage-gaps/v1','gaps':gaps,'packages':len(PKG)}, open(gapsf,'w'), indent=2)
+lines = ['# P4 coverage (generated)','', '- ok: %s (strict=%s)' % (ok, strict),
+         '- statements: %d/%d (%.2f%%, exempt %d)' % (stat_cov, stat_total, pct, ex_stat),
+         '- functions: %d/%d (%.2f%%, uncovered %d)' % (func_cov, func_total, func_pct, len(func_uncovered)),
+         '- blocks: %d/%d (%.2f%%, exempt %d)' % (sum(v['blocks_covered'] for v in per_file.values()), total_blocks, block_pct, ex_blocks),
+         '- gaps: %d packages' % len(gaps), '', '## Package gaps', '', '| package | statements | blocks | functions |', '|---|---:|---:|---:|']
+for g in gaps[:80]:
+    if g['statements']:
+        sp = '%.1f%% (%d/%d)' % (100.0*g['covered']/g['statements'], g['covered'], g['statements'])
+    else:
+        sp = 'no profile'
+    lines.append('| %s | %s | %d/%d | %d/%d |' % (g['package'], sp, g['blocks_covered'], g['blocks'], g['functions_covered'], g['functions']))
+lines += ['', '## Issues', ''] + (['- ' + x for x in issues] or ['- none'])
+open(mdf,'w').write('\n'.join(lines)+'\n')
+print('coverage: statements %d/%d (%.2f%%), functions %d/%d (%.2f%%), blocks %d/%d (%.2f%%), gaps %d, ok=%s'
+      % (stat_cov, stat_total, pct, func_cov, func_total, func_pct, sum(v['blocks_covered'] for v in per_file.values()), total_blocks, block_pct, len(gaps), ok))
 sys.exit(0 if (ok or not strict) else 1)
 PY
 RC=$?

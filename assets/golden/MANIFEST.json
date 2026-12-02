@@ -1,11 +1,12 @@
 {
   "$schema": "cleanroom-goldens/v1",
-  "description": "Golden fixtures v1 for P3/P4 clean-room; G-03 is v1.1 per ADR-023 (full-route RawRoute totals; per-case context; fixed tie-break). Generated in the main repository (allowed to read src); language-neutral data only (no TS source). ADR-016/ADR-020/ADR-023.",
+  "goldenVersion": "v1.2",
+  "description": "Golden fixtures v1.2 for P3/P4 clean-room (v1.2 adds GG-01/02/04/07..10 real P1 generator outputs); G-03 is v1.1 per ADR-023 (full-route RawRoute totals; per-case context; fixed tie-break). Generated in the main repository (allowed to read src); language-neutral data only (no TS source). ADR-016/ADR-020/ADR-023.",
   "sourceRepository": "ats-co-driver",
   "sourceBranch": "golang-rebuild",
-  "sourceHead": "92f521c67ecbe36792d4287e8f91982046d96557",
+  "sourceHead": "ca59ee26de5f1ec164f0b08453e10dff40ef3b5f",
   "generatedAt": "2026-12-03",
-  "generatedBy": "app-server agent (P3-prep task-97); web agent (P4-prep task-134, G-03 v1.1)",
+  "generatedBy": "app-server agent (P3-prep task-97); web agent (P4-prep task-134, G-03 v1.1); generator agent (P4-golden task-154, GG v1.2)",
   "tolerances": "per-group (see groups[].tolerance); defaults: exact bytes for JSON/hash, 1e-9/1e-12 for numeric vectors",
   "realDataPolicy": "No raw game archives are sealed. G-02/G-04/G-09/fixtures contain only tiny derived samples (city coords, 4 prefab descriptions, sanitized user telemetry) under ADR-020 D2 user-consent principle; do not redistribute beyond the clean-room/P5 usage. Real PPD/PMG parser-level goldens are deferred to local/P5 generation.",
   "sealBudget": {
@@ -123,6 +124,90 @@
       "bytes": 12581
     },
     {
+      "id": "GG-01",
+      "dir": "GG-01-graph",
+      "title": "generator graph JSON + debug/demo (P1 real output)",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "legacy generator generateGraph()/toDemoGraph() on a synthetic 3-node/2-road/1-prefab MappedData (helpers.ts); graph JSON + graph-debug.geojson + demo graph.",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact JSON bytes for graph/demo; debug geojson semantic-exact",
+      "files": 3,
+      "bytes": 9310
+    },
+    {
+      "id": "GG-02",
+      "dir": "GG-02-geojson",
+      "title": "generator map GeoJSON (P1 real output)",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "legacy generator convertToMapGeoJson() on the same synthetic MappedData (includeDebug=true, skipCoalescing=true); 8 features (city/country/road/POI/debug).",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact bytes (writeGeojsonFile)",
+      "files": 1,
+      "bytes": 1997
+    },
+    {
+      "id": "GG-04",
+      "dir": "GG-04-roundabouts",
+      "title": "generator roundabouts JSON (P1 real output)",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "legacy detectPrefabRoundabouts()+detectCompositeRoundabouts() over the synthetic graph; no roundabout/T-X prefabs in fixture, empty arrays are the real result.",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact JSON bytes",
+      "files": 1,
+      "bytes": 39
+    },
+    {
+      "id": "GG-07",
+      "dir": "GG-07-cli",
+      "title": "generator CLI contract: 12 subcommands --help + unknown command",
+      "realData": false,
+      "license": "project; P1 CLI output",
+      "method": "run the real P1 CLI (npx tsx packages/clis/generator/index.ts) for each of the 12 subcommands with --help; capture exit code/stdout/stderr, strip ANSI/absolute paths, trim trailing whitespace.",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "normalized stdout/stderr exact; exit codes exact",
+      "files": 1,
+      "bytes": 12007
+    },
+    {
+      "id": "GG-08",
+      "dir": "GG-08-commands",
+      "title": "generator command outputs (converters) + status manifest",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "legacy converter functions: footprints/contours/prefab-curves/achievements; prefab-curves/achievements are empty for the minimal fixture. command-status.json records sealed outputs and commands not applicable to this fixture (extra-labels/search/data-subset/ets2-villages -> GG-07 CLI contract).",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact bytes for geojson; status manifest exact",
+      "files": 5,
+      "bytes": 2296
+    },
+    {
+      "id": "GG-09",
+      "dir": "GG-09-conversions",
+      "title": "generator GeoJSON conversions (P1 real output)",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "same converter outputs as GG-08 duplicated under the GG-09 registry path for converter consumers; achievements/prefab-curves empty are real results on the minimal fixture.",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact bytes",
+      "files": 4,
+      "bytes": 1447
+    },
+    {
+      "id": "GG-10",
+      "dir": "GG-10-determinism",
+      "title": "determinism/performance vectors",
+      "realData": false,
+      "license": "project synthetic mini fixture",
+      "method": "two independent generateGraph()/convertToMapGeoJson() runs on identical synthetic input; compare graph sha256, map feature count/stability; record informational timings (not golden).",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "sha256 exact; timings informational",
+      "files": 1,
+      "bytes": 400
+    },
+    {
       "id": "fixtures",
       "dir": "fixtures",
       "title": "ADR-020 D2 sealed fixtures (mini map + telemetry)",
@@ -136,8 +221,8 @@
     }
   ],
   "totals": {
-    "files": 77,
-    "bytes": 434866
+    "files": 93,
+    "bytes": 462362
   },
   "files": [
     {
@@ -524,6 +609,86 @@
       "path": "G-09/plugin/ws-frames.json",
       "bytes": 1800,
       "sha256": "4c7d94af7c1ec91d2096ca869cbd75f1f9d949c1705d842128ab7be5bdee1378"
+    },
+    {
+      "path": "GG-01-graph/graph-debug.geojson",
+      "bytes": 2893,
+      "sha256": "6feb9f647a5a471d650d03e7d53b60a002a147191639c42fdacb5cd409b0fe64"
+    },
+    {
+      "path": "GG-01-graph/usa-graph-demo.json",
+      "bytes": 1594,
+      "sha256": "ea18cf540e3145c0f3131857579d9cc8032fde9022656dbced9540b798f07616"
+    },
+    {
+      "path": "GG-01-graph/usa-graph.json",
+      "bytes": 4823,
+      "sha256": "e876a66cf2285c5918bb57523a3014f3279f63a888d61ddae4edc970ff8b7c42"
+    },
+    {
+      "path": "GG-02-geojson/usa-map.geojson",
+      "bytes": 1997,
+      "sha256": "a71f9ed5e0691f41d075c63fd0f2c121fbe989432f44002d0f3dc6d2e6ec281e"
+    },
+    {
+      "path": "GG-04-roundabouts/usa-roundabouts.json",
+      "bytes": 39,
+      "sha256": "2b37e2a8132adeab307722cff0f894e180760b9e170d1da0874d4fd613669386"
+    },
+    {
+      "path": "GG-07-cli/cli-contract.json",
+      "bytes": 12007,
+      "sha256": "949005c493388aeb0824a684cf80634afd943aaf15b4aefa884d96b81ca27c29"
+    },
+    {
+      "path": "GG-08-commands/achievements.geojson",
+      "bytes": 48,
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d"
+    },
+    {
+      "path": "GG-08-commands/command-status.json",
+      "bytes": 849,
+      "sha256": "144d9270d321e7baa23ee9698a64ffcf37d749e14da0a7dc26d7e81bb79c5dae"
+    },
+    {
+      "path": "GG-08-commands/contours.geojson",
+      "bytes": 997,
+      "sha256": "75ee18443bc540584c332889478ccc49b1f622a44abc0a6247e14abc4b4bd597"
+    },
+    {
+      "path": "GG-08-commands/footprints.geojson",
+      "bytes": 354,
+      "sha256": "feceb1832d18a3f464f826616abdd032baaaba05525944d3f775416098d6e534"
+    },
+    {
+      "path": "GG-08-commands/prefab-curves.geojson",
+      "bytes": 48,
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d"
+    },
+    {
+      "path": "GG-09-conversions/achievements.geojson",
+      "bytes": 48,
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d"
+    },
+    {
+      "path": "GG-09-conversions/contours.geojson",
+      "bytes": 997,
+      "sha256": "75ee18443bc540584c332889478ccc49b1f622a44abc0a6247e14abc4b4bd597"
+    },
+    {
+      "path": "GG-09-conversions/footprints.geojson",
+      "bytes": 354,
+      "sha256": "feceb1832d18a3f464f826616abdd032baaaba05525944d3f775416098d6e534"
+    },
+    {
+      "path": "GG-09-conversions/prefab-curves.geojson",
+      "bytes": 48,
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d"
+    },
+    {
+      "path": "GG-10-determinism/vectors.json",
+      "bytes": 400,
+      "sha256": "c5345f94825dd56153e99c99cb2aac42dca68ab9d657b4353b4b8fd3e0a74c70"
     }
   ]
 }

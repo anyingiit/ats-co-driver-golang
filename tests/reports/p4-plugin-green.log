@@ -16,6 +16,9 @@ ROUNDS_RESULT: 200/200 ok
 [G2] windows build/vet
 [G3] 85 tests
 [G4] go coverage (sidecar -cover + GOCOVERDIR)
-warning: no applicable files found in input directories
 coverage=0.0% target Go 100%/95% branch (gap recorded)
 [G5] soak smoke 30 seconds
+soak received=1683 fps=56
+[G6] panic injection
+panics=8 alive=200
+[gate] FAIL

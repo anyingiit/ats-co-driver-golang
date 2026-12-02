@@ -16,12 +16,12 @@ evidence, sealed assets and (from P3 on) Go tests/implementation.
 | `tests/` | **P3**: Go tests written from REQ/interfaces/evidence (not from TS source) |
 | `go/` | **P4**: Go implementation |
 
-## Assets (sealed, 132 files, 10.23 MiB)
+## Assets (sealed, 148 files, 10.26 MiB)
 
 | category | files | bytes |
 |---|---|---|
 | `generator-resources` | 15 | 8.38 MiB |
-| `golden-evidence` | 79 | 452.4 KiB |
+| `golden-evidence` | 95 | 488.9 KiB |
 | `icons` | 4 | 70.5 KiB |
 | `maplibre` | 4 | 1.05 MiB |
 | `plugin-sdk` | 21 | 103.5 KiB |

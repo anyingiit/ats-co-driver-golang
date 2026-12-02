@@ -796,7 +796,7 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
 
 ### REQ-NAV-032 路线进度与剩余距离（SB）
 
-- **行为**：把卡车经纬度投影到当前路线折线上，得到最近段/沿线距离、剩余物理米、剩余游戏 ETA、下一 maneuver 与偏航距离。
+- **行为**：把卡车经纬度投影到当前路线折线上，得到最近段/沿线距离、剩余 game unit（ADR-023）、剩余游戏 ETA、下一 maneuver 与偏航距离。
 - **输入**：route（ActiveRoute）、truckLngLat()（来自 telemetry placement）。
 - **输出**：{offRouteMeters（由 line 米×physPerLine 得 **game unit**；阈值口径随 P4-W2/P5 校准）, remaining（**game unit**，RawRoute 全量总计派生）, eta（**real second**：remaining*avg）, next（下一步下标）, toNext（**game unit**，到下一步起点）, nearestIndex（最近段起点下标）} 或 null；line/cum 的经纬度米为显示层近似（haversine，ADR-017）；结果按 route.createdAt+位置缓存。显示换算仅 server（ADR-023）。
 - **边界与错误**：无 route 或无卡车位置 → null；路线折线 <2 点 → 固定返回 {offRouteMeters:0,remaining:0,eta:0,next:steps.length-1,toNext:0,nearestIndex:0}。
@@ -1299,6 +1299,7 @@ Route + lookup：{ nodeUids: bigint[][]（每个 segment 的节点序列）, nod
 
 | 日期 | 修订 | 内容 |
 |---|---|---|
+| 2026-12-03 | task-139（ADR-023） | RawRoute/Route/Step distance 单位修正为 game unit、duration=real second；RawRoute totals=route 边全量求和（非 N-1）；显示换算归 server（MAP_SCALE 标称）。修正 §0.3 term/单位、ActiveRoute、route/state 显示字段、route 样例、进度/ETA 样例与 031/032 行为描述。 |
 | 2026-12-03 | task-90（ADR-017，P0-001/002） | 唯一单位链落地：§0.3 单位表按 game unit→LCC 每轴 map metre（19.6470/19.6884）→physical metre=map metre 改写，MAP_SCALE 仅显示、lngLat metre 近似、禁止“1 物理米=20 游戏米”定义；§1 常量 MAP_SCALE 语义；term/边界与 ActiveRoute/state.nav/route/client/进度/ETA/交付等条目补单位注记；公式中 MAP_SCALE 标注显示标称；jobProgress 标注 job 里程口径待 P5；样例改为物理米=map metre 表述。REQ 编号/P1 映射不变；新增 P3 TBD-NAV-046b/032c 单位链回归（与 TBD-MAP-046b 对应）。 |
 
 

@@ -12,7 +12,7 @@ bash plugin-shim/build.sh >>"$LOG" 2>&1 || ok=0
 bash tests/plugin/fakehost/build.sh >>"$LOG" 2>&1 || ok=0
 mkdir -p tests/plugin/bin
 go build -o tests/plugin/bin/plugin-sidecar ./cmd/plugin-sidecar >>"$LOG" 2>&1 || ok=0
-go build -cover -coverpkg=./internal/plugin/... -o tests/plugin/bin/plugin-sidecar-cover ./cmd/plugin-sidecar >>"$LOG" 2>&1 || ok=0
+go build -cover -o tests/plugin/bin/plugin-sidecar-cover ./cmd/plugin-sidecar >>"$LOG" 2>&1 || ok=0
 echo "[G1] selfcheck + 200 rounds" | tee -a "$LOG"
 SC=$(tests/plugin/fakehost/out/selfcheck tests/plugin/fakehost/out/stub_shim.dylib 2>&1); src=$?
 RH=$(tests/plugin/fakehost/out/host_rounds plugin-shim/out/libats_codriver_shim.dylib --rounds 200 2>&1); rr=$?

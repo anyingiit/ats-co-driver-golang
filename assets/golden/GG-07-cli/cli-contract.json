@@ -1,0 +1,121 @@
+{
+  "schema": "golden/gg-cli/v1",
+  "normalizations": [
+    "ansi stripped",
+    "repo/src paths replaced",
+    "trailing whitespace trimmed"
+  ],
+  "commands": [
+    {
+      "command": "map",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts map\n\nGenerates {usa,europe}.{geojson,pmtiles,mbtiles} from map-parser JSON files\n\nOptions:\n      --help               Show help  [boolean]\n      --version            Show version number  [boolean]\n  -m, --map                Source map. Can only specify one.  [choices: \"usa\", \"europe\"] [default: usa]\n  -f, --focusCity          City to focus on. Generated files will only contain objects within `focusRadius`.  [string]\n  -c, --focusGameCoords    Game coords to focus on, in \"x,y\" format (e.g., \"-35578,20264\"). Generated files will only contain objects within `focusRadius`.  [string]\n  -r, --focusRadius        Distance in meters used to focus output.  [number] [default: 5000]\n  -h, --includeHidden      Include hidden roads and prefabs in output.  [boolean] [default: false]\n  -d, --includeDebug       Include debugging features in output.  [boolean] [default: false]\n      --skipCoalescing     Skip coalescing of road features (you probably don't want to do this).  [boolean] [default: false]\n  -i, --inputDir           Path to dir containing parser-generated JSON files  [string] [required]\n  -o, --outputDir          Path to dir output files should be written to  [string] [required]\n      --dataOverridesPath  Path to overrides.json file  [string]\n  -t, --type               Type of files to write.\n                           Specify multiple types with multiple -t arguments.  [choices: \"pmtiles\", \"geojson\", \"mbtiles\"] [default: pmtiles]\n      --dryRun             Don't write out any files.  [boolean] [default: false]\n      --minAttrs           Don't write out unused GeoJSON attrs in pmtiles/mbtiles.  [boolean] [default: true]",
+      "stderr": ""
+    },
+    {
+      "command": "graph",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts graph\n\nGenerates routing graph data from map-parser JSON files\n\nOptions:\n      --help       Show help  [boolean]\n      --version    Show version number  [boolean]\n  -m, --map        Source map. Can only specify one.  [choices: \"usa\", \"europe\"] [default: usa]\n  -i, --inputDir   Path to dir containing parser-generated JSON files  [string] [required]\n  -o, --outputDir  Path to dir graph.json file should be written to  [string] [required]\n  -c, --check      Run a simple validity check on the generated graph  [boolean] [default: false]\n  -d, --demo       Output a graph.json tailored for the demo-app  [boolean] [default: false]\n      --dryRun     Don't write out any files.  [boolean] [default: false]\n      --debugType  Output a graph-debug.geojson file (even if --dryRun is specified)  [choices: \"overview\", \"detail\"]",
+      "stderr": ""
+    },
+    {
+      "command": "spritesheet",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts spritesheet\n\nGenerates maplibre spritesheet files from map-parser JSON and PNG files\n\nOptions:\n      --help       Show help  [boolean]\n      --version    Show version number  [boolean]\n  -m, --map        Source map.\n                   Specify multiple source maps with multiple -m arguments.  [choices: \"usa\", \"europe\"] [default: usa]\n  -i, --inputDir   Path to dir containing {usa,europe}-poi.json files and icon directory  [string] [required]\n  -o, --outputDir  Path to dir sprites(@2x).{json,png} files should be written to  [string] [required]\n      --dryRun     Don't write out any files.  [boolean] [default: false]",
+      "stderr": ""
+    },
+    {
+      "command": "roundabouts",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts roundabouts\n\nGenerates {usa,europe}-roundabouts.json from map-parser JSON files\n\nOptions:\n      --help       Show help  [boolean]\n      --version    Show version number  [boolean]\n  -m, --map        Source map. Can only specify one.  [choices: \"usa\", \"europe\"] [default: usa]\n  -i, --inputDir   Path to dir containing parser-generated JSON files  [string] [required]\n  -g, --graphDir   Path to dir containing {usa,europe}-graph.json file  [string] [required]\n  -o, --outputDir  Path to dir prefab-curves.geojson should be written to  [string] [required]\n  -d, --debug      Write out debug geojson files  [boolean] [default: false]",
+      "stderr": ""
+    },
+    {
+      "command": "extra-labels",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts extra-labels\n\nGenerates map labels GeoJSON from parser output and optional metadata\n\nOptions:\n      --help       Show help  [boolean]\n      --version    Show version number  [boolean]\n  -m, --map        Source map region. Specify multiple map regions with multiple -m arguments.  [array] [choices: \"usa\", \"europe\"] [default: usa]\n  -t, --meta       Paths to metadata (currently must be JSON files).  [array] [default: .../resources/usa-labels-meta.json]\n      --no-meta    Do not use default metadata.  [boolean]\n  -i, --inputDir   Path to dir containing parser-generated JSON files.  [string] [required]\n  -o, --outputDir  Path to dir extra-labels.geojson should be written to. If not given, a dry run will be performed.  [string]\n  -a, --all        Write out all labels as GeoJSON, not just valid ones. Useful for manual checks when updating metadata.  [boolean] [default: false]\n  -j, --json       Instead of GeoJSON, write out extra-labels.json with metadata for all targets. Default metadata will not be used. Useful for manual checks when updating metadata.  [boolean] [default: false]\n      --token      Dump debug info for a mileage target token.  [string]",
+      "stderr": ""
+    },
+    {
+      "command": "footprints",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts footprints\n\nGenerates building footprints.geojson from map-parser JSON files\n\nOptions:\n      --help       Show help  [boolean]\n      --version    Show version number  [boolean]\n  -m, --map        Source map.\n                   Specify multiple source maps with multiple -m arguments.  [choices: \"usa\", \"europe\"] [default: usa]\n  -i, --inputDir   Path to dir containing {node,model,modelDescription}.json files  [string] [required]\n  -o, --outputDir  Path to dir output GeoJSON should be written to  [string] [required]\n  -t, --type       Type of files to write.\n                   Specify multiple types with multiple -t arguments.  [choices: \"pmtiles\", \"mbtiles\", \"geojson\"] [default: pmtiles]\n      --dryRun     Don't write out any files.  [boolean] [default: false]",
+      "stderr": ""
+    },
+    {
+      "command": "contours",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts contours\n\nGenerates contours.geojson from map-parser JSON files\n\nOptions:\n      --help       Show help  [boolean]\n      --version    Show version number  [boolean]\n  -m, --map        Source map.\n                   Specify multiple source maps with multiple -m arguments.  [choices: \"usa\", \"europe\"] [default: usa]\n  -i, --inputDir   Path to dir containing elevation.json files  [string] [required]\n  -o, --outputDir  Path to dir output GeoJSON should be written to  [string] [required]\n  -t, --type       Type of files to write.\n                   Specify multiple types with multiple -t arguments.  [choices: \"pmtiles\", \"geojson\"] [default: pmtiles]\n      --dryRun     Don't write out any files.  [boolean] [default: false]",
+      "stderr": ""
+    },
+    {
+      "command": "achievements",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts achievements\n\nGenerates achievements.geojson from map-parser JSON files\n\nOptions:\n      --help       Show help  [boolean]\n      --version    Show version number  [boolean]\n  -m, --map        Source map.\n                   Specify multiple source maps with multiple -m arguments.  [choices: \"usa\", \"europe\"] [default: usa]\n  -i, --inputDir   Path to dir containing achievements.json files  [string] [required]\n  -o, --outputDir  Path to dir output GeoJSON should be written to  [string] [required]\n      --dryRun     Don't write out any files.  [boolean] [default: false]",
+      "stderr": ""
+    },
+    {
+      "command": "search",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts search\n\nGenerates {ats,ets2}-search.geojson from map-parser JSON files\n\nOptions:\n      --help         Show help  [boolean]\n      --version      Show version number  [boolean]\n  -m, --map          Source map. Can only specify one.  [choices: \"usa\", \"europe\"] [default: usa]\n  -i, --inputDir     Path to dir containing parser-generated JSON files  [string] [required]\n  -x, --extraLabels  Path to extra-labels.geojson file (required for usa, ignored for europe)  [string]\n  -o, --outputDir    Path to dir {ats,ets2}-search.geojson should be written to  [string] [required]",
+      "stderr": ""
+    },
+    {
+      "command": "data-subset",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts data-subset\n\nReads parser-generated JSON files, applies focus filtering, and writes the filtered subset back out as JSON files.\n\nOptions:\n      --help             Show help  [boolean]\n      --version          Show version number  [boolean]\n  -m, --map              Source map. Can only specify one.  [choices: \"usa\", \"europe\"] [default: usa]\n  -f, --focusCity        City to focus on. Output files will only contain objects within `focusRadius`.  [string]\n  -c, --focusGameCoords  Game coords to focus on, in \"x,y\" format (e.g., \"-35578,20264\"). Output files will only contain objects within `focusRadius`.  [string]\n  -r, --focusRadius      Distance in meters used to focus output.  [number] [default: 5000]\n  -i, --inputDir         Path to dir containing parser-generated JSON files  [string] [required]\n  -o, --outputDir        Path to dir filtered files should be written to  [string] [required]\n      --dryRun           Don't write out any files.  [boolean] [default: false]",
+      "stderr": ""
+    },
+    {
+      "command": "ets2-villages",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts ets2-villages\n\nGenerates ets2-villages.geojson from krmarci's CSV file\n\nOptions:\n      --help       Show help  [boolean]\n      --version    Show version number  [boolean]\n  -i, --inputDir   Path to dir containing parser-generated JSON files  [string] [required]\n  -o, --outputDir  Path to dir ets2-villages.geojson should be written to  [string] [required]",
+      "stderr": ""
+    },
+    {
+      "command": "prefab-curves",
+      "args": [
+        "--help"
+      ],
+      "exitCode": 0,
+      "stdout": "index.ts prefab-curves\n\nGenerates {usa,europe}-prefab-curves.geojson from map-parser JSON files\n\nOptions:\n      --help             Show help  [boolean]\n      --version          Show version number  [boolean]\n  -m, --map              Source map. Can only specify one.  [choices: \"usa\", \"europe\"] [default: usa]\n  -f, --focusCity        City to focus on. Generated files will only contain objects within `focusRadius`.  [string]\n  -c, --focusGameCoords  Game coords to focus on, in \"x,y\" format (e.g., \"-35578,20264\"). Generated files will only contain objects within `focusRadius`.  [string]\n  -r, --focusRadius      Distance in meters used to focus output.  [number] [default: 5000]\n  -i, --inputDir         Path to dir containing parser-generated JSON files  [string] [required]\n  -o, --outputDir        Path to dir prefab-curves.geojson should be written to  [string] [required]",
+      "stderr": ""
+    }
+  ],
+  "unknownCommand": {
+    "exitCode": 0
+  }
+}

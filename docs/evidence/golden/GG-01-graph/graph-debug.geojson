@@ -1,0 +1,170 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "debugType": "overview",
+        "color": "#0c08"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -96,
+            39
+          ],
+          [
+            -95.9771,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "debugType": "overview",
+        "color": "#0c08"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -96,
+            39
+          ],
+          [
+            -95.9771,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "debugType": "overview",
+        "color": "#0c08"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.9771,
+            39
+          ],
+          [
+            -96,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "debugType": "overview",
+        "color": "#0c08"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.9771,
+            39
+          ],
+          [
+            -95.9543,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "debugType": "overview",
+        "color": "#0c08"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.9543,
+            39
+          ],
+          [
+            -95.9771,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "debugType": "overview",
+        "color": "#0c08"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.9543,
+            39
+          ],
+          [
+            -95.9771,
+            39
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tag": "graphNode",
+        "id": "1",
+        "debugType": "detail"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96,
+          39
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tag": "graphNode",
+        "id": "2",
+        "debugType": "detail"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.9771,
+          39
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "tag": "graphNode",
+        "id": "3",
+        "debugType": "detail"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.9543,
+          39
+        ]
+      }
+    }
+  ]
+}

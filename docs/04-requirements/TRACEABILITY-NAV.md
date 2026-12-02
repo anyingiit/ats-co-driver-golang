@@ -2,7 +2,7 @@
 
 | 项目 | 值 |
 |---|---|
-| 状态 | 草案（P2 提前调研，2026-12-03，nav agent）；2026-12-03 task-90 已按 ADR-017 同步单位链修订（P0-001/002） |
+| 状态 | 草案（P2 提前调研，2026-12-03，nav agent）；2026-12-03 task-90 已按 ADR-017 同步单位链修订（P0-001/002）；task-139 按 ADR-023 修正 route/step distance 单位为 game unit、duration=real second（P4-W2b） |
 | 对应需求 | docs/refactor/04-requirements/REQ-NAV.md（55 条 REQ） |
 | 规则 | 每条 REQ 至少 1 个测试映射；P1 每个 WP3 测试组都能映射到 REQ；P3 起的 Go 测试名回填到本表（TBD-NAV-xxx 为计划 ID，P3 固化） |
 
@@ -169,3 +169,9 @@
 | 2026-12-03 task-90 | 按 ADR-017 改写 REQ-NAV 单位约定（§0.3/§1）与 route/steps/进度/ETA/显示字段注记（REQ-NAV-004/018/025/032/033/038/041/054）；公式中 MAP_SCALE 标注显示标称；样例改为物理米=map metre；P1 测试映射无变化。 |
 | 2026-12-03 task-134 | ADR-023：RawRoute/Neighbor 单位改为 game unit、RawRoute 全量总计；G-03 golden v1.1；同步 §2.2/§2.4/§2.7/§3.1 行 141/155/184/187/323/790 与 revision；P1 映射无变化。 |
 
+## P4-W2b 单位修订记录（ADR-023，task-139）
+
+- **修订**：REQ-NAV 中 RawRoute/Route/ActiveRoute/RouteStep 的 distance 单位由“物理米（=map metre）”改为 **game unit（游戏单位）**；duration 保持 **real second**；RawRoute.distance/duration 明确为 route 边全量求和（route[1..n-1]，非 P1 N-1 bug）；score=selected mode 全边加权和；显示换算仅 server 用 MAP_SCALE 标称（REQ-MAP-048）。
+- **影响面**：REQ-NAV §0.3 term/单位、§1 ActiveRoute、REQ-NAV-032/033/037/048 样例与行为描述、REQ-NAV-054 route/state 显示字段说明；REQ 编号、P1 测试映射不变。
+- **golden**：sealed G-03 routing-vectors v1 的 case totals 仍是 P1 N-1 值（fastest 150/5 等）；P4-W2 按 ADR-023 实现全量求和（300/10 等），待 task-134 生成 G-03 v1.1 后补 golden 断言；nav P4 测试当前断言 route 边全量和。
+- **P4 实现**：clean-room internal/nav routing/routes 已按 ADR-023 实现；step totals 同源求和、ARRIVE=0/0。

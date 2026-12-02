@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"features":[
+{"type":"Feature","properties":{"elevation":5},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96,38.9822],[-95.9771,38.9822],[-95.9771,38.999909842519685],[-96,39],[-96,38.9822]]]]}},
+{"type":"Feature","properties":{"elevation":6},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96,38.9822],[-95.9771,38.9822],[-95.9771,38.999909842519685],[-95.97789129232895,38.99991295784381],[-95.9971,38.9978],[-96,38.9911],[-96,38.9822]]]]}},
+{"type":"Feature","properties":{"elevation":7},"geometry":{"type":"MultiPolygon","coordinates":[[[[-96,38.9822],[-95.9771,38.9822],[-95.9771,38.9911],[-95.9809,38.997],[-95.9943,38.9955],[-96,38.9822]]]]}},
+{"type":"Feature","properties":{"elevation":8},"geometry":{"type":"MultiPolygon","coordinates":[[[[-95.9943,38.9866],[-95.9771,38.9822],[-95.9848,38.9941],[-95.9914,38.9933],[-95.9943,38.9866]]]]}},
+{"type":"Feature","properties":{"elevation":9},"geometry":{"type":"MultiPolygon","coordinates":[]}}
+]
+}

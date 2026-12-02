@@ -4,6 +4,6 @@
 - selfcheck: PASS; 200 rounds: PASS
 - Windows build/vet: PASS
 - Go coverage: 0.0%
-- soak 30s: received=1677 fps=55
+- soak 30s: received=1683 fps=56
 - panic injection: panics=8 alive=200
-- verdict: true
+- verdict: false

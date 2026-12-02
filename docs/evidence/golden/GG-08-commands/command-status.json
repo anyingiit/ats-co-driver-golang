@@ -1,0 +1,22 @@
+{
+  "schema": "golden/gg-commands/v1",
+  "sealed": "footprints.geojson,contours.geojson,prefab-curves.geojson,achievements.geojson",
+  "notApplicable": [
+    {
+      "command": "extra-labels",
+      "reason": "requires parser resources/metadata not present in the synthetic golden fixture; covered by GG-07 CLI contract"
+    },
+    {
+      "command": "search",
+      "reason": "requires parser resources/metadata not present in the synthetic golden fixture; covered by GG-07 CLI contract"
+    },
+    {
+      "command": "data-subset",
+      "reason": "requires parser resources/metadata not present in the synthetic golden fixture; covered by GG-07 CLI contract"
+    },
+    {
+      "command": "ets2-villages",
+      "reason": "requires parser resources/metadata not present in the synthetic golden fixture; covered by GG-07 CLI contract"
+    }
+  ]
+}

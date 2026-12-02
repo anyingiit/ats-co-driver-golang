@@ -2,7 +2,7 @@
   "schema": "p4-coverage/v1",
   "ok": false,
   "strict": false,
-  "test_rc": 1,
+  "test_rc": 0,
   "statements": {
     "total": 0,
     "covered": 0,

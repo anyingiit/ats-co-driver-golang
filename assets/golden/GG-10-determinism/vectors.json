@@ -1,0 +1,14 @@
+{
+  "schema": "golden/gg-determinism/v1",
+  "checks": {
+    "graphSameInputShaEqual": true,
+    "graphSha256": "e876a66cf2285c5918bb57523a3014f3279f63a888d61ddae4edc970ff8b7c42",
+    "mapFeatureCount": 8,
+    "mapSameInputStable": true
+  },
+  "timingsMs": {
+    "graphBuild": 1.015042,
+    "mapConvert": 28.124458
+  },
+  "note": "timings informational only; determinism checks are the golden part"
+}

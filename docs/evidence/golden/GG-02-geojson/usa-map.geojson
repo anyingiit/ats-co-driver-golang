@@ -1,0 +1,13 @@
+{
+"type": "FeatureCollection",
+"features":[
+{"type":"Feature","properties":{"type":"debug"},"geometry":{"type":"Polygon","coordinates":[[[-96.00000000000001,38.99999999999999],[-95.977138941426,38.999997765335245],[-95.9771447030465,38.9821939461362],[-96.00000000000001,38.98219618023662],[-96.00000000000001,38.99999999999999]]]}},
+{"type":"Feature","properties":{"type":"road","roadType":"local","leftLanes":1,"rightLanes":1,"hidden":false,"secret":false,"lookToken":"look","dlcGuard":0,"startNodeUid":"1","endNodeUid":"2"},"geometry":{"type":"LineString","coordinates":[[-96.00000000000001,38.99999999999999],[-95.977138941426,38.999997765335245]]},"id":"64"},
+{"type":"Feature","properties":{"type":"road","roadType":"local","leftLanes":1,"rightLanes":1,"hidden":false,"secret":false,"lookToken":"look","dlcGuard":0,"startNodeUid":"2","endNodeUid":"3"},"geometry":{"type":"LineString","coordinates":[[-95.977138941426,38.999997765335245],[-95.95427788574546,38.9999910613414]]},"id":"65"},
+{"type":"Feature","properties":{"type":"country","name":"Country"},"geometry":{"type":"Point","coordinates":[-96.00000000000001,38.99999999999999]}},
+{"type":"Feature","properties":{"type":"poi","sprite":"parking_ico","poiType":"facility","dlcGuard":0,"prefabUid":"a","secret":false},"geometry":{"type":"Point","coordinates":[-95.99977139056206,38.99964392329479]}},
+{"type":"Feature","properties":{"type":"debug","name":"node","nodeUid":"1","nodeForwardItemUid":"64","nodeBackwardItemUid":"0"},"geometry":{"type":"Point","coordinates":[-96.00000000000001,38.99999999999999]}},
+{"type":"Feature","properties":{"type":"debug","name":"node","nodeUid":"2","nodeForwardItemUid":"65","nodeBackwardItemUid":"64"},"geometry":{"type":"Point","coordinates":[-95.977138941426,38.999997765335245]}},
+{"type":"Feature","properties":{"type":"debug","name":"node","nodeUid":"3","nodeForwardItemUid":"0","nodeBackwardItemUid":"65"},"geometry":{"type":"Point","coordinates":[-95.95427788574546,38.9999910613414]}}
+]
+}

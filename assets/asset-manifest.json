@@ -8,8 +8,8 @@
       "bytes": 8788885
     },
     "golden-evidence": {
-      "files": 79,
-      "bytes": 463259
+      "files": 95,
+      "bytes": 500613
     },
     "icons": {
       "files": 4,
@@ -766,17 +766,145 @@
       "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
     },
     {
+      "path": "assets/golden/GG-01-graph/graph-debug.geojson",
+      "sha256": "6feb9f647a5a471d650d03e7d53b60a002a147191639c42fdacb5cd409b0fe64",
+      "size": 2893,
+      "source": "docs/refactor/evidence/golden/GG-01-graph/graph-debug.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-01-graph/usa-graph-demo.json",
+      "sha256": "ea18cf540e3145c0f3131857579d9cc8032fde9022656dbced9540b798f07616",
+      "size": 1594,
+      "source": "docs/refactor/evidence/golden/GG-01-graph/usa-graph-demo.json",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-01-graph/usa-graph.json",
+      "sha256": "e876a66cf2285c5918bb57523a3014f3279f63a888d61ddae4edc970ff8b7c42",
+      "size": 4823,
+      "source": "docs/refactor/evidence/golden/GG-01-graph/usa-graph.json",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-02-geojson/usa-map.geojson",
+      "sha256": "a71f9ed5e0691f41d075c63fd0f2c121fbe989432f44002d0f3dc6d2e6ec281e",
+      "size": 1997,
+      "source": "docs/refactor/evidence/golden/GG-02-geojson/usa-map.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-04-roundabouts/usa-roundabouts.json",
+      "sha256": "2b37e2a8132adeab307722cff0f894e180760b9e170d1da0874d4fd613669386",
+      "size": 39,
+      "source": "docs/refactor/evidence/golden/GG-04-roundabouts/usa-roundabouts.json",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-07-cli/cli-contract.json",
+      "sha256": "949005c493388aeb0824a684cf80634afd943aaf15b4aefa884d96b81ca27c29",
+      "size": 12007,
+      "source": "docs/refactor/evidence/golden/GG-07-cli/cli-contract.json",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-08-commands/achievements.geojson",
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d",
+      "size": 48,
+      "source": "docs/refactor/evidence/golden/GG-08-commands/achievements.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-08-commands/command-status.json",
+      "sha256": "144d9270d321e7baa23ee9698a64ffcf37d749e14da0a7dc26d7e81bb79c5dae",
+      "size": 849,
+      "source": "docs/refactor/evidence/golden/GG-08-commands/command-status.json",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-08-commands/contours.geojson",
+      "sha256": "75ee18443bc540584c332889478ccc49b1f622a44abc0a6247e14abc4b4bd597",
+      "size": 997,
+      "source": "docs/refactor/evidence/golden/GG-08-commands/contours.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-08-commands/footprints.geojson",
+      "sha256": "feceb1832d18a3f464f826616abdd032baaaba05525944d3f775416098d6e534",
+      "size": 354,
+      "source": "docs/refactor/evidence/golden/GG-08-commands/footprints.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-08-commands/prefab-curves.geojson",
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d",
+      "size": 48,
+      "source": "docs/refactor/evidence/golden/GG-08-commands/prefab-curves.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-09-conversions/achievements.geojson",
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d",
+      "size": 48,
+      "source": "docs/refactor/evidence/golden/GG-09-conversions/achievements.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-09-conversions/contours.geojson",
+      "sha256": "75ee18443bc540584c332889478ccc49b1f622a44abc0a6247e14abc4b4bd597",
+      "size": 997,
+      "source": "docs/refactor/evidence/golden/GG-09-conversions/contours.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-09-conversions/footprints.geojson",
+      "sha256": "feceb1832d18a3f464f826616abdd032baaaba05525944d3f775416098d6e534",
+      "size": 354,
+      "source": "docs/refactor/evidence/golden/GG-09-conversions/footprints.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-09-conversions/prefab-curves.geojson",
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d",
+      "size": 48,
+      "source": "docs/refactor/evidence/golden/GG-09-conversions/prefab-curves.geojson",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
+      "path": "assets/golden/GG-10-determinism/vectors.json",
+      "sha256": "c5345f94825dd56153e99c99cb2aac42dca68ab9d657b4353b4b8fd3e0a74c70",
+      "size": 400,
+      "source": "docs/refactor/evidence/golden/GG-10-determinism/vectors.json",
+      "category": "golden-evidence",
+      "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
+    },
+    {
       "path": "assets/golden/MANIFEST.json",
-      "sha256": "0ddaca46b778b3c8d7938d3c7c75f0867e620cd2500b696fed934d44f2282717",
-      "size": 20552,
+      "sha256": "8ef76464c3628b088eaf35a7be25d0e088f46e41d4dff6728a5dc7cd801b6066",
+      "size": 27325,
       "source": "docs/refactor/evidence/golden/MANIFEST.json",
       "category": "golden-evidence",
       "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
     },
     {
       "path": "assets/golden/README.md",
-      "sha256": "d0590cc75d1c81e6440fb81d3367b5fd839f9afb309367680b4ae9969e796413",
-      "size": 7841,
+      "sha256": "c5b87b12058de0695bf48a331be985a44cfb4fdf8d4e6aca08b3995b87f04673",
+      "size": 10926,
       "source": "docs/refactor/evidence/golden/README.md",
       "category": "golden-evidence",
       "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"
