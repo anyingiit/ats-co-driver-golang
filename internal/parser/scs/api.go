@@ -43,6 +43,9 @@ func (a *Archive) ReadPlainData(e *Entry) ([]byte, error) {
 	return a.readData(p)
 }
 
+// ReadPlain decompresses p using the archive bytes (test/port API).
+func (a *Archive) ReadPlain(p PlainMeta) ([]byte, error) { return a.readData(p) }
+
 // RawData returns the stored (still compressed) bytes for p.
 func (a *Archive) RawData(p PlainMeta) ([]byte, error) { return a.rawData(p) }
 

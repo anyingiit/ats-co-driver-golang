@@ -3,9 +3,7 @@ package scs
 import (
 	"bytes"
 	"compress/zlib"
-	"crypto/sha256"
 	"encoding/binary"
-	"encoding/hex"
 	"fmt"
 	"io"
 	"os"
@@ -274,5 +272,3 @@ func (a *Archive) readFile(e *Entry) ([]byte, error) {
 	}
 	return a.readData(p)
 }
-
-func sha256hex(b []byte) string { s := sha256.Sum256(b); return hex.EncodeToString(s[:]) }
