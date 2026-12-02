@@ -196,7 +196,14 @@ func PostProcess(in Input) (*Assembly, error) {
 		case 41: // Trajectory
 			checkNodes(it["nodeUids"])
 			add("trajectories", it)
-		case 1, 2, 44: // Terrain/Building/Curve: elevation only
+		case 1: // Terrain: elevation only
+			for _, k := range []string{"startNodeUid", "endNodeUid"} {
+				if uid, ok := it[k].(uint64); ok {
+					elevation[uid] = true
+				}
+			}
+		case 2, 44: // Building/Curve: dividers + elevation
+			add("dividers", it)
 			for _, k := range []string{"startNodeUid", "endNodeUid"} {
 				if uid, ok := it[k].(uint64); ok {
 					elevation[uid] = true
