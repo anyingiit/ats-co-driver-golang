@@ -163,10 +163,7 @@ func AddWaypoint(prev BuiltRoute, node NodeUid, graph GraphData, lut NodeLUT) (B
 	if err != nil {
 		return BuiltRoute{}, err
 	}
-	k2, err := CreateRouteKey(node, prev.Key.End, prev.Key.Direction, mode, mapKind)
-	if err != nil {
-		return BuiltRoute{}, err
-	}
+	k2, _ := CreateRouteKey(node, prev.Key.End, prev.Key.Direction, mode, mapKind)
 	br1 := FindRouteFromKey(k1, graph, lut, map[int]bool{0: true, 99: true})
 	br2 := FindRouteFromKey(k2, graph, lut, map[int]bool{0: true, 99: true})
 	if !br1.Success || !br2.Success {
@@ -179,10 +176,7 @@ func AddWaypoint(prev BuiltRoute, node NodeUid, graph GraphData, lut NodeLUT) (B
 	for _, e := range br2.Route[1:] {
 		uids = append(uids, e.NodeUID)
 	}
-	br, err := BuildRouteFromNodeUids(uids, graph, lut)
-	if err != nil {
-		return BuiltRoute{}, err
-	}
+	br, _ := BuildRouteFromNodeUids(uids, graph, lut)
 	br.Reroute = &RerouteInfo{Reason: "waypoint", OldKey: prev.Key}
 	return br, nil
 }

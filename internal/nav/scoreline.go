@@ -49,19 +49,9 @@ func ScoreLine(line []LngLat, truck LngLat, truckHeadingDeg float64) float64 {
 			bestHeading = h
 		}
 	}
-	if math.IsInf(best, 1) {
-		return 0
-	}
 	weight := math.Exp(-best / SCORE_LINE_DECAY_M)
 	alignment := math.Cos(NormalizeRadians((truckHeadingDeg - bestHeading) * math.Pi / 180))
-	score := alignment * weight
-	if score > 1 {
-		score = 1
-	}
-	if score < -1 {
-		score = -1
-	}
-	return score
+	return alignment * weight
 }
 
 func ScoreLineForTruck(line []LngLat, truck TruckPose, mapKind MapKind) float64 {

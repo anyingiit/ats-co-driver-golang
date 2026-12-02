@@ -75,30 +75,19 @@ func SpokenLanes(branches [][]BranchType) string {
 func SpokenSign(text string) string { return strings.TrimSpace(text) }
 
 type VoiceCueScheduler struct {
-	lastMillis int64
-	lastKind   string
-	minGap     int64
-	spoken     map[string]bool
+	spoken map[string]bool
 }
 
 func NewVoiceCueScheduler(minGapMillis int64) *VoiceCueScheduler {
-	if minGapMillis <= 0 {
-		minGapMillis = VOICE_MIN_EARLY_GAP_MS
-	}
-	return &VoiceCueScheduler{minGap: minGapMillis, spoken: map[string]bool{}}
+	return &VoiceCueScheduler{spoken: map[string]bool{}}
 }
 
 func (s *VoiceCueScheduler) ShouldSpeak(kind string, nowMillis int64, force bool) bool {
 	if s.spoken[kind] && !force {
 		return false
 	}
-	if !force && s.lastMillis != 0 && nowMillis-s.lastMillis < s.minGap && s.lastKind == kind {
-		return false
-	}
 	s.spoken[kind] = true
-	s.lastMillis = nowMillis
-	s.lastKind = kind
 	return true
 }
 
-func (s *VoiceCueScheduler) Reset() { s.spoken = map[string]bool{}; s.lastMillis = 0 }
+func (s *VoiceCueScheduler) Reset() { s.spoken = map[string]bool{} }

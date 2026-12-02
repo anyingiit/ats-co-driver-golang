@@ -1,6 +1,7 @@
 package nav
 
 import (
+	"errors"
 	"sort"
 	"strings"
 )
@@ -14,7 +15,7 @@ type SearchRequest struct {
 func CreateSearchRequest(input string, limit int) (SearchRequest, error) {
 	input = strings.TrimSpace(input)
 	if len(input) < 1 {
-		return SearchRequest{}, errString("empty search input")
+		return SearchRequest{}, errors.New("empty search input")
 	}
 	if limit <= 0 {
 		limit = 20
@@ -24,10 +25,6 @@ func CreateSearchRequest(input string, limit int) (SearchRequest, error) {
 	}
 	return SearchRequest{Input: input, Limit: limit}, nil
 }
-
-type errString string
-
-func (e errString) Error() string { return string(e) }
 
 type SearchResult struct {
 	Kind     string

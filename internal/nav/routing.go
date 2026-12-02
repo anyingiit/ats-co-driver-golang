@@ -1,6 +1,7 @@
 package nav
 
 import (
+	"bytes"
 	"container/heap"
 	"encoding/json"
 	"fmt"
@@ -57,7 +58,7 @@ func LoadGraph(data []byte) (GraphData, NodeLUT, error) {
 		}
 	}
 	if graw, ok := raw["graph"]; ok {
-		trimmed := bytesTrimLeft(graw)
+		trimmed := bytes.TrimLeft(graw, " \n\t\r")
 		if len(trimmed) > 0 && trimmed[0] == '[' {
 			var pairs [][]json.RawMessage
 			if err := json.Unmarshal(graw, &pairs); err != nil {
@@ -99,7 +100,9 @@ func LoadGraph(data []byte) (GraphData, NodeLUT, error) {
 	if len(graph) == 0 {
 		var nodes []graphNode
 		if nraw, ok := raw["nodes"]; ok {
-			_ = json.Unmarshal(nraw, &nodes)
+			if err := json.Unmarshal(nraw, &nodes); err != nil {
+				return nil, nil, err
+			}
 		}
 		for _, n := range nodes {
 			if err := addGraphNode(graph, n.UID, n.Forward, n.Backward); err != nil {
@@ -113,13 +116,6 @@ func LoadGraph(data []byte) (GraphData, NodeLUT, error) {
 		}
 	}
 	return graph, lut, nil
-}
-
-func bytesTrimLeft(b []byte) []byte {
-	for len(b) > 0 && (b[0] == ' ' || b[0] == '\n' || b[0] == '\t' || b[0] == '\r') {
-		b = b[1:]
-	}
-	return b
 }
 
 func addGraphNode(graph GraphData, uid string, fwd, bwd []graphEdge) error {
@@ -199,6 +195,7 @@ func FindRoute(key RouteKey, graph GraphData, lut NodeLUT, enabled map[int]bool)
 	}
 	dist := map[routeState]float64{{key.Start, key.Direction}: 0}
 	prev := map[routeState]routeState{}
+	chosen := map[routeState]Neighbor{}
 	pq := &priorityQueue{}
 	heap.Init(pq)
 	heap.Push(pq, &pqItem{node: key.Start, direction: key.Direction})
@@ -235,6 +232,7 @@ func FindRoute(key RouteKey, graph GraphData, lut NodeLUT, enabled map[int]bool)
 			if old, ok := dist[st]; !ok || nc < old {
 				dist[st] = nc
 				prev[st] = state
+				chosen[st] = e
 				heap.Push(pq, &pqItem{node: e.NodeUID, direction: nextDir, cost: nc})
 			}
 		}
@@ -242,21 +240,18 @@ func FindRoute(key RouteKey, graph GraphData, lut NodeLUT, enabled map[int]bool)
 	if found == nil {
 		return RawRoute{Success: false, Key: key, Mode: key.Mode, NumIters: iters}
 	}
-	var states []routeState
+	var rev []routeState
 	for st := *found; ; {
-		states = append(states, st)
+		rev = append(rev, st)
 		p, ok := prev[st]
 		if !ok {
 			break
 		}
-		if p.node == key.Start && p.direction == key.Direction {
-			break
-		}
 		st = p
 	}
-	// reconstruct forward
-	for i, j := 0, len(states)-1; i < j; i, j = i+1, j-1 {
-		states[i], states[j] = states[j], states[i]
+	states := make([]routeState, 0, len(rev))
+	for i := len(rev) - 1; i >= 0; i-- {
+		states = append(states, rev[i])
 	}
 	route := []Neighbor{{NodeUID: key.Start, Distance: 0, Duration: 0, Direction: key.Direction, DlcGuard: -1}}
 	var totalD, totalDur, score float64
@@ -264,37 +259,7 @@ func FindRoute(key RouteKey, graph GraphData, lut NodeLUT, enabled map[int]bool)
 		if st.node == key.Start {
 			continue
 		}
-		ns := graph[key.Start]
-		_ = ns
-		// find edge from previous state
-		var prevNode NodeUid
-		if len(route) > 0 {
-			prevNode = route[len(route)-1].NodeUID
-		}
-		var edge Neighbor
-		foundEdge := false
-		edges := graph[prevNode].Forward
-		if key.Direction == Backward {
-			edges = graph[prevNode].Backward
-		}
-		_ = foundEdge
-		for _, e := range edges {
-			if e.NodeUID == st.node {
-				edge = e
-				foundEdge = true
-				break
-			}
-		}
-		if !foundEdge {
-			edges = graph[prevNode].Backward
-			for _, e := range edges {
-				if e.NodeUID == st.node {
-					edge = e
-					foundEdge = true
-					break
-				}
-			}
-		}
+		edge := chosen[st]
 		route = append(route, edge)
 		totalD += edge.Distance
 		totalDur += edge.Duration

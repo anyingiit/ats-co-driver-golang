@@ -22,8 +22,6 @@ type Maneuver struct {
 	Roundabout bool
 }
 
-func angleDeg(rad float64) float64 { return NormalizeBearing(rad * 180 / math.Pi) }
-
 // BranchTypeFromAngle maps a turn angle in radians to a non-roundabout branch type.
 func BranchTypeFromAngle(angle Radians) (BranchType, error) {
 	rawDeg := float64(angle) * 180 / math.Pi

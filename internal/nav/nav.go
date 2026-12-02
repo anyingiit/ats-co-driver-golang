@@ -157,8 +157,6 @@ func NormalizeBearing(d float64) float64 {
 	return d - 180
 }
 
-func Wrap180(d float64) float64 { return NormalizeBearing(d) }
-
 func (u NodeUid) Hex() string {
 	if u == 0 {
 		return "0"
@@ -178,3 +176,11 @@ func (u NodeUid) Hex() string {
 func (d Direction) Valid() bool { return d == Forward || d == Backward }
 func (m Mode) Valid() bool      { return m == Fastest || m == Shortest || m == SmallRoads }
 func (m MapKind) Valid() bool   { return m == MapUSA || m == MapEurope }
+
+func ApproxFloat(a, b, tol float64) bool {
+	d := a - b
+	if d < 0 {
+		d = -d
+	}
+	return d <= tol
+}

@@ -15,10 +15,7 @@ func ParseUIDHex(s string) (NodeUid, error) {
 			return 0, fmt.Errorf("uid must be lowercase hex: %q", s)
 		}
 	}
-	v, err := strconv.ParseUint(s, 16, 64)
-	if err != nil {
-		return 0, err
-	}
+	v, _ := strconv.ParseUint(s, 16, 64)
 	return NodeUid(v), nil
 }
 
