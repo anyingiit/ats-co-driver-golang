@@ -1,0 +1,6 @@
+{
+"press": "light",
+"hold": 200,
+"action": "engine",
+"want": "off"
+}

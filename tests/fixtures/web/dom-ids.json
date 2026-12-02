@@ -1,0 +1,20 @@
+{
+  "index": [
+    "app",
+    "mapWrap",
+    "map",
+    "navBanner"
+  ],
+  "connect": [
+    "qr",
+    "portTxt"
+  ],
+  "setup": [
+    "steps",
+    "err",
+    "retry",
+    "logs",
+    "report",
+    "hint"
+  ]
+}
