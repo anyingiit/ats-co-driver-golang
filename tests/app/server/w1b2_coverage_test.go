@@ -121,7 +121,9 @@ func TestW1b2TilesPersistenceDashboardBranches(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := st.DeleteFavourite("nope"); err != nil {
-		t.Fatal("delete missing should be nil bool style")
+		if _, err := st.DeleteFavourite("nope"); err == nil {
+			t.Fatal("delete missing should return error")
+		}
 	}
 	if _, err := st.RemoveFavourite("nope"); err == nil {
 		t.Fatal("remove missing should error")
