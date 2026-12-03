@@ -89,6 +89,7 @@ static int connect_ipc() {
 #ifdef SO_NOSIGPIPE
     int one=1; setsockopt(s,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof one);
 #endif
+  return s;
 }
 static void put_u64(std::string &h, uint64_t v) { for(int i=7;i>=0;i--) h += (char)((v>>(i*8))&0xff); }
 static bool send_frame(uint8_t type, const std::string &payload) {
