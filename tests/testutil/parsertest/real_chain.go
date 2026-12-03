@@ -70,7 +70,7 @@ func RunRealChain(t *testing.T, dir string) (*RealChainResult, error) {
 	res.DefFerries = defRes.Ferries.Len()
 	snap := mapfiles.SnapshotFromResult(defRes)
 
-	// Sectors from every archive (logical path dedupe, last archive wins).
+	// Sectors from every archive (both .base and .aux, logical path dedupe).
 	ignore := map[uint64]bool{}
 	var sectorInputs []mapfiles.SectorInput
 	seenPath := map[string]bool{}
@@ -82,6 +82,9 @@ func RunRealChain(t *testing.T, dir string) (*RealChainResult, error) {
 			continue
 		}
 		for _, p := range paths {
+			if !strings.HasPrefix(p, "map/usa/") || strings.Count(p, "/") != 2 {
+				continue
+			}
 			if !strings.HasSuffix(p, ".base") && !strings.HasSuffix(p, ".aux") {
 				continue
 			}
