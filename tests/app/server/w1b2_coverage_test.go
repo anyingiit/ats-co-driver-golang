@@ -149,11 +149,13 @@ func TestW1b2TilesPersistenceDashboardBranches(t *testing.T) {
 			t.Fatalf("%s %s=%d want %d body=%s", tc.method, tc.path, rec.Code, tc.want, rec.Body.String())
 		}
 	}
+	// Legacy contract (REQ-UIAPI-009): /api/voice/test ignores the body and
+	// always answers 200 with {}; the platform error is swallowed.
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest("POST", "/api/voice/test", strings.NewReader("{bad"))
 	h.ServeHTTP(rec, req)
-	if rec.Code != 400 {
-		t.Fatalf("voice/test invalid-json=%d", rec.Code)
+	if rec.Code != 200 {
+		t.Fatalf("voice/test invalid-json=%d want 200", rec.Code)
 	}
 	_ = appserver.New(appserver.Config{Home: t.TempDir(), Port: 0})
 	_ = protocol.LegacyState(true, "ats", false, nil, nil, nil, nil, nil)
