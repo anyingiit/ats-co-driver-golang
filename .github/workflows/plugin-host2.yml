@@ -26,8 +26,8 @@ jobs:
           bash plugin-shim/build.sh
           bash tests/plugin/p7/host/build.sh
           ls -l plugin-shim/out tests/plugin/p7/host/out
-      - name: plugin host / replay / B2 ABI tests (Linux lane runs host+replay+ABI; full plugin integration suite stays macOS lane)
-        run: go test -v ./tests/plugin/p7/... ./tests/plugin/contracts/...
+      - name: plugin ABI / IPC replay tests (Linux lane; real-plugin dlopen + host replay is the macOS lane)
+        run: go test -v ./tests/plugin/p7/ -run 'TestB2RegistrationParity|TestTraceReplayIPC' -timeout 120s
   windows:
     runs-on: windows-latest
     steps:
