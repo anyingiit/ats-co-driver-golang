@@ -44,6 +44,9 @@ type Config struct {
 	GameLogPath   string
 	DLCInterval   time.Duration
 	GeoJSONPath   string
+	Listeners     ListenerFactory
+	Dialer        Dialer
+	Ports         PortAllocator
 	StateInterval time.Duration
 	ReadyWriter   io.Writer
 	Clock         dashboard.Clock
