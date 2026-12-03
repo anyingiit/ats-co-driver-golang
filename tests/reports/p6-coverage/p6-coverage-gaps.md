@@ -1,14 +1,14 @@
 # P6 coverage gaps (generated)
 
 - ok: False
-- statements: 13777/13846 (99.5%)
-- functions: 1502/1508 (99.6%)
-- blocks: 9114/9169 (99.4%)
+- statements: 13818/13849 (99.78%)
+- functions: 1506/1508 (99.87%)
+- blocks: 9136/9171 (99.62%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
 | cmd/ats-co-driver | 276 | 276 | 100.00 | 98.95 |
-| internal/app/server | 269 | 203 | 75.46 | 74.85 |
+| internal/app/server | 269 | 240 | 89.22 | 85.96 |
 | internal/assets | 45 | 45 | 100.00 | 100.00 |
 | internal/build | 684 | 684 | 100.00 | 100.00 |
 | internal/cli | 103 | 103 | 100.00 | 100.00 |
@@ -20,7 +20,7 @@
 | internal/generator/roundabouts | 78 | 78 | 100.00 | 100.00 |
 | internal/generator/serialize | 57 | 57 | 100.00 | 100.00 |
 | internal/generator/spritesheet | 82 | 82 | 100.00 | 100.00 |
-| internal/launcher | 902 | 900 | 99.78 | 99.05 |
+| internal/launcher | 905 | 903 | 99.78 | 99.06 |
 | internal/libs/base | 199 | 199 | 100.00 | 100.00 |
 | internal/libs/geom | 105 | 105 | 100.00 | 100.00 |
 | internal/libs/ioutil | 57 | 57 | 100.00 | 100.00 |
@@ -55,4 +55,4 @@
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
 | internal/server/voice | 29 | 29 | 100.00 | 100.00 |
-| internal/sys | 176 | 175 | 99.43 | 99.29 |
+| internal/sys | 176 | 176 | 100.00 | 100.00 |

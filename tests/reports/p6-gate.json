@@ -1,15 +1,15 @@
 {
   "schema": "p6-gate/v1",
-  "generated": "2026-12-03T02:41:50.510979+00:00",
+  "generated": "2026-12-03T03:17:56.642032+00:00",
   "mode": "report-only",
   "with_race": true,
-  "with_coverage": false,
+  "with_coverage": true,
   "skip_tests": false,
   "gates": {
     "G1": "pass",
     "G2": "fail",
-    "G3": "fail",
-    "G4": "partial",
+    "G3": "pass",
+    "G4": "fail",
     "G5": "pass",
     "G6": "pass",
     "G7": "pass",
@@ -20,7 +20,7 @@
   "main_repo": "/Users/user_laptop/Workspace/ats-co-driver",
   "perf": {
     "schema": "p6/perf/v1",
-    "version_wall_ms": 455.72,
+    "version_wall_ms": 455.4,
     "budget_ms": 2000,
     "ok": true
   },
@@ -28,131 +28,484 @@
     "schema": "p6-coverage/v1",
     "ok": false,
     "strict": true,
-    "inputs": [
-      "tests/reports/p6-coverage/host"
+    "packages": [
+      {
+        "package": "cmd/ats-co-driver",
+        "statements": 276,
+        "covered": 276,
+        "pct": 100.0,
+        "blocksPct": 98.95
+      },
+      {
+        "package": "internal/app/server",
+        "statements": 269,
+        "covered": 240,
+        "pct": 89.22,
+        "blocksPct": 85.96
+      },
+      {
+        "package": "internal/assets",
+        "statements": 45,
+        "covered": 45,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/build",
+        "statements": 684,
+        "covered": 684,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/cli",
+        "statements": 103,
+        "covered": 103,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/generator/cli",
+        "statements": 54,
+        "covered": 54,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/generator/commands",
+        "statements": 178,
+        "covered": 178,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/generator/geojson",
+        "statements": 223,
+        "covered": 223,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/generator/graph",
+        "statements": 156,
+        "covered": 156,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/generator/loader",
+        "statements": 63,
+        "covered": 63,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/generator/roundabouts",
+        "statements": 78,
+        "covered": 78,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/generator/serialize",
+        "statements": 57,
+        "covered": 57,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/generator/spritesheet",
+        "statements": 82,
+        "covered": 82,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/launcher",
+        "statements": 905,
+        "covered": 903,
+        "pct": 99.78,
+        "blocksPct": 99.06
+      },
+      {
+        "package": "internal/libs/base",
+        "statements": 199,
+        "covered": 199,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/libs/geom",
+        "statements": 105,
+        "covered": 105,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/libs/ioutil",
+        "statements": 57,
+        "covered": 57,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/libs/jsonx",
+        "statements": 153,
+        "covered": 153,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/libs/map",
+        "statements": 554,
+        "covered": 554,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/libs/proj",
+        "statements": 48,
+        "covered": 48,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/libs/rtree",
+        "statements": 32,
+        "covered": 32,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/mapdata",
+        "statements": 482,
+        "covered": 482,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/nav",
+        "statements": 963,
+        "covered": 963,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/binary",
+        "statements": 28,
+        "covered": 28,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/cli",
+        "statements": 40,
+        "covered": 40,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/def",
+        "statements": 1950,
+        "covered": 1950,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/logger",
+        "statements": 4,
+        "covered": 4,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/mapfiles",
+        "statements": 376,
+        "covered": 376,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/output",
+        "statements": 76,
+        "covered": 76,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/pipeline",
+        "statements": 277,
+        "covered": 277,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/schema",
+        "statements": 8,
+        "covered": 8,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/scs",
+        "statements": 224,
+        "covered": 224,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/sector",
+        "statements": 667,
+        "covered": 667,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/parser/sii",
+        "statements": 217,
+        "covered": 217,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/platform",
+        "statements": 587,
+        "covered": 587,
+        "pct": 100.0,
+        "blocksPct": 99.56
+      },
+      {
+        "package": "internal/plugin/httpapi",
+        "statements": 157,
+        "covered": 157,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/plugin/ipc",
+        "statements": 47,
+        "covered": 47,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/plugin/panicbound",
+        "statements": 3,
+        "covered": 3,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/plugin/state",
+        "statements": 67,
+        "covered": 67,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/protocol",
+        "statements": 71,
+        "covered": 71,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/server/controls",
+        "statements": 60,
+        "covered": 60,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/server/dashboard",
+        "statements": 2009,
+        "covered": 2009,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/server/persistence",
+        "statements": 218,
+        "covered": 218,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/server/routing",
+        "statements": 100,
+        "covered": 100,
+        "pct": 100.0,
+        "blocksPct": 98.41
+      },
+      {
+        "package": "internal/server/suggest",
+        "statements": 76,
+        "covered": 76,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/server/telemetry",
+        "statements": 333,
+        "covered": 333,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/server/tiles",
+        "statements": 283,
+        "covered": 283,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/server/voice",
+        "statements": 29,
+        "covered": 29,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/sys",
+        "statements": 176,
+        "covered": 176,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      }
     ],
-    "profiles": 12,
+    "packageGaps": [
+      {
+        "package": "internal/app/server",
+        "statements": 269,
+        "covered": 240,
+        "pct": 89.22,
+        "blocksPct": 85.96
+      },
+      {
+        "package": "internal/launcher",
+        "statements": 905,
+        "covered": 903,
+        "pct": 99.78,
+        "blocksPct": 99.06
+      }
+    ],
+    "collectionGroups": [
+      {
+        "group": "libs",
+        "rc": 0
+      },
+      {
+        "group": "navigation",
+        "rc": 0
+      },
+      {
+        "group": "parser",
+        "rc": 0
+      },
+      {
+        "group": "generator",
+        "rc": 0
+      },
+      {
+        "group": "app",
+        "rc": 0
+      },
+      {
+        "group": "suggest",
+        "rc": 0
+      },
+      {
+        "group": "plugin",
+        "rc": 0
+      },
+      {
+        "group": "web",
+        "rc": 0
+      },
+      {
+        "group": "map",
+        "rc": 0
+      },
+      {
+        "group": "build",
+        "rc": 0
+      },
+      {
+        "group": "integration",
+        "rc": 0
+      },
+      {
+        "group": "internal",
+        "rc": 0
+      },
+      {
+        "group": "cmd",
+        "rc": 0
+      },
+      {
+        "group": "plugin",
+        "rc": 0
+      },
+      {
+        "group": "web",
+        "rc": 0
+      },
+      {
+        "group": "map",
+        "rc": 0
+      },
+      {
+        "group": "build",
+        "rc": 0
+      },
+      {
+        "group": "integration",
+        "rc": 0
+      },
+      {
+        "group": "internal",
+        "rc": 0
+      },
+      {
+        "group": "cmd",
+        "rc": 0
+      }
+    ],
+    "testPackages": 41,
+    "inputs": [
+      "/Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p6-coverage/host"
+    ],
+    "profiles": 13,
     "covdataDirs": 0,
-    "blocksProfile": 9090,
+    "blocksProfile": 9171,
     "statements": {
-      "covered": 12307,
-      "total": 13713,
-      "pct": 89.747
+      "covered": 13818,
+      "total": 13849,
+      "pct": 99.7762
     },
     "functions": {
-      "covered": 1439,
-      "total": 1507,
-      "pct": 95.4877
+      "covered": 1506,
+      "total": 1508,
+      "pct": 99.8674
     },
     "blocks": {
-      "covered": 8164,
-      "total": 9090,
-      "pct": 89.813
+      "covered": 9136,
+      "total": 9171,
+      "pct": 99.6184
     },
     "errors": [
-      "statements 89.75% < 100%",
-      "functions 95.49% < 100%",
-      "blocks 89.81% < 95%"
+      "statements 99.78% < 100%",
+      "functions 99.87% < 100%"
     ],
     "uncoveredFunctions": [
       {
-        "file": "internal/app/server/transport.go",
-        "func": "Dial",
+        "file": "internal/app/server/server.go",
+        "func": "Snapshot",
         "pct": 0.0
       },
       {
-        "file": "internal/build/packaging.go",
-        "func": "copyTree",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/build/packaging.go",
-        "func": "signMacApp",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/build/packaging.go",
-        "func": "unsignedSHA",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/build/packaging.go",
-        "func": "zipDir",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/build/windows.go",
-        "func": "RenderInnoISS",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/build/windows.go",
-        "func": "AuthenticodeSignCommand",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/build/windows.go",
-        "func": "WriteInnoISS",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/generator/commands/commands.go",
-        "func": "graphDir",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/generator/commands/commands.go",
-        "func": "types",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/parser/pipeline/pipeline.go",
-        "func": "detectMapName",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/parser/pipeline/pipeline.go",
-        "func": "isMapArchive",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/parser/pipeline/pipeline.go",
-        "func": "parseSectors",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/parser/pipeline/pipeline.go",
-        "func": "walkArchive",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/parser/pipeline/pipeline.go",
-        "func": "ContentHash",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/platform/steam.go",
-        "func": "SteamLibraryFolders",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/platform/steam.go",
-        "func": "FindGameDirFromSteam",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/server/dashboard/api.go",
-        "func": "cityTokenOf",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/server/dashboard/legacy.go",
-        "func": "channelNumber",
-        "pct": 0.0
-      },
-      {
-        "file": "internal/server/dashboard/legacy.go",
-        "func": "channelRaw",
+        "file": "internal/app/server/server.go",
+        "func": "SetPluginConnected",
         "pct": 0.0
       }
     ],
@@ -160,7 +513,7 @@
   },
   "arch": {
     "schema": "p6/arch-audit/v1",
-    "files": 182,
+    "files": 183,
     "violations": [],
     "ok": true
   },
@@ -191,8 +544,8 @@
   "handoff": {
     "schema": "p6/handoff/v1",
     "binary": "repro1",
-    "repro_sha": "679c850af93a38d71fa539c746225842f510a472eea6dee13134b89329aaf311",
-    "repro_sha2": "679c850af93a38d71fa539c746225842f510a472eea6dee13134b89329aaf311",
+    "repro_sha": "a600440b692cbaea91953f0869bcb9628d784740576f8cd1042ec43e88ccab6b",
+    "repro_sha2": "a600440b692cbaea91953f0869bcb9628d784740576f8cd1042ec43e88ccab6b",
     "repro_equal": true,
     "version": "ATS Co-Driver dev",
     "help_ok": true,

@@ -39,7 +39,7 @@ const secAlphabet = "\x000123456789abcdefghijklmnopqrstuvwxyz_"
 
 func secToken(s string) uint64 {
 	var v uint64
-	for i := 0; i < len(s); i++ {
+	for i := len(s) - 1; i >= 0; i-- {
 		idx := 0
 		for j := 0; j < len(secAlphabet); j++ {
 			if secAlphabet[j] == s[i] {

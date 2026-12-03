@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"ats-co-driver/internal/sys"
 )
@@ -70,7 +71,23 @@ func (l *DefaultLauncher) spawnServerViaSupervisor(ctx context.Context) (<-chan 
 			}
 		}
 	}()
-	go func() { exit <- sys.ExitCode(p.Wait()); _ = pw.Close() }()
-	l.stopFn = func() { _ = sup.Stop(p, handoffTermTimeout) }
+	done := make(chan struct{})
+	go func() {
+		code := sys.ExitCode(p.Wait())
+		close(done)
+		exit <- code
+		_ = pw.Close()
+	}()
+	// Stop must not call Wait again (the exit goroutine owns reaping): signal
+	// the process group, then force-kill after the frozen 5 s budget.
+	l.stopFn = func() {
+		_ = sys.SignalGroup(p, sys.TerminateSignal())
+		select {
+		case <-done:
+		case <-time.After(handoffTermTimeout):
+			_ = sys.KillGroup(p)
+			_ = p.Kill()
+		}
+	}
 	return ready, exit, nil
 }

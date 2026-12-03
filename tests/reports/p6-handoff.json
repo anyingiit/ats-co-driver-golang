@@ -1,8 +1,8 @@
 {
   "schema": "p6/handoff/v1",
   "binary": "repro1",
-  "repro_sha": "679c850af93a38d71fa539c746225842f510a472eea6dee13134b89329aaf311",
-  "repro_sha2": "679c850af93a38d71fa539c746225842f510a472eea6dee13134b89329aaf311",
+  "repro_sha": "a600440b692cbaea91953f0869bcb9628d784740576f8cd1042ec43e88ccab6b",
+  "repro_sha2": "a600440b692cbaea91953f0869bcb9628d784740576f8cd1042ec43e88ccab6b",
   "repro_equal": true,
   "version": "ATS Co-Driver dev",
   "help_ok": true,

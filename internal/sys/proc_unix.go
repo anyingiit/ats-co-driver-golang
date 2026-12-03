@@ -33,6 +33,18 @@ func (s *unixSupervisor) Start(ctx context.Context, spec Spec) (Process, error) 
 	return p, nil
 }
 
+// TerminateSignal is the graceful termination signal for the host.
+func TerminateSignal() os.Signal { return syscall.SIGTERM }
+
+// SignalGroup sends sig to the child's process group (unix) so shell-spawned
+// grandchildren are terminated too.
+func SignalGroup(p Process, sig os.Signal) error {
+	return syscall.Kill(-p.PID(), sig.(syscall.Signal))
+}
+
+// KillGroup force-kills the child process group.
+func KillGroup(p Process) error { return syscall.Kill(-p.PID(), syscall.SIGKILL) }
+
 // PIDAlive reports whether pid is a live process (unix kill(pid,0)).
 func PIDAlive(pid int) bool {
 	if pid <= 0 {

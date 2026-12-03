@@ -218,3 +218,61 @@ func TestLauncherPluginBlockedBranch(t *testing.T) {
 		t.Fatalf("blocked state=%q detail=%q", state, detail)
 	}
 }
+
+type blockingProc struct {
+	wait   chan struct{}
+	killed bool
+	mu     sync.Mutex
+}
+
+func (p *blockingProc) PID() int { return 2 }
+func (p *blockingProc) StdoutPipe() (io.ReadCloser, error) {
+	return io.NopCloser(strings.NewReader("")), nil
+}
+func (p *blockingProc) StderrPipe() (io.ReadCloser, error) {
+	return io.NopCloser(strings.NewReader("")), nil
+}
+func (p *blockingProc) Start() error           { return nil }
+func (p *blockingProc) Wait() error            { <-p.wait; return nil }
+func (p *blockingProc) Signal(os.Signal) error { return nil }
+func (p *blockingProc) Kill() error {
+	p.mu.Lock()
+	p.killed = true
+	p.mu.Unlock()
+	close(p.wait)
+	return nil
+}
+
+type blockingSup struct{ p *blockingProc }
+
+func (s *blockingSup) Start(context.Context, sys.Spec) (sys.Process, error) { return s.p, nil }
+func (s *blockingSup) Stop(sys.Process, time.Duration) error                { return nil }
+
+func TestLauncherCoverageStopInterfaceAndKillTimeout(t *testing.T) {
+	// ServerSupervisor.Stop interface method.
+	sup := NewServerSupervisor(sys.NewForTest(sys.KindDarwin, nil, nil))
+	_ = sup.Stop(nil, time.Second)
+	// spawn stopFn force-kill branch when the child does not exit on signal.
+	oldTimeout := handoffTermTimeout
+	handoffTermTimeout = 30 * time.Millisecond
+	defer func() { handoffTermTimeout = oldTimeout }()
+	p := &blockingProc{wait: make(chan struct{})}
+	bs := &blockingSup{p: p}
+	home := t.TempDir()
+	z := &DefaultLauncher{cfg: DefaultConfig{Home: home, Supervisor: bs, ServerSpec: func() (sys.Spec, error) {
+		return sys.Spec{Name: "/bin/echo"}, nil
+	}}, stdout: io.Discard, runtime: platform.New(platform.Config{Kind: platform.KindDarwin, Home: home})}
+	if _, _, err := z.spawnServerViaSupervisor(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if z.stopFn == nil {
+		t.Fatal("no stopFn")
+	}
+	z.stopFn()
+	p.mu.Lock()
+	killed := p.killed
+	p.mu.Unlock()
+	if !killed {
+		t.Fatal("child not force-killed after timeout")
+	}
+}

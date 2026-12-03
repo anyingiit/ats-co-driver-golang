@@ -1,7 +1,7 @@
 {
   "schema": "p6-coverage/v1",
   "ok": false,
-  "strict": false,
+  "strict": true,
   "packages": [
     {
       "package": "cmd/ats-co-driver",
@@ -13,9 +13,9 @@
     {
       "package": "internal/app/server",
       "statements": 269,
-      "covered": 203,
-      "pct": 75.46,
-      "blocksPct": 74.85
+      "covered": 240,
+      "pct": 89.22,
+      "blocksPct": 85.96
     },
     {
       "package": "internal/assets",
@@ -96,10 +96,10 @@
     },
     {
       "package": "internal/launcher",
-      "statements": 902,
-      "covered": 900,
+      "statements": 905,
+      "covered": 903,
       "pct": 99.78,
-      "blocksPct": 99.05
+      "blocksPct": 99.06
     },
     {
       "package": "internal/libs/base",
@@ -342,32 +342,25 @@
     {
       "package": "internal/sys",
       "statements": 176,
-      "covered": 175,
-      "pct": 99.43,
-      "blocksPct": 99.29
+      "covered": 176,
+      "pct": 100.0,
+      "blocksPct": 100.0
     }
   ],
   "packageGaps": [
     {
       "package": "internal/app/server",
       "statements": 269,
-      "covered": 203,
-      "pct": 75.46,
-      "blocksPct": 74.85
+      "covered": 240,
+      "pct": 89.22,
+      "blocksPct": 85.96
     },
     {
       "package": "internal/launcher",
-      "statements": 902,
-      "covered": 900,
+      "statements": 905,
+      "covered": 903,
       "pct": 99.78,
-      "blocksPct": 99.05
-    },
-    {
-      "package": "internal/sys",
-      "statements": 176,
-      "covered": 175,
-      "pct": 99.43,
-      "blocksPct": 99.29
+      "blocksPct": 99.06
     }
   ],
   "collectionGroups": [
@@ -422,63 +415,71 @@
     {
       "group": "cmd",
       "rc": 0
+    },
+    {
+      "group": "plugin",
+      "rc": 0
+    },
+    {
+      "group": "web",
+      "rc": 0
+    },
+    {
+      "group": "map",
+      "rc": 0
+    },
+    {
+      "group": "build",
+      "rc": 0
+    },
+    {
+      "group": "integration",
+      "rc": 0
+    },
+    {
+      "group": "internal",
+      "rc": 0
+    },
+    {
+      "group": "cmd",
+      "rc": 0
     }
   ],
   "testPackages": 41,
   "inputs": [
-    "tests/reports/p6-coverage/host"
+    "/Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p6-coverage/host"
   ],
   "profiles": 13,
   "covdataDirs": 0,
-  "blocksProfile": 9169,
+  "blocksProfile": 9171,
   "statements": {
-    "covered": 13777,
-    "total": 13846,
-    "pct": 99.5017
+    "covered": 13818,
+    "total": 13849,
+    "pct": 99.7762
   },
   "functions": {
-    "covered": 1502,
+    "covered": 1506,
     "total": 1508,
-    "pct": 99.6021
+    "pct": 99.8674
   },
   "blocks": {
-    "covered": 9114,
-    "total": 9169,
-    "pct": 99.4002
+    "covered": 9136,
+    "total": 9171,
+    "pct": 99.6184
   },
   "errors": [
-    "statements 99.50% < 100%",
-    "functions 99.60% < 100%"
+    "statements 99.78% < 100%",
+    "functions 99.87% < 100%"
   ],
   "uncoveredFunctions": [
     {
       "file": "internal/app/server/server.go",
-      "func": "ReadyLine",
+      "func": "Snapshot",
       "pct": 0.0
     },
     {
       "file": "internal/app/server/server.go",
-      "func": "Started",
-      "pct": 0.0
-    },
-    {
-      "file": "internal/app/server/server.go",
-      "func": "PluginWSURL",
-      "pct": 0.0
-    },
-    {
-      "file": "internal/app/server/server.go",
-      "func": "Version",
-      "pct": 0.0
-    },
-    {
-      "file": "internal/launcher/supervisor.go",
-      "func": "Stop",
-      "pct": 0.0
-    },
-    {
-      "file": "internal/sys/proc_unix.go",
-      "func": "KillGroup",
+      "func": "SetPluginConnected",
       "pct": 0.0
     }
   ],

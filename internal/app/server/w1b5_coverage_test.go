@@ -8,6 +8,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -54,18 +55,22 @@ func TestW1b5WatchDLCStatOverride(t *testing.T) {
 	if err := os.WriteFile(logPath, []byte("x"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	calls := 0
+	var calls int32
 	stat := func(string) (os.FileInfo, error) {
-		calls++
+		atomic.AddInt32(&calls, 1)
 		return os.Stat(logPath)
 	}
 	rt := New(Config{Home: home, GameLogPath: logPath, DLCInterval: time.Millisecond, Stat: stat})
 	ctx, cancel := context.WithCancel(context.Background())
-	go rt.watchDLC(ctx, time.Millisecond)
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		rt.watchDLC(ctx, time.Millisecond, nil)
+	}()
 	time.Sleep(40 * time.Millisecond)
 	cancel()
-	time.Sleep(10 * time.Millisecond)
-	if calls == 0 {
+	<-done
+	if atomic.LoadInt32(&calls) == 0 {
 		t.Fatal("injected stat not called")
 	}
 }

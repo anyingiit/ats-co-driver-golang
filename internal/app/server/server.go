@@ -167,7 +167,13 @@ func (r *Runtime) Start(ctx context.Context) error {
 		}
 		watchCtx, watchCancel := context.WithCancel(runCtx)
 		r.dlcCancel = watchCancel
-		go r.watchDLC(watchCtx, interval)
+		// Capture the initial game-log stat before Start returns so a change
+		// made immediately after startup is always observed; otherwise the
+		// watcher goroutine could baseline the already-modified file and miss
+		// the rebuild (flaky end-to-end DLC tests, P6-W1b-5 fix).
+		ready := make(chan struct{})
+		go r.watchDLC(watchCtx, interval, ready)
+		<-ready
 	}
 	r.wg.Add(2)
 	go func() {
@@ -283,7 +289,10 @@ func (r *Runtime) MapData() *mapdata.MappedData {
 	return r.mapData
 }
 
-func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
+// watchDLC watches the game log for DLC changes. The baseline stat is taken
+// before ready is closed so Start can return only after the watcher can observe
+// subsequent changes.
+func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration, ready chan<- struct{}) {
 	var lastMod time.Time
 	var lastSize int64
 	// P6-W1c: default DLC stat goes through the internal/sys FileSystem port;
@@ -295,6 +304,9 @@ func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
 	if info, err := stat(r.cfg.GameLogPath); err == nil {
 		lastMod = info.ModTime()
 		lastSize = info.Size()
+	}
+	if ready != nil {
+		close(ready)
 	}
 	ticker := time.NewTicker(interval)
 	defer ticker.Stop()

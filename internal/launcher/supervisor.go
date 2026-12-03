@@ -79,4 +79,4 @@ func (s *ServerSupervisor) WaitPortRelease(port int, timeout time.Duration) erro
 var ErrPortBusy = errors.New("launcher: server port still busy")
 
 // handoffTermTimeout is the P5-frozen graceful termination budget.
-const handoffTermTimeout = 5 * time.Second
+var handoffTermTimeout = 5 * time.Second

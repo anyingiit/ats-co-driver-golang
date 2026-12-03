@@ -26,6 +26,17 @@ func (s *windowsSupervisor) Start(ctx context.Context, spec Spec) (Process, erro
 	return p, nil
 }
 
+// TerminateSignal is the graceful termination signal for the host (W2 Job
+// Object/console-ctrl integration refines this).
+func TerminateSignal() os.Signal { return os.Interrupt }
+
+// SignalGroup sends sig to the child (single-process semantics until the W2
+// Job Object implementation).
+func SignalGroup(p Process, sig os.Signal) error { return p.Signal(sig) }
+
+// KillGroup force-kills the child.
+func KillGroup(p Process) error { return p.Kill() }
+
 // PIDAlive reports whether pid is a live process (W2 refines with
 // OpenProcess/QueryFullProcessImageName).
 func PIDAlive(pid int) bool {
