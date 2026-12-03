@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"net"
-	"net/http"
 	"os"
 	"os/exec"
 	"strconv"
@@ -45,19 +44,10 @@ func freePort() (int, error) {
 	return ln.Addr().(*net.TCPAddr).Port, nil
 }
 
-func newSetupServer(home string) http.Handler {
-	status := pl.NewStatus(version)
-	return pl.NewSetupServer(pl.SetupDeps{
-		Status:   status,
-		IsAtsDir: func(string) bool { return false },
-		OpenLogs: func() {},
-		Page:     nil,
-		Icon:     nil,
-	}).Handler()
-}
-
-// runLauncher: setup-page mode (default) + headless server handoff (P5 harness).
-// Full interactive first-run flow is owned by W5b (task-141).
+// runLauncher: interactive first-run flow (default) + headless server handoff
+// (P5 harness). The full flow lives in internal/launcher: this command only
+// parses flags/env, owns the listener/process seams and hands the server child
+// to the launcher for the 1800 ms handoff (REQ-LAUNCH-FLOW-004/GO-005).
 func runLauncher(ctx context.Context, p cli.Parsed) (int, error) {
 	home := flagOr(p, "home", defaultHome())
 	headless := p.Flags["headless"] == "1" || getenv("CODRIVER_HEADLESS") != ""
@@ -79,18 +69,33 @@ func runLauncher(ctx context.Context, p cli.Parsed) (int, error) {
 		}
 		port = fp
 	}
-	ln, err := listenTCP("tcp", fmt.Sprintf("127.0.0.1:%d", port))
+	programDir := flagOr(p, "program-dir", envOr("CODRIVER_PROGRAM_DIR", ""))
+	spawner := &launcherServer{
+		home:       home,
+		port:       port,
+		programDir: programDir,
+		extraArgs:  handoffForwardArgs(p),
+		extraEnv:   handoffForwardEnv(p),
+	}
+	launcher, err := pl.NewDefaultLauncher(pl.DefaultConfig{
+		Version:     version,
+		Home:        home,
+		ProgramDir:  programDir,
+		Port:        port,
+		GameDocs:    flagOr(p, "game-docs", envOr("CODRIVER_GAME_DOCS", "")),
+		Headless:    false,
+		NoBrowser:   p.Flags["no-browser"] == "1" || getenv("CODRIVER_NO_BROWSER") != "",
+		NoPlugin:    p.Flags["no-plugin"] == "1" || getenv("CODRIVER_NO_PLUGIN") != "",
+		Stdout:      stdoutW,
+		Stderr:      stderrW,
+		Listen:      listenTCP,
+		SpawnServer: spawner.spawn,
+		StopServer:  spawner.stop,
+	})
 	if err != nil {
 		return 1, err
 	}
-	srv := &http.Server{Handler: newSetupServer(home)}
-	go func() { _ = srv.Serve(ln) }()
-	fmt.Fprintf(os.Stdout, "setup: open http://%s/\n", ln.Addr().String())
-	<-ctx.Done()
-	shCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-	_ = srv.Shutdown(shCtx)
-	return 0, nil
+	return launcher.Run(ctx)
 }
 
 func runHeadless(ctx context.Context, p cli.Parsed, home string) (int, error) {

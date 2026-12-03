@@ -82,6 +82,14 @@ func (s *Status) SetError(reason, reportURL string) {
 	s.ReportURLSet = true
 }
 
+// SetErrorText stores a failure reason without touching the report URL
+// (the legacy main().catch path only set status.error).
+func (s *Status) SetErrorText(reason string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.Error = &reason
+}
+
 // ClearError removes error/report URL (after retry).
 func (s *Status) ClearError() {
 	s.mu.Lock()

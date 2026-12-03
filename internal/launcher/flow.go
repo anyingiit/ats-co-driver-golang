@@ -20,6 +20,12 @@ type FlowDeps struct {
 	WaitRetry      func(ctx context.Context) error
 	GetVoice       func(ctx context.Context) (state, detail string)
 	Handoff        func(ctx context.Context) (exitCode int, err error)
+	// Log receives legacy-style step log lines ("[game] ok <dir>"), including
+	// the already-classified map failure line; nil disables step logging.
+	Log func(line string)
+	// MapDetail overrides the successful map-step detail; the launcher uses it
+	// for "Up to date" vs "Built in <n> min" (REQ-LAUNCH-MAP-003/010).
+	MapDetail func() string
 }
 
 // Run executes game -> plugin -> map -> voice -> server in order.
@@ -27,6 +33,10 @@ func (d *FlowDeps) Run(ctx context.Context) (int, error) {
 	set := func(id string, st StepState, detail string) {
 		if d.Status != nil {
 			d.Status.SetStep(id, st, detail, nil)
+		}
+		// REQ-LAUNCH-STATE-002: only non-"run" transitions are logged.
+		if st != StepRun && d.Log != nil {
+			d.Log("[" + id + "] " + string(st) + " " + detail)
 		}
 	}
 
@@ -95,12 +105,21 @@ func (d *FlowDeps) Run(ctx context.Context) (int, error) {
 			err = d.BuildMap(ctx, gameDir)
 		}
 		if err == nil {
-			set("map", StepOK, "Up to date")
+			detail := "Up to date"
+			if d.MapDetail != nil {
+				if custom := d.MapDetail(); custom != "" {
+					detail = custom
+				}
+			}
+			set("map", StepOK, detail)
 			break
 		}
 		reason, reportURL := "map build failed", ""
 		if d.ExplainFailure != nil {
 			reason, reportURL = d.ExplainFailure(err, gameDir)
+		}
+		if d.Log != nil {
+			d.Log("map build failed: " + err.Error())
 		}
 		if d.Status != nil {
 			d.Status.SetError(reason, reportURL)

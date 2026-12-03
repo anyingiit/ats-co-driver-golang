@@ -55,6 +55,11 @@ func TestRunServerCoverage(t *testing.T) {
 }
 
 func TestRunLauncherSetupCoverage(t *testing.T) {
+	// Isolate the platform home (Steam lookup) and skip browser/plugin side
+	// effects: the launcher flow must wait for a game dir and stop cleanly.
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("CODRIVER_NO_BROWSER", "1")
+	t.Setenv("CODRIVER_NO_PLUGIN", "1")
 	ctx, cancel := context.WithCancel(context.Background())
 	code := make(chan int, 1)
 	go func() {

@@ -20,6 +20,10 @@ type HandoffDeps struct {
 
 // Handoff waits, closes setup, starts the server, waits for its ready line and
 // returns the server exit code (null -> 0).
+//
+// Timeout == 0 selects the 60 s default; a negative Timeout waits indefinitely
+// (legacy launcher behaviour, REQ-LAUNCH-SERVER-005), used by the product
+// launcher so a long game session is never cut short.
 func Handoff(ctx context.Context, d HandoffDeps) (int, error) {
 	if d.Sleep == nil {
 		d.Sleep = func(ctx context.Context, dur time.Duration) error {
@@ -49,8 +53,12 @@ func Handoff(ctx context.Context, d HandoffDeps) (int, error) {
 	if err != nil {
 		return 1, err
 	}
-	timer := time.NewTimer(d.Timeout)
-	defer timer.Stop()
+	var timerC <-chan time.Time
+	if d.Timeout >= 0 {
+		timer := time.NewTimer(d.Timeout)
+		defer timer.Stop()
+		timerC = timer.C
+	}
 	readyReceived := false
 	for !readyReceived {
 		select {
@@ -64,7 +72,7 @@ func Handoff(ctx context.Context, d HandoffDeps) (int, error) {
 			if !readyReceived {
 				return code, nil
 			}
-		case <-timer.C:
+		case <-timerC:
 			return 1, errors.New("server did not become ready")
 		case <-ctx.Done():
 			return 1, ctx.Err()
@@ -74,7 +82,7 @@ func Handoff(ctx context.Context, d HandoffDeps) (int, error) {
 		select {
 		case code := <-exit:
 			return code, nil
-		case <-timer.C:
+		case <-timerC:
 			return 1, errors.New("server did not exit")
 		case <-ctx.Done():
 			return 1, ctx.Err()

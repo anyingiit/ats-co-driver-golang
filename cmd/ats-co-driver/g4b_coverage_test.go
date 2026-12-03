@@ -6,8 +6,6 @@ import (
 	"errors"
 	"io"
 	"net"
-	"net/http"
-	"net/http/httptest"
 	"os"
 	"os/exec"
 	"strconv"
@@ -173,14 +171,17 @@ func withVarsExecutable() func() (string, error) {
 func TestRunLauncherBranches(t *testing.T) {
 	cleanup := withVars(t)
 	defer cleanup()
-	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"port": "bad"}}); code != 2 || err == nil {
+	home := t.TempDir()
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("CODRIVER_NO_BROWSER", "1")
+	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"port": "bad", "home": home}}); code != 2 || err == nil {
 		t.Fatalf("bad port: %d %v", code, err)
 	}
 	listenTCP = func(string, string) (net.Listener, error) { return nil, errors.New("listen") }
-	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"port": "0"}}); code != 1 || err == nil {
+	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"port": "0", "home": home}}); code != 1 || err == nil {
 		t.Fatalf("free port: %d %v", code, err)
 	}
-	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"port": "1234"}}); code != 1 || err == nil {
+	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"port": "1234", "home": home}}); code != 1 || err == nil {
 		t.Fatalf("listen: %d %v", code, err)
 	}
 	// Headless dispatch via runLauncher.
@@ -188,16 +189,8 @@ func TestRunLauncherBranches(t *testing.T) {
 	newServerProcess = func(string, []string, []string) (serverProcess, error) {
 		return &fakeProc{out: readCloser{strings.NewReader("ready: open http://x\n")}, waitCh: make(chan struct{})}, nil
 	}
-	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"headless": "1", "port": "1234"}}); code != 0 || err != nil {
+	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"headless": "1", "port": "1234", "home": home}}); code != 0 || err != nil {
 		t.Fatalf("headless dispatch: %d %v", code, err)
-	}
-	// setup handler IsAtsDir closure through game-dir POST.
-	h := newSetupServer(t.TempDir())
-	req := httptest.NewRequest(http.MethodPost, "/setup/game-dir", strings.NewReader("{\"dir\":\"/nope\"}"))
-	rec := httptest.NewRecorder()
-	h.ServeHTTP(rec, req)
-	if rec.Code != 400 {
-		t.Fatalf("game dir status: %d", rec.Code)
 	}
 }
 

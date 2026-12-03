@@ -2,6 +2,7 @@ package launcher
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -129,6 +130,21 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
+}
+
+// ListenOn serves the setup page on an already-created listener. The launcher
+// owns listener creation so --port/--port 0 and test seams stay in one place.
+func (s *SetupServer) ListenOn(ln net.Listener) error {
+	if ln == nil {
+		return errors.New("launcher: nil setup listener")
+	}
+	if s.ln != nil {
+		return errors.New("launcher: setup server already listening")
+	}
+	s.ln = ln
+	s.srv = &http.Server{Handler: s.Handler()}
+	go func() { _ = s.srv.Serve(ln) }()
+	return nil
 }
 
 // Listen starts the setup server on host:port (port 0 picks a free port).
