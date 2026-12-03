@@ -435,6 +435,10 @@ func (l *legacyState) nodeForLngLat(lngLat [2]float64) (uint64, bool) {
 	bestUID := uint64(0)
 	bestD := math.Inf(1)
 	for uid, p := range l.world.lut {
+		// legacy nodeForLngLat only accepts usable (routable) graph nodes.
+		if len(l.world.usableNodes) > 0 && !l.world.usableNodes[uint64(uid)] {
+			continue
+		}
 		d := math.Hypot(p.X-g.X, p.Y-g.Y)
 		if d < bestD {
 			bestD = d

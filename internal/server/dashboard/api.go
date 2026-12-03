@@ -146,6 +146,33 @@ func (s *Server) hello() map[string]any {
 
 func (s *Server) handleClientMessage(m map[string]any) {
 	typ, _ := m["type"].(string)
+	if typ == "" {
+		// legacy clients send {"action": "..."} (and bare {"press": ...}) without a type.
+		if action, ok := m["action"].(string); ok {
+			switch action {
+			case "engine":
+				if EngineAction != nil {
+					EngineAction()
+				}
+			case "refuel":
+				if RefuelAction != nil {
+					RefuelAction()
+				} else {
+					s.legacy.startRefuel()
+				}
+			}
+		}
+		if key, ok := m["press"].(string); ok {
+			hold := 0
+			if v, ok := m["hold"].(float64); ok {
+				hold = int(protocol.Clamp(v, 0, 6000))
+			}
+			if PluginSink != nil {
+				PluginSink(key, hold)
+			}
+		}
+		return
+	}
 	switch typ {
 	case "press":
 		key, _ := m["key"].(string)
