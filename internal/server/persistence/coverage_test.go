@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strconv"
 	"testing"
 )
 
@@ -132,5 +133,32 @@ func TestWriteFailureBranches(t *testing.T) {
 	}
 	if err := store.SetJobWindow("job", 1); err == nil {
 		t.Fatal("SetJobWindow write failure not propagated")
+	}
+}
+
+// TestFavouritesSameMillisecondKeepUniqueIDs pins the legacy Date.now() id shape while guaranteeing
+// uniqueness: adding favourites back to back (possibly inside one millisecond) must never reuse an
+// id, otherwise the second favourite cannot be deleted and the dashboard shows a phantom entry.
+func TestFavouritesSameMillisecondKeepUniqueIDs(t *testing.T) {
+	store := New(t.TempDir())
+	if err := os.MkdirAll(store.DataDir(), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]bool{}
+	for i := 0; i < 200; i++ {
+		f, err := store.AddFavourite("F"+strconv.Itoa(i), float64(i), float64(i))
+		if err != nil {
+			t.Fatalf("add %d: %v", i, err)
+		}
+		if f.ID == "" || f.CreatedAt == 0 {
+			t.Fatalf("add %d: empty id/createdAt: %+v", i, f)
+		}
+		if seen[f.ID] {
+			t.Fatalf("add %d: duplicate favourite id %s", i, f.ID)
+		}
+		seen[f.ID] = true
+	}
+	if got := len(store.Favourites()); got != 200 {
+		t.Fatalf("favourites = %d want 200", got)
 	}
 }

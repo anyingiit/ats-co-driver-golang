@@ -148,6 +148,16 @@ func (s *Store) AddFavourite(name string, coords ...float64) (Favourite, error) 
 	defer s.mu.Unlock()
 	list := s.Favourites()
 	now := nowMillis()
+	// Legacy ids are Date.now() milliseconds. Two favourites added inside the same millisecond (a
+	// double tap on the dashboards, or a burst from the API) would otherwise collide and the second
+	// one could never be deleted; keep the numeric shape but bump past ids already in use.
+	used := make(map[string]bool, len(list))
+	for _, e := range list {
+		used[e.ID] = true
+	}
+	for used[strconv.FormatInt(now, 10)] {
+		now++
+	}
 	if name == "" {
 		name = "Favourite"
 	}
