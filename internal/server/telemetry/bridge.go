@@ -33,6 +33,9 @@ type Bridge struct {
 	mu        sync.Mutex
 	conn      net.Conn
 	onFrame   func([]byte)
+	dialer    interface {
+		Dial(network, addr string) (net.Conn, error)
+	}
 	onState   func(bool)
 	closed    chan struct{}
 	closeOnce sync.Once
@@ -68,7 +71,9 @@ func (b *Bridge) SetReconnect(d time.Duration) { b.reconnect = d }
 // SetDialer injects the P6 connection factory (UDS/named pipe/tcp).
 func (b *Bridge) SetDialer(d interface {
 	Dial(network, addr string) (net.Conn, error)
-}) { b.dialer = d }
+}) {
+	b.dialer = d
+}
 
 // Metrics returns a snapshot of the counters.
 func (b *Bridge) Metrics() BridgeMetrics {
@@ -115,7 +120,6 @@ func (b *Bridge) serveOnce(ctx context.Context) error {
 		path = "/ws"
 	}
 	var conn net.Conn
-	var err error
 	if b.dialer != nil {
 		conn, err = b.dialer.Dial("tcp", host)
 	} else {
