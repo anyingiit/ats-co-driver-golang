@@ -46,6 +46,11 @@ func (s *launcherServer) spawn(ctx context.Context, gameDocs string) (<-chan str
 		return nil, nil, err
 	}
 	args := []string{"server", "--home", s.home, "--data-dir", filepath.Join(s.home, "data"), "--port", strconv.Itoa(s.port)}
+	if !containsArg(s.extraArgs, "--map-dir") {
+		// The launcher built the map under <HOME>/map; the legacy server.mjs
+		// derived that itself, the Go server takes it as a flag.
+		args = append(args, "--map-dir", filepath.Join(s.home, "map", "parser"))
+	}
 	if gameDocs != "" {
 		args = append(args, "--game-docs", gameDocs)
 	}
@@ -187,6 +192,16 @@ func handoffForwardEnv(p cli.Parsed) []string {
 		env = append(env, "CODRIVER_PIPER_EXE="+v)
 	}
 	return env
+}
+
+// containsArg reports whether args already carries the given flag.
+func containsArg(args []string, want string) bool {
+	for _, a := range args {
+		if a == want {
+			return true
+		}
+	}
+	return false
 }
 
 // handoffEnv replaces the given keys in a copy of base.

@@ -56,7 +56,7 @@ func TestLauncherServerSpawnTeeAndExit(t *testing.T) {
 		t.Fatal("no exit")
 	}
 	args := strings.Join(gotArgs, " ")
-	for _, want := range []string{"server", "--home", home, "--data-dir", filepath.Join(home, "data"), "--port", "9123", "--game-docs", "/games/ATS", "--plugin-ws"} {
+	for _, want := range []string{"server", "--home", home, "--data-dir", filepath.Join(home, "data"), "--port", "9123", "--map-dir", filepath.Join(home, "map", "parser"), "--game-docs", "/games/ATS", "--plugin-ws"} {
 		if !strings.Contains(args, want) {
 			t.Fatalf("argv %q missing %q", args, want)
 		}
@@ -182,5 +182,8 @@ func TestHandoffHelpers(t *testing.T) {
 	t.Setenv("CODRIVER_MAPLIBRE_DIR", "/ml")
 	if got := handoffForwardEnv(cli.Parsed{}); strings.Join(got, " ") != "CODRIVER_MAPLIBRE_DIR=/ml" {
 		t.Fatalf("env fallback: %v", got)
+	}
+	if !containsArg([]string{"--map-dir", "/x"}, "--map-dir") || containsArg([]string{"--other"}, "--map-dir") {
+		t.Fatal("containsArg")
 	}
 }
