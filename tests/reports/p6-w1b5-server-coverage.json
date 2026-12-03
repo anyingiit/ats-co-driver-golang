@@ -1,0 +1,104 @@
+{
+  "schema": "p6-coverage/v1",
+  "ok": true,
+  "strict": true,
+  "packages": [
+    {
+      "package": "internal/app/server",
+      "statements": 161,
+      "covered": 161,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    },
+    {
+      "package": "internal/protocol",
+      "statements": 71,
+      "covered": 71,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    },
+    {
+      "package": "internal/server/controls",
+      "statements": 60,
+      "covered": 60,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    },
+    {
+      "package": "internal/server/dashboard",
+      "statements": 2009,
+      "covered": 2009,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    },
+    {
+      "package": "internal/server/persistence",
+      "statements": 218,
+      "covered": 218,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    },
+    {
+      "package": "internal/server/routing",
+      "statements": 100,
+      "covered": 100,
+      "pct": 100.0,
+      "blocksPct": 98.41
+    },
+    {
+      "package": "internal/server/suggest",
+      "statements": 76,
+      "covered": 76,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    },
+    {
+      "package": "internal/server/telemetry",
+      "statements": 333,
+      "covered": 333,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    },
+    {
+      "package": "internal/server/tiles",
+      "statements": 283,
+      "covered": 283,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    },
+    {
+      "package": "internal/server/voice",
+      "statements": 29,
+      "covered": 29,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    }
+  ],
+  "packageGaps": [],
+  "collectionGroups": [],
+  "testPackages": 41,
+  "inputs": [
+    "/tmp/w1b5u.out"
+  ],
+  "profiles": 1,
+  "covdataDirs": 0,
+  "blocksProfile": 2011,
+  "statements": {
+    "covered": 3340,
+    "total": 3340,
+    "pct": 100.0
+  },
+  "functions": {
+    "covered": 337,
+    "total": 337,
+    "pct": 100.0
+  },
+  "blocks": {
+    "covered": 2010,
+    "total": 2011,
+    "pct": 99.9503
+  },
+  "errors": [],
+  "uncoveredFunctions": [],
+  "merged": "../../../../tmp/w1b5-cov/merged.out"
+}
