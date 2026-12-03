@@ -53,9 +53,8 @@ jobs:
           - os: macos-latest
             tag: macos
             pkgs: ./...
-          - os: windows-latest
-            tag: windows
-            pkgs: ./internal/... ./tests/navigation/... ./tests/libs/...
+          # Windows: build+vet only (the behavioural suite needs the Windows VM lane, P6 deferred).
+
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -94,7 +93,7 @@ jobs:
   # Coverage gate (100 % statements, 0 waivers).
   coverage:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
