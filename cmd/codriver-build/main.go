@@ -41,6 +41,8 @@ func run(args []string) int {
 		return cmdZip(args[1:])
 	case "verify":
 		return cmdVerify(args[1:])
+	case "windows-iss":
+		return cmdWindowsISS(args[1:])
 	default:
 		fmt.Fprintf(os.Stderr, "codriver-build: unknown command %q\n", cmd)
 		return 2
@@ -158,5 +160,40 @@ func cmdVerify(args []string) int {
 		return 1
 	}
 	fmt.Fprintln(os.Stdout, "verify: OK")
+	return 0
+}
+
+func cmdWindowsISS(args []string) int {
+	fs := flag.NewFlagSet("windows-iss", flag.ContinueOnError)
+	fs.SetOutput(os.Stderr)
+	out := fs.String("out", "dist/installer", "output directory for .iss")
+	version := fs.String("version", "", "product version")
+	versionFile := fs.String("version-file", "VERSION", "VERSION file")
+	dist := fs.String("dist", "..\\dist\\ATS Co-Driver", "Windows portable dist path referenced by the .iss")
+	source := fs.String("source", "", "optional portable directory to enumerate files")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	v := *version
+	if v == "" {
+		sv, err := build.ReadVersionFile(*versionFile)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "codriver-build:", err)
+			return 2
+		}
+		v = sv.Raw
+	}
+	o := build.InnoOptions{Version: v, DistDir: *dist, OutDir: *out, OutFile: "ATS-Co-Driver-Setup-" + v, SourceDir: *source}
+	if err := os.MkdirAll(*out, 0o755); err != nil {
+		fmt.Fprintln(os.Stderr, "codriver-build:", err)
+		return 1
+	}
+	iss, sign, err := build.WriteInnoISS(o)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "codriver-build:", err)
+		return 1
+	}
+	j, _ := json.MarshalIndent(map[string]string{"iss": iss, "signTemplate": sign, "version": v, "note": "ISCC compile requires Windows/VM (pending)"}, "", "  ")
+	fmt.Fprintln(os.Stdout, string(j))
 	return 0
 }

@@ -13,7 +13,7 @@ while [ $# -gt 0 ]; do case "$1" in
   *) echo "unknown arg: $1" >&2; exit 2 ;;
 esac; done
 if [ -z "$P4_VERSION" ]; then P4_VERSION="1.0.4-dev"; fi
-if [ "$TARGETS" = "windows" ]; then PACKAGE_MACOS=0; fi
+if [ "$TARGETS" = "windows" ] || [ "$TARGETS" = "windows-iss" ] || [ "$TARGETS" = "linux-tar" ]; then PACKAGE_MACOS=0; fi
 if [ -z "$P4_COMMIT" ]; then P4_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"; fi
 BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 mkdir -p "$OUT"
@@ -28,10 +28,14 @@ build_one() {
   CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" go build -trimpath -buildvcs=false -ldflags "$LDFLAGS" -o "$OUT/$name" ./cmd/ats-co-driver || exit 1
 }
 build_one "$(go env GOOS)" "$(go env GOARCH)" "ats-co-driver"
-if [ "$TARGETS" = "all" ] || [ "$TARGETS" = "windows" ]; then
+if [ "$TARGETS" = "all" ] || [ "$TARGETS" = "windows" ] || [ "$TARGETS" = "windows-iss" ]; then
   build_one windows amd64 "ats-co-driver-windows-amd64.exe"
   echo "[build] windows plugin sidecar"
   CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false -ldflags "$LDFLAGS" -o "$OUT/plugin-sidecar-windows-amd64.exe" ./cmd/plugin-sidecar || exit 1
+  if [ "$TARGETS" = "windows-iss" ]; then
+    echo "[build] Windows Inno .iss generator (ISCC compile requires Windows/VM)"
+    go run ./cmd/codriver-build windows-iss --out "$OUT/windows-installer" --version "$P4_VERSION" --dist '..\dist\ATS Co-Driver' || exit 1
+  fi
 fi
 if [ "$TARGETS" = "all" ]; then
   build_one linux amd64 "ats-co-driver-linux-amd64"
@@ -49,5 +53,14 @@ if [ "$(go env GOOS)" = "darwin" ] && [ "$PACKAGE_MACOS" = "1" ]; then
   go run ./cmd/codriver-build build --out "$PKG_OUT" --binary "$OUT/ats-co-driver" --version "$P4_VERSION" --commit "$P4_COMMIT" --assets-dir assets $SHIM_ARG --plugin-sidecar "$OUT/plugin-sidecar" || exit 1
   cp -R "$PKG_OUT"/. "$OUT"/ 2>/dev/null || true
   rm -rf "$PKG_OUT"
+fi
+if [ "$TARGETS" = "linux-tar" ]; then
+  echo "[build] Linux tar.gz + deb tree (P6 target)"
+  bash scripts/package-linux.sh --version "$P4_VERSION" --out "$OUT/linux" --allow-missing-shim || exit 1
+  bash scripts/package-linux-deb.sh --root "$OUT/linux/ats-co-driver-linux-amd64" --version "$P4_VERSION" --out "$OUT/linux" --tree-only || exit 1
+fi
+if [ "$TARGETS" = "macos-pkg" ] && [ "$(go env GOOS)" = "darwin" ] && [ -d "$OUT/ATS Co-Driver.app" ] && [ -n "$P5_DMG" ]; then
+  echo "[build] macOS DMG (optional)"
+  bash scripts/package-macos-dmg.sh --version "$P4_VERSION" --pkg "$OUT" --out "$OUT" || exit 1
 fi
 echo "[build] OK -> $OUT"
