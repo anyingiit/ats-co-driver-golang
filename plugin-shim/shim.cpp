@@ -2,20 +2,35 @@
  * - callbacks receive const scs_value_t* / official event info structs
  * - registration tables generated from real P1 plugin (registration_tables.h)
  * - forwards state JSON over IPC v1 to the Go sidecar (no Go runtime in-process). */
-#include <arpa/inet.h>
-#include <netinet/in.h>
-#include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include <atomic>
+#include <chrono>
+#include <cstdio>
+#include <mutex>
+#include <string>
+#include <thread>
+#include <utility>
+#include <vector>
+
+#if defined(_WIN32)
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#pragma comment(lib, "ws2_32.lib")
+typedef SOCKET shim_socket_t;
+#define SHIM_INVALID_SOCKET INVALID_SOCKET
+#else
+#include <arpa/inet.h>
+#include <netinet/in.h>
 #include <sys/socket.h>
 #include <sys/un.h>
-#include <time.h>
 #include <unistd.h>
-#include <atomic>
-#include <string>
-#include <vector>
+typedef int shim_socket_t;
+#define SHIM_INVALID_SOCKET (-1)
+#endif
 
 #include "scssdk.h"
 #include "scssdk_value.h"
@@ -37,7 +52,11 @@
 #endif
 #endif
 
+#if defined(_WIN32)
+#define EXPORT extern "C" __declspec(dllexport)
+#else
 #define EXPORT extern "C" __attribute__((visibility("default")))
+#endif
 static const uint32_t MAGIC = 0x41434431u;
 static const uint8_t VERSION = 1;
 enum { T_TELEMETRY = 1, T_EVENT = 2, T_PRESS = 3, T_HELLO = 5 };
@@ -45,17 +64,21 @@ enum { T_TELEMETRY = 1, T_EVENT = 2, T_PRESS = 3, T_HELLO = 5 };
 static scs_log_t g_log = nullptr;
 static scs_value_t g_values[SHIM_CHANNEL_COUNT];
 static unsigned char g_has[SHIM_CHANNEL_COUNT];
-static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
-static pthread_mutex_t g_send_lock = PTHREAD_MUTEX_INITIALIZER;
-static pthread_mutex_t g_press_lock = PTHREAD_MUTEX_INITIALIZER;
+static std::mutex g_lock;
+static std::mutex g_send_lock;
+static std::mutex g_press_lock;
 static std::vector<std::pair<int,int>> g_press;
 static uint32_t g_input_types[SHIM_INPUT_COUNT];
 static std::atomic<int> g_run(0);
 static std::atomic<uint64_t> g_seq(0), g_frames(0), g_reconnects(0), g_cb_n(0), g_cb_us(0), g_cb_max_us(0);
 static std::atomic<int> g_connected(0), g_paused(1);
-static int g_fd = -1;
+static shim_socket_t g_fd = SHIM_INVALID_SOCKET;
+#if defined(_WIN32)
+static char g_ipc[256] = "tcp:127.0.0.1:25556";
+#else
 static char g_ipc[256] = "/tmp/ats-codriver-plugin.sock";
-static pthread_t g_thread, g_reader_th;
+#endif
+static std::thread g_thread, g_reader_th;
 static std::atomic<int> g_reader_on(0);
 static std::string g_game = "ats 1.8";
 static std::string g_game_id = "ats";
@@ -65,8 +88,44 @@ static std::string g_cfg = "{}";
 static std::string g_events = "[]";
 static int g_event_count = 0;
 
-static uint64_t now_ns() { struct timespec t; clock_gettime(CLOCK_REALTIME, &t); return (uint64_t)t.tv_sec * 1000000000ull + (uint64_t)t.tv_nsec; }
-static void sleep_ms(int ms) { struct timespec t; t.tv_sec = ms / 1000; t.tv_nsec = (long)(ms % 1000) * 1000000L; nanosleep(&t, nullptr); }
+static uint64_t now_ns() {
+  return (uint64_t)std::chrono::duration_cast<std::chrono::nanoseconds>(
+             std::chrono::system_clock::now().time_since_epoch())
+      .count();
+}
+static void sleep_ms(int ms) { std::this_thread::sleep_for(std::chrono::milliseconds(ms)); }
+
+#if defined(_WIN32)
+static void shim_socket_init() {
+  static std::once_flag once;
+  std::call_once(once, []() { WSADATA d; WSAStartup(MAKEWORD(2, 2), &d); });
+}
+static void shim_close(shim_socket_t s) { closesocket(s); }
+#else
+static void shim_socket_init() {}
+static void shim_close(shim_socket_t s) { close(s); }
+#endif
+static bool shim_write_all(shim_socket_t s, const char *p, size_t n) {
+  size_t off = 0;
+  while (off < n) {
+#if defined(_WIN32)
+    int k = send(s, p + off, (int)(n - off), 0);
+#else
+    ssize_t k = send(s, p + off, n - off, SHIM_SEND_FLAGS);
+#endif
+    if (k <= 0) return false;
+    off += (size_t)k;
+  }
+  return true;
+}
+static int shim_read_some(shim_socket_t s, char *p, size_t n) {
+#if defined(_WIN32)
+  return recv(s, p, (int)n, 0);
+#else
+  ssize_t k = recv(s, p, n, 0);
+  return (int)k;
+#endif
+}
 static void log_line(const char *m) { if (g_log) g_log(SCS_LOG_TYPE_message, m); }
 
 static std::string json_quote(const char *s) {
@@ -120,7 +179,7 @@ static std::string build_event_gameplay(const scs_telemetry_gameplay_event_t *g)
 static void on_channel(const char *name, const scs_u32_t index, const scs_value_t *const value, const scs_context_t context) {
   (void)name; (void)index; uint64_t t0 = now_ns(); int i = (int)(intptr_t)context;
   if (value && i >= 0 && i < SHIM_CHANNEL_COUNT) {
-    pthread_mutex_lock(&g_lock); g_values[i] = *value; g_has[i] = 1; pthread_mutex_unlock(&g_lock);
+    g_lock.lock(); g_values[i] = *value; g_has[i] = 1; g_lock.unlock();
   }
   uint64_t d = now_ns() - t0; g_cb_n.fetch_add(1); g_cb_us.fetch_add(d / 1000);
   uint64_t old = g_cb_max_us.load(); while ((d / 1000) > old && !g_cb_max_us.compare_exchange_weak(old, d / 1000)) {}
@@ -137,87 +196,94 @@ static void on_event(const scs_event_t event, const void *const event_info, cons
   }
 }
 
-static int connect_ipc() {
+static shim_socket_t connect_ipc() {
+  shim_socket_init();
   if (strncmp(g_ipc, "tcp:", 4) == 0) {
-    int s = socket(AF_INET, SOCK_STREAM, 0); if (s < 0) return -1;
+    shim_socket_t s = socket(AF_INET, SOCK_STREAM, 0);
+    if (s == SHIM_INVALID_SOCKET) return SHIM_INVALID_SOCKET;
     struct sockaddr_in a; memset(&a, 0, sizeof a); a.sin_family = AF_INET;
-    const char *hp = g_ipc + 4; const char *c = strchr(hp, ':'); if (!c) { close(s); return -1; }
-    std::string host(hp, (size_t)(c - hp)); int port = atoi(c + 1); inet_pton(AF_INET, host.c_str(), &a.sin_addr); a.sin_port = htons((uint16_t)port);
-    if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { close(s); return -1; }
+    const char *hp = g_ipc + 4; const char *c = strchr(hp, ':'); if (!c) { shim_close(s); return SHIM_INVALID_SOCKET; }
+    std::string host(hp, (size_t)(c - hp)); int port = atoi(c + 1);
+    if (inet_pton(AF_INET, host.c_str(), &a.sin_addr) != 1) { shim_close(s); return SHIM_INVALID_SOCKET; }
+    a.sin_port = htons((uint16_t)port);
+    if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
     return s;
   }
+#if defined(_WIN32)
+  return SHIM_INVALID_SOCKET;
+#else
   const char *path = strncmp(g_ipc, "unix:", 5) == 0 ? g_ipc + 5 : g_ipc;
-  int s = socket(AF_UNIX, SOCK_STREAM, 0); if (s < 0) return -1;
+  shim_socket_t s = socket(AF_UNIX, SOCK_STREAM, 0);
+  if (s == SHIM_INVALID_SOCKET) return SHIM_INVALID_SOCKET;
   struct sockaddr_un a; memset(&a, 0, sizeof a); a.sun_family = AF_UNIX; strncpy(a.sun_path, path, sizeof(a.sun_path) - 1);
-  if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { close(s); return -1; }
+  if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
   return s;
+#endif
 }
 static void put_u64(std::string &h, uint64_t v) { for (int i = 7; i >= 0; i--) h += (char)((v >> (i * 8)) & 0xff); }
 static bool send_frame(uint8_t type, const std::string &payload) {
-  if (g_fd < 0) return false;
-  pthread_mutex_lock(&g_send_lock);
+  if (g_fd == SHIM_INVALID_SOCKET) return false;
+  g_send_lock.lock();
   std::string h; h.reserve(26); h += (char)(MAGIC >> 24); h += (char)(MAGIC >> 16); h += (char)(MAGIC >> 8); h += (char)MAGIC; h += (char)VERSION; h += (char)type;
   put_u64(h, g_seq.fetch_add(1)); put_u64(h, now_ns()); uint32_t len = (uint32_t)payload.size();
   h += (char)(len >> 24); h += (char)(len >> 16); h += (char)(len >> 8); h += (char)len;
-  bool ok = true; size_t off = 0;
-  while (off < h.size()) { ssize_t n = send(g_fd, h.data() + off, h.size() - off, SHIM_SEND_FLAGS); if (n <= 0) { ok = false; break; } off += (size_t)n; }
-  if (ok) { off = 0; while (off < payload.size()) { ssize_t n = send(g_fd, payload.data() + off, payload.size() - off, SHIM_SEND_FLAGS); if (n <= 0) { ok = false; break; } off += (size_t)n; } }
-  pthread_mutex_unlock(&g_send_lock);
+  bool ok = shim_write_all(g_fd, h.data(), h.size()) && shim_write_all(g_fd, payload.data(), payload.size());
+  g_send_lock.unlock();
   return ok;
 }
 
 static void build_telemetry(std::string &o) {
   o = R"({"game":)"; o += json_quote(g_game.c_str()); o += R"(,"paused":)"; o += g_paused.load() ? "true" : "false"; o += R"(,"ch":{)";
-  bool first = true; pthread_mutex_lock(&g_lock);
+  bool first = true; g_lock.lock();
   for (int i = 0; i < SHIM_CHANNEL_COUNT; i++) {
     if (!g_has[i]) continue;
     if (!first) o += ','; first = false;
-    o += json_quote(SHIM_CHANNELS[i].name); o += ':';; fmt_value(o, g_values[i]);
+    o += json_quote(SHIM_CHANNELS[i].name); o += ':'; fmt_value(o, g_values[i]);
   }
-  pthread_mutex_unlock(&g_lock);
+  g_lock.unlock();
   o += "}}";
 }
 
 static void *sender(void *) {
   while (g_run.load()) {
-    if (g_fd < 0) {
+    if (g_fd == SHIM_INVALID_SOCKET) {
       g_fd = connect_ipc();
-      if (g_fd < 0) { g_reconnects.fetch_add(1); sleep_ms(300); continue; }
+      if (g_fd == SHIM_INVALID_SOCKET) { g_reconnects.fetch_add(1); sleep_ms(300); continue; }
       g_connected.store(1); send_frame(T_HELLO, R"({"shim":"b2-sdk-abi"})");
       log_line("[ATS Co-Driver] telemetry ready (port 25555, this PC only)");
     }
     std::string body; build_telemetry(body);
-    if (!send_frame(T_TELEMETRY, body)) { close(g_fd); g_fd = -1; g_connected.store(0); g_reconnects.fetch_add(1); sleep_ms(300); continue; }
+    if (!send_frame(T_TELEMETRY, body)) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; g_connected.store(0); g_reconnects.fetch_add(1); sleep_ms(300); continue; }
     g_frames.fetch_add(1);
     uint64_t target = now_ns() + 16666666ull; uint64_t cur = now_ns(); if (cur < target) sleep_ms((int)((target - cur) / 1000000ull) + 1);
   }
-  if (g_fd >= 0) { close(g_fd); g_fd = -1; g_connected.store(0); }
+  if (g_fd != SHIM_INVALID_SOCKET) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; g_connected.store(0); }
   return nullptr;
 }
 
 static void *reader(void *) {
   while (g_run.load()) {
-    if (g_fd < 0) { sleep_ms(50); continue; }
+    if (g_fd == SHIM_INVALID_SOCKET) { sleep_ms(50); continue; }
     unsigned char hdr[26]; size_t got = 0;
-    while (got < 26) { ssize_t n = recv(g_fd, hdr + got, 26 - got, 0); if (n <= 0) { sleep_ms(50); got = 0; break; } got += (size_t)n; }
+    while (got < 26) { int n = shim_read_some(g_fd, (char *)hdr + got, 26 - got); if (n <= 0) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; got = 0; break; } got += (size_t)n; }
     if (got < 26) continue;
     uint32_t len = ((uint32_t)hdr[22] << 24) | ((uint32_t)hdr[23] << 16) | ((uint32_t)hdr[24] << 8) | hdr[25];
     if (len > 65536) continue;
-    std::string b(len, 0); size_t off = 0; while (off < len) { ssize_t n = recv(g_fd, b.data() + off, len - off, 0); if (n <= 0) break; off += (size_t)n; }
+    std::string b(len, 0); size_t off = 0; while (off < len) { int n = shim_read_some(g_fd, b.data() + off, len - off); if (n <= 0) break; off += (size_t)n; }
     if (off < len) continue;
     const char *mp = strstr(b.c_str(), "mix"); const char *hp = strstr(b.c_str(), "hold"); int mix = -1, hold = 0;
     if (mp) mix = atoi(mp + 5); if (hp) hold = atoi(hp + 6);
-    if (mix >= 0) { pthread_mutex_lock(&g_press_lock); g_press.push_back({mix, hold}); pthread_mutex_unlock(&g_press_lock); }
+    if (mix >= 0) { g_press_lock.lock(); g_press.push_back({mix, hold}); g_press_lock.unlock(); }
   }
   return nullptr;
 }
 
 static scs_result_t input_event_cb(scs_input_event_t *const event_info, const scs_u32_t flags, const scs_context_t context) {
   (void)flags; (void)context;
-  pthread_mutex_lock(&g_press_lock);
-  if (g_press.empty()) { pthread_mutex_unlock(&g_press_lock); return SCS_RESULT_not_found; }
+  g_press_lock.lock();
+  if (g_press.empty()) { g_press_lock.unlock(); return SCS_RESULT_not_found; }
   std::pair<int,int> p = g_press.front(); g_press.erase(g_press.begin());
-  pthread_mutex_unlock(&g_press_lock);
+  g_press_lock.unlock();
   event_info->input_index = (scs_u32_t)p.first;
   uint32_t vt = (p.first >= 0 && p.first < SHIM_INPUT_COUNT) ? g_input_types[p.first] : SCS_VALUE_TYPE_bool;
   if (vt == SCS_VALUE_TYPE_float) event_info->value_float.value = (scs_float_t)p.second;
@@ -244,13 +310,13 @@ EXPORT scs_result_t scs_telemetry_init(const scs_u32_t version, const scs_teleme
     if (p->register_for_channel) p->register_for_channel(SHIM_CHANNELS[i].name, SCS_U32_NIL, (scs_value_type_t)SHIM_CHANNELS[i].type, SHIM_CHANNELS[i].flags, on_channel, (scs_context_t)(intptr_t)i);
   }
   if (p->register_for_event) for (unsigned i = 0; i < SHIM_EVENT_COUNT; i++) p->register_for_event((scs_event_t)SHIM_EVENTS[i], on_event, nullptr);
-  if (!g_run.exchange(1)) { pthread_create(&g_thread, nullptr, sender, nullptr); }
-  if (!g_reader_on.exchange(1)) { pthread_create(&g_reader_th, nullptr, reader, nullptr); }
+  if (!g_run.exchange(1)) { g_thread = std::thread(sender, nullptr); }
+  if (!g_reader_on.exchange(1)) { g_reader_th = std::thread(reader, nullptr); }
   return SCS_RESULT_ok;
 }
 EXPORT void scs_telemetry_shutdown(void) {
-  if (g_run.exchange(0)) pthread_join(g_thread, nullptr);
-  if (g_reader_on.exchange(0)) pthread_join(g_reader_th, nullptr);
+  if (g_run.exchange(0) && g_thread.joinable()) g_thread.join();
+  if (g_reader_on.exchange(0) && g_reader_th.joinable()) g_reader_th.join();
 }
 EXPORT scs_result_t scs_input_init(const scs_u32_t version, const scs_input_init_params_t *const params) {
   if (!params) return SCS_RESULT_invalid_parameter;
