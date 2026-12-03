@@ -232,7 +232,7 @@ func telemetrySnapshotSuite(t *testing.T, reqID, caseName string) {
 	if _, ok := tel.Pos(); ok {
 		t.Fatalf("%s/%s: pos without position section", reqID, caseName)
 	}
-	if len(first.LngLat) != 2 {
+	if len(first.P) != 2 {
 		t.Fatalf("%s/%s: bad lngLat", reqID, caseName)
 	}
 }
