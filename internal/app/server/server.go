@@ -120,7 +120,15 @@ func (r *Runtime) Handler() http.Handler { return r.API.Handler() }
 // Start listens on 127.0.0.1:<port> (0 = ephemeral), starts the 10 Hz snapshot
 // ticker and prints the ready line (ADR-013).
 func (r *Runtime) Start(ctx context.Context) error {
-	ln, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", r.cfg.Port))
+	lf := r.cfg.Listeners
+	if lf == nil {
+		lf = defaultListenerFactory{}
+	}
+	pa := r.cfg.Ports
+	if pa == nil {
+		pa = defaultPortAllocator{}
+	}
+	ln, err := lf.Listen("tcp", pa.Addr(r.cfg.Port))
 	if err != nil {
 		return err
 	}

@@ -65,6 +65,11 @@ func (b *Bridge) SetStateHandler(f func(bool)) {
 // SetReconnect overrides the reconnect delay (tests).
 func (b *Bridge) SetReconnect(d time.Duration) { b.reconnect = d }
 
+// SetDialer injects the P6 connection factory (UDS/named pipe/tcp).
+func (b *Bridge) SetDialer(d interface {
+	Dial(network, addr string) (net.Conn, error)
+}) { b.dialer = d }
+
 // Metrics returns a snapshot of the counters.
 func (b *Bridge) Metrics() BridgeMetrics {
 	b.mu.Lock()
@@ -109,7 +114,13 @@ func (b *Bridge) serveOnce(ctx context.Context) error {
 	if path == "" {
 		path = "/ws"
 	}
-	conn, err := net.DialTimeout("tcp", host, 5*time.Second)
+	var conn net.Conn
+	var err error
+	if b.dialer != nil {
+		conn, err = b.dialer.Dial("tcp", host)
+	} else {
+		conn, err = net.DialTimeout("tcp", host, 5*time.Second)
+	}
 	if err != nil {
 		return err
 	}
