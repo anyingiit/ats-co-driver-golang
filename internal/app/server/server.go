@@ -8,10 +8,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net"
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -24,30 +24,33 @@ import (
 	"ats-co-driver/internal/server/routing"
 	"ats-co-driver/internal/server/telemetry"
 	"ats-co-driver/internal/server/tiles"
+	"ats-co-driver/internal/sys"
 )
 
 // Config configures the runtime.
 type Config struct {
-	Version       string
-	Home          string
-	DataDir       string
-	WebDir        string
-	MapLibreDir   string
-	SpriteDir     string
-	TileDir       string
-	ParserDir     string
-	GraphDir      string
-	GameDocs      string
-	Voices        []string
-	Port          int
-	PluginWS      string
-	GameLogPath   string
-	DLCInterval   time.Duration
-	GeoJSONPath   string
-	Stat          func(string) (os.FileInfo, error)
-	Listeners     ListenerFactory
-	Dialer        Dialer
-	Ports         PortAllocator
+	Version     string
+	Home        string
+	DataDir     string
+	WebDir      string
+	MapLibreDir string
+	SpriteDir   string
+	TileDir     string
+	ParserDir   string
+	GraphDir    string
+	GameDocs    string
+	Voices      []string
+	Port        int
+	PluginWS    string
+	GameLogPath string
+	DLCInterval time.Duration
+	GeoJSONPath string
+	Stat        func(string) (os.FileInfo, error)
+	// System is the P6 capability layer (ADR-026); nil = sys.New() host system.
+	// Listener allocation, TCP dialing and the DLC file stat go through its
+	// ports (Network/FS), replacing the old ListenerFactory/Dialer/PortAllocator
+	// seams and the direct os.Stat call (P6-W1c).
+	System        *sys.System
 	StateInterval time.Duration
 	ReadyWriter   io.Writer
 	Clock         dashboard.Clock
@@ -56,9 +59,10 @@ type Config struct {
 // Runtime is one server instance.
 type Runtime struct {
 	cfg         Config
+	system      *sys.System
 	API         *dashboard.Server
 	httpSrv     *http.Server
-	ln          net.Listener
+	addr        string
 	mu          sync.Mutex
 	started     bool
 	cancel      context.CancelFunc
@@ -79,9 +83,12 @@ func New(cfg Config) *Runtime {
 	if cfg.ReadyWriter == nil {
 		cfg.ReadyWriter = os.Stdout
 	}
+	if cfg.System == nil {
+		cfg.System = sys.New()
+	}
 	if cfg.GeoJSONPath == "" && cfg.Home != "" {
 		candidate := filepath.Join(cfg.Home, "map", "gen", "usa-map.geojson")
-		if _, err := os.Stat(candidate); err == nil {
+		if _, err := cfg.System.Ports().FS.Stat(candidate); err == nil {
 			cfg.GeoJSONPath = candidate
 		}
 	}
@@ -111,9 +118,10 @@ func New(cfg Config) *Runtime {
 	if navGraph != nil {
 		api.Routes = routing.New(routing.NewNavExecutor(*navGraph, nav.Fastest))
 	}
-	rt = &Runtime{cfg: cfg, API: api, mapData: md}
+	rt = &Runtime{cfg: cfg, system: cfg.System, API: api, mapData: md}
 	if cfg.PluginWS != "" {
 		rt.bridge = telemetry.NewBridge(cfg.PluginWS)
+		rt.bridge.SetNetwork(cfg.System)
 	}
 	return rt
 }
@@ -124,23 +132,25 @@ func (r *Runtime) Handler() http.Handler { return r.API.Handler() }
 // Start listens on 127.0.0.1:<port> (0 = ephemeral), starts the 10 Hz snapshot
 // ticker and prints the ready line (ADR-013).
 func (r *Runtime) Start(ctx context.Context) error {
-	lf := r.cfg.Listeners
-	if lf == nil {
-		lf = defaultListenerFactory{}
+	if r.system == nil {
+		r.system = sys.New()
 	}
-	pa := r.cfg.Ports
-	if pa == nil {
-		pa = defaultPortAllocator{}
-	}
-	ln, err := lf.Listen("tcp", pa.Addr(r.cfg.Port))
+	// P6-W1c: listener creation and ephemeral port allocation go through the
+	// internal/sys Network port (ADR-026); the old ListenerFactory and
+	// PortAllocator seams are removed.
+	ln, err := r.system.Ports().Network.ListenLoopback(r.cfg.Port)
 	if err != nil {
 		return err
 	}
-	r.ln = ln
 	r.httpSrv = &http.Server{Handler: r.Handler()}
-	if addr, ok := ln.Addr().(*net.TCPAddr); ok {
-		r.API.SetPort(addr.Port)
+	addr := ln.Addr().String()
+	if p, ok := portOf(addr); ok {
+		r.API.SetPort(p)
+		r.cfg.Port = p
 	}
+	r.mu.Lock()
+	r.addr = addr
+	r.mu.Unlock()
 	runCtx, cancel := context.WithCancel(ctx)
 	r.cancel = cancel
 	if r.bridge != nil {
@@ -177,18 +187,21 @@ func (r *Runtime) Start(ctx context.Context) error {
 			}
 		}
 	}()
+	ready := fmt.Sprintf("ready: open http://%s/", addr)
 	r.mu.Lock()
 	r.started = true
-	r.ready = fmt.Sprintf("ready: open http://%s/", r.Addr())
+	r.ready = ready
 	r.mu.Unlock()
-	_, _ = io.WriteString(r.cfg.ReadyWriter, r.ready+"\n")
+	_, _ = io.WriteString(r.cfg.ReadyWriter, ready+"\n")
 	return nil
 }
 
 // Addr returns host:port of the listener (or configured port before start).
 func (r *Runtime) Addr() string {
-	if r.ln != nil {
-		return r.ln.Addr().String()
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.addr != "" {
+		return r.addr
 	}
 	return fmt.Sprintf("127.0.0.1:%d", r.cfg.Port)
 }
@@ -273,7 +286,9 @@ func (r *Runtime) MapData() *mapdata.MappedData {
 func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
 	var lastMod time.Time
 	var lastSize int64
-	stat := os.Stat
+	// P6-W1c: default DLC stat goes through the internal/sys FileSystem port;
+	// Config.Stat stays as the explicit test injection seam.
+	stat := r.system.Ports().FS.Stat
 	if r.cfg.Stat != nil {
 		stat = r.cfg.Stat
 	}
@@ -308,6 +323,19 @@ func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
 			r.API.Hub.Broadcast(map[string]any{"type": "mapdata", "reason": "dlc-changed"})
 		}
 	}
+}
+
+// portOf extracts the TCP port from a listener address ("host:port").
+func portOf(addr string) (int, bool) {
+	i := strings.LastIndexByte(addr, ':')
+	if i < 0 || i == len(addr)-1 {
+		return 0, false
+	}
+	n, err := strconv.Atoi(addr[i+1:])
+	if err != nil || n < 0 || n > 65535 {
+		return 0, false
+	}
+	return n, true
 }
 
 // Validate is a startup sanity check (map/tile dirs optional in W6).

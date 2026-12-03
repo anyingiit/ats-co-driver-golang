@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"io"
 	"math"
-	"net"
 	"net/http"
 	"net/url"
 	"path/filepath"
@@ -26,6 +25,7 @@ import (
 	"ats-co-driver/internal/server/telemetry"
 	"ats-co-driver/internal/server/tiles"
 	"ats-co-driver/internal/server/voice"
+	"ats-co-driver/internal/sys"
 )
 
 // Config configures the dashboard server.
@@ -44,6 +44,9 @@ type Config struct {
 	TileGen     *tiles.Generator
 	Voices      []string
 	Clock       Clock
+	// LAN is the P6 LAN discovery capability port (ADR-026); nil = host sys.
+	// It replaces the direct net.Interfaces/net.ParseIP use in lanURLs (W1c).
+	LAN sys.LANNetwork
 	// MapData/ NavGraph carry the loaded parser world used to answer the
 	// legacy dashboard endpoints (cities/search/suggest/plan).
 	MapData  *mapdata.MappedData
@@ -79,6 +82,9 @@ type Server struct {
 func New(cfg Config) *Server {
 	if cfg.Clock == nil {
 		cfg.Clock = wallClock{}
+	}
+	if cfg.LAN == nil {
+		cfg.LAN = sys.New()
 	}
 	s := &Server{cfg: cfg, startedAt: cfg.Clock.Now(), Tiles: tiles.NewCache(4000), port: cfg.Port}
 	if cfg.DataDir == "" && cfg.Home != "" {
@@ -264,12 +270,12 @@ func (s *Server) lanURLs() []string {
 		score int
 	}
 	var list []cand
-	ifaces, err := net.Interfaces()
+	ifaces, err := s.cfg.LAN.LocalIPv4s()
 	if err != nil {
 		return []string{}
 	}
 	for _, iface := range ifaces {
-		if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 {
+		if !isPrivateIPv4(iface.Addr) {
 			continue
 		}
 		lower := strings.ToLower(iface.Name)
@@ -278,24 +284,14 @@ func (s *Server) lanURLs() []string {
 			strings.Contains(lower, "hyper-v") || strings.Contains(lower, "loopback") ||
 			strings.Contains(lower, "tailscale") || strings.Contains(lower, "zerotier") ||
 			strings.Contains(lower, "vpn") || strings.Contains(lower, "bluetooth")
-		addrs, err := iface.Addrs()
-		if err != nil {
-			continue
+		score := 0
+		if !virtual {
+			score += 2
 		}
-		for _, addr := range addrs {
-			ipnet, ok := addr.(*net.IPNet)
-			if !ok || ipnet.IP.To4() == nil || !isPrivateIPv4(ipnet.IP.String()) {
-				continue
-			}
-			score := 0
-			if !virtual {
-				score += 2
-			}
-			if strings.HasPrefix(ipnet.IP.String(), "192.168.") {
-				score++
-			}
-			list = append(list, cand{addr: ipnet.IP.String(), score: score})
+		if strings.HasPrefix(iface.Addr, "192.168.") {
+			score++
 		}
+		list = append(list, cand{addr: iface.Addr, score: score})
 	}
 	sort.SliceStable(list, func(i, j int) bool { return list[i].score > list[j].score })
 	port := s.portValue()
@@ -306,12 +302,33 @@ func (s *Server) lanURLs() []string {
 	return out
 }
 
+// parseIPv4 parses a strict dotted-quad IPv4 literal (no net package needed;
+// W1c keeps business packages free of the net import). Leading zeros, IPv6 and
+// hostnames are rejected, matching net.ParseIP(...).To4() use sites.
+func parseIPv4(addr string) ([4]byte, bool) {
+	var p [4]byte
+	parts := strings.Split(addr, ".")
+	if len(parts) != 4 {
+		return p, false
+	}
+	for i, part := range parts {
+		if part == "" || len(part) > 3 || (len(part) > 1 && part[0] == '0') {
+			return p, false
+		}
+		n, err := strconv.Atoi(part)
+		if err != nil || n < 0 || n > 255 {
+			return p, false
+		}
+		p[i] = byte(n)
+	}
+	return p, true
+}
+
 func isPrivateIPv4(addr string) bool {
-	ip := net.ParseIP(addr)
-	if ip == nil || ip.To4() == nil {
+	p, ok := parseIPv4(addr)
+	if !ok {
 		return false
 	}
-	p := ip.To4()
 	return p[0] == 10 || (p[0] == 192 && p[1] == 168) || (p[0] == 172 && p[1] >= 16 && p[1] <= 31)
 }
 
@@ -327,7 +344,7 @@ func (s *Server) handleQR(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	host := u.Hostname()
-	if ip := net.ParseIP(host); ip == nil || ip.To4() == nil {
+	if _, ok := parseIPv4(host); !ok {
 		apiError(w, http.StatusBadRequest, "invalid-target")
 		return
 	}

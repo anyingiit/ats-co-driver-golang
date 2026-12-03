@@ -10,10 +10,11 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net"
 	"net/url"
 	"sync"
 	"time"
+
+	"ats-co-driver/internal/sys"
 )
 
 // BridgeMetrics are the plugin bridge counters (REQ-TEL-001/007; NFR-003).
@@ -31,20 +32,27 @@ type Bridge struct {
 	url       string
 	reconnect time.Duration
 	mu        sync.Mutex
-	conn      net.Conn
+	conn      bridgeConn
+	dialer    sys.TCPDialer
 	onFrame   func([]byte)
-	dialer    interface {
-		Dial(network, addr string) (net.Conn, error)
-	}
 	onState   func(bool)
 	closed    chan struct{}
 	closeOnce sync.Once
 	metrics   BridgeMetrics
 }
 
+// bridgeConn is the WebSocket transport. net.Conn satisfies it in production;
+// the interface keeps the business package free of the net import (P6-W1c).
+type bridgeConn interface {
+	io.Reader
+	io.Writer
+	io.Closer
+}
+
 // NewBridge returns a bridge for a ws:// URL (e.g. ws://127.0.0.1:25555/ws).
+// The default TCP dialer is the internal/sys host port (ADR-026).
 func NewBridge(rawURL string) *Bridge {
-	b := &Bridge{url: rawURL, reconnect: 2 * time.Second, closed: make(chan struct{})}
+	b := &Bridge{url: rawURL, reconnect: 2 * time.Second, dialer: sys.New(), closed: make(chan struct{})}
 	if u, err := url.Parse(rawURL); err == nil && u.Host != "" {
 		b.url = rawURL
 	}
@@ -68,11 +76,12 @@ func (b *Bridge) SetStateHandler(f func(bool)) {
 // SetReconnect overrides the reconnect delay (tests).
 func (b *Bridge) SetReconnect(d time.Duration) { b.reconnect = d }
 
-// SetDialer injects the P6 connection factory (UDS/named pipe/tcp).
-func (b *Bridge) SetDialer(d interface {
-	Dial(network, addr string) (net.Conn, error)
-}) {
+// SetNetwork injects the P6 TCP dial capability (internal/sys port; tests use
+// fakes). It replaces the pre-W1c SetDialer seam.
+func (b *Bridge) SetNetwork(d sys.TCPDialer) {
+	b.mu.Lock()
 	b.dialer = d
+	b.mu.Unlock()
 }
 
 // Metrics returns a snapshot of the counters.
@@ -119,12 +128,16 @@ func (b *Bridge) serveOnce(ctx context.Context) error {
 	if path == "" {
 		path = "/ws"
 	}
-	var conn net.Conn
-	if b.dialer != nil {
-		conn, err = b.dialer.Dial("tcp", host)
-	} else {
-		conn, err = net.DialTimeout("tcp", host, 5*time.Second)
+	b.mu.Lock()
+	dialer := b.dialer
+	b.mu.Unlock()
+	if dialer == nil {
+		dialer = sys.New()
 	}
+	// Legacy behavior (P5 frozen): the transport dial used a fixed 5 s timeout
+	// and did not honor context cancellation; the reconnect loop checks ctx
+	// once the handshake has completed.
+	conn, err := dialer.DialTCP(context.WithoutCancel(ctx), host)
 	if err != nil {
 		return err
 	}
@@ -222,7 +235,7 @@ func (b *Bridge) Close() {
 // production default is crypto/rand.Read.
 var randRead = rand.Read
 
-func clientHandshake(conn net.Conn, host, path string) (*bufio.Reader, error) {
+func clientHandshake(conn bridgeConn, host, path string) (*bufio.Reader, error) {
 	keyBytes := make([]byte, 16)
 	if _, err := randRead(keyBytes); err != nil {
 		return nil, err
@@ -281,7 +294,7 @@ func writeWSFrame(w io.Writer, opcode byte, payload []byte) error {
 	return err
 }
 
-func readWSFrame(br *bufio.Reader, conn net.Conn) (byte, []byte, error) {
+func readWSFrame(br *bufio.Reader, conn bridgeConn) (byte, []byte, error) {
 	var h [2]byte
 	if _, err := io.ReadFull(br, h[:]); err != nil {
 		return 0, nil, err

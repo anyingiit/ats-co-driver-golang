@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"net"
 	"net/http"
 	"sync"
 )
@@ -23,8 +22,17 @@ type Hub struct {
 	onMsg   func(map[string]any)
 }
 
+// wsConn is the hijacked WebSocket transport. net.Conn satisfies it in
+// production; the interface keeps the business package free of the net import
+// (P6-W1c) and lets tests inject stream fakes.
+type wsConn interface {
+	io.Reader
+	io.Writer
+	io.Closer
+}
+
 type wsClient struct {
-	conn net.Conn
+	conn wsConn
 	mu   sync.Mutex
 }
 
