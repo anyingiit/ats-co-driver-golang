@@ -60,6 +60,8 @@ def main():
     ap.add_argument("--json", default="tests/reports/p6-coverage.json")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    ap.add_argument("--md", default="")
+    ap.add_argument("--groups", default="")
     args = ap.parse_args()
     root = os.path.abspath(args.root)
     outdir = os.path.join(root, args.out_dir) if not os.path.isabs(args.out_dir) else args.out_dir
@@ -142,7 +144,27 @@ def main():
     if stmt_pct < 100.0 - 1e-9: errors.append("statements %.2f%% < 100%%" % stmt_pct)
     if func_pct < 100.0 - 1e-9: errors.append("functions %.2f%% < 100%%" % func_pct)
     if block_pct < 95.0 - 1e-9: errors.append("blocks %.2f%% < 95%%" % block_pct)
-    out = {"schema": "p6-coverage/v1", "ok": not errors, "strict": args.strict,
+    groups = []
+    if args.groups and os.path.isfile(os.path.join(root, args.groups) if not os.path.isabs(args.groups) else args.groups):
+        gp = os.path.join(root, args.groups) if not os.path.isabs(args.groups) else args.groups
+        for line in open(gp):
+            parts = line.split()
+            if len(parts) == 2: groups.append({"group": parts[0], "rc": int(parts[1])})
+    test_pkgs = []
+    rp = run(["go", "list", "./tests/..."], cwd=root)
+    if rp.returncode == 0: test_pkgs = [x for x in rp.stdout.splitlines() if x.strip()]
+    packages = {}
+    for f, st in per.items():
+        pkg = os.path.dirname(f)
+        q = packages.setdefault(pkg, {"statements": 0, "covered": 0, "blocks": 0, "blocksCovered": 0})
+        for k in ("statements", "covered", "blocks", "blocksCovered"): q[k] += st[k]
+    package_rows = []
+    for pkg, q in sorted(packages.items()):
+        pct = 100.0 * q["covered"] / max(1, q["statements"])
+        bpct = 100.0 * q["blocksCovered"] / max(1, q["blocks"])
+        package_rows.append({"package": pkg, "statements": q["statements"], "covered": q["covered"], "pct": round(pct, 2), "blocksPct": round(bpct, 2)})
+    gaps = [r for r in package_rows if r["pct"] < 100.0 or r["blocksPct"] < 95.0]
+    out = {"schema": "p6-coverage/v1", "ok": not errors, "strict": args.strict, "packages": package_rows, "packageGaps": gaps, "collectionGroups": groups, "testPackages": len(test_pkgs),
            "inputs": roots, "profiles": len(files), "covdataDirs": len(covdirs), "blocksProfile": nblocks,
            "statements": {"covered": stmt_cov, "total": stmt_total, "pct": round(stmt_pct, 4)},
            "functions": {"covered": fcov, "total": ftotal, "pct": round(func_pct, 4)},
@@ -150,6 +172,13 @@ def main():
            "errors": errors, "uncoveredFunctions": funcs[:20], "merged": os.path.relpath(merged, root)}
     os.makedirs(os.path.dirname(os.path.join(root, args.json)) or ".", exist_ok=True)
     json.dump(out, open(os.path.join(root, args.json), "w"), indent=2)
+    if args.md:
+        md = os.path.join(root, args.md) if not os.path.isabs(args.md) else args.md
+        os.makedirs(os.path.dirname(md) or ".", exist_ok=True)
+        lines = ["# P6 coverage gaps (generated)", "", "- ok: %s" % out["ok"], "- statements: %s/%s (%s%%)" % (stmt_cov, stmt_total, round(stmt_pct, 2)), "- functions: %s/%s (%s%%)" % (fcov, ftotal, round(func_pct, 2)), "- blocks: %s/%s (%s%%)" % (eff_block_cov, eff_block_total, round(block_pct, 2)), "", "| package | statements | covered | stmt % | blocks % |", "|---|---|---|---|---|"]
+        for r in package_rows:
+            lines.append("| %s | %d | %d | %.2f | %.2f |" % (r["package"], r["statements"], r["covered"], r["pct"], r["blocksPct"]))
+        open(md, "w").write("\n".join(lines) + "\n")
     print(json.dumps({k: out[k] for k in ("ok", "statements", "functions", "blocks", "errors")}, indent=2))
     return 0 if out["ok"] or not args.strict else 1
 

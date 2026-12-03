@@ -26,16 +26,20 @@ if [ "$MODE" = "collect" ]; then
   rm -rf "$OUT/host"; mkdir -p "$OUT/host"
   COVER="./internal/...,./cmd/..."
   RC=0
+  GROUPS="$OUT/host/groups.txt"; : > "$GROUPS"
   run_group() {
     name="$1"; pkgs="$2"
     echo "[coverage-p6] group $name" | tee -a "$LOG"
-    go test -p 1 $pkgs -count=1 -coverpkg="$COVER" -coverprofile="$OUT/host/$name.out" >>"$LOG" 2>&1 || RC=1
+    go test -p 1 $pkgs -count=1 -coverpkg="$COVER" -coverprofile="$OUT/host/$name.out" >>"$LOG" 2>&1; grc=$?
+    echo "$name $grc" >> "$GROUPS"
+    [ "$grc" = "0" ] || RC=1
   }
   run_group libs "./tests/libs/..."
   run_group navigation "./tests/navigation/..."
   run_group parser "./tests/go/parser"
   run_group generator "./tests/go/generator/..."
   run_group app "./tests/app/..."
+  run_group suggest "./tests/app/suggest"
   run_group plugin "./tests/plugin/..."
   run_group web "./tests/web"
   run_group map "./tests/map"
@@ -45,12 +49,13 @@ if [ "$MODE" = "collect" ]; then
   run_group cmd "./cmd/ats-co-driver"
   INPUTS="$OUT/host"
   [ "$RC" = "0" ] || echo "[coverage-p6] WARN one or more collection groups failed (see $LOG)" | tee -a "$LOG"
+  if [ "$RC" != "0" ] && [ "$STRICT" = "1" ]; then echo "[coverage-p6] FAIL collection groups failed in strict mode" | tee -a "$LOG"; exit 1; fi
 elif [ "$MODE" = "merge" ]; then
   [ -n "$INPUTS" ] || { echo "--merge requires --inputs" >&2; exit 2; }
 else
   echo "usage: $0 --collect-host|--merge [--inputs DIRS] [--strict|--report-only] [--json FILE]" >&2; exit 2
 fi
-ARGS=(--inputs "$INPUTS" --out-dir "$OUT" --json "$JSON" --root "$ROOT")
+ARGS=(--inputs "$INPUTS" --out-dir "$OUT" --json "$JSON" --root "$ROOT" --md "$OUT/p6-coverage-gaps.md" --groups "$OUT/host/groups.txt")
 [ "$STRICT" = "1" ] && ARGS+=(--strict)
 python3 tests/scripts/coverage-p6.py "${ARGS[@]}" >>"$LOG" 2>&1
 RC=$?

@@ -60,9 +60,7 @@ func (a Args) outDir() string {
 	}
 	return "out"
 }
-func (a Args) mapName() string  { return a.flag("map", "usa") }
-func (a Args) graphDir() string { return a.flag("graphDir", "") }
-func (a Args) types() string    { return a.flag("type", "geojson") }
+func (a Args) mapName() string { return a.flag("map", "usa") }
 func gamePrefix(mapName string) string {
 	if mapName == "europe" {
 		return "ets2"
@@ -371,17 +369,11 @@ func Parse(args []string) (Args, error) {
 					continue
 				}
 				a.Flags[canonical] = val
-				if canonical == "input" && val == "" {
-					a.Flags[canonical] = val
-				}
 				continue
 			}
 			if canonical, ok := boolAliases[key]; ok {
 				if key == "--dryRun" || key == "--dry-run" || key == "-n" {
 					a.DryRun = true
-				}
-				if key == "--includeHidden" || key == "-h" {
-					continue
 				}
 				if canonical == "force" || key == "--force" {
 					a.Force = true

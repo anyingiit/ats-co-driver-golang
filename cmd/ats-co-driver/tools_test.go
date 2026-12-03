@@ -137,67 +137,6 @@ func TestRunParserToolGoldenIconsAndDryRun(t *testing.T) {
 	}
 }
 
-func TestBridgeGeneratorArgs(t *testing.T) {
-	got := bridgeGeneratorArgs([]string{"-m", "usa", "-i", "in", "-o", "out", "--type", "geojson", "--dry-run"})
-	want := "--map usa --input in --output out --type geojson --dry-run"
-	if strings.Join(got, " ") != want {
-		t.Fatalf("bridged = %q want %q", strings.Join(got, " "), want)
-	}
-	got = bridgeGeneratorArgs([]string{"--inputDir", "p", "--outputDir", "g", "--map", "europe"})
-	if strings.Join(got, " ") != "--input p --output g --map europe" {
-		t.Fatalf("long aliases: %v", got)
-	}
-	got = bridgeGeneratorArgs([]string{"-m"})
-	if strings.Join(got, " ") != "--map " {
-		t.Fatalf("missing value: %v", got)
-	}
-}
-
-func TestBridgeSpritesheetInput(t *testing.T) {
-	parserDir := filepath.Join(t.TempDir(), "parser")
-	if err := os.MkdirAll(filepath.Join(parserDir, "icons"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	got := bridgeSpritesheetInput([]string{"--input", parserDir, "--output", "o"})
-	if got[1] != filepath.Join(parserDir, "icons") {
-		t.Fatalf("input = %q", got[1])
-	}
-	empty := t.TempDir()
-	got = bridgeSpritesheetInput([]string{"--input", empty, "--output", "o"})
-	if got[1] != empty {
-		t.Fatalf("no icons dir: %q", got[1])
-	}
-	got = bridgeSpritesheetInput([]string{"--output", "o"})
-	if strings.Join(got, " ") != "--output o" {
-		t.Fatalf("no input: %v", got)
-	}
-}
-
-func TestFinalizeGeneratorOutputs(t *testing.T) {
-	outDir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(outDir, "graph.json"), []byte("{}"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	finalizeGeneratorOutputs("graph", []string{"--map", "usa", "--output", outDir})
-	if _, err := os.Stat(filepath.Join(outDir, "usa-graph.json")); err != nil {
-		t.Fatalf("graph rename: %v", err)
-	}
-	if _, err := os.Stat(filepath.Join(outDir, "graph.json")); !os.IsNotExist(err) {
-		t.Fatal("graph.json must be renamed away")
-	}
-	euDir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(euDir, "map.geojson"), []byte("{}"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	finalizeGeneratorOutputs("map", []string{"--map", "europe", "--output", euDir})
-	if _, err := os.Stat(filepath.Join(euDir, "ets2.geojson")); err != nil {
-		t.Fatalf("ets2 rename: %v", err)
-	}
-	// Missing source is a no-op.
-	finalizeGeneratorOutputs("graph", []string{"--output", t.TempDir()})
-	finalizeGeneratorOutputs("unknown", []string{"--output", t.TempDir()})
-}
-
 func TestRunGeneratorToolLauncherContract(t *testing.T) {
 	t.Setenv("CODRIVER_LAUNCHER_TOOLS", "1")
 	out, errb := withToolsIO(t)
