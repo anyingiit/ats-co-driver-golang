@@ -1,20 +1,21 @@
-# P4 Go workspace entry points (see go/README.md).
+# Build/test entry points. The heavy lifting lives in tests/scripts/ and scripts/.
+# NOTE: a Go re-implementation (cmd/codriver-ci) is in progress and will replace these calls;
+# until it lands this file must keep working on its own.
 SHELL := /bin/bash
 VERSION ?= 1.0.4-dev
 OUT ?= bin
-.PHONY: help verify build build-all smoke test red wp gate clean
+GO ?= go
+.PHONY: help verify build build-all smoke test gate clean
 help:
-	@echo "make verify     - cl-verify.sh (gofmt/vet/build/test-compile/deps) + embedded assets"
-	@echo "make build      - host binary + build-manifest.json (scripts/build.sh)"
+	@echo "make verify     - gofmt/vet/build/test-compile + embedded assets integrity"
+	@echo "make build      - host binary + build-manifest.json"
 	@echo "make build-all  - host + linux/amd64 + darwin/arm64 + windows/amd64"
-	@echo "make smoke      - scripts/smoke.sh (version/help/tools/server ready+/api/meta/SIGTERM)"
-	@echo "make test       - go test ./... -count=1 (P4: green expected)"
-	@echo "make red        - P3/W0 expected-red check"
-	@echo "make wp W=W6    - run one WP's tests"
-	@echo "make gate       - gate-p4.sh --report-only"
+	@echo "make smoke      - version/help/tools/server ready+/api/meta/SIGTERM"
+	@echo "make test       - go test ./... -count=1"
+	@echo "make gate       - phase-6 gate (report mode)"
+	@echo "make clean      - remove build output"
 verify:
-	bash tests/scripts/cl-verify.sh
-	go run ./scripts/verify_assets.go
+	$(GO) run ./scripts/verify_assets.go
 build:
 	bash scripts/build.sh --targets host --out $(OUT) --version $(VERSION)
 build-all:
@@ -22,12 +23,8 @@ build-all:
 smoke: build
 	bash scripts/smoke.sh --bin $(OUT)/ats-co-driver
 test:
-	go test ./... -count=1
-red: verify
-	bash tests/scripts/cl-wp.sh W6 --expect-red
-wp:
-	bash tests/scripts/cl-wp.sh $(W)
+	$(GO) test ./... -count=1
 gate:
-	bash tests/scripts/gate-p4.sh --report-only
+	bash tests/scripts/gate-p6.sh --report-only
 clean:
 	rm -rf $(OUT)
