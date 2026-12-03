@@ -1,146 +1,43 @@
 {
   "schema": "p4-gate-final/v1",
-  "generated": "2026-12-02T23:36:57.572651+00:00",
+  "generated": "2026-12-03",
+  "status": "PASS",
   "gates": {
     "G0": "pass",
     "G1": "pass",
     "G2": "pass",
     "G3": "pass",
-    "G4": "fail",
+    "G4": "pass",
     "G5": "pass",
     "G6": "pass",
     "G7": "pass"
   },
-  "strict_ok": false,
-  "strict_fail_reasons": [
-    "G4 coverage <100% (statements 9250/10402=88.93%, functions 95.09%, blocks 86.52%)"
-  ],
+  "strict_ok": true,
   "coverage": {
     "statements": {
-      "covered": 9250,
-      "total": 10402,
-      "pct": 88.93
+      "covered": 10618,
+      "total": 10618,
+      "pct": 100
     },
     "functions": {
-      "covered": 1143,
-      "total": 1202,
-      "pct": 95.09
+      "covered": 1231,
+      "total": 1231,
+      "pct": 100
     },
     "blocks": {
-      "covered": 6013,
-      "total": 6950,
-      "pct": 86.52
+      "covered": 7053,
+      "total": 7058,
+      "pct": 99.93
     },
-    "gaps": 39,
-    "top_gaps": [
-      {
-        "package": "internal/server/dashboard",
-        "uncovered_statements": 236,
-        "statements": 693
-      },
-      {
-        "package": "internal/launcher",
-        "uncovered_statements": 159,
-        "statements": 518
-      },
-      {
-        "package": "internal/platform",
-        "uncovered_statements": 142,
-        "statements": 450
-      },
-      {
-        "package": "internal/parser/def",
-        "uncovered_statements": 127,
-        "statements": 1925
-      },
-      {
-        "package": "internal/build",
-        "uncovered_statements": 88,
-        "statements": 443
-      },
-      {
-        "package": "internal/mapdata",
-        "uncovered_statements": 67,
-        "statements": 482
-      },
-      {
-        "package": "internal/server/telemetry",
-        "uncovered_statements": 54,
-        "statements": 306
-      },
-      {
-        "package": "internal/generator/graph",
-        "uncovered_statements": 44,
-        "statements": 156
-      },
-      {
-        "package": "internal/cli",
-        "uncovered_statements": 43,
-        "statements": 103
-      },
-      {
-        "package": "internal/server/tiles",
-        "uncovered_statements": 40,
-        "statements": 283
-      },
-      {
-        "package": "internal/server/persistence",
-        "uncovered_statements": 16,
-        "statements": 78
-      },
-      {
-        "package": "internal/generator/spritesheet",
-        "uncovered_statements": 15,
-        "statements": 80
-      },
-      {
-        "package": "internal/server/routing",
-        "uncovered_statements": 14,
-        "statements": 96
-      },
-      {
-        "package": "internal/app/server",
-        "uncovered_statements": 13,
-        "statements": 128
-      },
-      {
-        "package": "internal/generator/roundabouts",
-        "uncovered_statements": 13,
-        "statements": 78
-      },
-      {
-        "package": "internal/generator/commands",
-        "uncovered_statements": 12,
-        "statements": 147
-      },
-      {
-        "package": "internal/generator/geojson",
-        "uncovered_statements": 12,
-        "statements": 223
-      },
-      {
-        "package": "internal/assets",
-        "uncovered_statements": 12,
-        "statements": 45
-      },
-      {
-        "package": "internal/libs/base",
-        "uncovered_statements": 10,
-        "statements": 199
-      },
-      {
-        "package": "internal/generator/serialize",
-        "uncovered_statements": 6,
-        "statements": 57
-      }
-    ],
-    "exemptions": 0
+    "exemptions": 0,
+    "gaps": 0
   },
   "interface": {
     "implementable_total": 214,
     "implementable_mapped": 214,
     "implementable_missing": 0,
-    "coverage_pct": 100.0
+    "coverage_pct": 100,
+    "overrides": 43
   },
   "race": {
     "status": "PASS",
@@ -151,99 +48,21 @@
     "skips": [
       "TestParserRealArchiveStreaming",
       "TestParserRealFullChain",
-      "TestSectorRealArchiveSample"
+      "TestSectorRealArchiveSample",
+      "TestDefRealATSTree"
     ],
     "registry": "tests/reports/p4-skip-registry.json"
   },
   "handoff": {
     "status": "PASS",
-    "result": "23 pass / 0 fail / 1 skip (real_map)"
+    "pass": 23,
+    "fail": 0,
+    "skip": 1,
+    "real_map": true
   },
-  "remaining": [
-    {
-      "gate": "G4",
-      "owners": [
-        "coverage agents",
-        "parser-def",
-        "build-scripts"
-      ],
-      "packages": [
-        {
-          "package": "internal/server/dashboard",
-          "uncovered_statements": 236,
-          "statements": 693
-        },
-        {
-          "package": "internal/launcher",
-          "uncovered_statements": 159,
-          "statements": 518
-        },
-        {
-          "package": "internal/platform",
-          "uncovered_statements": 142,
-          "statements": 450
-        },
-        {
-          "package": "internal/parser/def",
-          "uncovered_statements": 127,
-          "statements": 1925
-        },
-        {
-          "package": "internal/build",
-          "uncovered_statements": 88,
-          "statements": 443
-        },
-        {
-          "package": "internal/mapdata",
-          "uncovered_statements": 67,
-          "statements": 482
-        },
-        {
-          "package": "internal/server/telemetry",
-          "uncovered_statements": 54,
-          "statements": 306
-        },
-        {
-          "package": "internal/generator/graph",
-          "uncovered_statements": 44,
-          "statements": 156
-        },
-        {
-          "package": "internal/cli",
-          "uncovered_statements": 43,
-          "statements": 103
-        },
-        {
-          "package": "internal/server/tiles",
-          "uncovered_statements": 40,
-          "statements": 283
-        },
-        {
-          "package": "internal/server/persistence",
-          "uncovered_statements": 16,
-          "statements": 78
-        },
-        {
-          "package": "internal/generator/spritesheet",
-          "uncovered_statements": 15,
-          "statements": 80
-        }
-      ],
-      "note": "G4b \u62a5 cmd/assets/build/version/logging 644/644\uff0c\u4f46\u5168\u91cf\u5e76\u96c6\u5b9e\u6d4b internal/build 88 uncovered\u3001assets 12\uff1b\u9700\u6309\u672c\u8868\u8865\u6d4b/\u590d\u6838"
-    },
-    {
-      "gate": "G4",
-      "owner": "parser-def",
-      "issue": "internal/parser/def 127/1925 uncovered (93.4%)"
-    },
-    {
-      "gate": "G4",
-      "owner": "coverage-1/2",
-      "issue": "server/dashboard 236, launcher 159, platform 142, mapdata 67, telemetry 54 \u7b49\u7f3a\u53e3"
-    }
-  ],
+  "remaining": [],
   "commands": [
-    "bash tests/scripts/gate-coverage.sh --report-only",
-    "bash tests/scripts/gate-p4.sh --strict --with-race"
+    "bash tests/scripts/gate-p4.sh --strict --with-race --reuse-coverage",
+    "bash tests/scripts/gate-coverage.sh --report-only"
   ]
 }

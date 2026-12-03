@@ -3,7 +3,7 @@ CLEANROOM CHECK: PASS
   target:  /Users/user_laptop/Workspace/ats-co-driver-golang
   docs:    189/189 files match main repository (sha256)
   assets:  148/148 files match asset-manifest (sha256/size)
-  files:   1106 total; no forbidden source / path / TypeScript outside interfaces
+  files:   1113 total; no forbidden source / path / TypeScript outside interfaces
   PASS
 [G1] static/build/cl-verify
   PASS
@@ -13,20 +13,21 @@ CLEANROOM CHECK: PASS
   "state": "green",
   "green": true,
   "top": {
-    "pass": 1443,
+    "pass": 1469,
     "fail": 0,
-    "skip": 3
+    "skip": 4
   },
   "sub": {
-    "pass": 3370,
+    "pass": 3448,
     "fail": 0,
     "skip": 0
   },
-  "product_tests": 4816,
+  "product_tests": 4921,
   "p3_red_markers": 0,
   "infra_selftest_pass": 1,
   "failing_sample": [],
   "skips": [
+    "TestDefRealATSTree",
     "TestParserRealArchiveStreaming",
     "TestParserRealFullChain",
     "TestSectorRealArchiveSample"
@@ -35,68 +36,54 @@ CLEANROOM CHECK: PASS
 }
   PASS (all green)
 [G3] race (--with-race; nightly/CI strict)
-ok  	ats-co-driver/tests/app/launcher	4.267s
-ok  	ats-co-driver/tests/app/platform	2.760s
-ok  	ats-co-driver/tests/app/server	6.208s
-ok  	ats-co-driver/tests/app/suggest	1.358s
-ok  	ats-co-driver/tests/build	1.412s
-ok  	ats-co-driver/tests/go/generator	5.112s
-ok  	ats-co-driver/tests/go/generator/commands	2.541s
-ok  	ats-co-driver/tests/go/parser	3.190s
-ok  	ats-co-driver/tests/integration/generator	2.169s
-ok  	ats-co-driver/tests/libs/base	1.375s
-ok  	ats-co-driver/tests/libs/io	1.520s
-ok  	ats-co-driver/tests/libs/map	1.411s
-ok  	ats-co-driver/tests/map	1.518s
-ok  	ats-co-driver/tests/navigation/adr007	1.307s
-ok  	ats-co-driver/tests/navigation/bearing	1.659s
-ok  	ats-co-driver/tests/navigation/constants	1.356s
-ok  	ats-co-driver/tests/navigation/contracts	1.370s
-ok  	ats-co-driver/tests/navigation/events	1.366s
-ok  	ats-co-driver/tests/navigation/guidance	1.326s
+ok  	ats-co-driver/tests/app/launcher	4.277s
+ok  	ats-co-driver/tests/app/platform	3.282s
+ok  	ats-co-driver/tests/app/server	6.223s
+ok  	ats-co-driver/tests/app/suggest	1.369s
+ok  	ats-co-driver/tests/build	1.446s
+ok  	ats-co-driver/tests/go/generator	5.388s
+ok  	ats-co-driver/tests/go/generator/commands	2.646s
+ok  	ats-co-driver/tests/go/parser	3.546s
+ok  	ats-co-driver/tests/integration/generator	2.259s
+ok  	ats-co-driver/tests/libs/base	1.376s
+ok  	ats-co-driver/tests/libs/io	1.489s
+ok  	ats-co-driver/tests/libs/map	1.374s
+ok  	ats-co-driver/tests/map	1.744s
+ok  	ats-co-driver/tests/navigation/adr007	1.401s
+ok  	ats-co-driver/tests/navigation/bearing	1.701s
+ok  	ats-co-driver/tests/navigation/constants	1.330s
+ok  	ats-co-driver/tests/navigation/contracts	1.342s
+ok  	ats-co-driver/tests/navigation/events	1.325s
+ok  	ats-co-driver/tests/navigation/guidance	1.352s
 ?   	ats-co-driver/tests/navigation/internal/navtest	[no test files]
-ok  	ats-co-driver/tests/navigation/junction	1.305s
-ok  	ats-co-driver/tests/navigation/lookup	1.369s
-ok  	ats-co-driver/tests/navigation/mapconsume	1.343s
-ok  	ats-co-driver/tests/navigation/navcover	1.354s
-ok  	ats-co-driver/tests/navigation/routekey	1.346s
-ok  	ats-co-driver/tests/navigation/routes	1.378s
-ok  	ats-co-driver/tests/navigation/routing	1.334s
-ok  	ats-co-driver/tests/navigation/scoreline	1.317s
-ok  	ats-co-driver/tests/navigation/search	1.365s
-ok  	ats-co-driver/tests/navigation/session	1.313s
-ok  	ats-co-driver/tests/navigation/startdirection	1.315s
-ok  	ats-co-driver/tests/navigation/voice	1.304s
-ok  	ats-co-driver/tests/plugin/contracts	1.530s
+ok  	ats-co-driver/tests/navigation/junction	1.328s
+ok  	ats-co-driver/tests/navigation/lookup	1.348s
+ok  	ats-co-driver/tests/navigation/mapconsume	1.348s
+ok  	ats-co-driver/tests/navigation/navcover	1.368s
+ok  	ats-co-driver/tests/navigation/routekey	1.329s
+ok  	ats-co-driver/tests/navigation/routes	1.364s
+ok  	ats-co-driver/tests/navigation/routing	1.331s
+ok  	ats-co-driver/tests/navigation/scoreline	1.310s
+ok  	ats-co-driver/tests/navigation/search	1.360s
+ok  	ats-co-driver/tests/navigation/session	1.332s
+ok  	ats-co-driver/tests/navigation/startdirection	1.319s
+ok  	ats-co-driver/tests/navigation/voice	1.301s
+ok  	ats-co-driver/tests/plugin/contracts	1.511s
 ?   	ats-co-driver/tests/plugin/harness	[no test files]
-ok  	ats-co-driver/tests/plugin/integration	101.241s
+ok  	ats-co-driver/tests/plugin/integration	103.291s
 ?   	ats-co-driver/tests/plugin/internal/reqimpl	[no test files]
 ?   	ats-co-driver/tests/testutil	[no test files]
-ok  	ats-co-driver/tests/testutil/apptest	1.348s
+ok  	ats-co-driver/tests/testutil/apptest	1.358s
 ?   	ats-co-driver/tests/testutil/parsertest	[no test files]
-ok  	ats-co-driver/tests/trace	1.316s
-ok  	ats-co-driver/tests/web	1.370s
-ok  	ats-co-driver/cmd/ats-co-driver	1.705s
+ok  	ats-co-driver/tests/trace	1.313s
+ok  	ats-co-driver/tests/web	1.373s
+ok  	ats-co-driver/cmd/ats-co-driver	1.690s
 ?   	ats-co-driver/cmd/plugin-sidecar	[no test files]
   PASS
 [G4] coverage (gate-coverage)
-[coverage] parts=/tmp/p4cov-parts-$
-[coverage] per-group union: tests/libs, navigation, parser, generator, app, plugin, web, map, build, integration, cmd
-  group libs rc=0
-  group navigation rc=0
-  group parser rc=1
-  group generator rc=0
-  group app rc=0
-  group plugin rc=0
-  group web rc=0
-  group map rc=0
-  group build rc=0
-  group integration rc=0
-  group cmd rc=0
-merged blocks: 6950
-coverage: statements 9250/10402 (88.93%), functions 1142/1201 (95.09%), blocks 6013/6950 (86.52%), gaps 39, ok=False
-  coverage: ok=False statements=9250/10402 functions=95.09% blocks=None% issues=5
-      coverage: ok=False statements=9250/10402 functions=95.09% blocks=None% issues=5
+  reusing existing p4-coverage.json (--reuse-coverage)
+  coverage: ok=True statements=10618/10618 functions=100.0% blocks=99.93% issues=0
+      coverage: ok=True statements=10618/10618 functions=100.0% blocks=99.93% issues=0
 [G5] assets manifest sha256
 {"assets": 148, "missing": 0, "bad": 0}
   PASS
@@ -106,7 +93,7 @@ coverage: statements 9250/10402 (88.93%), functions 1142/1201 (95.09%), blocks 6
 [G7] P5 handoff smoke (tests/scripts/handoff-smoke.sh)
 [handoff-smoke] bin=/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver real_data=/Users/user_laptop/Library/Application Support/ATS Co-Driver/map
   PASS build (scripts/build.sh host)
-  PASS binary (/var/folders/z7/9fr77yfd4lzcb2mhpqbtcncw0000gn/T/tmp.fu8z6yBgAK/bin/ats-co-driver)
+  PASS binary (/var/folders/z7/9fr77yfd4lzcb2mhpqbtcncw0000gn/T/tmp.590MRy7fTC/bin/ats-co-driver)
   PASS version (ATS Co-Driver handoff-smoke)
   PASS help (usage)
   PASS unknown-subcommand (exit=1)
@@ -115,11 +102,11 @@ coverage: statements 9250/10402 (88.93%), functions 1142/1201 (95.09%), blocks 6
   PASS tools-generator-map-help ()
   PASS tools-parser-dryrun (missing input rejected exit=2)
   PASS tools-unknown (exit=2)
-  PASS server-ready (http://127.0.0.1:63826)
+  PASS server-ready (http://127.0.0.1:52759)
   PASS api-meta (200 {"map":{"cities":2,"dlc":[]},"plugin":{"connected":false},"version":"handoff-smoke"})
   PASS ws-hello ({"type": "hello", "keys": ["route", "settings", "suggestion", "type"]})
   PASS sigterm (exit=0 in 0.03 s)
-  PASS port-released (port 63826)
+  PASS port-released (port 52759)
   PASS launcher-setup (GET /setup/status 200)
   PASS launcher-sigterm (exit=0)
   PASS launcher-headless (child server ready)
@@ -128,7 +115,7 @@ coverage: statements 9250/10402 (88.93%), functions 1142/1201 (95.09%), blocks 6
   PASS fail-invalid-port (exit=1)
   SKIP fail-missing-home (CLI defaultHome() always non-empty; no missing-home failure path (implementation contract))
   PASS fail-port-occupied (exit=1)
-  PASS real-map-meta (200 startup=6.78 s rss=907280 KiB meta=0.000423 s cities=200)
+  PASS real-map-meta (200 startup=6.98 s rss=915104 KiB meta=0.000605 s cities=200)
 [handoff-smoke] pass=23 fail=0 skip=1 real_data=real_map -> /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-handoff.json
   PASS (handoff-smoke)
 [G8] report
@@ -138,11 +125,11 @@ coverage: statements 9250/10402 (88.93%), functions 1142/1201 (95.09%), blocks 6
     "G1": "pass",
     "G2": "pass",
     "G3": "pass",
-    "G4": "fail",
+    "G4": "pass",
     "G5": "pass",
     "G6": "pass",
     "G7": "pass"
   },
-  "strict_ok": false
+  "strict_ok": true
 }
   wrote /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.json, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.md, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p4-gate.log

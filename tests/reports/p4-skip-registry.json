@@ -17,6 +17,11 @@
       "test": "TestParserRealFullChain",
       "reason": "env-gated full-chain parser test requires real ATS archive dir",
       "env": "CODRIVER_REAL_DATA"
+    },
+    {
+      "test": "TestDefRealATSTree",
+      "reason": "env-gated real ATS def tree required",
+      "env": "CODRIVER_ATS_DIR"
     }
   ]
 }

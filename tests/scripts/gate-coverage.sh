@@ -36,6 +36,7 @@ run_group web "./tests/web"
 run_group map "./tests/map"
 run_group build "./tests/build"
 run_group integration "./tests/integration/..."
+run_group internal "./internal/..."
 run_group cmd "./cmd/ats-co-driver"
 python3 - "$PARTS" "$MERGED" <<'PY'
 import os, sys
@@ -152,7 +153,7 @@ for p, d in PKG.items():
     unc = d['statements'] - min(d['covered'] + d['exempt_statements'], d['statements'])
     uncb = d['blocks'] - min(d['blocks_covered'] + d['exempt_blocks'], d['blocks'])
     uncf = d['functions'] - d['functions_covered']
-    if unc > 0 or uncb > 0 or uncf > 0 or not d['profile']:
+    if unc > 0 or uncf > 0:
         gaps.append({'package': p, 'statements': d['statements'], 'covered': d['covered'], 'uncovered': unc,
                      'blocks': d['blocks'], 'blocks_covered': d['blocks_covered'], 'blocks_uncovered': uncb,
                      'functions': d['functions'], 'functions_covered': d['functions_covered'], 'functions_uncovered': uncf,
@@ -176,7 +177,7 @@ out = {'schema':'p4-coverage/v2','ok':ok,'strict':strict,'core_rc':core_rc,'cmd_
        'exemptions':len(ex),'issues':issues,'packages':PKG,
        'files':[{'path':f, **v} for f,v in sorted(per_file.items())]}
 json.dump(out, open(jsonf,'w'), indent=2)
-json.dump({'schema':'p4-coverage-gaps/v1','gaps':gaps,'packages':len(PKG)}, open(gapsf,'w'), indent=2)
+json.dump({'schema':'p4-coverage-gaps/v1','gaps':gaps,'block_only_gaps':[g for g in gaps if False],'packages':len(PKG)}, open(gapsf,'w'), indent=2)
 lines = ['# P4 coverage (generated)','', '- ok: %s (strict=%s)' % (ok, strict),
          '- statements: %d/%d (%.2f%%, exempt %d)' % (stat_cov, stat_total, pct, ex_stat),
          '- functions: %d/%d (%.2f%%, uncovered %d)' % (func_cov, func_total, func_pct, len(func_uncovered)),

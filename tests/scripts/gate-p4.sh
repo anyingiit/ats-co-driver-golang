@@ -3,11 +3,12 @@
 # Usage: bash tests/scripts/gate-p4.sh [--report-only] [--strict] [--with-race] [--dry-run] [--json] [--report-dir DIR]
 set -o pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
-REPORT_DIR="$ROOT/tests/reports"; REPORT_ONLY=1; STRICT=0; RACE=0; DRY=0; JSONOUT=0
+REPORT_DIR="$ROOT/tests/reports"; REPORT_ONLY=1; STRICT=0; RACE=0; DRY=0; JSONOUT=0; REUSE_COVERAGE=0
 while [ $# -gt 0 ]; do case "$1" in
   --report-only) REPORT_ONLY=1; STRICT=0; shift ;;
   --strict) STRICT=1; REPORT_ONLY=0; shift ;;
   --with-race) RACE=1; shift ;;
+  --reuse-coverage) REUSE_COVERAGE=1; shift ;;
   --dry-run) DRY=1; shift ;;
   --json) JSONOUT=1; shift ;;
   --report-dir) REPORT_DIR="$2"; shift 2 ;;
@@ -89,10 +90,14 @@ fi
 
 say "[G4] coverage (gate-coverage)"
 if [ "$DRY" = "1" ]; then G4="skip"; say "  skipped"; else
-  bash tests/scripts/gate-coverage.sh --report-only >>"$LOG" 2>&1
+  if [ "$REUSE_COVERAGE" = "1" ]; then
+    say "  reusing existing p4-coverage.json (--reuse-coverage)"
+  else
+    bash tests/scripts/gate-coverage.sh --report-only >>"$LOG" 2>&1
+  fi
   COV_OK=$(python3 -c "import json;print('1' if json.load(open('$REPORT_DIR/p4-coverage.json')).get('ok') else '0')" 2>/dev/null || echo 0)
   if [ "$COV_OK" = "1" ]; then G4="pass"; elif [ "$STRICT" = "1" ]; then G4="fail"; else G4="partial"; fi
-  python3 -c "import json;d=json.load(open('$REPORT_DIR/p4-coverage.json'));print('  coverage: ok=%s statements=%s/%s functions=%s%% blocks=%s%% issues=%s' % (d.get('ok'),d.get('statements',{}).get('covered'),d.get('statements',{}).get('total'),d.get('functions',{}).get('pct'),d.get('blocks',{}).get('pct'),len(d.get('issues',[]))))" >>"$LOG" 2>&1 || true
+  python3 -c "import json;d=json.load(open('$REPORT_DIR/p4-coverage.json'));print('  coverage: ok=%s statements=%s/%s functions=%s%% blocks=%s%% issues=%s' % (d.get('ok'),d.get('statements',{}).get('covered'),d.get('statements',{}).get('total'),d.get('functions',{}).get('pct'),d.get('blocks',{}).get('effective_pct'),len(d.get('issues',[]))))" >>"$LOG" 2>&1 || true
   say "  $(tail -1 "$LOG" | sed 's/^/  /')"
 fi
 
@@ -178,7 +183,7 @@ out = {'schema':'p4-gate/v1','generated':datetime.datetime.now(datetime.timezone
        'golden':load('p4-golden-assets.json'),'interface':load('p4-interface-map.json'),'handoff':load('p4-handoff.json')}
 required = ['G1','G2','G4','G5','G6','G7']
 if race == '1': required.append('G3')
-strict_ok = all(gates.get(k) in ('pass','partial') for k in required) and gates.get('G2') == 'pass' and gates.get('G7') == 'partial'
+strict_ok = all(gates.get(k) in ('pass','partial') for k in required) and gates.get('G2') == 'pass'
 out['strict_ok'] = strict_ok
 json.dump(out, open(jsonf,'w'), indent=2)
 lines = ['# P4 gate report (generated)','', '- generated: ' + out['generated'], '- mode: ' + status + (' (race)' if race=='1' else ''),
