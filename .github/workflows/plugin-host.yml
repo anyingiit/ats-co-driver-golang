@@ -1,0 +1,46 @@
+name: plugin-host
+on:
+  workflow_dispatch:
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: true }
+      - name: build plugin shim + SDK host
+        run: |
+          bash plugin-shim/build.sh
+          bash tests/plugin/p7/host/build.sh
+          ls -l plugin-shim/out tests/plugin/p7/host/out
+      - name: plugin host / replay / B2 ABI tests
+        run: go test -v ./tests/plugin/...
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: true }
+      - name: build plugin shim + SDK host
+        run: |
+          bash plugin-shim/build.sh
+          bash tests/plugin/p7/host/build.sh
+          ls -l plugin-shim/out tests/plugin/p7/host/out
+      - name: plugin host / replay / B2 ABI tests
+        run: go test -v ./tests/plugin/...
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: true }
+      - name: build Windows plugin shim (official SCS SDK ABI)
+        shell: bash
+        run: |
+          mkdir -p plugin-shim/out
+          x86_64-w64-mingw32-g++ -std=c++17 -O2 -shared -static-libgcc -static-libstdc++ -I assets/plugin-sdk/include -o plugin-shim/out/ats_codriver_shim.dll plugin-shim/shim.cpp
+          ls -l plugin-shim/out
+      - name: build Windows binaries
+        run: |
+          go build -o plugin-sidecar.exe ./cmd/plugin-sidecar
+          go build -o ats-co-driver.exe ./cmd/ats-co-driver
