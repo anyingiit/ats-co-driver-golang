@@ -26,6 +26,16 @@ func NewServerSupervisor(s *sys.System) *ServerSupervisor {
 	return &ServerSupervisor{system: s, super: s.Ports().Supervisor}
 }
 
+// Start implements sys.Supervisor so the launcher can be injected with fakes.
+func (s *ServerSupervisor) Start(ctx context.Context, spec sys.Spec) (sys.Process, error) {
+	return s.StartServer(ctx, spec)
+}
+
+// Stop implements sys.Supervisor (graceful termination with the given timeout).
+func (s *ServerSupervisor) Stop(p sys.Process, timeout time.Duration) error {
+	return s.StopServer(p, timeout)
+}
+
 // StartServer starts the server child with stdout/stderr wired by spec.
 func (s *ServerSupervisor) StartServer(ctx context.Context, spec sys.Spec) (sys.Process, error) {
 	if s == nil || s.super == nil {

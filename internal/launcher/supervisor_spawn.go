@@ -47,7 +47,7 @@ func (l *DefaultLauncher) spawnServerViaSupervisor(ctx context.Context) (<-chan 
 	}
 	pr, pw := io.Pipe()
 	spec.Stdout, spec.Stderr = pw, pw
-	p, err := sup.StartServer(ctx, spec)
+	p, err := sup.Start(ctx, spec)
 	if err != nil {
 		_ = pw.Close()
 		return nil, nil, err
@@ -71,6 +71,6 @@ func (l *DefaultLauncher) spawnServerViaSupervisor(ctx context.Context) (<-chan 
 		}
 	}()
 	go func() { exit <- sys.ExitCode(p.Wait()); _ = pw.Close() }()
-	l.stopFn = func() { _ = sup.StopServer(p, handoffTermTimeout) }
+	l.stopFn = func() { _ = sup.Stop(p, handoffTermTimeout) }
 	return ready, exit, nil
 }

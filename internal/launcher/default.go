@@ -66,7 +66,7 @@ type DefaultConfig struct {
 	StopServer  func()
 	// P6 Supervisor wiring (nil = NewServerSupervisor(sys.New())); ServerSpec
 	// overrides the child command in tests.
-	Supervisor *ServerSupervisor
+	Supervisor sys.Supervisor
 	ServerSpec func() (sys.Spec, error)
 	Flow       *FlowDeps
 	Setup      *SetupServer
