@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -138,7 +139,7 @@ func TestW1b2TilesPersistenceDashboardBranches(t *testing.T) {
 		want         int
 	}{
 		{"POST", "/api/meta", 405}, {"GET", "/api/voices", 200},
-		{"POST", "/api/voice/test", 400}, {"PUT", "/api/job/earliest", 400},
+		{"PUT", "/api/job/earliest", 400},
 		{"DELETE", "/api/favourites/x", 404}, {"GET", "/api/mapdlc", 200},
 	} {
 		rec := httptest.NewRecorder()
@@ -147,6 +148,12 @@ func TestW1b2TilesPersistenceDashboardBranches(t *testing.T) {
 		if rec.Code != tc.want {
 			t.Fatalf("%s %s=%d want %d body=%s", tc.method, tc.path, rec.Code, tc.want, rec.Body.String())
 		}
+	}
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("POST", "/api/voice/test", strings.NewReader("{bad"))
+	h.ServeHTTP(rec, req)
+	if rec.Code != 400 {
+		t.Fatalf("voice/test invalid-json=%d", rec.Code)
 	}
 	_ = appserver.New(appserver.Config{Home: t.TempDir(), Port: 0})
 	_ = protocol.LegacyState(true, "ats", false, nil, nil, nil, nil, nil)
