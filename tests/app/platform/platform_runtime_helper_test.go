@@ -75,22 +75,32 @@ func platformCase(t *testing.T, reqID, caseName string) {
 		if !d.Supported() || !w.Supported() {
 			t.Fatal("darwin/windows must be supported")
 		}
-		if l.Supported() {
-			t.Fatal("linux must be unsupported before P6")
-		}
-		if err := l.EnsureSupported("path"); err == nil {
-			t.Fatal("linux EnsureSupported must fail")
+		// P6 matrix (ADR-031): macOS is the P5 baseline; Windows/Linux are P6 targets.
+		for _, rt := range []*platform.Runtime{d, w, l} {
+			if !rt.Supported() {
+				t.Fatalf("%v must be supported by the P6 matrix", rt.Kind())
+			}
+			if err := rt.EnsureSupported("path"); err != nil {
+				t.Fatalf("%v EnsureSupported: %v", rt.Kind(), err)
+			}
 		}
 		if d.Kind() != platform.KindDarwin || w.Kind() != platform.KindWindows {
 			t.Fatal("kind mismatch")
 		}
-		if d.Capabilities().ArtifactExtension != ".dylib" || w.Capabilities().ArtifactExtension != ".dll" {
-			t.Fatal("artifact extension mismatch")
+		if d.Capabilities().ArtifactExtension != ".dylib" || w.Capabilities().ArtifactExtension != ".dll" || l.Capabilities().ArtifactExtension != ".so" {
+			t.Fatalf("artifact extension matrix mismatch: %+v %+v %+v", d.Capabilities(), w.Capabilities(), l.Capabilities())
 		}
-		if newRuntime(t, platform.KindWindows, nil, &fakeExec{}).PluginListNewline() != "\r\n" {
-			t.Fatal("windows newline")
+		if d.Capabilities().SystemVoice != "macos-say" || w.Capabilities().SystemVoice != "windows-powershell" || l.Capabilities().SystemVoice != "linux-piper" {
+			t.Fatalf("system voice matrix mismatch: %q %q %q", d.Capabilities().SystemVoice, w.Capabilities().SystemVoice, l.Capabilities().SystemVoice)
 		}
-		fallback := l.WithUnsupportedPolicy(platform.PolicyLegacyWindowsFallback)
+		if newRuntime(t, platform.KindWindows, nil, &fakeExec{}).PluginListNewline() != "\r\n" || l.PluginListNewline() != "\n" {
+			t.Fatal("newline matrix mismatch")
+		}
+		unknown := newRuntime(t, platform.KindUnknown, nil, &fakeExec{})
+		if unknown.Supported() || unknown.EnsureSupported("path") == nil {
+			t.Fatal("unknown kind must stay unsupported")
+		}
+		fallback := unknown.WithUnsupportedPolicy(platform.PolicyLegacyWindowsFallback)
 		if err := fallback.EnsureSupported("path"); err != nil {
 			t.Fatalf("fallback policy should allow: %v", err)
 		}
@@ -122,9 +132,16 @@ func platformCase(t *testing.T, reqID, caseName string) {
 				t.Fatalf("game docs: %q %v", gameDocs, err)
 			}
 		}
+		// P6 matrix (ADR-031): Linux paths are supported targets.
 		l := newRuntime(t, platform.KindLinux, nil, &fakeExec{})
-		if _, err := l.UserDataDir(); err == nil {
-			t.Fatal("linux user dir must error")
+		if dir, err := l.UserDataDir(); err != nil || dir == "" {
+			t.Fatalf("linux user dir (P6 matrix): %q %v", dir, err)
+		}
+		if docs, err := l.DocumentsDir(); err != nil || !strings.HasSuffix(docs, "Documents") {
+			t.Fatalf("linux documents: %q %v", docs, err)
+		}
+		if gameDocs, err := l.DefaultGameDocs(); err != nil || !strings.HasSuffix(gameDocs, "American Truck Simulator") {
+			t.Fatalf("linux game docs: %q %v", gameDocs, err)
 		}
 	case "GAME":
 		r := newRuntime(t, platform.KindDarwin, nil, &fakeExec{})
@@ -236,9 +253,13 @@ func platformCase(t *testing.T, reqID, caseName string) {
 		if argv, err := w.OpenFolderPlan("C:\\x"); err != nil || len(argv) != 2 {
 			t.Fatalf("folder plan: %v %v", argv, err)
 		}
+		// P6 matrix (ADR-031): Linux shell plans are supported targets.
 		l := newRuntime(t, platform.KindLinux, nil, &fakeExec{})
-		if _, err := l.OpenBrowserPlan("x"); err == nil {
-			t.Fatal("linux browser must error")
+		if argv, err := l.OpenBrowserPlan("x"); err != nil || len(argv) == 0 {
+			t.Fatalf("linux browser plan (P6 matrix): %v %v", argv, err)
+		}
+		if argv, err := l.OpenFolderPlan("/tmp"); err != nil || len(argv) == 0 {
+			t.Fatalf("linux folder plan (P6 matrix): %v %v", argv, err)
 		}
 	case "PIPER-EXE":
 		r := newRuntime(t, platform.KindDarwin, nil, &fakeExec{})

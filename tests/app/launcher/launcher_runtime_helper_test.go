@@ -467,9 +467,18 @@ func runGoCase(t *testing.T, reqID string) {
 			t.Fatalf("probe: %v %v", ok, err)
 		}
 	case "REQ-LAUNCH-GO-009":
-		r := platform.New(platform.Config{Kind: platform.KindLinux})
-		if r.Supported() {
-			t.Fatal("linux must be unsupported")
+		// ADR-031 P6 matrix: macOS baseline; Windows/Linux are P6 targets.
+		for _, kind := range []platform.Kind{platform.KindDarwin, platform.KindWindows, platform.KindLinux} {
+			r := platform.New(platform.Config{Kind: kind})
+			if !r.Supported() {
+				t.Fatalf("%v must be supported by the P6 matrix", kind)
+			}
+			if err := r.EnsureSupported("launcher"); err != nil {
+				t.Fatalf("%v EnsureSupported: %v", kind, err)
+			}
+		}
+		if platform.New(platform.Config{Kind: platform.KindUnknown}).Supported() {
+			t.Fatal("unknown kind must stay unsupported")
 		}
 	case "REQ-LAUNCH-GO-010":
 		if line := launcher.LogLine("12:00:00", "ERROR", "boom"); !strings.Contains(line, "ERROR boom") {
