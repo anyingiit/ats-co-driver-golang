@@ -1,16 +1,16 @@
 # P6 coverage gaps (generated)
 
 - ok: True
-- statements: 13743/13743 (100.0%)
-- functions: 1508/1508 (100.0%)
-- blocks: 9097/9105 (99.91%)
+- statements: 13815/13815 (100.0%)
+- functions: 1515/1515 (100.0%)
+- blocks: 9142/9150 (99.91%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
 | cmd/ats-co-driver | 276 | 276 | 100.00 | 98.95 |
 | internal/app/server | 165 | 165 | 100.00 | 100.00 |
 | internal/assets | 45 | 45 | 100.00 | 100.00 |
-| internal/build | 684 | 684 | 100.00 | 100.00 |
+| internal/build | 742 | 742 | 100.00 | 100.00 |
 | internal/cli | 103 | 103 | 100.00 | 100.00 |
 | internal/generator/cli | 54 | 54 | 100.00 | 100.00 |
 | internal/generator/commands | 178 | 178 | 100.00 | 100.00 |
@@ -45,7 +45,7 @@
 | internal/plugin/httpapi | 157 | 157 | 100.00 | 100.00 |
 | internal/plugin/ipc | 47 | 47 | 100.00 | 100.00 |
 | internal/plugin/panicbound | 3 | 3 | 100.00 | 100.00 |
-| internal/plugin/state | 67 | 67 | 100.00 | 100.00 |
+| internal/plugin/state | 81 | 81 | 100.00 | 100.00 |
 | internal/protocol | 71 | 71 | 100.00 | 100.00 |
 | internal/server/controls | 60 | 60 | 100.00 | 100.00 |
 | internal/server/dashboard | 2009 | 2009 | 100.00 | 100.00 |

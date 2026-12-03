@@ -26,8 +26,8 @@
     },
     {
       "package": "internal/build",
-      "statements": 684,
-      "covered": 684,
+      "statements": 742,
+      "covered": 742,
       "pct": 100.0,
       "blocksPct": 100.0
     },
@@ -271,8 +271,8 @@
     },
     {
       "package": "internal/plugin/state",
-      "statements": 67,
-      "covered": 67,
+      "statements": 81,
+      "covered": 81,
       "pct": 100.0,
       "blocksPct": 100.0
     },
@@ -402,27 +402,27 @@
       "rc": 0
     }
   ],
-  "testPackages": 41,
+  "testPackages": 42,
   "inputs": [
-    "/Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p6-coverage/host"
+    "tests/reports/p6-coverage/host"
   ],
   "profiles": 13,
   "covdataDirs": 0,
-  "blocksProfile": 9105,
+  "blocksProfile": 9150,
   "statements": {
-    "covered": 13743,
-    "total": 13743,
+    "covered": 13815,
+    "total": 13815,
     "pct": 100.0
   },
   "functions": {
-    "covered": 1508,
-    "total": 1508,
+    "covered": 1515,
+    "total": 1515,
     "pct": 100.0
   },
   "blocks": {
-    "covered": 9097,
-    "total": 9105,
-    "pct": 99.9121
+    "covered": 9142,
+    "total": 9150,
+    "pct": 99.9126
   },
   "errors": [],
   "uncoveredFunctions": [],
