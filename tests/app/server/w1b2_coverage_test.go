@@ -139,7 +139,7 @@ func TestW1b2TilesPersistenceDashboardBranches(t *testing.T) {
 		want         int
 	}{
 		{"POST", "/api/meta", 405}, {"GET", "/api/voices", 200},
-		{"PUT", "/api/job/earliest", 400},
+		{"PUT", "/api/job/earliest", 409},
 		{"DELETE", "/api/favourites/x", 404}, {"GET", "/api/mapdlc", 200},
 	} {
 		rec := httptest.NewRecorder()
