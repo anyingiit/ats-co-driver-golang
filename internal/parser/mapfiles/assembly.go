@@ -189,6 +189,11 @@ func PostProcess(in Input) (*Assembly, error) {
 			add("prefabs", it)
 		case 42: // MapArea
 			checkNodes(it["nodeUids"])
+			if nu, ok := it["nodeUids"].([]uint64); ok {
+				for _, n := range nu {
+					elevation[n] = true
+				}
+			}
 			add("mapAreas", it)
 		case 18: // MapOverlay
 			checkNodes(it["nodeUid"])
@@ -216,6 +221,17 @@ func PostProcess(in Input) (*Assembly, error) {
 		case 34: // Trigger
 			checkNodes(it["nodeUids"])
 			add("triggers", it)
+			if actions, ok := it["actions"].([]any); ok {
+				for _, act := range actions {
+					pair, _ := act.([]any)
+					if len(pair) == 2 && pair[0] == "hud_parking" {
+						x, _ := it["x"].(float64)
+						y, _ := it["y"].(float64)
+						a.POIs = append(a.POIs, map[string]any{"x": x, "y": y, "type": "facility", "icon": "parking_ico", "fromItemType": "trigger", "dlcGuard": it["dlcGuard"], "itemNodeUids": it["nodeUids"]})
+						break
+					}
+				}
+			}
 		case 36: // Sign
 			checkNodes(it["nodeUid"])
 			token, _ := it["token"].(string)

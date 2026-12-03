@@ -64,7 +64,7 @@ func asmInput() mapfiles.Input {
 					{"uid": uint64(117), "type": 46, "flags": 1, "nodeUid": uint64(1), "x": 1.0, "y": 2.0},
 					{"uid": uint64(118), "type": 46, "flags": 0, "nodeUid": uint64(1), "x": 1.0, "y": 2.0},
 					{"uid": uint64(119), "type": 46, "flags": 0, "nodeUid": uint64(1), "x": 1.0, "y": 2.0},
-					{"uid": uint64(120), "type": 34, "nodeUids": []uint64{1}},
+					{"uid": uint64(120), "type": 34, "nodeUids": []uint64{1}, "x": 1.0, "y": 2.0, "actions": []any{[]any{"hud_parking", []uint32{}}}},
 					{"uid": uint64(121), "type": 36, "token": "sig", "nodeUid": uint64(1)},
 					{"uid": uint64(122), "type": 36, "token": "unknown", "nodeUid": uint64(2)},
 					{"uid": uint64(123), "type": 5, "token": "m", "nodeUid": uint64(1)},

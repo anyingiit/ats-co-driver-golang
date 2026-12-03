@@ -215,7 +215,7 @@ func TestSectorFullVariants(t *testing.T) {
 		body []byte
 		item bool
 	}{
-		{1, terrainBody(), false},
+		{1, terrainBody(), true},
 		{2, buildingBody("scheme20"), true},
 		{2, buildingBody("scheme30"), false},
 		{7, func() []byte {

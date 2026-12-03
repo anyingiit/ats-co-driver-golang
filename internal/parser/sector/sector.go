@@ -236,8 +236,7 @@ func parseVariant(r *reader, typ int, h hdr) (map[string]any, *compoundItem) {
 	case 40:
 		return nil, parseCompound(r, h)
 	case 1:
-		parseTerrain(r)
-		return nil, nil
+		return parseTerrain(r, h), nil
 	case 2:
 		return parseBuilding(r, h), nil
 	case 42:
@@ -534,14 +533,20 @@ func parseCompound(r *reader, h hdr) *compoundItem {
 		tag := int(r.u32())
 		ch := r.header()
 		item, _ := parseVariant(r, tag, ch)
-		if item != nil {
+		// Legacy toCompound only surfaces Model/Building/Curve child items
+		// (REQ SEC-025); other child types are decoded to advance but dropped.
+		if item != nil && (tag == 5 || tag == 2 || tag == 44) {
 			c.children = append(c.children, item)
 			c.pushNodes = true
 		}
 	}
 	nodeCount := r.count()
+	var nodes []Node
 	for i := 0; i < nodeCount; i++ {
-		c.nodes = append(c.nodes, parseNode(r))
+		nodes = append(nodes, parseNode(r))
+	}
+	if c.pushNodes {
+		c.nodes = nodes
 	}
 	return c
 }
@@ -850,12 +855,12 @@ func skipQuadInfo(r *reader) {
 		r.f3()
 	}
 }
-func parseTerrain(r *reader) {
-	r.u64()
-	r.u64()
+func parseTerrain(r *reader, h hdr) map[string]any {
+	start := r.u64()
+	end := r.u64()
 	r.f3()
 	r.f3()
-	r.f32()
+	length := r.f32()
 	r.f32()
 	r.u32()
 	for i := 0; i < 3; i++ {
@@ -886,6 +891,11 @@ func parseTerrain(r *reader) {
 	r.token()
 	r.token()
 	r.token()
+	item := baseItem(h, 1)
+	item["startNodeUid"] = start
+	item["endNodeUid"] = end
+	item["length"] = float64(length)
+	return item
 }
 func skipBezier(r *reader) {
 	for i := 0; i < 16; i++ {

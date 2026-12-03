@@ -17,7 +17,7 @@ import (
 func readP1Counts(t *testing.T, dir string) map[string]int {
 	t.Helper()
 	out := map[string]int{}
-	for _, key := range []string{"nodes", "models", "cities", "companies", "prefabs", "ferries", "pois", "roads", "mapAreas", "countries"} {
+	for _, key := range []string{"nodes", "models", "cities", "companies", "prefabs", "ferries", "pois", "roads", "mapAreas", "countries", "signs", "elevation", "cutscenes", "triggers"} {
 		data, err := os.ReadFile(filepath.Join(dir, "usa-"+key+".json"))
 		if err != nil {
 			continue
@@ -63,7 +63,7 @@ func TestParserRealParity(t *testing.T) {
 		}
 		t.Logf("log[%d] %s", i, l)
 	}
-	for _, key := range []string{"nodes", "models", "cities", "companies"} {
+	for _, key := range []string{"nodes", "models", "cities", "companies", "prefabs", "pois", "roads", "mapAreas", "countries", "signs", "elevation", "cutscenes", "triggers"} {
 		if !withinPct(res.Counts[key], want[key], 0.005) {
 			t.Errorf("%s parity: got %d want %d (>0.5%%)", key, res.Counts[key], want[key])
 		}
