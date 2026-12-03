@@ -16,6 +16,11 @@
 #include <atomic>
 #include <string>
 #include <vector>
+#ifdef MSG_NOSIGNAL
+#define SHIM_SEND_FLAGS MSG_NOSIGNAL
+#else
+#define SHIM_SEND_FLAGS 0
+#endif
 
 #define EXPORT extern "C" __attribute__((visibility("default")))
 static const uint32_t MAGIC = 0x41434431u;
@@ -72,13 +77,18 @@ static int connect_ipc() {
     const char *hp=g_ipc+4; const char *c=strchr(hp,':'); if(!c){close(s);return -1;}
     std::string host(hp,(size_t)(c-hp)); int port=atoi(c+1); inet_pton(AF_INET,host.c_str(),&a.sin_addr); a.sin_port=htons((uint16_t)port);
     if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){close(s);return -1;}
-    int one=1; setsockopt(s,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof one); return s;
+#ifdef SO_NOSIGPIPE
+    int one=1; setsockopt(s,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof one);
+#endif
+  return s;
   }
   const char *path = strncmp(g_ipc,"unix:",5)==0 ? g_ipc+5 : g_ipc;
   int s=socket(AF_UNIX,SOCK_STREAM,0); if(s<0) return -1;
   struct sockaddr_un a; memset(&a,0,sizeof a); a.sun_family=AF_UNIX; strncpy(a.sun_path,path,sizeof(a.sun_path)-1);
   if(connect(s,(struct sockaddr*)&a,sizeof a)!=0){close(s);return -1;}
-  int one=1; setsockopt(s,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof one); return s;
+#ifdef SO_NOSIGPIPE
+    int one=1; setsockopt(s,SOL_SOCKET,SO_NOSIGPIPE,&one,sizeof one);
+#endif
 }
 static void put_u64(std::string &h, uint64_t v) { for(int i=7;i>=0;i--) h += (char)((v>>(i*8))&0xff); }
 static bool send_frame(uint8_t type, const std::string &payload) {
@@ -87,8 +97,8 @@ static bool send_frame(uint8_t type, const std::string &payload) {
   std::string h; h.reserve(26); h += (char)(MAGIC>>24); h += (char)(MAGIC>>16); h += (char)(MAGIC>>8); h += (char)MAGIC; h += (char)VERSION; h += (char)type;
   put_u64(h,g_seq.fetch_add(1)); put_u64(h,now_ns()); uint32_t len=(uint32_t)payload.size(); h += (char)(len>>24); h += (char)(len>>16); h += (char)(len>>8); h += (char)len;
   bool ok=true;
-  size_t off=0; while(off<h.size()){ssize_t n=send(g_fd,h.data()+off,h.size()-off,0); if(n<=0){ok=false;break;} off+=(size_t)n;}
-  if(ok){off=0; while(off<payload.size()){ssize_t n=send(g_fd,payload.data()+off,payload.size()-off,0); if(n<=0){ok=false;break;} off+=(size_t)n;}}
+  size_t off=0; while(off<h.size()){ssize_t n=send(g_fd,h.data()+off,h.size()-off,SHIM_SEND_FLAGS); if(n<=0){ok=false;break;} off+=(size_t)n;}
+  if(ok){off=0; while(off<payload.size()){ssize_t n=send(g_fd,payload.data()+off,payload.size()-off,SHIM_SEND_FLAGS); if(n<=0){ok=false;break;} off+=(size_t)n;}}
   pthread_mutex_unlock(&g_send_lock);
   return ok;
 }

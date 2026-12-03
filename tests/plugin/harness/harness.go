@@ -88,7 +88,11 @@ func sidecarPath(t *testing.T) string {
 
 func shimPath(t *testing.T) string {
 	t.Helper()
-	p := filepath.Join(repoRoot(t), "plugin-shim", "out", "libats_codriver_shim.dylib")
+	name := "libats_codriver_shim.dylib"
+	if runtime.GOOS == "linux" {
+		name = "libats_codriver_shim.so"
+	}
+	p := filepath.Join(repoRoot(t), "plugin-shim", "out", name)
 	if _, err := os.Stat(p); err != nil {
 		cmd := exec.Command("bash", "plugin-shim/build.sh")
 		cmd.Dir = repoRoot(t)
@@ -325,7 +329,11 @@ func ReadText(c net.Conn, r *bufio.Reader) []byte {
 func Selfcheck(t *testing.T) string {
 	t.Helper()
 	sc := fakehostBin(t, "selfcheck")
-	stub := filepath.Join(repoRoot(t), "tests", "plugin", "fakehost", "out", "stub_shim.dylib")
+	stubName := "stub_shim.dylib"
+	if runtime.GOOS == "linux" {
+		stubName = "stub_shim.so"
+	}
+	stub := filepath.Join(repoRoot(t), "tests", "plugin", "fakehost", "out", stubName)
 	out, err := exec.Command(sc, stub).CombinedOutput()
 	if err != nil {
 		t.Fatalf("selfcheck: %v: %s", err, out)
