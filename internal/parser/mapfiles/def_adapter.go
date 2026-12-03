@@ -64,6 +64,9 @@ func SnapshotFromResult(r *def.Result) DefSnapshot {
 			for _, sp := range v.SpawnPoints {
 				pd.SpawnPoints = append(pd.SpawnPoints, SpawnPoint{X: sp.X, Y: sp.Y, Type: spawnTypeName(sp.Type)})
 			}
+			for _, tp := range v.TriggerPoints {
+				pd.TriggerPoints = append(pd.TriggerPoints, TriggerPoint{X: tp.X, Y: tp.Y, Action: tp.Action})
+			}
 			out.Prefabs[v.Token] = pd
 		}
 	}

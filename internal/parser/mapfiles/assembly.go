@@ -19,11 +19,17 @@ type SpawnPoint struct {
 	Type string
 }
 
+type TriggerPoint struct {
+	X, Y   float64
+	Action string
+}
+
 type PrefabDef struct {
-	Path        string
-	Nodes       [][2]float64
-	SpawnPoints []SpawnPoint
-	OriginIndex int
+	Path          string
+	Nodes         [][2]float64
+	SpawnPoints   []SpawnPoint
+	TriggerPoints []TriggerPoint
+	OriginIndex   int
 }
 
 type FerryDef struct {
@@ -431,6 +437,18 @@ func (a *Assembly) addPrefabPOIs(prefabs map[uint64]map[string]any, nodes map[ui
 	for uid, it := range prefabs {
 		token, _ := it["token"].(string)
 		pd := def.Prefabs[token]
+		for _, tp := range pd.TriggerPoints {
+			if tp.Action != "hud_parking" {
+				continue
+			}
+			x, y := tp.X, tp.Y
+			if nu, ok := it["nodeUids"].([]uint64); ok && len(nu) > 0 {
+				if n, ok := nodes[nu[0]]; ok {
+					x, y = n.X, n.Y
+				}
+			}
+			a.POIs = append(a.POIs, map[string]any{"x": x, "y": y, "type": "facility", "icon": "parking_ico", "prefabUid": uid, "prefabPath": pd.Path, "fromItemType": "prefab"})
+		}
 		for _, sp := range pd.SpawnPoints {
 			icon := ""
 			switch sp.Type {
@@ -446,8 +464,6 @@ func (a *Assembly) addPrefabPOIs(prefabs map[uint64]map[string]any, nodes map[ui
 				icon = "garage_large_ico"
 			case "RecruitmentPos":
 				icon = "recruitment_ico"
-			case "Parking":
-				icon = "parking_ico"
 			}
 			if icon == "" {
 				continue

@@ -26,7 +26,7 @@ func asmInput() mapfiles.Input {
 			Countries:  map[string]bool{"us": true},
 			Companies:  map[string]string{"comp": "Comp Inc"},
 			RoadLooks:  map[string]bool{"rl": true},
-			Prefabs:    map[string]mapfiles.PrefabDef{"pf": {Path: "pf.ppd", Nodes: [][2]float64{{1, 2}}, SpawnPoints: []mapfiles.SpawnPoint{{X: 1, Y: 2, Type: "GasPos"}, {X: 1, Y: 2, Type: "ServicePos"}, {X: 1, Y: 2, Type: "WeightStationPos"}, {X: 1, Y: 2, Type: "TruckDealerPos"}, {X: 1, Y: 2, Type: "BuyPos"}, {X: 1, Y: 2, Type: "RecruitmentPos"}, {X: 1, Y: 2, Type: "Parking"}, {X: 1, Y: 2, Type: "Unknown"}}}},
+			Prefabs:    map[string]mapfiles.PrefabDef{"pf": {Path: "pf.ppd", Nodes: [][2]float64{{1, 2}}, SpawnPoints: []mapfiles.SpawnPoint{{X: 1, Y: 2, Type: "GasPos"}, {X: 1, Y: 2, Type: "ServicePos"}, {X: 1, Y: 2, Type: "WeightStationPos"}, {X: 1, Y: 2, Type: "TruckDealerPos"}, {X: 1, Y: 2, Type: "BuyPos"}, {X: 1, Y: 2, Type: "RecruitmentPos"}, {X: 1, Y: 2, Type: "Unknown"}}, TriggerPoints: []mapfiles.TriggerPoint{{X: 1, Y: 2, Action: "hud_parking"}, {X: 1, Y: 2, Action: "other"}}}},
 			Models:     map[string]bool{"m": true},
 			Signs:      map[string]bool{"sig": true},
 			Ferries:    map[string]mapfiles.FerryDef{"fer": {Name: "Port", NameLocalized: "port_loc"}, "missing": {Name: "NoItem"}, "ghost": {Name: "Ghost"}},
@@ -177,7 +177,7 @@ func TestASMDefAdapter(t *testing.T) {
 	r.Countries.Set("us", &def.Country{Token: "us"})
 	r.Companies.Set("comp", &def.Company{Token: "comp", Name: "Comp"})
 	r.RoadLooks.Set("rl", &def.RoadLook{Token: "rl"})
-	r.Prefabs.Set("pf", &def.PrefabDescription{Token: "pf", Path: "p.ppd", Nodes: []def.PrefabNode{{X: 1, Y: 2}}, SpawnPoints: []def.SpawnPoint{{Type: 3, X: 1, Y: 2}, {Type: 4}, {Type: 6}, {Type: 7}, {Type: 15}, {Type: 16}, {Type: 10}, {Type: 1}}})
+	r.Prefabs.Set("pf", &def.PrefabDescription{Token: "pf", Path: "p.ppd", Nodes: []def.PrefabNode{{X: 1, Y: 2}}, SpawnPoints: []def.SpawnPoint{{Type: 3, X: 1, Y: 2}, {Type: 4}, {Type: 6}, {Type: 7}, {Type: 15}, {Type: 16}, {Type: 10}, {Type: 1}}, TriggerPoints: []def.TriggerPoint{{X: 1, Y: 2, Action: "hud_parking"}, {X: 1, Y: 2, Action: "other"}}})
 	r.Models.Set("m", &def.ModelDescription{Token: "m"})
 	r.Signs.Set("sig", &def.SignDescription{Token: "sig"})
 	r.Ferries.Set("fer", &def.Ferry{Token: "fer", Name: "Ferry", NameLocalized: "loc"})
@@ -187,7 +187,7 @@ func TestASMDefAdapter(t *testing.T) {
 	if !snap.Cities["city"] || !snap.Countries["us"] || snap.Companies["comp"] != "Comp" || !snap.RoadLooks["rl"] || !snap.Models["m"] || !snap.Signs["sig"] {
 		t.Fatalf("snapshot %+v", snap)
 	}
-	if snap.Prefabs["pf"].Path != "p.ppd" || len(snap.Prefabs["pf"].SpawnPoints) != 8 {
+	if snap.Prefabs["pf"].Path != "p.ppd" || len(snap.Prefabs["pf"].SpawnPoints) != 8 || len(snap.Prefabs["pf"].TriggerPoints) != 2 {
 		t.Fatalf("prefab %+v", snap.Prefabs["pf"])
 	}
 	if snap.Ferries["fer"].NameLocalized != "loc" || !snap.Vegetation["veg"] || snap.Viewpoints["7"] != "vpt" {
