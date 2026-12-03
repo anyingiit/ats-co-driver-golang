@@ -1,0 +1,16 @@
+{
+  "schema": "p6/handoff/v1",
+  "binary": "repro1",
+  "repro_sha": "679c850af93a38d71fa539c746225842f510a472eea6dee13134b89329aaf311",
+  "repro_sha2": "679c850af93a38d71fa539c746225842f510a472eea6dee13134b89329aaf311",
+  "repro_equal": true,
+  "version": "ATS Co-Driver dev",
+  "help_ok": true,
+  "p7_handoff": [
+    "go1.27.4",
+    "three-platform build target",
+    "coverage artifact merge",
+    "P5 ledger gate"
+  ],
+  "ok": true
+}

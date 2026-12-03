@@ -1,0 +1,134 @@
+{
+  "schema": "p6-coverage/v1",
+  "ok": false,
+  "strict": true,
+  "inputs": [
+    "tests/reports/p6-coverage/host"
+  ],
+  "profiles": 12,
+  "covdataDirs": 0,
+  "blocksProfile": 9090,
+  "statements": {
+    "covered": 12307,
+    "total": 13713,
+    "pct": 89.747
+  },
+  "functions": {
+    "covered": 1439,
+    "total": 1507,
+    "pct": 95.4877
+  },
+  "blocks": {
+    "covered": 8164,
+    "total": 9090,
+    "pct": 89.813
+  },
+  "errors": [
+    "statements 89.75% < 100%",
+    "functions 95.49% < 100%",
+    "blocks 89.81% < 95%"
+  ],
+  "uncoveredFunctions": [
+    {
+      "file": "internal/app/server/transport.go",
+      "func": "Dial",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/build/packaging.go",
+      "func": "copyTree",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/build/packaging.go",
+      "func": "signMacApp",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/build/packaging.go",
+      "func": "unsignedSHA",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/build/packaging.go",
+      "func": "zipDir",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/build/windows.go",
+      "func": "RenderInnoISS",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/build/windows.go",
+      "func": "AuthenticodeSignCommand",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/build/windows.go",
+      "func": "WriteInnoISS",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/generator/commands/commands.go",
+      "func": "graphDir",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/generator/commands/commands.go",
+      "func": "types",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/parser/pipeline/pipeline.go",
+      "func": "detectMapName",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/parser/pipeline/pipeline.go",
+      "func": "isMapArchive",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/parser/pipeline/pipeline.go",
+      "func": "parseSectors",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/parser/pipeline/pipeline.go",
+      "func": "walkArchive",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/parser/pipeline/pipeline.go",
+      "func": "ContentHash",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/platform/steam.go",
+      "func": "SteamLibraryFolders",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/platform/steam.go",
+      "func": "FindGameDirFromSteam",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/server/dashboard/api.go",
+      "func": "cityTokenOf",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/server/dashboard/legacy.go",
+      "func": "channelNumber",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/server/dashboard/legacy.go",
+      "func": "channelRaw",
+      "pct": 0.0
+    }
+  ],
+  "merged": "tests/reports/p6-coverage/merged.out"
+}
