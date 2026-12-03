@@ -56,6 +56,26 @@ jobs:
           bash tests/plugin/fakehost/build.sh
       - run: go test ${{ matrix.pkgs }} -count=1
 
+  # Windows plugin shim cross-build (official SCS SDK ABI, mingw-w64). Proves the shim and the
+  # Windows binaries still build; the behavioural Windows lane is the P6-deferred VM lane.
+  windows-package:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: build Windows shim + binaries
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq g++-mingw-w64-x86-64
+          bash plugin-shim/build-windows.sh
+          GOOS=windows GOARCH=amd64 go build -o /tmp/plugin-sidecar.exe ./cmd/plugin-sidecar
+          GOOS=windows GOARCH=amd64 go build -o /tmp/ats-co-driver.exe ./cmd/ats-co-driver
+          ls -l plugin-shim/out /tmp/*.exe
+
   race:
     needs: build
     runs-on: ubuntu-latest
