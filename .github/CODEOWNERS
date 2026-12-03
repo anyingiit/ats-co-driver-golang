@@ -1,0 +1,12 @@
+# Any change that could affect whether the build/tests/coverage *pass* needs the maintainer.
+# This is what makes "contributors may run their own CI" safe to allow: a contributor cannot
+# weaken the gates, the workflow files, or the coverage exemptions in the same PR they submit.
+
+*                                   @anyingiit
+
+# Score-bearing surfaces get an explicit owner entry so the protection is greppable.
+/.github/                           @anyingiit
+/tests/scripts/                      @anyingiit
+/tests/coverage-exemptions.json      @anyingiit
+/plugin-shim/                        @anyingiit
+/tests/plugin/                       @anyingiit
