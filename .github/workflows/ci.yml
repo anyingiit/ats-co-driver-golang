@@ -1,0 +1,31 @@
+name: ci
+on:
+  workflow_dispatch:
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: true }
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test ./... -count=1
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: true }
+      - run: go build ./...
+      - run: go vet ./...
+      - name: test (portable; plugin integration is macOS-only in this lane)
+        run: go test $(go list ./... | grep -v 'tests/plugin/integration') -count=1
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: true }
+      - run: go build ./...
+      - run: go vet ./...

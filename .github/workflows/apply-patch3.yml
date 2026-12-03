@@ -1,0 +1,22 @@
+name: apply-patch3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: download patch
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download ci-src -R "${{ github.repository }}" -p 'patch-winbuild.tar.gz' -D /tmp --clobber
+          tar -xzf /tmp/patch-winbuild.tar.gz -C .
+      - name: commit and push
+        run: |
+          git config user.email ci@local
+          git config user.name ci-patch
+          git add -A
+          git commit -m "plugin-shim: link ws2_32 for mingw-w64 Windows builds" || true
+          git push origin HEAD:master

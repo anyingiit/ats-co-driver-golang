@@ -1,0 +1,26 @@
+name: import-source5
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: download chunks
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/chunks
+          gh release download ci-src -R "${{ github.repository }}" -p 'chunk-*' -D /tmp/chunks --clobber
+          n=$(ls /tmp/chunks | wc -l); echo "chunks=$n"; test "$n" -ge 940
+          cat $(ls /tmp/chunks/chunk-* | sort) > /tmp/ats-src.tar.gz
+          sha256sum /tmp/ats-src.tar.gz
+          tar -xzf /tmp/ats-src.tar.gz -C .
+      - name: commit and push
+        run: |
+          git config user.email ci@local
+          git config user.name ci-import
+          git add -A
+          git commit -m "import full source from chunked release assets" || true
+          git push origin HEAD:master
