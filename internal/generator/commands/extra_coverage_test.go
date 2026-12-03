@@ -97,8 +97,8 @@ func TestInternalCommandsExtraCoverage(t *testing.T) {
 	if err != nil || p.Flags["includeHidden"] != "true" || !p.Force || !p.DryRun {
 		t.Fatalf("parse bool aliases: %+v err=%v", p, err)
 	}
-	p, err = Parse([]string{"--weird=1", "pos", "--dry-run"})
-	if err != nil || p.Flags["weird"] != "1" || !p.DryRun || len(p.Positional) != 1 {
+	p, err = Parse([]string{"-force", "--weird=1", "pos", "--dry-run"})
+	if err != nil || !p.Force || p.Flags["weird"] != "1" || !p.DryRun || len(p.Positional) != 1 {
 		t.Fatalf("parse generic: %+v err=%v", p, err)
 	}
 }

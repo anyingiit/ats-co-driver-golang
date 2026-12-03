@@ -21,6 +21,7 @@ import (
 // Test seams (P4-G4b): process/listener/IO/exec are injected so headless and
 // setup errors can be exercised without spawning real server binaries.
 var (
+	newDefaultLauncher = pl.NewDefaultLauncher
 	osExecutable                 = os.Executable
 	listenTCP                    = net.Listen
 	getenv                       = os.Getenv
@@ -75,7 +76,7 @@ func runLauncher(ctx context.Context, p cli.Parsed) (int, error) {
 		extraArgs:  handoffForwardArgs(p),
 		extraEnv:   handoffForwardEnv(p),
 	}
-	launcher, err := pl.NewDefaultLauncher(pl.DefaultConfig{
+	launcher, err := newDefaultLauncher(pl.DefaultConfig{
 		Version:     version,
 		Home:        home,
 		ProgramDir:  programDir,

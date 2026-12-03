@@ -26,12 +26,12 @@ if [ "$MODE" = "collect" ]; then
   rm -rf "$OUT/host"; mkdir -p "$OUT/host"
   COVER="./internal/...,./cmd/..."
   RC=0
-  GROUPS="$OUT/host/groups.txt"; : > "$GROUPS"
+  GROUPFILE="$OUT/host/groups.txt"; : > "$GROUPFILE"
   run_group() {
     name="$1"; pkgs="$2"
     echo "[coverage-p6] group $name" | tee -a "$LOG"
     go test -p 1 $pkgs -count=1 -coverpkg="$COVER" -coverprofile="$OUT/host/$name.out" >>"$LOG" 2>&1; grc=$?
-    echo "$name $grc" >> "$GROUPS"
+    echo "$name $grc" >> "$GROUPFILE"
     [ "$grc" = "0" ] || RC=1
   }
   run_group libs "./tests/libs/..."

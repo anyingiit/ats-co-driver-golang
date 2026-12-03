@@ -18,6 +18,11 @@ import (
 	"ats-co-driver/internal/cli"
 )
 
+var (
+	osPipe         = os.Pipe
+	serverStopWait = 5 * time.Second
+)
+
 // launcherServer spawns the coarse server subcommand for the launcher handoff
 // (REQ-LAUNCH-SERVER-002/003/004): the same binary, no Node runtime, stdout and
 // stderr teed to <home>/logs/server.log and the launcher stdout, "ready: open"
@@ -63,7 +68,7 @@ func (s *launcherServer) spawn(ctx context.Context, gameDocs string) (<-chan str
 	})
 	env = append(env, s.extraEnv...)
 	cmd := launcherServerCmd(self, args, env)
-	pr, pw, err := os.Pipe()
+	pr, pw, err := osPipe()
 	if err != nil {
 		return nil, nil, err
 	}
@@ -117,7 +122,7 @@ func (s *launcherServer) stop() {
 	_ = cmd.Process.Signal(syscall.SIGTERM)
 	select {
 	case <-done:
-	case <-time.After(5 * time.Second):
+	case <-time.After(serverStopWait):
 		_ = cmd.Process.Kill()
 		if done != nil {
 			<-done

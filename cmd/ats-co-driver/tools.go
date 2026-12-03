@@ -40,9 +40,7 @@ func runParserTool(args []string) int {
 			if total > 0 {
 				pct = done * 100 / total
 			}
-			if pct > 100 {
-				pct = 100
-			}
+			pct = clampParserPct(pct)
 			fmt.Fprintf(stdoutW, "parser: %s %d%% (%d/%d)\n", stage, pct, done, total)
 		},
 		Log: func(format string, args ...any) {
@@ -66,6 +64,13 @@ func runParserTool(args []string) int {
 // internal/generator/commands, so the launcher env bridge is no longer needed
 // for standalone or launcher invocations alike (thin helpers below kept for
 // compatibility/coverage).
+func clampParserPct(pct int) int {
+	if pct > 100 {
+		return 100
+	}
+	return pct
+}
+
 func runGeneratorTool(args []string) int {
 	return gencli.New(stdoutW, stderrW).Run(args)
 }
