@@ -130,7 +130,7 @@ func (r *Runtime) IsMac() bool     { return r.kind == KindDarwin }
 func (r *Runtime) IsWindows() bool { return r.kind == KindWindows }
 
 // Supported reports whether the runtime is a P4/P5 target (darwin or windows).
-func (r *Runtime) Supported() bool { return r.IsMac() || r.IsWindows() }
+func (r *Runtime) Supported() bool { return r.IsMac() || r.IsWindows() || r.kind == KindLinux }
 
 // EnsureSupported returns ErrUnsupported for P4/P5-unsupported platforms
 // unless the legacy fallback policy is explicitly selected.
@@ -198,8 +198,12 @@ func (r *Runtime) Capabilities() Capabilities {
 	case KindWindows:
 		c.OpenBrowser, c.OpenFolder, c.GameProcessProbe, c.SteamLocator = true, true, true, true
 		c.ArtifactExtension, c.ListNewline, c.SystemVoice = ".dll", "\r\n", "windows-powershell"
+	case KindLinux:
+		c.OpenBrowser, c.OpenFolder, c.GameProcessProbe, c.SteamLocator = true, true, true, true
+		c.PluginFinalize, c.ArtifactExtension, c.SystemVoice = "chmod-0755", ".so", "linux-piper"
+		c.ListNewline = string([]byte{10})
 	default:
-		c.UnsupportedReason = "unsupported platform (Linux is a P6 target)"
+		c.UnsupportedReason = "unsupported platform"
 	}
 	return c
 }

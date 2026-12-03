@@ -16,6 +16,9 @@ func (r *Runtime) PluginArtifactName() string {
 	if r.IsMac() {
 		return "ats_codriver.dylib"
 	}
+	if r.kind == KindLinux {
+		return "ats_codriver.so"
+	}
 	return "ats_codriver.dll"
 }
 
@@ -26,6 +29,13 @@ func (r *Runtime) PluginInstallDir(gameDir string) (string, error) {
 	}
 	if r.IsMac() {
 		return filepath.Join(gameDir, "American Truck Simulator.app", "Contents", "MacOS", "plugins"), nil
+	}
+	if r.kind == KindLinux {
+		base := r.Getenv("XDG_DATA_HOME")
+		if base == "" {
+			base = filepath.Join(r.home, ".local", "share")
+		}
+		return filepath.Join(base, "American Truck Simulator", "plugins"), nil
 	}
 	return filepath.Join(gameDir, "bin", "win_x64", "plugins"), nil
 }
@@ -123,6 +133,9 @@ func (r *Runtime) tryElevatedCopy(dst, src string, log func(string, ...any)) boo
 
 // FinalizePluginInstall removes quarantine and ad-hoc signs on macOS.
 func (r *Runtime) FinalizePluginInstall(dst string, log func(string, ...any)) error {
+	if r.kind == KindLinux {
+		return os.Chmod(dst, 0o755)
+	}
 	if !r.IsMac() {
 		return nil
 	}

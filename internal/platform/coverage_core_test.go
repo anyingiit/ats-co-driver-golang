@@ -62,13 +62,13 @@ func TestCovKindRuntime(t *testing.T) {
 		t.Fatal("windows flags")
 	}
 	l := covRT(KindLinux, nil, ex)
-	if l.Supported() || l.Capabilities().UnsupportedReason == "" {
+	if !l.Supported() || l.Capabilities().ArtifactExtension != ".so" || l.Capabilities().PluginFinalize != "chmod-0755" {
 		t.Fatal("linux caps")
 	}
-	if l.WithUnsupportedPolicy(PolicyLegacyWindowsFallback).EnsureSupported("x") != nil {
+	if covRT(KindUnknown, nil, ex).WithUnsupportedPolicy(PolicyLegacyWindowsFallback).EnsureSupported("x") != nil {
 		t.Fatal("fallback")
 	}
-	if !errors.Is(covRT(KindLinux, nil, ex).EnsureSupported("x"), ErrUnsupported) {
+	if !errors.Is(covRT(KindUnknown, nil, ex).EnsureSupported("x"), ErrUnsupported) {
 		t.Fatal("unsupported")
 	}
 	if err := fmtUnsupported("y", KindLinux); err == nil || !strings.Contains(err.Error(), "y") {
@@ -86,13 +86,13 @@ func TestCovPaths(t *testing.T) {
 	if dir, err := covRT(KindDarwin, map[string]string{"CODRIVER_HOME": "/o"}, &covExec{}).UserDataDir(); err != nil || dir != "/o" {
 		t.Fatalf("override: %q %v", dir, err)
 	}
-	if _, err := covRT(KindLinux, nil, &covExec{}).UserDataDir(); err == nil {
+	if dir, err := covRT(KindLinux, nil, &covExec{}).UserDataDir(); err != nil || !strings.HasSuffix(dir, "ATS Co-Driver") {
 		t.Fatal("linux data")
 	}
-	if _, err := covRT(KindLinux, nil, &covExec{}).DocumentsDir(); err == nil {
+	if dir, err := covRT(KindLinux, nil, &covExec{}).DocumentsDir(); err != nil || !strings.HasSuffix(dir, "Documents") {
 		t.Fatal("linux docs")
 	}
-	if _, err := covRT(KindLinux, nil, &covExec{}).DefaultGameDocs(); err == nil {
+	if dir, err := covRT(KindLinux, nil, &covExec{}).DefaultGameDocs(); err != nil || !strings.HasSuffix(dir, "American Truck Simulator") {
 		t.Fatal("linux gamedocs")
 	}
 	if dir, err := covRT(KindDarwin, nil, &covExec{}).DocumentsDir(); err != nil || dir != "/home/u/Documents" {
@@ -138,7 +138,7 @@ func TestCovGame(t *testing.T) {
 	if mac.IsAtsDir(d1) || win.IsAtsDir(d1) || linux.IsAtsDir(d1) {
 		t.Fatal("bin missing")
 	}
-	if len(mac.SteamGameDirGuesses()) == 0 || len(win.SteamGameDirGuesses()) == 0 || linux.SteamGameDirGuesses() != nil {
+	if len(mac.SteamGameDirGuesses()) == 0 || len(win.SteamGameDirGuesses()) == 0 || len(linux.SteamGameDirGuesses()) == 0 {
 		t.Fatal("guesses")
 	}
 	good := t.TempDir()
@@ -172,7 +172,7 @@ func TestCovGame(t *testing.T) {
 	if covRT(KindWindows, nil, &covExec{fn: func(string, ...string) (string, int, error) { return "", 1, errors.New("x") }}).GameRunning() {
 		t.Fatal("tasklist err")
 	}
-	if linux.GameRunning() {
+	if !covRT(KindLinux, nil, &covExec{fn: func(string, ...string) (string, int, error) { return "1", 0, nil }}).GameRunning() {
 		t.Fatal("linux running")
 	}
 }
@@ -185,13 +185,13 @@ func TestCovOpen(t *testing.T) {
 	if mac.OpenBrowser("u") != nil || win.OpenBrowser("u") != nil || no.OpenBrowser("u") != nil {
 		t.Fatal("open browser")
 	}
-	if linux.OpenBrowser("u") == nil || linux.OpenFolder("d") == nil {
+	if linux.OpenBrowser("u") != nil || linux.OpenFolder("d") != nil {
 		t.Fatal("linux unsupported")
 	}
 	if mac.OpenFolder("d") != nil || win.OpenFolder("d") != nil {
 		t.Fatal("open folder")
 	}
-	if _, err := linux.OpenBrowserPlan("u"); err == nil {
+	if argv, err := linux.OpenBrowserPlan("u"); err != nil || argv[0] != "xdg-open" {
 		t.Fatal("linux browser plan")
 	}
 	if argv, err := no.OpenBrowserPlan("u"); err != nil || argv != nil {

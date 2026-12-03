@@ -1,6 +1,7 @@
 package platform
 
 import (
+	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -20,6 +21,12 @@ func (r *Runtime) UserDataDir() (string, error) {
 			base = filepath.Join(r.home, "AppData", "Local")
 		}
 		return filepath.Join(base, "ATS Co-Driver"), nil
+	case KindLinux:
+		base := r.Getenv("XDG_DATA_HOME")
+		if base == "" {
+			base = filepath.Join(r.home, ".local", "share")
+		}
+		return filepath.Join(base, "ATS Co-Driver"), nil
 	default:
 		return "", r.EnsureSupported("user-data-dir")
 	}
@@ -28,6 +35,15 @@ func (r *Runtime) UserDataDir() (string, error) {
 // DocumentsDir resolves the user's Documents folder. Windows uses the
 // registry "Personal" value, expanding %VAR% references, then falls back.
 func (r *Runtime) DocumentsDir() (string, error) {
+	if r.kind == KindLinux {
+		if v := r.Getenv("XDG_DOCUMENTS_DIR"); v != "" {
+			return v, nil
+		}
+		if v := r.xdgUserDir("XDG_DOCUMENTS_DIR"); v != "" {
+			return v, nil
+		}
+		return filepath.Join(r.home, "Documents"), nil
+	}
 	if !r.IsWindows() {
 		if !r.Supported() {
 			return "", r.EnsureSupported("documents-dir")
@@ -60,6 +76,13 @@ func (r *Runtime) DefaultGameDocs() (string, error) {
 	if r.IsMac() {
 		return filepath.Join(r.home, "Library", "Application Support", "American Truck Simulator"), nil
 	}
+	if r.kind == KindLinux {
+		base := r.Getenv("XDG_DATA_HOME")
+		if base == "" {
+			base = filepath.Join(r.home, ".local", "share")
+		}
+		return filepath.Join(base, "American Truck Simulator"), nil
+	}
 	docs, _ := r.DocumentsDir()
 	return filepath.Join(docs, "American Truck Simulator"), nil
 }
@@ -83,4 +106,22 @@ func (r *Runtime) PluginListNewline() string {
 		return "\r\n"
 	}
 	return "\n"
+}
+
+// xdgUserDir parses ~/.config/user-dirs.dirs for XDG_* variables (Linux).
+func (r *Runtime) xdgUserDir(key string) string {
+	data, err := os.ReadFile(filepath.Join(r.home, ".config", "user-dirs.dirs"))
+	if err != nil {
+		return ""
+	}
+	for _, line := range strings.Split(string(data), string([]byte{10})) {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, key+"=") {
+			continue
+		}
+		v := strings.Trim(strings.TrimPrefix(line, key+"="), string([]byte{34}))
+		v = strings.ReplaceAll(v, "$HOME", r.home)
+		return v
+	}
+	return ""
 }

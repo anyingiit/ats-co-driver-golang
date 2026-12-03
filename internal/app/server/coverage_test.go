@@ -97,7 +97,7 @@ func TestStartBridgeDLCFeedAndShutdown(t *testing.T) {
 	if rt.ReadyLine() == "" {
 		t.Fatal("ready line empty")
 	}
-	if rt.Addr() != "127.0.0.1:"+itoa(port) {
+	if rt.Addr() != "127.0.0.1:"+covItoa(port) {
 		t.Fatalf("addr = %q", rt.Addr())
 	}
 	if rt.PluginWSURL() != "ws://127.0.0.1:1/ws" {
@@ -232,7 +232,7 @@ func TestValidate(t *testing.T) {
 	}
 }
 
-func itoa(v int) string {
+func covItoa(v int) string {
 	if v == 0 {
 		return "0"
 	}

@@ -258,7 +258,7 @@ func TestAssembledLauncherHelpers(t *testing.T) {
 		t.Fatal("icon asset error must fail assembly")
 	}
 	// Home fallback failure on an unsupported platform.
-	if _, err := NewDefaultLauncher(DefaultConfig{Runtime: platform.New(platform.Config{Kind: platform.KindLinux})}); err == nil {
+	if _, err := NewDefaultLauncher(DefaultConfig{Runtime: platform.New(platform.Config{Kind: platform.KindUnknown})}); err == nil {
 		t.Fatal("unsupported home must fail assembly")
 	}
 	// Logger creation failure.

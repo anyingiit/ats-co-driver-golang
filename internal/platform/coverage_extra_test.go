@@ -22,10 +22,10 @@ func TestCovPluginAll(t *testing.T) {
 	if mac.PluginArtifactName() != "ats_codriver.dylib" || win.PluginArtifactName() != "ats_codriver.dll" {
 		t.Fatal("names")
 	}
-	if _, err := linux.PluginInstallDir(gameDir); err == nil {
+	if dir, err := linux.PluginInstallDir(gameDir); err != nil || !strings.Contains(dir, ".local") {
 		t.Fatal("linux dir")
 	}
-	if _, err := linux.PluginInstallPath(gameDir); err == nil {
+	if p, err := linux.PluginInstallPath(gameDir); err != nil || !strings.HasSuffix(p, "ats_codriver.so") {
 		t.Fatal("linux path")
 	}
 	if _, err := mac.PluginInstallDir(gameDir); err != nil {
@@ -473,10 +473,10 @@ func TestCovFinalPlatform(t *testing.T) {
 
 func TestCovFinalPlatformBranches(t *testing.T) {
 	linux := covRT(KindLinux, nil, &covExec{})
-	if _, err := linux.OpenFolderPlan("/x"); err == nil {
+	if argv, err := linux.OpenFolderPlan("/x"); err != nil || argv[0] != "xdg-open" {
 		t.Fatal("linux folder plan must error")
 	}
-	if _, err := linux.OpenBrowserPlan("/x"); err == nil {
+	if argv, err := linux.OpenBrowserPlan("/x"); err != nil || argv[0] != "xdg-open" {
 		t.Fatal("linux browser plan must error")
 	}
 }

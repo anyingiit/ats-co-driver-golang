@@ -17,6 +17,10 @@ func (r *Runtime) OpenBrowser(url string) error {
 		_, _, err := r.ex.Run("open", url)
 		return err
 	}
+	if r.kind == KindLinux {
+		_, _, err := r.ex.Run("xdg-open", url)
+		return err
+	}
 	_, _, err := r.ex.Run("cmd.exe", "/c", "start", "", url)
 	return err
 }
@@ -45,6 +49,9 @@ func (r *Runtime) OpenBrowserPlan(url string) ([]string, error) {
 	if r.IsMac() {
 		return []string{"open", url}, nil
 	}
+	if r.kind == KindLinux {
+		return []string{"xdg-open", url}, nil
+	}
 	return []string{"cmd.exe", "/c", "start", "", url}, nil
 }
 
@@ -55,6 +62,9 @@ func (r *Runtime) OpenFolderPlan(dir string) ([]string, error) {
 	}
 	if r.IsMac() {
 		return []string{"open", dir}, nil
+	}
+	if r.kind == KindLinux {
+		return []string{"xdg-open", dir}, nil
 	}
 	return []string{"explorer.exe", dir}, nil
 }

@@ -22,6 +22,10 @@ func (r *Runtime) IsAtsDir(dir string) bool {
 		st, err := os.Stat(filepath.Join(dir, "bin", "win_x64"))
 		return err == nil && st.IsDir()
 	}
+	if r.kind == KindLinux {
+		st, err := os.Stat(filepath.Join(dir, "bin", "linux_x64"))
+		return err == nil && st.IsDir()
+	}
 	return false
 }
 
@@ -35,6 +39,12 @@ func (r *Runtime) SteamGameDirGuesses() []string {
 			"C:\\Program Files (x86)\\Steam\\steamapps\\common\\American Truck Simulator",
 			"C:\\Program Files\\Steam\\steamapps\\common\\American Truck Simulator",
 		}
+	case KindLinux:
+		var out []string
+		for _, root := range r.steamRootsLinux() {
+			out = append(out, filepath.Join(root, "steamapps", "common", "American Truck Simulator"))
+		}
+		return out
 	}
 	return nil
 }
@@ -72,7 +82,7 @@ func (r *Runtime) GameRunning() bool {
 	if !r.Supported() {
 		return false
 	}
-	if r.IsMac() {
+	if r.IsMac() || r.kind == KindLinux {
 		out, code, err := r.ex.Run("pgrep", "-x", "amtrucks")
 		return err == nil && code == 0 && strings.TrimSpace(out) != ""
 	}
