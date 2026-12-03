@@ -6,12 +6,33 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"runtime"
 	"time"
 )
 
+var (
+	osCreate = os.Create
+)
+
+// zipSink abstracts archive/zip for fault-injection tests.
+type zipSink interface {
+	CreateHeader(*zip.FileHeader) (io.Writer, error)
+	Close() error
+}
+
+type realZipSink struct{ *zip.Writer }
+
+func (z realZipSink) CreateHeader(h *zip.FileHeader) (io.Writer, error) {
+	return z.Writer.CreateHeader(h)
+}
+func (z realZipSink) Close() error { return z.Writer.Close() }
+
+var newZipSink = func(w io.Writer) zipSink { return realZipSink{zip.NewWriter(w)} }
+
+// WinPortableOptions
 // WinPortableOptions configures the user-level Windows portable ZIP (P7 default
 // distribution; no administrator/installer required).
 type WinPortableOptions struct {
@@ -119,12 +140,12 @@ func writePortableZip(path string, files []struct {
 	mode os.FileMode
 }) error {
 	osRemoveAll(path)
-	f, err := os.Create(path)
+	f, err := osCreate(path)
 	if err != nil {
 		return err
 	}
 	defer f.Close()
-	zw := zip.NewWriter(f)
+	zw := newZipSink(f)
 	for _, file := range files {
 		hdr := &zip.FileHeader{Name: file.name, Method: zip.Deflate}
 		hdr.SetMode(file.mode)
