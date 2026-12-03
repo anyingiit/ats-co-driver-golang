@@ -26,6 +26,16 @@ func (s *windowsSupervisor) Start(ctx context.Context, spec Spec) (Process, erro
 	return p, nil
 }
 
+// PIDAlive reports whether pid is a live process (W2 refines with
+// OpenProcess/QueryFullProcessImageName).
+func PIDAlive(pid int) bool {
+	if pid <= 0 {
+		return false
+	}
+	p, err := os.FindProcess(pid)
+	return err == nil && p.Signal(os.Interrupt) == nil
+}
+
 // Stop sends a console interrupt, waits, then kills. A full Job Object
 // implementation (JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE) lands in W2.
 func (s *windowsSupervisor) Stop(p Process, timeout time.Duration) error {

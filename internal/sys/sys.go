@@ -338,6 +338,18 @@ func (e execRunner) Start(_ context.Context, spec Spec) (Process, error) {
 	return &execProcess{cmd: cmd}, nil
 }
 
+// ExitCode extracts a process exit code from Wait/Run errors.
+func ExitCode(err error) int {
+	if err == nil {
+		return 0
+	}
+	var ee *exec.ExitError
+	if errors.As(err, &ee) {
+		return ee.ExitCode()
+	}
+	return -1
+}
+
 // --- Network ---
 
 func (s *System) FreePort() (int, error) {

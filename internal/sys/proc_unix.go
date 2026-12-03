@@ -33,6 +33,14 @@ func (s *unixSupervisor) Start(ctx context.Context, spec Spec) (Process, error) 
 	return p, nil
 }
 
+// PIDAlive reports whether pid is a live process (unix kill(pid,0)).
+func PIDAlive(pid int) bool {
+	if pid <= 0 {
+		return false
+	}
+	return syscall.Kill(pid, 0) == nil
+}
+
 // Stop sends SIGTERM to the child process group, waits up to timeout, then
 // force-kills the group (ADR-026 D-P6-02 unix semantics).
 func (s *unixSupervisor) Stop(p Process, timeout time.Duration) error {

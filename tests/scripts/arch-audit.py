@@ -13,7 +13,8 @@ if p.exists():
             allowed.add(line)
 business = ("ats-co-driver/internal/libs/", "ats-co-driver/internal/mapdata", "ats-co-driver/internal/nav",
             "ats-co-driver/internal/parser", "ats-co-driver/internal/generator",
-            "ats-co-driver/internal/server/", "ats-co-driver/internal/app/server")
+            "ats-co-driver/internal/server/", "ats-co-driver/internal/app/server",
+            "ats-co-driver/internal/platform", "ats-co-driver/internal/launcher")
 forbidden = ("os/exec", "syscall", "os/signal", "net", "golang.org/x/sys/windows/registry")
 violations = []
 packages = 0

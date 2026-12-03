@@ -18,6 +18,7 @@ import (
 
 	"ats-co-driver/internal/assets"
 	"ats-co-driver/internal/platform"
+	"ats-co-driver/internal/sys"
 )
 
 // Embedded setup-page assets. The clean-room mirror internal/assets/web is
@@ -63,10 +64,14 @@ type DefaultConfig struct {
 	ExecTool    func(ctx context.Context, argv []string, logPath string) (int, error)
 	SpawnServer func(ctx context.Context, gameDocs string) (ready <-chan string, exit <-chan int, err error)
 	StopServer  func()
-	Flow        *FlowDeps
-	Setup       *SetupServer
-	Logger      *Logger
-	ReadAsset   func(name string) ([]byte, error)
+	// P6 Supervisor wiring (nil = NewServerSupervisor(sys.New())); ServerSpec
+	// overrides the child command in tests.
+	Supervisor *ServerSupervisor
+	ServerSpec func() (sys.Spec, error)
+	Flow       *FlowDeps
+	Setup      *SetupServer
+	Logger     *Logger
+	ReadAsset  func(name string) ([]byte, error)
 }
 
 // DefaultLauncher is the assembled first-run launcher: platform Runtime, setup
@@ -556,13 +561,13 @@ func (l *DefaultLauncher) ensureVoice(ctx context.Context) (string, string) {
 }
 
 func (l *DefaultLauncher) handoff(ctx context.Context) (int, error) {
-	if l.cfg.SpawnServer == nil {
-		return 1, errors.New("launcher: no server spawner")
-	}
 	return Handoff(ctx, HandoffDeps{
 		Sleep:      l.cfg.Sleep,
 		CloseSetup: l.closeSetup,
 		SpawnServer: func(ctx context.Context) (<-chan string, <-chan int, error) {
+			if l.cfg.SpawnServer == nil {
+				return l.spawnServerViaSupervisor(ctx)
+			}
 			ready, exit, err := l.cfg.SpawnServer(ctx, l.resolveGameDocs())
 			if err != nil {
 				return nil, nil, err

@@ -98,12 +98,3 @@ func TestCovFinalLauncher(t *testing.T) {
 type closeFailFile struct{ *os.File }
 
 func (closeFailFile) Close() error { return errors.New("close") }
-
-func TestCovPIDFindProcessError(t *testing.T) {
-	old := findProcess
-	findProcess = func(int) (*os.Process, error) { return nil, errors.New("find") }
-	if IsPIDAlive(os.Getpid()) {
-		t.Fatal("findProcess error must be false")
-	}
-	findProcess = old
-}

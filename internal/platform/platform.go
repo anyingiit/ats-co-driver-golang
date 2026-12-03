@@ -7,10 +7,10 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"runtime"
-	"strings"
+
+	"ats-co-driver/internal/sys"
 )
 
 // Kind is the explicit platform selection (never inferred from "not darwin").
@@ -48,25 +48,10 @@ const (
 	PolicyLegacyWindowsFallback UnsupportedPolicy = "legacy-windows-fallback"
 )
 
-// Exec runs an external command. The default implementation uses os/exec.
+// Exec runs an external command. The default implementation is the P6
+// internal/sys command runner (ADR-026); tests inject fakes.
 type Exec interface {
 	Run(name string, args ...string) (stdout string, exitCode int, err error)
-}
-
-type osExec struct{}
-
-func (osExec) Run(name string, args ...string) (string, int, error) {
-	cmd := exec.Command(name, args...)
-	out, err := cmd.Output()
-	code := 0
-	if err != nil {
-		code = -1
-		var ee *exec.ExitError
-		if errors.As(err, &ee) {
-			code = ee.ExitCode()
-		}
-	}
-	return strings.TrimSpace(string(out)), code, err
 }
 
 // Config controls a Runtime. Tests inject Kind/Env/Home/Exec to simulate
@@ -99,7 +84,7 @@ func New(cfg Config) *Runtime {
 	}
 	ex := cfg.Exec
 	if ex == nil {
-		ex = osExec{}
+		ex = SysExec{Runner: sys.New().Ports().Exec}
 	}
 	home := cfg.Home
 	if home == "" {

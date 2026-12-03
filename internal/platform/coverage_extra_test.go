@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"ats-co-driver/internal/sys"
 )
 
 func siiLine(name, expr string) string {
@@ -332,15 +334,15 @@ func put32cov(b []byte, v uint32) {
 }
 
 func TestCovOSExec(t *testing.T) {
-	out, code, err := osExec{}.Run("sh", "-c", "echo hi")
+	out, code, err := SysExec{Runner: sys.NewForTest(sys.KindDarwin, nil, nil).Ports().Exec}.Run("sh", "-c", "echo hi")
 	if err != nil || code != 0 || out != "hi" {
 		t.Fatalf("osExec success: %q %d %v", out, code, err)
 	}
-	_, code, err = osExec{}.Run("sh", "-c", "exit 7")
+	_, code, err = SysExec{Runner: sys.NewForTest(sys.KindDarwin, nil, nil).Ports().Exec}.Run("sh", "-c", "exit 7")
 	if err == nil || code != 7 {
 		t.Fatalf("osExec exit: %d %v", code, err)
 	}
-	_, code, err = osExec{}.Run("definitely-not-a-command-xyz")
+	_, code, err = SysExec{Runner: sys.NewForTest(sys.KindDarwin, nil, nil).Ports().Exec}.Run("definitely-not-a-command-xyz")
 	if err == nil || code == 0 {
 		t.Fatalf("osExec missing: %d %v", code, err)
 	}

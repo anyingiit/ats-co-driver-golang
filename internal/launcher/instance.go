@@ -5,9 +5,10 @@ import (
 	"encoding/json"
 	"net/http"
 	"os"
+
+	"ats-co-driver/internal/sys"
 	"path/filepath"
 	"strconv"
-	"syscall"
 	"time"
 )
 
@@ -54,20 +55,8 @@ func str(m map[string]any, k string) string {
 	return ""
 }
 
-// findProcess is a test seam for the FindProcess error branch.
-var findProcess = os.FindProcess
-
-// IsPIDAlive reports whether pid is a live process.
-func IsPIDAlive(pid int) bool {
-	if pid <= 0 {
-		return false
-	}
-	p, err := findProcess(pid)
-	if err != nil {
-		return false
-	}
-	return p.Signal(syscall.Signal(0)) == nil
-}
+// IsPIDAlive reports whether pid is a live process (P6 sys port).
+func IsPIDAlive(pid int) bool { return sys.PIDAlive(pid) }
 
 // AcquireLock writes the lock; if a live lock already exists it returns it.
 func AcquireLock(home string, info LockInfo) (bool, LockInfo, error) {
