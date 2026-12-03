@@ -1,0 +1,37 @@
+name: host-baseline
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 18 * * *'
+  push:
+    branches: [master]
+    paths:
+      - 'plugin-shim/**'
+      - 'tests/plugin/**'
+      - 'internal/nav/**'
+      - 'internal/assets/**'
+      - 'assets/**'
+      - 'tests/scripts/coverage-p6.sh'
+permissions:
+  contents: read
+env:
+  GOFLAGS: -mod=mod
+jobs:
+  macos-baseline:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: build shim + SDK hosts
+        run: |
+          bash plugin-shim/build.sh
+          bash tests/plugin/p7/host/build.sh
+          bash tests/plugin/fakehost/build.sh
+      - name: full test suite
+        run: go test ./... -count=1
+      - name: coverage gate (host baseline, 100 % statements)
+        run: bash tests/scripts/coverage-p6.sh --collect-host --strict
