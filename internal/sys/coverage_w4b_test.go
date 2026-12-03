@@ -205,12 +205,25 @@ func TestSupervisorErrorsAndTimeout(t *testing.T) {
 		t.Fatal("proc start error")
 	}
 	// Timeout -> SIGKILL branch (child ignores SIGTERM).
+	// The marker file proves the trap is installed before we measure the timeout: a fixed sleep
+	// raced on loaded CI runners (the child could still die on SIGTERM, making Stop() succeed).
 	realSup := newSupervisor(execRunner{})
-	p, err := realSup.Start(context.Background(), Spec{Name: "sh", Args: []string{"-c", "trap '' TERM; sleep 30"}})
+	marker := filepath.Join(t.TempDir(), "trap-ready")
+	script := "trap '' TERM; : > " + marker + "; sleep 30"
+	p, err := realSup.Start(context.Background(), Spec{Name: "sh", Args: []string{"-c", script}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	time.Sleep(300 * time.Millisecond)
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		if _, err := os.Stat(marker); err == nil {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("child never installed the SIGTERM trap")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
 	if err := realSup.Stop(p, 100*time.Millisecond); err == nil {
 		t.Fatal("expected timeout error")
 	}
