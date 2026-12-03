@@ -184,30 +184,6 @@ type FuelState struct {
 	Pct    float64 `json:"pct"`
 }
 
-// DefaultSettings returns the dashboard default settings tree
-// (REQ-UIAPI §2.2, subset implemented by P4-W6).
-func DefaultSettings() map[string]any {
-	return map[string]any{
-		"mapDlc":    []any{},
-		"routeMode": "fastest",
-		"suggestions": map[string]any{
-			"mode":         "ask",
-			"fuel":         map[string]any{"enabled": true, "threshold": 0.25, "prefer": "cheapest"},
-			"damage":       map[string]any{"enabled": true, "threshold": 0.05},
-			"rest":         map[string]any{"enabled": true, "threshold": 0.25, "prefer": "any"},
-			"actionPrompt": map[string]any{"enabled": true},
-		},
-		"voice": map[string]any{
-			"output": "device",
-			"volume": 1.0,
-			"rate":   1.0,
-			"events": map[string]any{"suggestions": true, "arrived": true, "guidance": true},
-		},
-		"units":    map[string]any{"distance": "metric", "temperature": "celsius"},
-		"controls": map[string]any{"engine": true, "refuel": true},
-	}
-}
-
 // MergeDeep merges override into a copy of base: objects recursively merge,
 // arrays/scalars/null replace, unknown keys are preserved (REQ-UIAPI-006).
 func MergeDeep(base, override map[string]any) map[string]any {

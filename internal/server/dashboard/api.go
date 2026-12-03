@@ -11,12 +11,14 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
 
 	"ats-co-driver/internal/mapdata"
+	"ats-co-driver/internal/nav"
 	"ats-co-driver/internal/protocol"
 	"ats-co-driver/internal/server/persistence"
 	"ats-co-driver/internal/server/routing"
@@ -75,6 +77,7 @@ type Server struct {
 	companies []Company
 	mu        sync.Mutex
 	startedAt time.Time
+	port      int
 	voiceSink []string
 }
 
@@ -104,40 +107,53 @@ func New(cfg Config) *Server {
 
 func (s *Server) loadWorld() {
 	if s.cfg.ParserDir != "" {
-		if md, err := mapdata.LoadAll(s.cfg.ParserDir); err == nil {
-			for token, c := range md.Cities {
-				s.cities = append(s.cities, City{Token: token, Name: c.Name})
-			}
-			for uid, c := range md.Companies {
-				s.companies = append(s.companies, Company{Token: fmt.Sprintf("%x", uid), Name: c.Token})
+		if b, err := os.ReadFile(filepath.Join(s.cfg.ParserDir, "usa-cities.json")); err == nil {
+			var raw []map[string]any
+			if json.Unmarshal(b, &raw) == nil {
+				for _, c := range raw {
+					city := City{}
+					if v, ok := c["name"].(string); ok {
+						city.Name = v
+					}
+					if v, ok := c["rank"].(float64); ok {
+						city.Rank = v
+					}
+					if v, ok := c["capital"].(float64); ok {
+						city.Capital = v
+					}
+					if xy, ok := c["lngLat"].([]any); ok && len(xy) == 2 {
+						city.LngLat = [2]float64{xy[0].(float64), xy[1].(float64)}
+					} else {
+						x, _ := c["x"].(float64)
+						y, _ := c["y"].(float64)
+						ll := nav.ToLngLatGame(nav.GameXZ{X: x, Y: y}, nav.MapUSA)
+						city.LngLat = [2]float64{ll.Lng, ll.Lat}
+					}
+					s.cities = append(s.cities, city)
+				}
+				sort.SliceStable(s.cities, func(i, j int) bool { return s.cities[i].Name < s.cities[j].Name })
+				if b, err := os.ReadFile(filepath.Join(s.cfg.ParserDir, "usa-companies.json")); err == nil {
+					var raw []map[string]any
+					if json.Unmarshal(b, &raw) == nil {
+						for _, c := range raw {
+							tok, _ := c["token"].(string)
+							s.companies = append(s.companies, Company{Token: tok, Name: tok})
+						}
+					}
+				}
+				return
 			}
 		}
 	}
-	if len(s.cities) > 0 {
-		return
+	if s.cfg.ParserDir != "" {
+		if md, err := mapdata.LoadAll(s.cfg.ParserDir); err == nil {
+			for token, c := range md.Cities {
+				s.cities = append(s.cities, City{Name: c.Name})
+			}
+			_ = token
+			_ = c
+		}
 	}
-	if s.cfg.ParserDir == "" {
-		return
-	}
-	var cities []City
-	if b, err := os.ReadFile(filepath.Join(s.cfg.ParserDir, "usa-cities.json")); err == nil {
-		_ = json.Unmarshal(b, &cities)
-	}
-	var companies []Company
-	if b, err := os.ReadFile(filepath.Join(s.cfg.ParserDir, "usa-companies.json")); err == nil {
-		_ = json.Unmarshal(b, &companies)
-	}
-	s.cities = cities
-	s.companies = companies
-}
-
-func defaultExecutor(ctx context.Context, req routing.Request) (routing.Result, error) {
-	time.Sleep(2 * time.Millisecond) // make serialization observable to ADR-007 tests
-	res := routing.Result{Kind: req.Kind, Stops: req.Stops, Final: req.Final, Detail: map[string]any{
-		"distance": len(req.Stops) * 1000,
-		"duration": len(req.Stops) * 60,
-	}}
-	return res, nil
 }
 
 func (s *Server) hello() map[string]any {
@@ -208,10 +224,10 @@ func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
-	apiJSON(w, http.StatusOK, map[string]any{
-		"version": s.cfg.Version,
-		"plugin":  map[string]any{"connected": PluginConnected},
-		"map":     map[string]any{"cities": len(s.cities), "dlc": []string{}},
+	writeJSON(w, http.StatusOK, map[string]any{
+		"bounds":       metaBounds(s),
+		"mapMPerGameM": 19.75531804889954,
+		"laneM":        4.5,
 	})
 }
 
@@ -223,10 +239,29 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
-	apiJSON(w, http.StatusOK, map[string]any{
-		"urls":   []string{},
-		"plugin": map[string]any{"connected": PluginConnected},
-	})
+	urls := []string{}
+	host := r.Host
+	if h, _, err := net.SplitHostPort(host); err == nil {
+		host = h
+	}
+	if ifaces, err := net.Interfaces(); err == nil {
+		for _, iface := range ifaces {
+			if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 {
+				continue
+			}
+			addrs, _ := iface.Addrs()
+			for _, addr := range addrs {
+				if ipnet, ok := addr.(*net.IPNet); ok && ipnet.IP.To4() != nil {
+					urls = append(urls, "http://"+ipnet.IP.String()+":"+fmt.Sprint(s.port))
+					break
+				}
+			}
+			if len(urls) > 0 {
+				break
+			}
+		}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"urls": urls, "plugin": PluginConnected})
 }
 
 func (s *Server) handleQR(w http.ResponseWriter, r *http.Request) {
@@ -285,7 +320,7 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleMapDLC(w http.ResponseWriter, r *http.Request) {
-	apiJSON(w, http.StatusOK, map[string]any{"owned": []string{}, "rebuiltAt": nil})
+	writeJSON(w, http.StatusOK, map[string]any{"owned": []string{}, "detected": false, "mode": "owned"})
 }
 
 func (s *Server) handleVoices(w http.ResponseWriter, r *http.Request) {
@@ -491,6 +526,28 @@ func (s *Server) handleSprites(w http.ResponseWriter, r *http.Request) {
 }
 
 // AddCity adds a searchable city (tests).
+func metaBounds(s *Server) []float64 {
+	minLng, minLat, maxLng, maxLat := 180.0, 90.0, -180.0, -90.0
+	for _, c := range s.cities {
+		if c.LngLat[0] < minLng {
+			minLng = c.LngLat[0]
+		}
+		if c.LngLat[0] > maxLng {
+			maxLng = c.LngLat[0]
+		}
+		if c.LngLat[1] < minLat {
+			minLat = c.LngLat[1]
+		}
+		if c.LngLat[1] > maxLat {
+			maxLat = c.LngLat[1]
+		}
+	}
+	if minLng > maxLng {
+		return []float64{}
+	}
+	return []float64{minLng, minLat, maxLng, maxLat}
+}
+
 func (s *Server) AddCity(c City) { s.cities = append(s.cities, c) }
 
 // Cities returns the searchable cities.
