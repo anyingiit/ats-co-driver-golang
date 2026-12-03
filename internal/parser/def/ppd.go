@@ -181,7 +181,7 @@ func parsePPDNodes(b []byte, ptr, count int) ([]PrefabNode, error) {
 		rot := float3At(arr, off+28)
 		node := PrefabNode{
 			X: pos[0], Y: pos[2], Z: pos[1],
-			Rotation:    math.Atan2(rot[2], rot[0]),
+			Rotation:    fdlibmAtan2(rot[2], rot[0]),
 			RotationDir: rot,
 		}
 		for lane := 0; lane < 8; lane++ {
@@ -251,7 +251,7 @@ func parsePPDNavCurves(b []byte, ptr, count int) ([]NavCurve, error) {
 func xyzRotation(pos [3]float64, quat [4]float64) XYZRotation {
 	return XYZRotation{
 		X: pos[0], Y: pos[2], Z: pos[1],
-		Rotation:     normalizeRadians(math.Atan2(-quat[2], quat[0])*2 - math.Pi/2),
+		Rotation:     normalizeRadians(fdlibmAtan2(-quat[2], quat[0])*2 - math.Pi/2),
 		RotationQuat: quat,
 	}
 }
@@ -268,7 +268,7 @@ func parsePPDSigns(b []byte, ptr, count int) ([]SignNode, error) {
 		rot := float4At(arr, off+20)
 		out = append(out, SignNode{
 			X: pos[0], Y: pos[2], Z: pos[1],
-			Rotation:     normalizeRadians(math.Atan2(-rot[2], rot[0])*2 - math.Pi/2),
+			Rotation:     normalizeRadians(fdlibmAtan2(-rot[2], rot[0])*2 - math.Pi/2),
 			RotationQuat: rot,
 			Model:        tokenAt(arr, off+36),
 			Part:         tokenAt(arr, off+44),
@@ -289,7 +289,7 @@ func parsePPDSemaphores(b []byte, ptr, count int) ([]SemaphoreNode, error) {
 		rot := float4At(arr, off+12)
 		out = append(out, SemaphoreNode{
 			X: pos[0], Y: pos[2], Z: pos[1],
-			Rotation:     normalizeRadians(math.Atan2(-rot[2], rot[0])*2 - math.Pi/2),
+			Rotation:     normalizeRadians(fdlibmAtan2(-rot[2], rot[0])*2 - math.Pi/2),
 			RotationQuat: rot,
 			Type:         float64(u32At(arr, off+28)),
 			Intervals:    float4At(arr, off+36),

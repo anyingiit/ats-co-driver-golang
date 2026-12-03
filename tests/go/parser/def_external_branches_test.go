@@ -1,6 +1,7 @@
 package parser
 
 import (
+	"math"
 	"strings"
 	"testing"
 
@@ -403,4 +404,73 @@ func TestDefLastExternalBranches(t *testing.T) {
 	parseRichErr(t, func(f *defFixture) {
 		f.file("def/world/prefab.sii", "SiiNunit { prefab_model : prefab.x { prefab_desc: 5 } }")
 	})
+}
+
+// TestDefMathV8Rotations drives the V8-compatible fdlibm atan/atan2 kernel
+// through synthetic PPD records so every branch of the rotation helper is
+// exercised from the public def pipeline (REQ-PARSER-DEF-014 parity work).
+func TestDefMathV8Rotations(t *testing.T) {
+	type quat struct{ q0, q2 float32 }
+	quats := []quat{
+		{float32(math.NaN()), 0}, // atan2 NaN
+		{0, float32(math.NaN())}, // atan2 NaN (y)
+		{float32(math.Inf(1)), float32(math.Inf(-1))},
+		{float32(math.Inf(1)), float32(math.Inf(1))},
+		{float32(math.Inf(-1)), float32(math.Inf(-1))},
+		{float32(math.Inf(-1)), float32(math.Inf(1))},
+		{float32(math.Inf(1)), -1},
+		{float32(math.Inf(1)), 1},
+		{float32(math.Inf(-1)), -1},
+		{float32(math.Inf(-1)), 1},
+		{1, float32(math.Inf(-1))},
+		{1, float32(math.Inf(1))},
+		{0, -1},
+		{0, 1},
+		{1, float32(math.Copysign(0, -1))},
+		{-1, float32(math.Copysign(0, -1))},
+		{-1, 0},
+		{1, 0},
+		{1e-38, -1},
+		{-1e-38, -1},
+		{-1, 1e-38},
+		{-1, -1e-38},
+		{1, -1e-9},                         // atan tiny
+		{1, -1e38},                         // atan huge positive
+		{1, 1e38},                          // atan huge negative
+		{1, 0.2},                           // atan reduction id < 0
+		{1, -0.6},                          // atan reduction id 0
+		{1, -0.8},                          // atan reduction id 1
+		{1, -1.2},                          // atan reduction id 2
+		{1, -2.5},                          // atan reduction id 3
+		{1, -1}, {1, 1}, {-1, -1}, {-1, 1}, // atan2 quadrants
+		{-1.5, -0.9},               // default path, ratio < 1
+		{2, float32(math.Inf(-1))}, // y = +Inf with finite x
+		{2, float32(math.Inf(1))},  // y = -Inf with finite x
+		{2, 0.5},                   // atan2 quadrant (x>0, y<0) on the default path
+	}
+	curves := make([]ppdCurveSpec, 0, len(quats))
+	for _, q := range quats {
+		curves = append(curves, ppdCurveSpec{
+			startRot: [4]float32{q.q0, 0, q.q2, 0},
+			endRot:   [4]float32{1, 0, 0, 0},
+		})
+	}
+	f := newDefFixture().required()
+	f.dir("def", nil, nil)
+	f.dir("def/world", []string{"prefab.sii"}, nil)
+	f.dir("def/sign", []string{"mileage_targets.sii"}, nil)
+	f.file("def/sign/mileage_targets.sii", "SiiNunit { }")
+	f.file("def/world/prefab.sii", "SiiNunit {\nprefab_model : prefab.math {\nprefab_desc: \"/prefab/math.ppd\"\n}\n}\n")
+	f.fileBytes("prefab/math.ppd", buildPPD(ppdSpec{curves: curves}))
+	result, err := def.Parse(f.entries(), def.Options{Application: def.ATS})
+	if err != nil {
+		t.Fatalf("def.Parse: %v", err)
+	}
+	prefab, ok := result.Prefabs.Get("math")
+	if !ok {
+		t.Fatalf("math prefab missing: %v", result.Prefabs.Keys())
+	}
+	if len(prefab.NavCurves) != len(curves) {
+		t.Fatalf("nav curves = %d, want %d", len(prefab.NavCurves), len(curves))
+	}
 }
