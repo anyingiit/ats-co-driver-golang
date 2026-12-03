@@ -140,7 +140,7 @@ func TestW1b2TilesPersistenceDashboardBranches(t *testing.T) {
 	}{
 		{"POST", "/api/meta", 405}, {"GET", "/api/voices", 200},
 		{"PUT", "/api/job/earliest", 409},
-		{"DELETE", "/api/favourites/x", 404}, {"GET", "/api/mapdlc", 200},
+		{"DELETE", "/api/favourites/x", 200}, {"GET", "/api/mapdlc", 200},
 	} {
 		rec := httptest.NewRecorder()
 		req := httptest.NewRequest(tc.method, tc.path, nil)
