@@ -14,6 +14,18 @@ import (
 	"time"
 )
 
+// fs/exec seams (tests inject fakes; production uses os/os-exec).
+var (
+	osRemoveAll  = os.RemoveAll
+	osMkdirAll   = os.MkdirAll
+	osWriteFile  = os.WriteFile
+	osReadFile   = os.ReadFile
+	osStat       = os.Stat
+	osCreateTemp = os.CreateTemp
+	osMkdirTemp  = os.MkdirTemp
+	osReadDir    = os.ReadDir
+)
+
 // exec seams (tests inject fakes; production uses os/exec).
 var (
 	execLookPath = exec.LookPath
@@ -91,7 +103,7 @@ func noticesMAC(goVersion, maplibreLicense string) []byte {
 }
 
 func fileSHA(p string) string {
-	b, err := os.ReadFile(p)
+	b, err := osReadFile(p)
 	if err != nil {
 		return ""
 	}
@@ -114,17 +126,17 @@ func BuildMacPackage(o MacOptions) (MacResult, error) {
 	}
 	if o.Icon == "" {
 		cand := filepath.Join(o.AssetsDir, "icon.icns")
-		if _, err := os.Stat(cand); err == nil {
+		if _, err := osStat(cand); err == nil {
 			o.Icon = cand
 		}
 	}
-	if err := os.RemoveAll(o.Out); err != nil {
+	if err := osRemoveAll(o.Out); err != nil {
 		return res, err
 	}
 	app := filepath.Join(o.Out, "ATS Co-Driver.app")
 	contents := filepath.Join(app, "Contents")
 	for _, d := range []string{filepath.Join(contents, "MacOS"), filepath.Join(contents, "Resources")} {
-		if err := os.MkdirAll(d, 0o755); err != nil {
+		if err := osMkdirAll(d, 0o755); err != nil {
 			return res, err
 		}
 	}
@@ -132,24 +144,24 @@ func BuildMacPackage(o MacOptions) (MacResult, error) {
 	if err := copyFile(o.Binary, binDst, 0o755); err != nil {
 		return res, err
 	}
-	os.WriteFile(filepath.Join(contents, "Info.plist"), []byte(infoPlistMAC(o.Version)), 0o644)
-	os.WriteFile(filepath.Join(contents, "PkgInfo"), []byte(PkgInfo), 0o644)
+	osWriteFile(filepath.Join(contents, "Info.plist"), []byte(infoPlistMAC(o.Version)), 0o644)
+	osWriteFile(filepath.Join(contents, "PkgInfo"), []byte(PkgInfo), 0o644)
 	license := o.LicensePath
 	if license == "" {
 		license = "LICENSE"
 	}
-	if b, err := os.ReadFile(license); err == nil {
-		os.WriteFile(filepath.Join(contents, "Resources", "LICENSE.txt"), b, 0o644)
+	if b, err := osReadFile(license); err == nil {
+		osWriteFile(filepath.Join(contents, "Resources", "LICENSE.txt"), b, 0o644)
 	} else {
 		res.Warnings = append(res.Warnings, "LICENSE missing: "+license)
 	}
 	maplibreLic := "MapLibre GL JS, BSD-3-Clause."
-	if b, err := os.ReadFile(filepath.Join(o.AssetsDir, "maplibre", "LICENSE.txt")); err == nil {
+	if b, err := osReadFile(filepath.Join(o.AssetsDir, "maplibre", "LICENSE.txt")); err == nil {
 		maplibreLic = string(b)
 	}
 	notices := noticesMAC(runtime.Version(), maplibreLic)
 	noticesDst := filepath.Join(contents, "Resources", "THIRD-PARTY-NOTICES.txt")
-	os.WriteFile(noticesDst, notices, 0o644)
+	osWriteFile(noticesDst, notices, 0o644)
 	if o.Icon != "" {
 		if err := copyFile(o.Icon, filepath.Join(contents, "Resources", "icon.icns"), 0o644); err != nil {
 			res.Warnings = append(res.Warnings, "icon: "+err.Error())
@@ -159,7 +171,7 @@ func BuildMacPackage(o MacOptions) (MacResult, error) {
 	}
 	pluginDir := filepath.Join(contents, "Resources", "plugin")
 	if o.PluginShim != "" || o.PluginSidecar != "" {
-		os.MkdirAll(pluginDir, 0o755)
+		osMkdirAll(pluginDir, 0o755)
 		if o.PluginShim != "" {
 			copyFile(o.PluginShim, filepath.Join(pluginDir, "ats_codriver.dylib"), 0o755)
 		}
@@ -173,8 +185,8 @@ func BuildMacPackage(o MacOptions) (MacResult, error) {
 	res.AppDir = app
 	res.UninstallPath = filepath.Join(o.Out, "Uninstall ATS Co-Driver.command")
 	res.ReadmePath = filepath.Join(o.Out, "README-macOS.txt")
-	os.WriteFile(res.UninstallPath, []byte(uninstallMAC(o.Version)), 0o755)
-	os.WriteFile(res.ReadmePath, []byte(readmeMAC(o.Version)), 0o644)
+	osWriteFile(res.UninstallPath, []byte(uninstallMAC(o.Version)), 0o755)
+	osWriteFile(res.ReadmePath, []byte(readmeMAC(o.Version)), 0o644)
 	res.NoticesPath = noticesDst
 	if !o.SkipSign {
 		if err := signMacApp(app); err != nil {
@@ -194,7 +206,7 @@ func BuildMacPackage(o MacOptions) (MacResult, error) {
 	}
 	res.ManifestPath = filepath.Join(o.Out, "build-manifest.json")
 	b, _ := json.MarshalIndent(manifest, "", "  ")
-	os.WriteFile(res.ManifestPath, append(b, '\n'), 0o644)
+	osWriteFile(res.ManifestPath, append(b, '\n'), 0o644)
 	if !o.NoZip {
 		res.ZipPath = filepath.Join(o.Out, fmt.Sprintf("ATS-Co-Driver-%s-macOS.zip", o.Version))
 		if err := zipDir(o.Out, res.ZipPath, o.Version); err != nil {
@@ -205,14 +217,14 @@ func BuildMacPackage(o MacOptions) (MacResult, error) {
 }
 
 func copyFile(src, dst string, mode os.FileMode) error {
-	b, err := os.ReadFile(src)
+	b, err := osReadFile(src)
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+	if err := osMkdirAll(filepath.Dir(dst), 0o755); err != nil {
 		return err
 	}
-	return os.WriteFile(dst, b, mode)
+	return osWriteFile(dst, b, mode)
 }
 
 func copyTree(src, dst string) error {
@@ -223,7 +235,7 @@ func copyTree(src, dst string) error {
 		rel, _ := filepath.Rel(src, p)
 		t := filepath.Join(dst, rel)
 		if info.IsDir() {
-			return os.MkdirAll(t, 0o755)
+			return osMkdirAll(t, 0o755)
 		}
 		return copyFile(p, t, info.Mode().Perm())
 	})
@@ -243,7 +255,7 @@ func signMacApp(app string) error {
 }
 
 func unsignedSHA(bin string) string {
-	tmp, err := os.CreateTemp("", "codriver-unsigned-*")
+	tmp, err := osCreateTemp("", "codriver-unsigned-*")
 	if err != nil {
 		return ""
 	}
@@ -258,16 +270,16 @@ func unsignedSHA(bin string) string {
 }
 
 func zipDir(dir, zipPath, version string) error {
-	parent, err := os.MkdirTemp("", "codriver-zip-")
+	parent, err := osMkdirTemp("", "codriver-zip-")
 	if err != nil {
 		return err
 	}
-	defer os.RemoveAll(parent)
+	defer osRemoveAll(parent)
 	stage := filepath.Join(parent, "ATS Co-Driver "+version)
-	if err := os.MkdirAll(stage, 0o755); err != nil {
+	if err := osMkdirAll(stage, 0o755); err != nil {
 		return err
 	}
-	entries, err := os.ReadDir(dir)
+	entries, err := osReadDir(dir)
 	if err != nil {
 		return err
 	}

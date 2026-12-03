@@ -116,15 +116,15 @@ func WriteInnoISS(o InnoOptions) (string, string, error) {
 		outDir = o.DistDir
 	}
 	iss := filepath.Join(outDir, o.OutFile+".iss")
-	if err := os.MkdirAll(filepath.Dir(iss), 0o755); err != nil {
+	if err := osMkdirAll(filepath.Dir(iss), 0o755); err != nil {
 		return "", "", err
 	}
-	if err := os.WriteFile(iss, b, 0o644); err != nil {
+	if err := osWriteFile(iss, b, 0o644); err != nil {
 		return "", "", err
 	}
 	sign := filepath.Join(outDir, "SIGN-WINDOWS.txt")
 	cmd := "ISCC.exe \"" + iss + "\"\n" + AuthenticodeSignCommand("ATS-Co-Driver-Setup-"+o.Version+".exe", "") + "\n"
-	if err := os.WriteFile(sign, []byte(cmd), 0o644); err != nil {
+	if err := osWriteFile(sign, []byte(cmd), 0o644); err != nil {
 		return "", "", err
 	}
 	return iss, sign, nil
