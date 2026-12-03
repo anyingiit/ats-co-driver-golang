@@ -274,3 +274,26 @@ func TestNavcoverEmptyDirection(t *testing.T) {
 		t.Fatalf("empty direction route %+v", r)
 	}
 }
+
+func TestNavcoverProjectionDepth(t *testing.T) {
+	base := nav.LccParams{Lat1: 33, Lat2: 45, Lat0: 39, Lon0: -96, FactorEast: 0.000176689948, FactorNorth: -0.00017706234, Radius: 6370997}
+	// Equal standard parallels branch in projInit.
+	eq := base
+	eq.Lat2 = 33
+	_ = eq.ToLngLat(nav.GameXZ{X: 100, Y: 100})
+	// NaN branch: invalid standard parallel forces NaN ns then fallback sin(lat1).
+	bad := base
+	bad.Lat2 = 200
+	_ = bad.ToLngLat(nav.GameXZ{X: 100, Y: 100})
+	// adjustLon positive overflow (lon > SPI) and negative overflow (lon < -SPI).
+	east := base
+	east.Lon0 = 170
+	_ = east.ToLngLat(nav.GameXZ{X: 1e8, Y: 1e7})
+	west := base
+	west.Lon0 = -170
+	_ = west.ToLngLat(nav.GameXZ{X: -1e8, Y: -1e7})
+	// NormalizeRadians negative-mod branch.
+	if got := nav.NormalizeRadians(-2 * math.Pi); math.Abs(got) > 1e-9 {
+		t.Fatalf("NormalizeRadians(-2pi)=%v", got)
+	}
+}
