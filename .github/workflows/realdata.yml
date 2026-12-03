@@ -1,0 +1,47 @@
+name: realdata
+# Authoritative real-data lane (ADR-034/034a). Runs only on a machine that legally owns ATS:
+# the self-hosted macOS runner. Hosted CI never downloads game data.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 18 * * 0'   # weekly
+permissions:
+  contents: read
+jobs:
+  realdata:
+    runs-on: [self-hosted, ats-mac]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          # self-hosted: caches already exist on the machine
+          cache: false
+      - name: locate ATS install
+        id: game
+        run: |
+          GAME="$HOME/Library/Application Support/Steam/steamapps/common/American Truck Simulator"
+          if [ ! -d "$GAME" ]; then
+            echo "::error::American Truck Simulator not installed on this runner"
+            exit 1
+          fi
+          echo "dir=$GAME" >> "$GITHUB_OUTPUT"
+          echo "files=$(ls "$GAME"/*.scs | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
+      - name: real data verification (env-gated real tests)
+        env:
+          CODRIVER_ATS_DIR: ${{ steps.game.outputs.dir }}
+        run: go test ./tests/go/parser/... -run 'Real|DefReal' -count=1 -v
+      - name: derived artefacts
+        run: |
+          mkdir -p tests/reports/realdata
+          {
+            echo "run: ${{ github.run_id }}"
+            echo "scs_archives: ${{ steps.game.outputs.files }}"
+            echo "go: $(go version)"
+          } > tests/reports/realdata/latest.txt
+          cat tests/reports/realdata/latest.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realdata-derived
+          path: tests/reports/realdata/
+          retention-days: 30
