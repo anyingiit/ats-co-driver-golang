@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 
 	"ats-co-driver/internal/mapdata"
@@ -58,6 +59,14 @@ type countryInfo struct {
 }
 
 // Stop is one graph service area (legacy allStops row).
+// companyRow is one company map instance used by /api/search.
+type companyRow struct {
+	Token     string
+	CityToken string
+	NodeUID   uint64
+	X, Y      float64
+}
+
 type Stop struct {
 	NodeUID     uint64
 	Facilities  []string
@@ -71,10 +80,13 @@ type world struct {
 	bounds      [4]float64
 	hasBounds   bool
 	searchCity  map[string]*searchCity
+	cityOrder   []*searchCity
+	companyRows []companyRow
 	companies   []*mapdata.Company
 	companyName map[string]string // company token -> display name (companyDefs)
 	countries   map[string]*countryInfo
 	stops       []Stop
+	usableNodes map[uint64]bool
 	graph       nav.GraphData
 	lut         nav.NodeLUT
 	enabled     map[int]bool
@@ -87,6 +99,7 @@ func emptyWorld() *world {
 		countries:   map[string]*countryInfo{},
 		graph:       nav.GraphData{},
 		lut:         nav.NodeLUT{},
+		usableNodes: map[uint64]bool{},
 		enabled:     map[int]bool{0: true},
 	}
 }
@@ -97,6 +110,11 @@ func buildWorld(cfg Config) *world {
 	if cfg.NavGraph != nil {
 		w.graph = cfg.NavGraph.Graph
 		w.lut = cfg.NavGraph.LUT
+		for uid, neighbors := range w.graph {
+			if len(neighbors.Forward)+len(neighbors.Backward) > 0 {
+				w.usableNodes[uint64(uid)] = true
+			}
+		}
 		if len(cfg.NavGraph.Enabled) > 0 {
 			w.enabled = cfg.NavGraph.Enabled
 		}
@@ -126,6 +144,8 @@ func buildWorld(cfg Config) *world {
 	if cfg.ParserDir != "" {
 		loadCompanyDefs(w, filepath.Join(cfg.ParserDir, "usa-companyDefs.json"))
 		loadCountries(w, filepath.Join(cfg.ParserDir, "usa-countries.json"))
+		loadCompanyRows(w, filepath.Join(cfg.ParserDir, "usa-companies.json"))
+		loadCityRows(w, filepath.Join(cfg.ParserDir, "usa-cities.json"))
 	}
 	geoJSON := cfg.GeoJSONPath
 	if geoJSON == "" && cfg.Home != "" {
@@ -153,6 +173,56 @@ func buildWorld(cfg Config) *world {
 		loadRawCompanies(w, filepath.Join(cfg.ParserDir, "usa-companies.json"))
 	}
 	return w
+}
+
+// loadCityRows keeps the usa-cities.json file order for /api/search (legacy
+// iterates the tsMapData cities map in insertion order).
+func loadCityRows(w *world, path string) {
+	f, err := os.Open(path)
+	if err != nil {
+		return
+	}
+	defer f.Close()
+	var raw []struct {
+		Token        string  `json:"token"`
+		Name         string  `json:"name"`
+		CountryToken string  `json:"countryToken"`
+		X            float64 `json:"x"`
+		Y            float64 `json:"y"`
+	}
+	if err := json.NewDecoder(bufio.NewReaderSize(f, 1<<20)).Decode(&raw); err != nil {
+		return
+	}
+	for _, c := range raw {
+		sc := &searchCity{Token: c.Token, Name: c.Name, State: c.CountryToken, X: c.X, Y: c.Y}
+		w.cityOrder = append(w.cityOrder, sc)
+		if _, ok := w.searchCity[c.Token]; !ok {
+			w.searchCity[c.Token] = sc
+		}
+	}
+}
+
+// loadCompanyRows keeps usa-companies.json order and the city token (search detail).
+func loadCompanyRows(w *world, path string) {
+	f, err := os.Open(path)
+	if err != nil {
+		return
+	}
+	defer f.Close()
+	var raw []struct {
+		Token     string  `json:"token"`
+		CityToken string  `json:"cityToken"`
+		NodeUID   string  `json:"nodeUid"`
+		X         float64 `json:"x"`
+		Y         float64 `json:"y"`
+	}
+	if err := json.NewDecoder(bufio.NewReaderSize(f, 1<<20)).Decode(&raw); err != nil {
+		return
+	}
+	for _, c := range raw {
+		uid, _ := strconv.ParseUint(c.NodeUID, 0, 64)
+		w.companyRows = append(w.companyRows, companyRow{Token: c.Token, CityToken: c.CityToken, NodeUID: uid, X: c.X, Y: c.Y})
+	}
 }
 
 // loadRawCities is the partial-map fallback: usa-cities.json without the
@@ -270,15 +340,15 @@ func loadCityLabels(w *world, path string) {
 		for dec.More() {
 			var feat struct {
 				Properties struct {
-					Type      string  `json:"type"`
-					Name      string  `json:"name"`
-					ScaleRank float64 `json:"scaleRank"`
-					Capital   float64 `json:"capital"`
-					DlcGuard  float64 `json:"dlcGuard"`
+					Type      string   `json:"type"`
+					Name      string   `json:"name"`
+					ScaleRank *float64 `json:"scaleRank"`
+					Capital   float64  `json:"capital"`
+					DlcGuard  float64  `json:"dlcGuard"`
 				} `json:"properties"`
 				Geometry struct {
-					Type        string     `json:"type"`
-					Coordinates [2]float64 `json:"coordinates"`
+					Type        string          `json:"type"`
+					Coordinates json.RawMessage `json:"coordinates"`
 				} `json:"geometry"`
 			}
 			if err := dec.Decode(&feat); err != nil {
@@ -287,15 +357,19 @@ func loadCityLabels(w *world, path string) {
 			if feat.Properties.Type != "city" || feat.Geometry.Type != "Point" {
 				continue
 			}
-			rank := feat.Properties.ScaleRank
-			if rank == 0 {
-				rank = 5
+			var coords [2]float64
+			if err := json.Unmarshal(feat.Geometry.Coordinates, &coords); err != nil {
+				continue
+			}
+			rank := 5.0
+			if feat.Properties.ScaleRank != nil {
+				rank = *feat.Properties.ScaleRank
 			}
 			c := City{
 				Name:    feat.Properties.Name,
 				Rank:    rank,
 				Capital: feat.Properties.Capital,
-				LngLat:  feat.Geometry.Coordinates,
+				LngLat:  coords,
 			}
 			w.cities = append(w.cities, c)
 			if !w.hasBounds {

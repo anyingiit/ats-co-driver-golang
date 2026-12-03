@@ -112,7 +112,7 @@ func (s *Store) LoadSettings() map[string]any {
 
 // SaveSettings writes settings.json in the legacy key order and returns the merged value.
 func (s *Store) SaveSettings(in map[string]any) (map[string]any, error) {
-	merged := protocol.MergeDeep(protocol.DefaultSettings(), in)
+	merged := protocol.MergeDeep(s.LoadSettings(), in)
 	b, err := marshalLegacySettings(merged)
 	if err != nil {
 		return nil, err

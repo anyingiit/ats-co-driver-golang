@@ -2,12 +2,24 @@ package nav
 
 import "math"
 
-const (
+var (
 	earthRadiusMeters = 6370997.0
-	lengthOfDegree    = 111194.87428468118
+	// lengthOfDegree matches the TS expression (R * Math.PI) / 180 evaluated
+	// with identical IEEE operation order.
+	lengthOfDegree = (earthRadiusMeters * math.Pi) / 180
 )
 
-// LCC params: standard parallels, origin latitude, central meridian, unit factors.
+// proj4 constants (proj4js lib/constants/values.js): D2R/R2D are decimal
+// literals, not Math.PI/180, and must be used verbatim for bit parity.
+const (
+	projD2R    = 0.01745329251994329577
+	projR2D    = 57.29577951308232088
+	projHalfPi = math.Pi / 2
+	projSPI    = 3.14159265359
+	projEPSLN  = 1.0e-10
+)
+
+// LccParams: standard parallels, origin latitude, central meridian, unit factors.
 type LccParams struct {
 	Lat1, Lat2, Lat0, Lon0  float64
 	FactorNorth, FactorEast float64
@@ -23,20 +35,50 @@ var (
 	Ets2LCC = LccParams{Lat1: 37, Lat2: 65, Lat0: 50, Lon0: 15, FactorNorth: -0.000171570875, FactorEast: 0.0001729241463, OffsetX: 16660, OffsetY: 4150, Radius: earthRadiusMeters, UkScale: 0.75, CalaisX: -31100, CalaisY: -5500, SectorSize: 4000}
 )
 
-func (p LccParams) cone() (n, F, rho0 float64) {
-	lat1 := p.Lat1 * math.Pi / 180
-	lat2 := p.Lat2 * math.Pi / 180
-	lat0 := p.Lat0 * math.Pi / 180
-	n = math.Log(math.Cos(lat1)/math.Cos(lat2)) / math.Log(math.Tan(math.Pi/4+lat2/2)/math.Tan(math.Pi/4+lat1/2))
-	F = math.Cos(lat1) * math.Pow(math.Tan(math.Pi/4+lat1/2), n) / n
-	rho0 = F / math.Pow(math.Tan(math.Pi/4+lat0/2), n)
+// projInit reproduces proj4js lcc init for a sphere (e = 0): msfnz => cos(phi),
+// tsfnz => tan(0.5*(HALF_PI - phi)); ns/f0/rh follow the proj4 operation order.
+func (p LccParams) projInit() (ns, f0, rh float64) {
+	lat1 := p.Lat1 * projD2R
+	lat2 := p.Lat2 * projD2R
+	lat0 := p.Lat0 * projD2R
+	ms1 := math.Cos(lat1)
+	ms2 := math.Cos(lat2)
+	ts1 := math.Tan(0.5 * (projHalfPi - lat1))
+	ts2 := math.Tan(0.5 * (projHalfPi - lat2))
+	ts0 := math.Tan(0.5 * (projHalfPi - lat0))
+	if math.Abs(p.Lat1-p.Lat2) > projEPSLN {
+		ns = math.Log(ms1/ms2) / math.Log(ts1/ts2)
+	} else {
+		ns = math.Sin(lat1)
+	}
+	if math.IsNaN(ns) {
+		ns = math.Sin(lat1)
+	}
+	f0 = ms1 / (ns * math.Pow(ts1, ns))
+	rh = p.Radius * f0 * math.Pow(ts0, ns)
 	return
 }
 
-// ToLngLat projects a game XZ pair to WGS84 (lng,lat).
+// adjustLon mirrors proj4js common/adjust_lon.js.
+func adjustLon(x float64) float64 {
+	if math.Abs(x) <= projSPI {
+		return x
+	}
+	sign := 1.0
+	if x < 0 {
+		sign = -1
+	}
+	return x - sign*(math.Pi*2)
+}
+
+// ToLngLat mirrors fromAtsCoordsToWgs84/fromEts2CoordsToWgs84 (proj4 lcc inverse).
 func (p LccParams) ToLngLat(g GameXZ) LngLat {
-	x := g.X - p.OffsetX
-	y := g.Y - p.OffsetY
+	x := g.X
+	y := g.Y
+	if p.OffsetX != 0 || p.OffsetY != 0 {
+		x -= p.OffsetX
+		y -= p.OffsetY
+	}
 	if p.UkScale > 0 {
 		sx := math.Floor(g.X / p.SectorSize)
 		sy := math.Floor(g.Y / p.SectorSize)
@@ -45,27 +87,34 @@ func (p LccParams) ToLngLat(g GameXZ) LngLat {
 			y = (y + p.CalaisY/2) * p.UkScale
 		}
 	}
-	x *= p.FactorEast * lengthOfDegree
-	y *= p.FactorNorth * lengthOfDegree
-	n, F, rho0 := p.cone()
-	rho := math.Hypot(x/p.Radius, rho0-y/p.Radius)
-	theta := math.Atan2(x/p.Radius, rho0-y/p.Radius)
-	lon := p.Lon0*math.Pi/180 + theta/n
-	lat := 2*math.Atan(math.Pow(F/rho, 1/n)) - math.Pi/2
-	return LngLat{Lng: lon * 180 / math.Pi, Lat: lat * 180 / math.Pi}
+	x = x * p.FactorEast * lengthOfDegree
+	y = y * p.FactorNorth * lengthOfDegree
+	ns, f0, rh := p.projInit()
+	xx := x
+	yy := rh - y
+	rh1 := math.Sqrt(xx*xx + yy*yy)
+	theta := math.Atan2(xx, yy)
+	ts := math.Pow(rh1/(p.Radius*f0), 1/ns)
+	phi := projHalfPi - 2*math.Atan(ts)
+	lon := adjustLon(theta/ns + p.Lon0*projD2R)
+	return LngLat{Lng: lon * projR2D, Lat: phi * projR2D}
 }
 
-// ToGameXZ inverse-projects WGS84 to game XZ.
+// roundToFixed10 mirrors Number(v.toFixed(10)) in the TS coordinate helpers.
+func roundToFixed10(v float64) float64 { return math.Round(v*1e10) / 1e10 }
+
+// ToGameXZ inverse-projects WGS84 to game XZ (proj4 lcc forward + map factor).
 func (p LccParams) ToGameXZ(ll LngLat) GameXZ {
-	n, F, rho0 := p.cone()
-	lat := ll.Lat * math.Pi / 180
-	lon := ll.Lng * math.Pi / 180
-	rho := F / math.Pow(math.Tan(math.Pi/4+lat/2), n)
-	theta := n * (lon - p.Lon0*math.Pi/180)
-	x := p.Radius * rho * math.Sin(theta)
-	y := p.Radius * (rho0 - rho*math.Cos(theta))
-	gx := x / (p.FactorEast * lengthOfDegree)
-	gy := y / (p.FactorNorth * lengthOfDegree)
+	ns, f0, rh := p.projInit()
+	lon := ll.Lng * projD2R
+	lat := ll.Lat * projD2R
+	ts := math.Tan(0.5 * (projHalfPi - lat))
+	rh1 := p.Radius * f0 * math.Pow(ts, ns)
+	theta := ns * adjustLon(lon-p.Lon0*projD2R)
+	x := rh1 * math.Sin(theta)
+	y := rh - rh1*math.Cos(theta)
+	gx := x / p.FactorEast / lengthOfDegree
+	gy := y / p.FactorNorth / lengthOfDegree
 	if p.UkScale > 0 {
 		xIfUk := gx/p.UkScale - p.CalaisX/2 + p.OffsetX
 		yIfUk := gy/p.UkScale - p.CalaisY/2 + p.OffsetY
@@ -76,7 +125,7 @@ func (p LccParams) ToGameXZ(ll LngLat) GameXZ {
 			gy = gy/p.UkScale - p.CalaisY/2
 		}
 	}
-	return GameXZ{X: gx + p.OffsetX, Y: gy + p.OffsetY}
+	return GameXZ{X: roundToFixed10(gx + p.OffsetX), Y: roundToFixed10(gy + p.OffsetY)}
 }
 
 func LCCFor(mapKind MapKind) LccParams {

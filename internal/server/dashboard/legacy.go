@@ -89,6 +89,7 @@ type legacyState struct {
 	finalDest   *destination
 	jobDest     *destination
 	jobRouteOff bool
+	lastJobKey  string
 	nextID      int
 
 	suggestion *legacySuggestion
@@ -135,9 +136,13 @@ func (l *legacyState) ingest(raw []byte) {
 	l.hasFrame = true
 	l.game = probe.Game
 	l.paused = probe.Paused
+	jobChanged := l.onJobChangeLocked()
 	pos := l.posMessageLocked()
 	l.etaCal = l.calibrateEtaLocked()
 	l.mu.Unlock()
+	if jobChanged {
+		_ = l.replan()
+	}
 	if pos != nil {
 		l.srv.Hub.Broadcast(pos)
 	}
@@ -184,6 +189,9 @@ func (l *legacyState) posMessageLocked() map[string]any {
 	}
 	p, ok := l.frame.Placement()
 	if !ok {
+		return nil
+	}
+	if l.srv.Hub.ClientCount() == 0 {
 		return nil
 	}
 	lngLat := toLngLat(p.Pos[0], p.Pos[2])
@@ -378,6 +386,34 @@ func (l *legacyState) jobKeyLocked() string {
 	return company + "@" + city + "@" + trimFloat(due)
 }
 
+// onJobChangeLocked tracks the active job destination (legacy onJobChange).
+func (l *legacyState) onJobChangeLocked() bool {
+	info := l.jobInfoLocked()
+	key := l.jobKeyLocked()
+	if key == l.lastJobKey {
+		return false
+	}
+	l.lastJobKey = key
+	l.jobRouteOff = false
+	if info == nil {
+		l.jobDest = nil
+		return true
+	}
+	company, _ := info["companyId"].(string)
+	cityID, _ := info["cityId"].(string)
+	for _, row := range l.world.companyRows {
+		if row.Token == company && row.CityToken == cityID {
+			name := l.world.companyNameFor(row.Token) + ", " + l.world.cityName(row.CityToken)
+			l.nextID++
+			l.jobDest = &destination{ID: strconv.Itoa(l.nextID), Kind: "job", Name: name,
+				NodeUID: row.NodeUID, LngLat: toLngLat(row.X, row.Y)}
+			return true
+		}
+	}
+	l.jobDest = nil
+	return true
+}
+
 func (l *legacyState) jobKey() string {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -510,10 +546,14 @@ func (l *legacyState) addDestination(lngLat []float64, name, kind, mode string) 
 // replan rebuilds the route from the current plan and broadcasts the result.
 func (l *legacyState) replan() error {
 	l.mu.Lock()
+	final := l.finalDest
+	if final == nil && boolVal(mapVal(l.settings["autoRouteJob"])) && !l.jobRouteOff {
+		final = l.jobDest
+	}
 	var stopsList []*destination
-	if l.finalDest != nil {
+	if final != nil {
 		stopsList = append(stopsList, l.waypoints...)
-		stopsList = append(stopsList, l.finalDest)
+		stopsList = append(stopsList, final)
 	} else {
 		stopsList = append(stopsList, l.waypoints...)
 	}
@@ -571,14 +611,15 @@ func (l *legacyState) buildRoute(startNode uint64, stopsList []*destination) (*a
 		r.distance += lg.br.Distance
 		r.duration += lg.br.Duration
 		for _, p := range lg.br.Points {
-			r.line = append(r.line, [2]float64{p.Lng, p.Lat})
+			// nav BuiltRoute points carry graph x/z (game coordinates).
+			r.line = append(r.line, toLngLat(p.Lng, p.Lat))
 		}
 		for _, step := range lg.br.Steps {
 			r.stepStart = append(r.stepStart, len(r.line)-1)
 			r.steps = append(r.steps, map[string]any{
 				"direction": strconv.Itoa(int(step.Direction)),
 				"banner":    step.Banner,
-				"lngLat":    []float64{step.LonLat.Lng, step.LonLat.Lat},
+				"lngLat":    func() []float64 { ll := toLngLat(step.LonLat.Lng, step.LonLat.Lat); return []float64{ll[0], ll[1]} }(),
 				"distance":  step.Distance,
 				"duration":  step.Duration,
 				"exit":      step.Exit,
@@ -666,6 +707,31 @@ func hasFacility(facilities []string, want string) bool {
 		}
 	}
 	return false
+}
+
+// routeJob restores guidance to the active job (legacy POST /api/route/job).
+func (l *legacyState) routeJob() error {
+	l.mu.Lock()
+	if l.jobDest == nil {
+		l.mu.Unlock()
+		return errors.New("No active job")
+	}
+	l.jobRouteOff = false
+	l.mu.Unlock()
+	return l.replan()
+}
+
+// startRefuel broadcasts the refuel lifecycle like the legacy one-tap refuel
+// (active immediately; the completion frame follows once the pump is done).
+func (l *legacyState) startRefuel() {
+	l.srv.Hub.Broadcast(map[string]any{"type": "refuel", "active": true})
+	time.AfterFunc(240*time.Second, func() {
+		pct := 0.0
+		if v := l.fuelPctLocked(); v != nil {
+			pct, _ = v.(float64)
+		}
+		l.srv.Hub.Broadcast(map[string]any{"type": "refuel", "active": false, "pct": pct})
+	})
 }
 
 // clearRoute drops the driver's own stops (legacy DELETE /api/route).

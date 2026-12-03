@@ -163,6 +163,8 @@ func (s *Server) handleClientMessage(m map[string]any) {
 	case "action:refuel":
 		if RefuelAction != nil {
 			RefuelAction()
+		} else {
+			s.legacy.startRefuel()
 		}
 	}
 }
@@ -333,6 +335,7 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 			apiError(w, http.StatusBadRequest, "invalid-json")
 			return
 		}
+		beforeMode := strVal(s.Persist.LoadSettings()["mapDlc"])
 		merged, err := s.Persist.SaveSettings(body)
 		if err != nil {
 			apiError(w, http.StatusInternalServerError, "write-failed")
@@ -340,6 +343,13 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 		}
 		s.Hub.Broadcast(map[string]any{"type": "settings", "settings": merged})
 		s.legacy.onSettingsChanged(merged)
+		if strVal(merged["mapDlc"]) != beforeMode {
+			// legacy applyOwnedDlcs: reload map data, tell dashboards, replan.
+			s.Hub.Broadcast(map[string]any{"type": "mapdata"})
+			if err := s.legacy.replan(); err != nil && err.Error() != "No position from the game yet" {
+				_ = err
+			}
+		}
 		apiJSON(w, http.StatusOK, merged)
 	default:
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
@@ -419,24 +429,39 @@ func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
 		apiJSON(w, http.StatusOK, res)
 		return
 	}
-	for _, c := range s.world.searchCity {
-		if c.Name == "" {
-			continue
+	// legacy: cities (map order) -> companies (map order) -> favourites unshifted.
+	cities := s.world.cityOrder
+	if len(cities) == 0 {
+		for _, c := range s.world.searchCity {
+			cities = append(cities, c)
 		}
+		sort.Slice(cities, func(i, j int) bool { return cities[i].Token < cities[j].Token })
+	}
+	for _, c := range cities {
 		if strings.Contains(strings.ToLower(c.Name), q) {
 			lngLat := toLngLat(c.X, c.Y)
 			res = append(res, map[string]any{"kind": "city", "name": c.Name, "detail": c.State, "lngLat": lngLat})
 		}
 	}
-	for _, c := range s.world.companies {
+	rows := s.world.companyRows
+	if len(rows) == 0 {
+		for _, c := range s.world.companies {
+			rows = append(rows, companyRow{Token: c.Token, X: c.X, Y: c.Y})
+		}
+	}
+	for _, c := range rows {
+		if c.NodeUID != 0 && len(s.world.usableNodes) > 0 && !s.world.usableNodes[c.NodeUID] {
+			continue // company in a state you don't own (legacy usableNodes filter)
+		}
 		name := s.world.companyNameFor(c.Token)
-		city := s.world.cityName(cityTokenOf(s.world, c))
-		if strings.Contains(strings.ToLower(name), q) || (city != "" && strings.Contains(strings.ToLower(name+" "+city), q)) {
-			lngLat := toLngLat(c.X, c.Y)
+		city := s.world.cityName(c.CityToken)
+		if strings.Contains(strings.ToLower(name), q) ||
+			(city != "" && strings.Contains(strings.ToLower(name+" "+city), q)) {
 			detail := city
 			if detail == "" {
-				detail = cityTokenOf(s.world, c)
+				detail = c.CityToken
 			}
+			lngLat := toLngLat(c.X, c.Y)
 			res = append(res, map[string]any{"kind": "company", "name": name, "detail": detail, "lngLat": lngLat})
 			if len(res) > 60 {
 				break
@@ -548,6 +573,14 @@ func (s *Server) handleRoute(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleRouteSub(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodPost && strings.TrimPrefix(r.URL.Path, "/api/route/") == "job" {
+		if err := s.legacy.routeJob(); err != nil {
+			apiError(w, http.StatusNotFound, "No active job")
+			return
+		}
+		apiJSON(w, http.StatusOK, s.legacy.routeForClient())
+		return
+	}
 	if r.Method != http.MethodDelete {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
