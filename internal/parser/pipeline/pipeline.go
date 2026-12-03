@@ -187,7 +187,7 @@ func Run(opts Options) (*Result, error) {
 			return nil, fmt.Errorf("no map sectors found in %s", opts.InputDir)
 		}
 	}
-	assembly, err := mapfiles.PostProcess(mapfiles.Input{Def: snap, Sectors: sectors})
+	assembly, err := mapfiles.PostProcess(mapfiles.Input{Def: snap, Sectors: sectors, FilterDefReferences: mode == ModeAll})
 	if err != nil {
 		return nil, fmt.Errorf("assemble map: %w", err)
 	}

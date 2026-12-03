@@ -114,7 +114,7 @@ func RunRealChain(t *testing.T, dir string) (*RealChainResult, error) {
 	}
 	l10n := loadL10n(t, entries)
 	res.L10n = len(l10n)
-	out, err := mapfiles.PostProcess(mapfiles.Input{Def: snap, Sectors: sectorInputs, MaxDLCGuard: 15, L10n: l10n})
+	out, err := mapfiles.PostProcess(mapfiles.Input{Def: snap, Sectors: sectorInputs, MaxDLCGuard: 15, FilterDefReferences: true, L10n: l10n})
 	if err != nil {
 		return nil, err
 	}

@@ -84,8 +84,9 @@ func asmInput() mapfiles.Input {
 			},
 			{Nodes: []sector.Node{asmNode(2, 30, 40)}},
 		},
-		Icons: map[string]bool{"ico": true, "noname": true, "badnode": true},
-		L10n:  map[string]string{"landmark_lm": "Landmark", "port_loc": "Port Localized", "vp_loc": "Viewpoint", "c": "City Localized"},
+		Icons:               map[string]bool{"ico": true, "noname": true, "badnode": true},
+		FilterDefReferences: true,
+		L10n:                map[string]string{"landmark_lm": "Landmark", "port_loc": "Port Localized", "vp_loc": "Viewpoint", "c": "City Localized"},
 	}
 }
 
@@ -262,5 +263,17 @@ func TestASMDefFilterBranches(t *testing.T) {
 	}
 	if _, err := mapfiles.PostProcess(in); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestASMDefDataNoFilter(t *testing.T) {
+	in := asmInput()
+	in.FilterDefReferences = false
+	a, err := mapfiles.PostProcess(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(a.MapData["prefabDescriptions"].([]any)) != 2 || len(a.MapData["signDescriptions"].([]any)) != 2 {
+		t.Fatalf("no-filter def data: %v %v", a.MapData["prefabDescriptions"], a.MapData["signDescriptions"])
 	}
 }

@@ -54,11 +54,12 @@ type DefSnapshot struct {
 }
 
 type Input struct {
-	Def         DefSnapshot
-	MaxDLCGuard int
-	Sectors     []SectorInput
-	Icons       map[string]bool
-	L10n        map[string]string
+	Def                 DefSnapshot
+	MaxDLCGuard         int
+	FilterDefReferences bool
+	Sectors             []SectorInput
+	Icons               map[string]bool
+	L10n                map[string]string
 }
 
 type SectorInput struct {
@@ -368,9 +369,13 @@ func PostProcess(in Input) (*Assembly, error) {
 		}
 		switch key {
 		case "prefabDescriptions":
-			v = filterDefByToken(v, referencedPrefabs)
+			if in.FilterDefReferences {
+				v = filterDefByToken(v, referencedPrefabs)
+			}
 		case "signDescriptions":
-			v = filterDefByToken(v, referencedSigns)
+			if in.FilterDefReferences {
+				v = filterDefByToken(v, referencedSigns)
+			}
 		}
 		a.MapData[key] = v
 	}

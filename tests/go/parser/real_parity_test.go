@@ -94,6 +94,18 @@ func TestParserRealParity(t *testing.T) {
 			t.Errorf("%s semantic diff: %d/%d (ours %d)", key, diff, len(p1), len(ours))
 		}
 	}
+	// All-mode signDescriptions must be byte-identical with live P1 baseline.
+	mineSign, err := os.ReadFile(filepath.Join(res.OutDir, "usa-signDescriptions.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantSign, err := os.ReadFile(filepath.Join(p1dir, "usa-signDescriptions.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(mineSign) != len(wantSign) || string(mineSign) != string(wantSign) {
+		t.Fatalf("signDescriptions bytes %d vs %d (first diff %d)", len(mineSign), len(wantSign), firstDiff(mineSign, wantSign))
+	}
 	// Known gaps tracked by GAP4a report (prefabs depend on def PPD GAP4b,
 	// pois depend on prefab/icon assembly, ferries baseline is empty).
 	for _, key := range []string{"prefabs", "pois", "ferries", "roads", "mapAreas", "countries"} {
