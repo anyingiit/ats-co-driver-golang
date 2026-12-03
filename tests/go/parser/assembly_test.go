@@ -32,14 +32,19 @@ func asmInput() mapfiles.Input {
 			Ferries:    map[string]mapfiles.FerryDef{"fer": {Name: "Port", NameLocalized: "port_loc"}, "missing": {Name: "NoItem"}, "ghost": {Name: "Ghost"}},
 			Viewpoints: map[string]string{"46": "vp_loc", "77": "vp_loc2", "landmark_lm3": "vp_missing"},
 			Vegetation: map[string]bool{"veg": true},
-			CitiesJSON: []any{map[string]any{"token": "c", "name": "City"}},
-			DefData:    map[string][]any{"countries": {map[string]any{"token": "us"}}},
+			CitiesJSON: []any{map[string]any{"token": "c", "name": "City", "nameLocalized": "@@c@@"}},
+			DefData: map[string][]any{
+				"countries":          {map[string]any{"token": "us"}},
+				"prefabDescriptions": {jsonx.KVList{{Key: "token", Value: "pf"}}, jsonx.KVList{{Key: "token", Value: "unused"}}},
+				"signDescriptions":   {jsonx.KVList{{Key: "token", Value: "sig"}}, map[string]any{"token": "unused2"}},
+			},
 		},
 		Sectors: []mapfiles.SectorInput{
 			{
 				Nodes: []sector.Node{asmNode(1, 10, 20), asmNode(2, 11, 21), asmNode(3, 12, 22)},
 				Items: []map[string]any{
-					{"uid": uint64(100), "type": 12, "token": "c", "x": 1.0, "y": 2.0},
+					{"uid": uint64(100), "type": 12, "token": "c", "x": 1.0, "y": 2.0, "hidden": true, "width": 10.0, "height": 20.0},
+					{"uid": uint64(137), "type": 12, "token": "c", "x": 3.0, "y": 4.0, "hidden": false, "width": 30.0, "height": 40.0},
 					{"uid": uint64(134), "type": 12, "token": "unknown", "x": 1.0, "y": 2.0},
 					{"uid": uint64(101), "type": 3, "roadLookToken": "rl", "startNodeUid": uint64(1), "endNodeUid": uint64(2), "x": 1.0, "y": 2.0},
 					{"uid": uint64(102), "type": 3, "roadLookToken": "missing", "startNodeUid": uint64(99), "endNodeUid": uint64(98), "x": 0.0, "y": 0.0},
@@ -80,7 +85,7 @@ func asmInput() mapfiles.Input {
 			{Nodes: []sector.Node{asmNode(2, 30, 40)}},
 		},
 		Icons: map[string]bool{"ico": true, "noname": true, "badnode": true},
-		L10n:  map[string]string{"landmark_lm": "Landmark", "port_loc": "Port Localized", "vp_loc": "Viewpoint"},
+		L10n:  map[string]string{"landmark_lm": "Landmark", "port_loc": "Port Localized", "vp_loc": "Viewpoint", "c": "City Localized"},
 	}
 }
 
@@ -95,6 +100,16 @@ func TestASMPostProcess(t *testing.T) {
 	nodes, _ := a.MapData["nodes"].([]any)
 	if len(nodes) != 2 {
 		t.Fatalf("nodes %d", len(nodes))
+	}
+	if len(a.MapData["cities"].([]any)) != 1 || len(a.MapData["ferries"].([]any)) != 2 {
+		t.Fatalf("cities/ferries")
+	}
+	city := a.MapData["cities"].([]any)[0].(map[string]any)
+	if city["name"] != "City Localized" || city["x"] != 3.0 || len(city["areas"].([]any)) != 2 {
+		t.Fatalf("city merge/localize: %v", city)
+	}
+	if len(a.MapData["prefabDescriptions"].([]any)) != 1 || len(a.MapData["signDescriptions"].([]any)) != 1 {
+		t.Fatalf("def filter: %v %v", a.MapData["prefabDescriptions"], a.MapData["signDescriptions"])
 	}
 	if len(a.MapData["cities"].([]any)) != 1 || len(a.MapData["ferries"].([]any)) != 2 {
 		t.Fatalf("cities/ferries: %v %v", a.MapData["cities"], a.MapData["ferries"])
@@ -236,5 +251,16 @@ func TestASMCityVariants(t *testing.T) {
 	cities, _ := a.MapData["cities"].([]any)
 	if len(cities) != 1 { // kv; dlc filtered, unseen has no CityArea
 		t.Fatalf("cities %d: %v", len(cities), cities)
+	}
+}
+
+func TestASMDefFilterBranches(t *testing.T) {
+	in := asmInput()
+	in.Def.DefData = map[string][]any{
+		"prefabDescriptions": {123, jsonx.KVList{{Key: "x", Value: "y"}}},
+		"signDescriptions":   {"bad"},
+	}
+	if _, err := mapfiles.PostProcess(in); err != nil {
+		t.Fatal(err)
 	}
 }

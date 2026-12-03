@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -30,6 +31,7 @@ type RealChainResult struct {
 	OutDir       string
 	Counts       map[string]int
 	Logs         []string
+	L10n         int
 }
 
 // RunRealChain opens local ATS archives, runs def.Parse + sector parsing +
@@ -43,7 +45,7 @@ func RunRealChain(t *testing.T, dir string) (*RealChainResult, error) {
 	sort.Strings(all)
 	for _, p := range all {
 		base := filepath.Base(p)
-		if !(strings.HasPrefix(base, "base") || strings.HasPrefix(base, "def") || strings.HasPrefix(base, "dlc_")) {
+		if !(strings.HasPrefix(base, "base") || strings.HasPrefix(base, "def") || strings.HasPrefix(base, "dlc_") || strings.HasPrefix(base, "core") || strings.HasPrefix(base, "locale")) {
 			continue
 		}
 		a, err := scs.Open(p)
@@ -110,7 +112,9 @@ func RunRealChain(t *testing.T, dir string) (*RealChainResult, error) {
 			sectorInputs = append(sectorInputs, mapfiles.SectorInput{Items: parsed.Items, Nodes: parsed.Nodes})
 		}
 	}
-	out, err := mapfiles.PostProcess(mapfiles.Input{Def: snap, Sectors: sectorInputs, MaxDLCGuard: 15})
+	l10n := loadL10n(t, entries)
+	res.L10n = len(l10n)
+	out, err := mapfiles.PostProcess(mapfiles.Input{Def: snap, Sectors: sectorInputs, MaxDLCGuard: 15, L10n: l10n})
 	if err != nil {
 		return nil, err
 	}
@@ -133,4 +137,53 @@ func RunRealChain(t *testing.T, dir string) (*RealChainResult, error) {
 	res.WrittenFiles = len(files)
 	res.OutDir = outDir
 	return res, nil
+}
+
+// loadL10n reads locale/en_us SII localization arrays (key[]/val[]).
+func loadL10n(t *testing.T, entries def.Entries) map[string]string {
+	t.Helper()
+	out := map[string]string{}
+	files, err := entries.Files("locale/en_us")
+	if err != nil {
+		t.Logf("locale files: %v", err)
+		return out
+	}
+	for _, f := range files {
+		if f != "local.sii" && f != "local.override.sii" && f != "localization.sui" && f != "photoalbum.sui" {
+			continue
+		}
+		data, err := entries.Read("locale/en_us/" + f)
+		if err != nil {
+			continue
+		}
+		keys, vals := parseLocaleArrays(data)
+		for i := 0; i < len(keys) && i < len(vals); i++ {
+			out[keys[i]] = vals[i]
+		}
+	}
+	return out
+}
+
+func parseLocaleArrays(data []byte) (keys, vals []string) {
+	text := strings.TrimPrefix(string(data), "\ufeff")
+	for _, line := range strings.Split(text, "\n") {
+		line = strings.TrimSpace(line)
+		var dst *[]string
+		switch {
+		case strings.HasPrefix(line, "key[]:"):
+			dst = &keys
+			line = strings.TrimSpace(strings.TrimPrefix(line, "key[]:"))
+		case strings.HasPrefix(line, "val[]:"):
+			dst = &vals
+			line = strings.TrimSpace(strings.TrimPrefix(line, "val[]:"))
+		default:
+			continue
+		}
+		if v, err := strconv.Unquote(line); err == nil {
+			*dst = append(*dst, v)
+		} else {
+			*dst = append(*dst, strings.Trim(line, "\""))
+		}
+	}
+	return keys, vals
 }

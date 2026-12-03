@@ -9,6 +9,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"reflect"
 	"testing"
 
 	"ats-co-driver/tests/testutil/parsertest"
@@ -17,7 +18,7 @@ import (
 func readP1Counts(t *testing.T, dir string) map[string]int {
 	t.Helper()
 	out := map[string]int{}
-	for _, key := range []string{"nodes", "models", "cities", "companies", "prefabs", "ferries", "pois", "roads", "mapAreas", "countries", "signs", "elevation", "cutscenes", "triggers"} {
+	for _, key := range []string{"nodes", "models", "cities", "companies", "prefabs", "ferries", "pois", "roads", "mapAreas", "countries", "signs", "elevation", "cutscenes", "triggers", "prefabDescriptions", "signDescriptions", "modelDescriptions", "companyDefs", "roadLooks", "cargoes", "achievements", "routes", "mileageTargets"} {
 		data, err := os.ReadFile(filepath.Join(dir, "usa-"+key+".json"))
 		if err != nil {
 			continue
@@ -56,16 +57,41 @@ func TestParserRealParity(t *testing.T) {
 	if err != nil {
 		t.Fatalf("real chain: %v", err)
 	}
-	t.Logf("got=%v want=%v sectors=%d logs=%d", res.Counts, want, res.SectorFiles, len(res.Logs))
+	t.Logf("got=%v want=%v sectors=%d l10n=%d", res.Counts, want, res.SectorFiles, res.L10n)
 	for i, l := range res.Logs {
 		if i >= 20 {
 			break
 		}
 		t.Logf("log[%d] %s", i, l)
 	}
-	for _, key := range []string{"nodes", "models", "cities", "companies", "prefabs", "pois", "roads", "mapAreas", "countries", "signs", "elevation", "cutscenes", "triggers"} {
+	for _, key := range []string{"nodes", "models", "cities", "companies", "prefabs", "pois", "roads", "mapAreas", "countries", "signs", "elevation", "cutscenes", "triggers", "prefabDescriptions", "signDescriptions", "modelDescriptions", "companyDefs", "roadLooks", "cargoes", "achievements", "routes", "mileageTargets"} {
 		if !withinPct(res.Counts[key], want[key], 0.005) {
 			t.Errorf("%s parity: got %d want %d (>0.5%%)", key, res.Counts[key], want[key])
+		}
+	}
+	// Semantic string parity for localized DefData/MapData files.
+	for _, key := range []string{"countries", "cargoes", "cities", "companyDefs"} {
+		p1 := readTokenMap(t, filepath.Join(p1dir, "usa-"+key+".json"))
+		ours := readTokenMap(t, filepath.Join(res.OutDir, "usa-"+key+".json"))
+		diff := 0
+		for tok, pv := range p1 {
+			ov, ok := ours[tok]
+			if !ok {
+				diff++
+				continue
+			}
+			// String parity: name/nameLocalized (structural areas diff recorded separately).
+			for _, field := range []string{"name", "nameLocalized"} {
+				if !reflect.DeepEqual(pv[field], ov[field]) {
+					diff++
+					if diff <= 3 {
+						t.Logf("%s token %s field %s P1=%v Go=%v", key, tok, field, pv[field], ov[field])
+					}
+				}
+			}
+		}
+		if diff > 0 || len(p1) != len(ours) {
+			t.Errorf("%s semantic diff: %d/%d (ours %d)", key, diff, len(p1), len(ours))
 		}
 	}
 	// Known gaps tracked by GAP4a report (prefabs depend on def PPD GAP4b,
@@ -75,4 +101,23 @@ func TestParserRealParity(t *testing.T) {
 			t.Logf("known/remaining parity gap %s: got %d want %d", key, res.Counts[key], want[key])
 		}
 	}
+}
+
+func readTokenMap(t *testing.T, path string) map[string]map[string]any {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("%s: %v", path, err)
+	}
+	var list []map[string]any
+	if err := json.Unmarshal(data, &list); err != nil {
+		t.Fatalf("%s: %v", path, err)
+	}
+	out := map[string]map[string]any{}
+	for _, e := range list {
+		if tok, ok := e["token"].(string); ok {
+			out[tok] = e
+		}
+	}
+	return out
 }

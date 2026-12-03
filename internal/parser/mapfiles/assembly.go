@@ -7,6 +7,7 @@ package mapfiles
 import (
 	"fmt"
 	"sort"
+	"strings"
 
 	"ats-co-driver/internal/libs/jsonx"
 
@@ -120,6 +121,8 @@ func PostProcess(in Input) (*Assembly, error) {
 		return uids
 	}
 	prefabsByUID := map[uint64]map[string]any{}
+	referencedPrefabs := map[string]bool{}
+	referencedSigns := map[string]bool{}
 	cityByToken := map[string]map[string]any{}
 	citySeen := map[string]bool{}
 	for _, c := range in.Def.CitiesJSON {
@@ -135,6 +138,13 @@ func PostProcess(in Input) (*Assembly, error) {
 			continue
 		}
 		if tok, ok := m["token"].(string); ok {
+			if token, ok := m["nameLocalized"].(string); ok && token != "" {
+				key := strings.ReplaceAll(token, "@", "")
+				if loc, ok := in.L10n[key]; ok {
+					m["name"] = loc
+				}
+				delete(m, "nameLocalized")
+			}
 			if in.MaxDLCGuard > 0 {
 				if g, ok := m["dlcGuard"].(float64); ok && int(g) > in.MaxDLCGuard {
 					continue
@@ -155,10 +165,15 @@ func PostProcess(in Input) (*Assembly, error) {
 				a.logf("unknown city area token %s", tok)
 				break
 			}
-			c["x"] = it["x"]
-			c["y"] = it["y"]
-			c["width"] = it["width"]
-			c["height"] = it["height"]
+			areas, _ := c["areas"].([]any)
+			areas = append(areas, it)
+			c["areas"] = areas
+			if hidden, _ := it["hidden"].(bool); !hidden {
+				c["x"] = it["x"]
+				c["y"] = it["y"]
+				c["width"] = it["width"]
+				c["height"] = it["height"]
+			}
 			citySeen[tok] = true
 		case 3: // Road
 			token, _ := it["roadLookToken"].(string)
@@ -186,6 +201,7 @@ func PostProcess(in Input) (*Assembly, error) {
 				}
 			}
 			prefabsByUID[uid] = it
+			referencedPrefabs[token] = true
 			add("prefabs", it)
 		case 42: // MapArea
 			checkNodes(it["nodeUids"])
@@ -239,6 +255,7 @@ func PostProcess(in Input) (*Assembly, error) {
 				a.logf("skipping unknown sign token %s", token)
 				continue
 			}
+			referencedSigns[token] = true
 			add("signs", it)
 		case 5: // Model
 			token, _ := it["token"].(string)
@@ -345,9 +362,17 @@ func PostProcess(in Input) (*Assembly, error) {
 	a.MapData["elevation"] = elevOut
 	a.MapData["pois"] = a.POIs
 	for _, key := range output.DefDataKeys {
-		if v, ok := in.Def.DefData[key]; ok {
-			a.MapData[key] = v
+		v, ok := in.Def.DefData[key]
+		if !ok {
+			continue
 		}
+		switch key {
+		case "prefabDescriptions":
+			v = filterDefByToken(v, referencedPrefabs)
+		case "signDescriptions":
+			v = filterDefByToken(v, referencedSigns)
+		}
+		a.MapData[key] = v
 	}
 	return a, nil
 }
@@ -493,6 +518,35 @@ func (a *Assembly) addPrefabPOIs(prefabs map[uint64]map[string]any, nodes map[ui
 			a.POIs = append(a.POIs, map[string]any{"x": x, "y": y, "type": "facility", "icon": icon, "prefabUid": uid, "prefabPath": pd.Path})
 		}
 	}
+}
+
+func defEntryToken(v any) string {
+	switch e := v.(type) {
+	case jsonx.KVList:
+		for _, kv := range e {
+			if kv.Key == "token" {
+				if s, ok := kv.Value.(string); ok {
+					return s
+				}
+			}
+		}
+	case map[string]any:
+		if s, ok := e["token"].(string); ok {
+			return s
+		}
+	}
+	return ""
+}
+
+func filterDefByToken(v any, refs map[string]bool) []any {
+	list := v.([]any)
+	out := make([]any, 0, len(list))
+	for _, e := range list {
+		if refs[defEntryToken(e)] {
+			out = append(out, e)
+		}
+	}
+	return out
 }
 
 // WriteAssembly writes the 25 MapData + 10 DefData files through the typed
