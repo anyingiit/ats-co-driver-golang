@@ -405,8 +405,8 @@ func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
 	res := []map[string]any{}
 	if q != "" {
 		for _, c := range s.cities {
-			if strings.Contains(strings.ToLower(c.Name), q) || strings.Contains(strings.ToLower(c.Token), q) {
-				res = append(res, map[string]any{"type": "city", "token": c.Token, "name": c.Name})
+			if strings.Contains(strings.ToLower(c.Name), q) {
+				res = append(res, map[string]any{"type": "city", "name": c.Name})
 			}
 		}
 	}
