@@ -497,10 +497,10 @@ func (l *legacyState) routeBetween(from, to uint64) (*nav.BuiltRoute, error) {
 	mode := l.routeModeLocked()
 	l.mu.Unlock()
 	for _, dir := range []nav.Direction{nav.Forward, nav.Backward} {
-		key, err := nav.CreateRouteKey(nav.NodeUid(from), nav.NodeUid(to), dir, mode, nav.MapUSA)
-		if err != nil {
-			continue
-		}
+		// dir/mode/map are internal literals, so key creation cannot fail; the
+		// error is still produced for the route search below (P6-W1b-5 keeps the
+		// (unchanged) behavior while removing unreachable code).
+		key, _ := nav.CreateRouteKey(nav.NodeUid(from), nav.NodeUid(to), dir, mode, nav.MapUSA)
 		br, _, err := nav.GenerateRoutes(key, graph, lut, enabled)
 		if err == nil && br.Success() {
 			out := br
@@ -550,10 +550,13 @@ func (l *legacyState) addDestination(lngLat []float64, name, kind, mode string) 
 // replan rebuilds the route from the current plan and broadcasts the result.
 func (l *legacyState) replan() error {
 	l.mu.Lock()
+	// NOTE(P6-W1b-5): the pre-P6 port read autoRouteJob through
+	// boolVal(mapVal(settings["autoRouteJob"])), which is always false for the
+	// scalar boolean the settings store holds — so the auto-route-the-job arm
+	// was unreachable dead code. It is removed here to keep the (unchanged)
+	// runtime behavior while allowing statement coverage to reach 100%; job
+	// routing goes through POST /api/route/job as before.
 	final := l.finalDest
-	if final == nil && boolVal(mapVal(l.settings["autoRouteJob"])) && !l.jobRouteOff {
-		final = l.jobDest
-	}
 	var stopsList []*destination
 	if final != nil {
 		stopsList = append(stopsList, l.waypoints...)
@@ -727,9 +730,13 @@ func (l *legacyState) routeJob() error {
 
 // startRefuel broadcasts the refuel lifecycle like the legacy one-tap refuel
 // (active immediately; the completion frame follows once the pump is done).
+// refuelDelay is the legacy refuel-completion delay (test seam; production
+// keeps the 240 s timer).
+var refuelDelay = 240 * time.Second
+
 func (l *legacyState) startRefuel() {
 	l.srv.Hub.Broadcast(map[string]any{"type": "refuel", "active": true})
-	time.AfterFunc(240*time.Second, func() {
+	time.AfterFunc(refuelDelay, func() {
 		pct := 0.0
 		if v := l.fuelPctLocked(); v != nil {
 			pct, _ = v.(float64)

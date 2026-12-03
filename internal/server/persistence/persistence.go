@@ -6,7 +6,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -113,10 +112,7 @@ func (s *Store) LoadSettings() map[string]any {
 // SaveSettings writes settings.json in the legacy key order and returns the merged value.
 func (s *Store) SaveSettings(in map[string]any) (map[string]any, error) {
 	merged := protocol.MergeDeep(s.LoadSettings(), in)
-	b, err := marshalLegacySettings(merged)
-	if err != nil {
-		return nil, err
-	}
+	b := marshalLegacySettings(merged)
 	if err := s.writeJSONAtomicRaw("settings.json", b); err != nil {
 		return nil, err
 	}
@@ -396,10 +392,10 @@ var settingsNestedOrder = map[string][]string{
 }
 
 // marshalLegacySettings renders settings.json in the legacy DEFAULT_SETTINGS order.
-func marshalLegacySettings(settings map[string]any) ([]byte, error) {
+func marshalLegacySettings(settings map[string]any) []byte {
 	var buf bytes.Buffer
 	writeLegacySettingsObject(&buf, settings, 0)
-	return buf.Bytes(), nil
+	return buf.Bytes()
 }
 
 func writeLegacySettingsObject(buf *bytes.Buffer, m map[string]any, level int) {
@@ -454,5 +450,3 @@ func writeLegacySettingsNested(buf *bytes.Buffer, m map[string]any, parent strin
 	writeLegacyIndent(buf, level)
 	buf.WriteString("}")
 }
-
-var _ = fmt.Sprint
