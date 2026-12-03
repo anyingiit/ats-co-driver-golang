@@ -350,7 +350,7 @@ func (a *Assembly) addOverlayPOI(it map[string]any, nodes map[uint64]sector.Node
 	y, _ := it["y"].(float64)
 	switch typ {
 	case 0:
-		if token == "" || !icons[token] {
+		if token == "" || (icons != nil && !icons[token]) {
 			a.logf("unknown road overlay token %q. skipping.", token)
 			return
 		}
@@ -446,6 +446,8 @@ func (a *Assembly) addPrefabPOIs(prefabs map[uint64]map[string]any, nodes map[ui
 				icon = "garage_large_ico"
 			case "RecruitmentPos":
 				icon = "recruitment_ico"
+			case "Parking":
+				icon = "parking_ico"
 			}
 			if icon == "" {
 				continue

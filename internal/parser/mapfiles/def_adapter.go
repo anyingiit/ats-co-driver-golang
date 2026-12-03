@@ -101,6 +101,8 @@ func spawnTypeName(v float64) string {
 		return "BuyPos"
 	case 16:
 		return "RecruitmentPos"
+	case 10:
+		return "Parking"
 	}
-	return ""
+	return fmt.Sprintf("Spawn%d", int(v))
 }
