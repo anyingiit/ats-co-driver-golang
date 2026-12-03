@@ -13,6 +13,7 @@ while [ $# -gt 0 ]; do case "$1" in
   *) echo "unknown arg: $1" >&2; exit 2 ;;
 esac; done
 if [ -z "$P4_VERSION" ]; then P4_VERSION="1.0.4-dev"; fi
+if [ "$TARGETS" = "windows" ]; then PACKAGE_MACOS=0; fi
 if [ -z "$P4_COMMIT" ]; then P4_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"; fi
 BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 mkdir -p "$OUT"
@@ -27,10 +28,14 @@ build_one() {
   CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" go build -trimpath -buildvcs=false -ldflags "$LDFLAGS" -o "$OUT/$name" ./cmd/ats-co-driver || exit 1
 }
 build_one "$(go env GOOS)" "$(go env GOARCH)" "ats-co-driver"
+if [ "$TARGETS" = "all" ] || [ "$TARGETS" = "windows" ]; then
+  build_one windows amd64 "ats-co-driver-windows-amd64.exe"
+  echo "[build] windows plugin sidecar"
+  CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false -ldflags "$LDFLAGS" -o "$OUT/plugin-sidecar-windows-amd64.exe" ./cmd/plugin-sidecar || exit 1
+fi
 if [ "$TARGETS" = "all" ]; then
   build_one linux amd64 "ats-co-driver-linux-amd64"
   build_one darwin arm64 "ats-co-driver-darwin-arm64"
-  build_one windows amd64 "ats-co-driver-windows-amd64.exe"
 fi
 echo "[build] verify output layout/forbidden entries"
 go run ./scripts/verify_assets.go --out "$OUT" || exit 1

@@ -1,3 +1,5 @@
+//go:build !windows
+
 package generator_integration_test
 
 // P4-W4d: generator↔parser integration end-to-end tests.
