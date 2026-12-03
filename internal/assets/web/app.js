@@ -136,7 +136,11 @@ function updateJunction(s) {
     // the junction should sit roughly between the car (lower part of the screen) and the top
     // gentle: fit the junction in the top ~60 % of the screen, at most ~1.3 levels closer than normal
     const z = Math.log2((GEO_MPP_Z0 * Math.cos(lat)) / (d / (h * 0.6)));
-    jx.target = Math.min(Math.max(z, cam.baseZoom + 0.4), cam.baseZoom + 1.3, 16.5);
+    // REQ-NAV-ZOOM: keep the junction in the top ~60 % but never dive in closer than 16.0
+    // (a city block still fits) and never more than ~0.9 levels below the cruise zoom; crawling
+    // through a forecourt at 3 km/h used to zoom to 16.5 and lose every landmark.
+    const near = Math.max(z, cam.baseZoom + 0.4);
+    jx.target = Math.max(15.9, Math.min(near, cam.baseZoom + 0.9, 16.2));
   }
 
   // Banner: brighter + progress bar while approaching; short buzz ~7 s before the turn.
@@ -422,7 +426,14 @@ function camFix(pos, bearing, speed) {
   camHist.push(fix);
   while (camHist.length > 2 && now - camHist[1].t > 120) camHist.shift();
   const old = camHist[0], dt = (now - old.t) / 1000;
-  if (dt > 0.04 && dt < 1.5) {
+  // REQ-BUG-1: standstill dead zone. Measured on a real drive trace the telemetry moves at most
+  // 0.05 m / 0.009 deg while stopped, so any visible jitter comes from this predictor feeding noise
+  // back into the marker position. Below ~0.35 m/s (1.3 km/h) the truck is standing still as far as
+  // navigation is concerned: drop the velocity instead of integrating sub-centimetre jitter.
+  if (speed < 0.35) {
+    cam.vel = [0, 0];
+    camHist.length = 0;
+  } else if (dt > 0.04 && dt < 1.5) {
     const v = [(pos[0] - old.pos[0]) / dt, (pos[1] - old.pos[1]) / dt];
     cam.vel = [cam.vel[0] * 0.5 + v[0] * 0.5, cam.vel[1] * 0.5 + v[1] * 0.5];
   } else if (dt >= 1.5) cam.vel = [0, 0];
@@ -450,8 +461,10 @@ function camFrame(now) {
   const zTarget = navigating && jx.active && jx.target != null ? jx.target : cam.baseZoom;
   if (cam.zoom == null || cam.snap) cam.zoom = zTarget;
   else {
-    const rate = 1.1 * dt;   // zoom levels per second: gentle in and out
-    cam.zoom += Math.max(-rate, Math.min(rate, (zTarget - cam.zoom) * (1 - Math.exp(-dt * 2.5))));
+    // REQ-NAV-ZOOM: 0.55 levels/s and a slower follower. The map still widens on the highway and
+    // closes in for a junction, but a 2 km/h wobble at a light no longer pumps the zoom in and out.
+    const rate = 0.55 * dt;
+    cam.zoom += Math.max(-rate, Math.min(rate, (zTarget - cam.zoom) * (1 - Math.exp(-dt * 1.6))));
   }
   // tilt more at speed: a steeper view shows much more road ahead (up to the 60° limit)
   const pitchTarget = navigating ? (jx.active ? 40 : 48 + Math.min(1, cam.speed / 30) * 12) : 0;

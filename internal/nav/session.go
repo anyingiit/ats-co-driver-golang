@@ -38,7 +38,32 @@ func ComputeProgress(line []LngLat, truck LngLat) RouteProgress {
 	if remaining > 0 {
 		progress = 1 - (toNext+DistanceMeters(truck, line[idx]))/remaining
 	}
-	return RouteProgress{Remaining: remaining, ToNext: toNext, NextIndex: idx + 1, Progress: math.Max(0, math.Min(1, progress)), OffRoute: off > OFF_ROUTE_M}
+	return RouteProgress{Remaining: remaining, ToNext: toNext, NextIndex: AdvanceStepIndex(line, idx, truck), Progress: math.Max(0, math.Min(1, progress)), OffRoute: off > OFF_ROUTE_M}
+}
+
+// StepAdvanceHysteresisM is how far past a maneuver point the truck must travel before the maneuver
+// counts as completed. Commercial navigators keep the current instruction until the driver is
+// actually on the next segment (a few metres beyond the junction), otherwise a truck that stops with
+// its nose on the stop line is told the turn is already done — reported as "slightly past the stop
+// line and navigation thinks I passed the junction".
+const StepAdvanceHysteresisM = 6.0
+
+// AdvanceStepIndex returns the index of the first line point that is at least StepAdvanceHysteresisM
+// ahead of the truck along the line, so a maneuver at that point is still "next" while the truck is
+// crossing the junction.
+func AdvanceStepIndex(line []LngLat, seg int, truck LngLat) int {
+	if seg+1 >= len(line) {
+		return len(line) - 1
+	}
+	travelled := DistanceMeters(truck, line[seg+1])
+	last := len(line) - 1
+	for i := seg + 1; i < last; i++ {
+		if travelled >= StepAdvanceHysteresisM {
+			return i
+		}
+		travelled += DistanceMeters(line[i], line[i+1])
+	}
+	return last
 }
 
 type StopOrdering struct{}

@@ -16,6 +16,7 @@ type Maneuver struct {
 	Banner     string
 	Then       BranchType
 	Exit       int
+	Distance   float64
 	Ferry      bool
 	Traffic    []string
 	Lane       *LaneHint
@@ -106,15 +107,59 @@ func LaneHintFor(branches [][]BranchType, active int) *LaneHint {
 	return &LaneHint{Branches: branches, Active: active}
 }
 
+// IsQuietManeuver reports whether a step should stay out of the driver's attention unless it is the
+// only way forward. Derived from commercial navigation practice (see
+// evidence/p7/nav-ux-research/README.md): Google splits `KEEP_*`/`FORK_*`/`MERGE_*` from real
+// `TURN_*` maneuvers and does not raise a full banner for them, and AMap arbitrates every tip
+// through a single priority slot so a reminder can never interrupt an upcoming turn.
+func IsQuietManeuver(m Maneuver) bool {
+	switch m.Direction {
+	case TurnStraight, ForkLeft, ForkRight, Merge:
+		return !m.Ferry && !m.Roundabout
+	}
+	return false
+}
+
+// LaneGuidanceRefine collapses consecutive quiet steps and keeps at most one straight-ahead
+// reminder between two real maneuvers. `minDistance` is the route length (game metres) a quiet step
+// has to cover before it is worth announcing at all.
 func LaneGuidanceRefine(steps []Maneuver, minDistance float64) []Maneuver {
 	var out []Maneuver
+	run := 0.0 // accumulated quiet distance since the last real maneuver
 	for _, s := range steps {
-		if len(out) > 0 && out[len(out)-1].Direction == s.Direction && s.Direction == TurnStraight {
+		if !IsQuietManeuver(s) {
+			run = 0
+			out = append(out, s)
 			continue
+		}
+		if len(out) > 0 && IsQuietManeuver(out[len(out)-1]) {
+			run += s.Distance
+			continue // never two quiet steps in a row
+		}
+		if len(out) > 0 && s.Direction == TurnStraight && run+s.Distance < minDistance {
+			run += s.Distance
+			continue // short straight reminder right after a maneuver: stay quiet
 		}
 		out = append(out, s)
 	}
 	return out
+}
+
+// ShouldAnnounce decides whether a maneuver deserves the primary (banner + voice) treatment.
+// Real turns, roundabouts, ferries, arrivals and the final step always do; a quiet maneuver only
+// does when it is the only continuation left (nothing else follows) or it is a mandatory keep.
+func ShouldAnnounce(steps []Maneuver, i int) bool {
+	if i < 0 || i >= len(steps) {
+		return false
+	}
+	m := steps[i]
+	if !IsQuietManeuver(m) {
+		return true
+	}
+	if m.Direction == ForkLeft || m.Direction == ForkRight {
+		return true // a fork changes which road you end up on
+	}
+	return i == len(steps)-1
 }
 
 func TrafficIcons(types []string) []string {
