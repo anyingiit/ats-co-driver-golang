@@ -1,7 +1,7 @@
 {
-  "expected_tests": 1323,
-  "fail": 1320,
-  "pass": 0,
+  "expected_tests": 1354,
+  "fail": 0,
+  "pass": 1351,
   "skip": 0,
   "missing": 3,
   "missing_tests": [
@@ -9,5 +9,5 @@
     "TestGoTestPLAT_WindowsNative_PluginFinalize",
     "TestGoTestPLAT_WindowsNative_PowerShellVoice"
   ],
-  "red_ok": true
+  "red_ok": false
 }

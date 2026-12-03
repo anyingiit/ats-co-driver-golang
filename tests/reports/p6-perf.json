@@ -1,6 +1,6 @@
 {
   "schema": "p6/perf/v1",
-  "version_wall_ms": 247.46,
+  "version_wall_ms": 246.41,
   "budget_ms": 2000,
   "ok": true
 }

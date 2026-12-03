@@ -126,14 +126,33 @@ type Sidecar struct {
 	log  *syncBuffer
 }
 
+// portReservations remembers ports this process already handed out. freePort cannot keep the
+// listener open (the child has to bind it), so two parallel cases asking at the same moment could
+// otherwise receive the same ephemeral port from the kernel.
+var (
+	portMu    sync.Mutex
+	portTaken = map[int]bool{}
+)
+
 func freePort(t *testing.T) int {
 	t.Helper()
-	l, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("free port: %v", err)
+	for attempt := 0; attempt < 32; attempt++ {
+		l, err := net.Listen("tcp", "127.0.0.1:0")
+		if err != nil {
+			continue
+		}
+		port := l.Addr().(*net.TCPAddr).Port
+		l.Close()
+		portMu.Lock()
+		if !portTaken[port] {
+			portTaken[port] = true
+			portMu.Unlock()
+			return port
+		}
+		portMu.Unlock()
 	}
-	defer l.Close()
-	return l.Addr().(*net.TCPAddr).Port
+	t.Fatalf("free port: no unique port after 32 attempts")
+	return 0
 }
 
 func Start(t *testing.T) *Sidecar {
@@ -149,8 +168,31 @@ func Start(t *testing.T) *Sidecar {
 		t.Fatalf("start sidecar: %v", err)
 	}
 	t.Cleanup(func() { s.Stop() })
-	s.WaitReady()
+	if !s.waitReady(3 * time.Second) {
+		// Lost the bind race with another case or a stale process: retry on a fresh port.
+		s.Stop()
+		s.HTTP = fmt.Sprintf("127.0.0.1:%d", freePort(t))
+		s.cmd = exec.Command(sidecarPath(t), "-ipc", "unix:"+ipc, "-http", s.HTTP, "-home", home)
+		s.cmd.Stdout = s.log
+		s.cmd.Stderr = s.log
+		if err := s.cmd.Start(); err != nil {
+			t.Fatalf("start sidecar (retry): %v", err)
+		}
+		t.Cleanup(func() { s.Stop() })
+		s.WaitReady()
+	}
 	return s
+}
+
+func (s *Sidecar) waitReady(timeout time.Duration) bool {
+	deadline := time.Now().Add(timeout)
+	for time.Now().Before(deadline) {
+		if _, err := http.Get("http://" + s.HTTP + "/stats"); err == nil {
+			return true
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	return false
 }
 
 func (s *Sidecar) WaitReady() {

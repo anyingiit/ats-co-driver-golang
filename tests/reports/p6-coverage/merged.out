@@ -8629,7 +8629,7 @@ ats-co-driver/internal/server/routing/routing.go:78.3,83.17 6 1
 ats-co-driver/internal/server/routing/routing.go:84.4,85.1 1 1
 ats-co-driver/internal/server/routing/routing.go:86.3,87.10 2 1
 ats-co-driver/internal/server/routing/routing.go:88.46,88.46 0 1
-ats-co-driver/internal/server/routing/routing.go:89.24,89.24 0 1
+ats-co-driver/internal/server/routing/routing.go:89.24,89.24 0 0
 ats-co-driver/internal/server/routing/routing.go:96.2,97.14 2 1
 ats-co-driver/internal/server/routing/routing.go:98.3,100.1 2 1
 ats-co-driver/internal/server/suggest/suggest.go:101.3,101.20 1 1

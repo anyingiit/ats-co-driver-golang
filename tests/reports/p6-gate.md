@@ -1,11 +1,11 @@
 # P6 gate report (generated)
 
-- generated: 2026-12-03T20:31:38.841790+00:00
+- generated: 2026-12-03T23:04:47.520906+00:00
 - mode: strict
 - gates: G1=pass, G2=pass, G3=pass, G4=pass, G5=pass, G6=pass, G7=pass, G8=pass, G9=pass
 - strict_ok: True
 
-- perf: {"schema": "p6/perf/v1", "version_wall_ms": 247.46, "budget_ms": 2000, "ok": true}
+- perf: {"schema": "p6/perf/v1", "version_wall_ms": 246.41, "budget_ms": 2000, "ok": true}
 - coverage: {"schema": "p6-coverage/v1", "ok": true, "strict": true, "packages": [{"package": "cmd/ats-co-driver", "statements": 276, "covered": 276, "pct": 100.0, "blocksPct": 98.95}, {"package": "internal/app/server", "statements": 165, "covered": 165, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/assets", "statements": 45, "covered": 45, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/build", "statements": 742, "covered": 742, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/c
 - arch: {"schema": "p6/arch-audit/v1", "files": 184, "violations": [], "ok": true}
 - p5_ledger: {"schema": "p6/p5-ledger-check/v1", "ledger": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/diff-ledger-final.json", "ok": true, "errors": [], "warnings": [], "stats": {"entries": 71, "known": 20, "accepted": 1, "gapClosed": 7, "blocked": 12, "finalVerify": ["pass"], "unregistered": 0}}

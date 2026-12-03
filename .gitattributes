@@ -1,1 +1,29 @@
+# GitHub Linguist: language statistics must reflect *our* code, not vendored/third-party material.
+# The 100% Go rewrite claim is about the product; the C/C++ that remains is the minimum needed to
+# implement the SCS SDK plugin ABI (official MIT headers) plus the test hosts that drive it.
+
+# Default: no line-ending normalisation (Windows CRLF would change asset byte sizes; ADR-CI).
 * -text
+
+# ---- vendored third-party code (not ours; MTI/MIT/BSD as noted in NOTICES) ----
+assets/plugin-sdk/** linguist-vendored
+assets/plugin-sdk/** linguist-language=C
+assets/maplibre/** linguist-vendored
+internal/assets/maplibre/** linguist-vendored
+third_party/** linguist-vendored
+
+# ---- generated / build output (not source) ----
+tests/reports/** linguist-generated
+assets/golden/** linguist-generated
+
+# ---- documentation (not code) ----
+docs/** linguist-documentation
+go/** linguist-documentation
+
+# The plugin shim and the SDK test hosts are real source we maintain; keep them counted as C++
+# so the plugin ABI surface is visible in the stats instead of silently disappearing.
+plugin-shim/*.cpp linguist-language=C++
+plugin-shim/*.h linguist-language=C++
+tests/plugin/fakehost/*.cpp linguist-language=C++
+tests/plugin/fakehost/*.h linguist-language=C++
+tests/plugin/p7/host/*.cpp linguist-language=C++

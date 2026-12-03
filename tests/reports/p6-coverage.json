@@ -309,7 +309,7 @@
       "statements": 100,
       "covered": 100,
       "pct": 100.0,
-      "blocksPct": 100.0
+      "blocksPct": 98.41
     },
     {
       "package": "internal/server/suggest",
@@ -420,9 +420,9 @@
     "pct": 100.0
   },
   "blocks": {
-    "covered": 9168,
+    "covered": 9167,
     "total": 9176,
-    "pct": 99.9128
+    "pct": 99.9019
   },
   "errors": [],
   "uncoveredFunctions": [],
