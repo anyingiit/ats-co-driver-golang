@@ -1,12 +1,17 @@
 package loader
 
 import (
+	"path/filepath"
+	"runtime"
 	"testing"
 
 	"ats-co-driver/internal/mapdata"
 )
 
-const fixturePath = "/Users/user_laptop/Workspace/ats-co-driver-golang/assets/golden/fixtures/mini-map/parser"
+var fixturePath = func() string {
+	_, file, _, _ := runtime.Caller(0)
+	return filepath.Join(filepath.Dir(file), "..", "..", "..", "assets", "golden", "fixtures", "mini-map", "parser")
+}()
 
 func TestInternalLoaderCoverage(t *testing.T) {
 	if got := hexUID("0xAb"); got != 0xab {

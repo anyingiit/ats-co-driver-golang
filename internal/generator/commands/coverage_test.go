@@ -3,14 +3,19 @@ package commands
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
+func repoRoot() string {
+	_, file, _, _ := runtime.Caller(0)
+	return filepath.Join(filepath.Dir(file), "..", "..", "..")
+}
 func fixtureDir() string {
-	return "/Users/user_laptop/Workspace/ats-co-driver-golang/assets/golden/fixtures/mini-map/parser"
+	return filepath.Join(repoRoot(), "assets", "golden", "fixtures", "mini-map", "parser")
 }
 func resourcesDir() string {
-	return "/Users/user_laptop/Workspace/ats-co-driver-golang/assets/generator-resources"
+	return filepath.Join(repoRoot(), "assets", "generator-resources")
 }
 
 func TestInternalCommandsCoverage(t *testing.T) {
