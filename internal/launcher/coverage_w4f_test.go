@@ -206,3 +206,15 @@ func TestLauncherCoveragePluginStates(t *testing.T) {
 		t.Fatalf("windows elevated detail: %q", detail)
 	}
 }
+
+func TestLauncherPluginBlockedBranch(t *testing.T) {
+	// A missing src path containing "busy" makes platform classify the copy
+	// error as PluginBlocked (game-running/busy), covering the blocked detail.
+	prog := filepath.Join(t.TempDir(), "busy")
+	rt := platform.New(platform.Config{Kind: platform.KindLinux, Home: t.TempDir(), TempDir: t.TempDir(), ProgramDir: prog})
+	l := &DefaultLauncher{runtime: rt, logger: w4fLogger(t), cfg: DefaultConfig{Home: t.TempDir(), ProgramDir: prog}}
+	state, detail := l.installPlugin(t.TempDir())
+	if state != platform.PluginBlocked || !strings.Contains(detail, "game is running") {
+		t.Fatalf("blocked state=%q detail=%q", state, detail)
+	}
+}
