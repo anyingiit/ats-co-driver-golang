@@ -516,6 +516,13 @@ func TestDefaultLauncherMapFailureClassificationAndRetry(t *testing.T) {
 	waitFor(t, "classified map error", func() bool {
 		return l.Status().Snapshot()["error"] != ""
 	})
+	// The error string and the per-step detail are published by two separate writes; wait for the
+	// step too (this sampled a half-written snapshot on a slower runner and failed as a flake).
+	waitFor(t, "map step failure detail", func() bool {
+		steps := snapshotSteps(t, l.Status().Snapshot())
+		d, _ := steps["map"]["detail"].(string)
+		return steps["map"]["state"] == "fail" && strings.Contains(d, "memory")
+	})
 	snap := l.Status().Snapshot()
 	reason, _ := snap["error"].(string)
 	if !strings.Contains(reason, "memory") {
