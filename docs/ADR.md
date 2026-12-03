@@ -193,3 +193,15 @@
 - **G6 接口口径**：使用 implementable/design-only 政策（docs/refactor/reports/p4-interface-policy.md）：implementable 215 目标 100%；design-only 1661 按 ADR 理由豁免，不进入分母。
 - **G1 依赖 allowlist**：go-winio v0.6.2 + golang.org/x/sys v0.10.0（ADR-024）已批准；其他第三方须逐项 ADR。
 - 依据：docs/refactor/reports/p4-completion-audit.md（v2）、p4-interface-policy.md、p4-wp7c-plugin-final.md、W5b/W6f-1 覆盖率口径。
+
+## ADR-036 自托管 CI 的贡献者边界与作弊风险控制
+
+- 背景/用户裁决（2026-12-04）：自托管 runner 可以保留，但（1）只有自己的代码更改才能走这条渠道，不能为其他贡献者负担；（2）CI 仍在必要时跑 macOS CI，同时准许贡献者使用 GitHub 免费 CI 或自己的 CI，任选其一通过即可；执行前必须检查第三方贡献者作弊风险。
+- 现状核查：仓库协作者 1 人、无 Actions secrets、默认 workflow token 为 read、自托管 runner 为**仓库级**、两个 self-hosted workflow 均无 `pull_request` 触发；fork PR 审批策略已提升为 `all_external_contributors`；master 已启用分支保护（1 人 review + CODEOWNERS 强制 + 必需状态检查）。
+- 作弊风险（pwn request）：若自托管 workflow 存在 `pull_request` 触发，外部 PR 可在维护者机器上执行任意代码。当前不可利用（无该触发器；即使改了 workflow 也需先合并，而合并需 CODEOWNERS 审批）。
+- 三道纵深防御：1) workflow 运行时安检——self-hosted job 首步拒绝 `pull_request`/`pull_request_target` 事件、非本仓库、非 `refs/heads/master`；2) fork PR 全量人工批准；3) CODEOWNERS + 分支保护，`.github/`、`tests/scripts/`、`tests/coverage-exemptions.json`、`plugin-shim/`、`tests/plugin/` 的改动必须维护者审批。
+- 贡献者三条路径任选其一：A) `contributor-ci.yml`（全托管 ubuntu/windows/macos，PR 自动跑，不碰自托管）；B) 贡献者本机跑同一套命令并贴结果；C) 维护者自托管 macOS（仅自己的提交/master 验证）。
+- 关键设计：门禁脚本都在仓库内，判定逻辑只有一份，谁执行都一样，因此「贡献者用自己 CI 通过」不等于降低标准。
+- 成本边界：自托管 runner 只服务 `@anyingiit` 的提交与 master 验证；外部 PR 走全托管，永不占用自托管机器。
+- 后果：保留 macOS 真机 + 真实游戏数据两条必须自托管的车道（ADR-033/034）；贡献者不会因等待自托管资源卡住，也不会给维护者带来机器负担；作弊面被三层封住。
+- 依据：docs/ADR-036-self-hosted-ci-policy.md；实测命令见第 9 节。
