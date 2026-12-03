@@ -1,0 +1,21 @@
+name: import-source
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: download source asset
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download ci-src -R "${{ github.repository }}" -p ats-src.tar.gz -O /tmp/ats-src.tar.gz --clobber
+      - name: import and push
+        run: |
+          tar -xzf /tmp/ats-src.tar.gz -C .
+          git config user.email ci@local
+          git config user.name ci-import
+          git add -A
+          git commit -m "import full source from release asset ci-src" || true
+          git push origin HEAD:master
