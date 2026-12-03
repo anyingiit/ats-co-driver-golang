@@ -220,7 +220,7 @@ func loadCompanyRows(w *world, path string) {
 		return
 	}
 	for _, c := range raw {
-		uid, _ := strconv.ParseUint(c.NodeUID, 0, 64)
+		uid, _ := strconv.ParseUint(strings.TrimPrefix(c.NodeUID, "0x"), 16, 64)
 		w.companyRows = append(w.companyRows, companyRow{Token: c.Token, CityToken: c.CityToken, NodeUID: uid, X: c.X, Y: c.Y})
 	}
 }
