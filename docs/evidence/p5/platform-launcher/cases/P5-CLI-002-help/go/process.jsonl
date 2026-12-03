@@ -1,0 +1,10 @@
+{"schema":"p5-process-trace/v1","elapsedMs":1,"event":"spawn","detail":{"impl":"go","cmd":"ats-co-driver","args":["--help"],"cwd":"/Users/user_laptop/Workspace/ats-co-driver"}}
+{"schema":"p5-process-trace/v1","elapsedMs":11,"event":"stdout","detail":"ATS Co-Driver"}
+{"schema":"p5-process-trace/v1","elapsedMs":11,"event":"stdout","detail":"Usage: ats-co-driver [command]"}
+{"schema":"p5-process-trace/v1","elapsedMs":11,"event":"stdout","detail":"Commands:"}
+{"schema":"p5-process-trace/v1","elapsedMs":11,"event":"stdout","detail":"  launcher (default)"}
+{"schema":"p5-process-trace/v1","elapsedMs":11,"event":"stdout","detail":"  server"}
+{"schema":"p5-process-trace/v1","elapsedMs":11,"event":"stdout","detail":"  tools parser|generator <args>"}
+{"schema":"p5-process-trace/v1","elapsedMs":11,"event":"stdout","detail":"  version"}
+{"schema":"p5-process-trace/v1","elapsedMs":11,"event":"stdout","detail":"  help"}
+{"schema":"p5-process-trace/v1","elapsedMs":14,"event":"exit","detail":{"code":0,"signal":null}}

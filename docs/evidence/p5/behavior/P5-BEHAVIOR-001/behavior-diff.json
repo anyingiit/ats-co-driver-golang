@@ -1,0 +1,5877 @@
+{
+  "$schema": "p5/behavior-diff/v1",
+  "candidate": "/tmp/p5t4/wire2/go/behavior",
+  "checks": [
+    {
+      "diffs": [
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[1].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[1].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[1].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[1].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[1].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[1].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[1].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[1].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[1].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[2].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[2].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[2].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[2].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[2].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[2].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[2].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[2].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[2].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[3].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[3].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[3].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[3].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[3].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[3].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[3].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[3].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[3].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[4].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[4].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[4].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[4].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[4].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[4].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[4].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[4].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[4].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[5].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[5].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[5].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[5].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[5].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[5].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[5].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[5].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[5].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[6].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[6].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[6].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[6].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[6].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[6].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[6].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[6].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[6].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[7].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[7].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[7].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[7].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[7].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[7].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[7].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[7].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[7].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[8].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[8].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[8].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[8].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[8].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[8].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[8].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[8].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[8].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[9].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[9].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[9].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[9].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[9].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[9].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[9].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[9].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[9].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[10].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[10].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[10].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[10].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[10].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[10].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[10].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[10].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[10].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[11].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[11].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[11].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[11].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[11].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[11].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[11].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[11].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[11].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[12].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[12].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[12].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[12].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[12].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[12].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[12].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[12].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[12].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[13].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[13].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[13].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[13].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[13].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[13].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[13].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[13].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[13].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[14].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[14].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[14].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[14].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[14].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[14].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[14].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[14].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[14].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[15].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[15].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[15].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[15].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[15].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[15].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[15].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[15].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[15].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[16].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[16].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[16].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[16].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[16].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[16].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[16].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[16].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[16].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[17].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[17].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[17].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[17].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[17].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[17].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[17].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[17].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[17].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[18].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[18].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[18].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[18].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[18].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[18].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[18].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[18].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[18].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[19].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[19].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[19].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[19].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[19].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[19].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[19].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[19].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[19].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[20].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[20].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[20].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[20].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[20].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[20].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[20].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[20].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[20].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[21].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[21].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[21].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[21].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[21].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[21].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[21].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[21].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[21].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[22].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[22].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[22].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[22].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[22].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[22].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[22].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[22].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[22].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[23].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[23].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[23].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[23].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[23].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[23].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[23].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[23].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[23].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[24].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[24].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[24].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[24].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[24].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[24].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[24].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[24].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[24].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[25].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[25].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[25].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[25].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[25].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[25].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[25].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[25].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[25].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[26].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[26].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[26].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[26].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[26].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[26].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[26].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[26].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[26].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[27].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[27].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[27].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[27].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[27].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[27].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[27].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[27].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[27].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[28].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[28].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[28].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[28].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[28].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[28].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[28].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[28].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[28].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[29].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[29].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[29].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[29].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[29].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[29].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[29].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[29].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[29].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[30].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[30].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[30].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[30].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[30].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[30].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[30].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[30].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[30].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[31].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[31].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[31].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[31].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[31].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[31].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[31].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[31].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[31].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[32].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[32].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[32].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[32].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[32].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[32].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[32].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[32].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[32].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[33].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[33].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[33].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[33].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[33].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[33].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[33].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[33].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[33].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[34].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[34].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[34].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[34].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[34].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[34].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[34].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[34].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[34].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[35].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[35].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[35].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[35].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[35].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[35].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[35].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[35].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[35].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[36].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[36].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[36].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[36].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[36].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[36].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[36].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[36].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[36].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[37].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[37].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[37].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[37].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[37].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[37].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[37].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[37].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[37].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[38].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[38].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[38].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[38].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[38].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[38].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[38].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[38].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[38].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[39].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[39].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[39].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[39].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[39].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[39].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[39].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[39].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[39].truck.speedMps",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 1796257235627,
+          "deltaMs": 4164,
+          "legacy": 1796257231463,
+          "path": "states[40].t",
+          "reason": "outside-time-window",
+          "windowMs": 1000
+        },
+        {
+          "legacy": true,
+          "path": "states[40].connected",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": {
+            "cargoDamage": 0.0001454
+          },
+          "legacy": null,
+          "path": "states[40].job",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": {
+            "cal": 1,
+            "driveMin": 122.66930929794043,
+            "lights": 4,
+            "signs": 0,
+            "stopMin": 0,
+            "stops": [
+              {
+                "arriveMin": 125.66930929794043,
+                "id": "1",
+                "kind": "service",
+                "n": 1,
+                "name": "Service station (Freightliner)",
+                "stayMin": 0
+              }
+            ],
+            "totalMin": 125.66930929794043,
+            "waitMin": 3
+          },
+          "path": "states[40].plan",
+          "reason": "type-or-value"
+        },
+        {
+          "legacy": null,
+          "path": "states[40].timing",
+          "reason": "type-or-value"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[40].truck.electricOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": false,
+          "legacy": "<missing>",
+          "path": "states[40].truck.engineOn",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 104100,
+          "legacy": "<missing>",
+          "path": "states[40].truck.odometer",
+          "reason": "missing-baseline"
+        },
+        {
+          "candidate": 22,
+          "legacy": "<missing>",
+          "path": "states[40].truck.speedMps",
+          "reason": "missing-baseline"
+        }
+      ],
+      "kind": "states",
+      "total": 40
+    },
+    {
+      "diffs": [],
+      "kind": "routes",
+      "total": 0
+    },
+    {
+      "diffs": [],
+      "kind": "events",
+      "total": 0
+    }
+  ],
+  "differences": [
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[1].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[1].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[1].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[1].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[1].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[1].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[1].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[1].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[1].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[2].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[2].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[2].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[2].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[2].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[2].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[2].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[2].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[2].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[3].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[3].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[3].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[3].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[3].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[3].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[3].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[3].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[3].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[4].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[4].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[4].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[4].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[4].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[4].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[4].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[4].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[4].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[5].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[5].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[5].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[5].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[5].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[5].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[5].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[5].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[5].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[6].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[6].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[6].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[6].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[6].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[6].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[6].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[6].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[6].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[7].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[7].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[7].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[7].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[7].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[7].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[7].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[7].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[7].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[8].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[8].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[8].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[8].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[8].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[8].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[8].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[8].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[8].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[9].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[9].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[9].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[9].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[9].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[9].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[9].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[9].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[9].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[10].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[10].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[10].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[10].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[10].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[10].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[10].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[10].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[10].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[11].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[11].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[11].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[11].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[11].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[11].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[11].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[11].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[11].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[12].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[12].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[12].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[12].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[12].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[12].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[12].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[12].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[12].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[13].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[13].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[13].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[13].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[13].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[13].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[13].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[13].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[13].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[14].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[14].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[14].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[14].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[14].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[14].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[14].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[14].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[14].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[15].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[15].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[15].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[15].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[15].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[15].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[15].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[15].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[15].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[16].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[16].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[16].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[16].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[16].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[16].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[16].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[16].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[16].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[17].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[17].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[17].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[17].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[17].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[17].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[17].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[17].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[17].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[18].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[18].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[18].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[18].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[18].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[18].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[18].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[18].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[18].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[19].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[19].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[19].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[19].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[19].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[19].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[19].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[19].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[19].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[20].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[20].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[20].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[20].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[20].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[20].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[20].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[20].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[20].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[21].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[21].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[21].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[21].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[21].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[21].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[21].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[21].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[21].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[22].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[22].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[22].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[22].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[22].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[22].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[22].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[22].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[22].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[23].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[23].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[23].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[23].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[23].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[23].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[23].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[23].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[23].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[24].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[24].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[24].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[24].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[24].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[24].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[24].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[24].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[24].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[25].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[25].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[25].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[25].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[25].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[25].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[25].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[25].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[25].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[26].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[26].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[26].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[26].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[26].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[26].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[26].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[26].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[26].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[27].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[27].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[27].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[27].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[27].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[27].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[27].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[27].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[27].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[28].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[28].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[28].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[28].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[28].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[28].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[28].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[28].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[28].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[29].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[29].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[29].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[29].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[29].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[29].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[29].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[29].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[29].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[30].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[30].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[30].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[30].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[30].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[30].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[30].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[30].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[30].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[31].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[31].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[31].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[31].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[31].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[31].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[31].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[31].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[31].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[32].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[32].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[32].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[32].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[32].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[32].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[32].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[32].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[32].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[33].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[33].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[33].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[33].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[33].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[33].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[33].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[33].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[33].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[34].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[34].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[34].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[34].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[34].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[34].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[34].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[34].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[34].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[35].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[35].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[35].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[35].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[35].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[35].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[35].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[35].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[35].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[36].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[36].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[36].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[36].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[36].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[36].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[36].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[36].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[36].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[37].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[37].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[37].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[37].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[37].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[37].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[37].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[37].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[37].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[38].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[38].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[38].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[38].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[38].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[38].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[38].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[38].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[38].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[39].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[39].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[39].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[39].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[39].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[39].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[39].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[39].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[39].truck.speedMps",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 1796257235627,
+      "deltaMs": 4164,
+      "legacy": 1796257231463,
+      "path": "states[40].t",
+      "reason": "outside-time-window",
+      "windowMs": 1000
+    },
+    {
+      "legacy": true,
+      "path": "states[40].connected",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": {
+        "cargoDamage": 0.0001454
+      },
+      "legacy": null,
+      "path": "states[40].job",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": {
+        "cal": 1,
+        "driveMin": 122.66930929794043,
+        "lights": 4,
+        "signs": 0,
+        "stopMin": 0,
+        "stops": [
+          {
+            "arriveMin": 125.66930929794043,
+            "id": "1",
+            "kind": "service",
+            "n": 1,
+            "name": "Service station (Freightliner)",
+            "stayMin": 0
+          }
+        ],
+        "totalMin": 125.66930929794043,
+        "waitMin": 3
+      },
+      "path": "states[40].plan",
+      "reason": "type-or-value"
+    },
+    {
+      "legacy": null,
+      "path": "states[40].timing",
+      "reason": "type-or-value"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[40].truck.electricOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": false,
+      "legacy": "<missing>",
+      "path": "states[40].truck.engineOn",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 104100,
+      "legacy": "<missing>",
+      "path": "states[40].truck.odometer",
+      "reason": "missing-baseline"
+    },
+    {
+      "candidate": 22,
+      "legacy": "<missing>",
+      "path": "states[40].truck.speedMps",
+      "reason": "missing-baseline"
+    }
+  ],
+  "generatedBy": "src/scripts/p5/behavior-diff.mjs",
+  "legacy": "/tmp/p5t4/wire2/legacy/behavior",
+  "rulesVersion": "p5-normalize/v1",
+  "status": "FAIL",
+  "summary": {
+    "differences": 360,
+    "events": 0,
+    "routes": 0,
+    "states": 40,
+    "total": 40
+  },
+  "tolerancesVersion": "p5-behavior-tolerances/v1",
+  "windowMs": 1000
+}

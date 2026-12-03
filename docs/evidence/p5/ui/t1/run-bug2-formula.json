@@ -1,0 +1,19 @@
+{
+  "schema": "p5-ui-t1-run/v1",
+  "generated": "2026-12-03T00:19:47.338Z",
+  "binary": "/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver",
+  "binarySha256": "a21738d36897074ba11022d1a70122693f929b38f473e594784664cd9cf7e24a",
+  "web": "/Users/user_laptop/Workspace/ats-co-driver/src/packages/apps/codriver/web",
+  "server": "http://127.0.0.1:58201",
+  "mode": "bug2-formula",
+  "bug2Formula": {
+    "scenario": "BUG2-formula",
+    "samples": 357,
+    "N": 0.6304776973154274,
+    "lng0": -96,
+    "maxAbs": 1.3222033950146397,
+    "mean": 0.008925513246851426,
+    "std": 0.32496287488644043,
+    "pass": true
+  }
+}

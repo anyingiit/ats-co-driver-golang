@@ -1,0 +1,72 @@
+{
+  "schema": "p5-tape/v1",
+  "case": "P5-CLI-006-server-invalid-plugin-ws",
+  "impl": "go",
+  "kind": "cli",
+  "durationMs": 10,
+  "command": {
+    "cmd": "ats-co-driver",
+    "args": [
+      "server",
+      "--port",
+      "39111",
+      "--plugin-ws",
+      "bad"
+    ]
+  },
+  "exit": {
+    "code": 1,
+    "signal": null
+  },
+  "ready": {
+    "ok": false,
+    "line": null
+  },
+  "http": [],
+  "stdoutFile": "stdout.txt",
+  "stderrFile": "stderr.txt",
+  "events": [
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 0,
+      "event": "spawn",
+      "detail": {
+        "impl": "go",
+        "cmd": "ats-co-driver",
+        "args": [
+          "server",
+          "--port",
+          "39111",
+          "--plugin-ws",
+          "bad"
+        ],
+        "cwd": "/Users/user_laptop/Workspace/ats-co-driver"
+      }
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 9,
+      "event": "stderr",
+      "detail": "ats-co-driver: start: listen tcp 127.0.0.1:60323: bind: address already in use"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 9,
+      "event": "stderr",
+      "detail": "listen tcp 127.0.0.1:60323: bind: address already in use"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 10,
+      "event": "exit",
+      "detail": {
+        "code": 1,
+        "signal": null
+      }
+    }
+  ],
+  "fs": {
+    "before": "fs-before.jsonl",
+    "after": "fs-after.jsonl"
+  }
+}

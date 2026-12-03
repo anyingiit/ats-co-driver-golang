@@ -1,0 +1,17 @@
+{
+  "schema": "p5-tape-diff/v1",
+  "case": "P5-LAUNCH-002-setup-icon",
+  "verdict": "FAIL",
+  "classification": "UNRESOLVED",
+  "reasons": [
+    "legacy http[0]=undefined want 200"
+  ],
+  "fs": {
+    "onlyLegacy": [
+      "logs",
+      "map",
+      "voice"
+    ],
+    "onlyGo": []
+  }
+}

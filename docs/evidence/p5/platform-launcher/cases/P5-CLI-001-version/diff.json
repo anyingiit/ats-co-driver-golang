@@ -1,0 +1,17 @@
+{
+  "schema": "p5-tape-diff/v1",
+  "case": "P5-CLI-001-version",
+  "verdict": "KNOWN-DIFF",
+  "classification": "ADR-013-CLI-NEW-SURFACE",
+  "reasons": [
+    "legacy exit=undefined want 0"
+  ],
+  "fs": {
+    "onlyLegacy": [
+      "logs",
+      "map",
+      "voice"
+    ],
+    "onlyGo": []
+  }
+}

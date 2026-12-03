@@ -1,0 +1,10 @@
+{
+  "schema": "p5-verdict/v1",
+  "case": "P5-CLI-005-tools-parser-help",
+  "verdict": "KNOWN-DIFF",
+  "classification": "ADR-013-CLI-NEW-SURFACE",
+  "reasons": [
+    "legacy exit=undefined want 0"
+  ],
+  "diff": "diff.json"
+}

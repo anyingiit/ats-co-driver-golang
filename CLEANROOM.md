@@ -25,7 +25,7 @@ evidence, sealed assets and (from P3 on) Go tests/implementation.
 | `icons` | 4 | 70.5 KiB |
 | `maplibre` | 4 | 1.05 MiB |
 | `plugin-sdk` | 21 | 103.5 KiB |
-| `web` | 9 | 191.0 KiB |
+| `web` | 9 | 192.0 KiB |
 
 Manifest: `assets/asset-manifest.json` — every entry has `path/sha256/size/source/license`.
 

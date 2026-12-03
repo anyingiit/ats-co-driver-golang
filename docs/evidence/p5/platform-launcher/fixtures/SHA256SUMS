@@ -1,0 +1,4 @@
+# sealed inputs used by P5-T2
+a21738d36897074ba11022d1a70122693f929b38f473e594784664cd9cf7e24a  ../ats-co-driver-golang/bin/ats-co-driver
+aef55eb758eb531a716a923736cfd2455f71e85001b06c1a99b06bf3b319df43  legacy/server.mjs
+5174dcb705a7b4b26a58bbdd92c4ab0aae8b99826e0f0112fcaf4349dc48167c  legacy/launcher.mjs

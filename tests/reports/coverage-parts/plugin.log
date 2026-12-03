@@ -1,4 +1,6 @@
 warning: no packages being tested depend on matches for pattern ./internal/...
 warning: no packages being tested depend on matches for pattern ./cmd/...
-ok  	ats-co-driver/tests/plugin/contracts	0.475s	coverage: [no statements]
+ok  	ats-co-driver/tests/plugin/contracts	0.274s	coverage: [no statements]
 ?   	ats-co-driver/tests/plugin/harness	[no test files]
+ok  	ats-co-driver/tests/plugin/integration	99.290s	coverage: [no statements]
+?   	ats-co-driver/tests/plugin/internal/reqimpl	[no test files]

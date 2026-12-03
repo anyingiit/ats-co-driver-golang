@@ -1,0 +1,17 @@
+{
+  "digest": "4458de846bf072120b0d501c7e55155aad74d18bb20452b9b6964fcd08ddb8fb",
+  "entries": 459,
+  "output": "docs/refactor/evidence/p5/build/t3-mac-20261203/baseline-tree.json"
+}
+{
+  "digest": "299b6010d28c000b726c31ca7b9a08290ef044f1a01163adc242dcaa6d9f943f",
+  "entries": 2,
+  "output": "docs/refactor/evidence/p5/build/t3-mac-20261203/go-tree.json"
+}
+{
+  "status": "FAIL",
+  "baselineDigest": "4458de846bf072120b0d501c7e55155aad74d18bb20452b9b6964fcd08ddb8fb",
+  "candidateDigest": "299b6010d28c000b726c31ca7b9a08290ef044f1a01163adc242dcaa6d9f943f",
+  "differences": 461,
+  "output": "docs/refactor/evidence/p5/build/t3-mac-20261203/compare-mac.json"
+}

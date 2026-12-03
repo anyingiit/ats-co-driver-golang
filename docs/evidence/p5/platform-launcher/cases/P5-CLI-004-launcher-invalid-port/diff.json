@@ -1,0 +1,17 @@
+{
+  "schema": "p5-tape-diff/v1",
+  "case": "P5-CLI-004-launcher-invalid-port",
+  "verdict": "FAIL",
+  "classification": "UNRESOLVED",
+  "reasons": [
+    "go exit=1 want 2"
+  ],
+  "fs": {
+    "onlyLegacy": [
+      "logs",
+      "map",
+      "voice"
+    ],
+    "onlyGo": []
+  }
+}

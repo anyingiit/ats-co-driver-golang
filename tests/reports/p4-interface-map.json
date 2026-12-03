@@ -1,8 +1,8 @@
 {
   "schema": "p4-interface-map/v1",
   "total": 1876,
-  "mapped": 164,
-  "missing": 1712,
+  "mapped": 166,
+  "missing": 1710,
   "missing_list": [
     "build.ts#FilePath",
     "build.ts#Bytes",
@@ -450,8 +450,6 @@
     "libs.ts#MapDataExitCode",
     "libs.ts#assertExists",
     "libs.ts#assert",
-    "libs.ts#Preconditions",
-    "libs.ts#UnreachableError",
     "libs.ts#translate",
     "libs.ts#add",
     "libs.ts#subtract",
@@ -1756,6 +1754,8 @@
     "libs.ts#LibErrorCode": "internal/libs/base/base.go",
     "libs.ts#LibError": "internal/libs/base/base.go",
     "libs.ts#ERROR_MESSAGES": "internal/libs/base/base.go",
+    "libs.ts#Preconditions": "internal/libs/base/compat_w1e.go",
+    "libs.ts#UnreachableError": "internal/libs/base/compat_w1e.go",
     "libs.ts#SplinePoint": "internal/libs/geom/geom.go",
     "libs.ts#LogLevel": "internal/libs/ioutil/ioutil.go",
     "libs.ts#Logger": "internal/parser/logger/logger.go",
@@ -1898,7 +1898,7 @@
     },
     "libs.ts": {
       "total": 112,
-      "mapped": 30
+      "mapped": 32
     },
     "map-data-appendix.ts": {
       "total": 48,

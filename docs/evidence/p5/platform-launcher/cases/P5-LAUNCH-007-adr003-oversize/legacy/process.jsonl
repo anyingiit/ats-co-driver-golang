@@ -1,0 +1,7 @@
+{"schema":"p5-process-trace/v1","elapsedMs":0,"event":"spawn","detail":{"impl":"legacy","cmd":"node","args":["launcher.mjs"],"cwd":"/tmp/p5-t2/app/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app"}}
+{"schema":"p5-process-trace/v1","elapsedMs":39,"event":"stdout","detail":"  ATS Co-Driver 1.0.4"}
+{"schema":"p5-process-trace/v1","elapsedMs":39,"event":"stdout","detail":"  Keep this window open while you play, closing it stops Co-Driver."}
+{"schema":"p5-process-trace/v1","elapsedMs":46,"event":"stdout","detail":"00:22:53 steam lookup: Could not locate Steam installation on macOS"}
+{"schema":"p5-process-trace/v1","elapsedMs":46,"event":"stdout","detail":"00:22:53 [game] warn Not found automatically, enter the game folder on this page"}
+{"schema":"p5-process-trace/v1","elapsedMs":12001,"event":"sigterm-sent","detail":null}
+{"schema":"p5-process-trace/v1","elapsedMs":12003,"event":"exit","detail":{"code":null,"signal":"SIGTERM"}}

@@ -1,0 +1,51 @@
+{
+  "schema": "p5-ui-t1-run/v1",
+  "generated": "2026-12-03T00:21:59.869Z",
+  "binary": "/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver",
+  "binarySha256": "a21738d36897074ba11022d1a70122693f929b38f473e594784664cd9cf7e24a",
+  "web": "/Users/user_laptop/Workspace/ats-co-driver/src/packages/apps/codriver/web",
+  "server": "http://127.0.0.1:60835",
+  "mode": "bug2-client",
+  "bug2Client": {
+    "scenario": "BUG2-client",
+    "cameraCalls": 95,
+    "firstBearing": 0,
+    "lastBearing": 199.99958821241967,
+    "bearings": [
+      0,
+      123.4,
+      123.39999999999998,
+      123.39999999999998,
+      123.39999999999998,
+      123.39999999999998,
+      123.39999999999998,
+      123.39999999999998,
+      123.39999999999998,
+      123.39999999999998,
+      123.39999999999998,
+      123.39999999999998
+    ],
+    "markerOptions": [
+      {
+        "elementClass": "truck-marker",
+        "subpixelPositioning": true,
+        "opts": [
+          "element",
+          "rotationAlignment",
+          "pitchAlignment",
+          "subpixelPositioning"
+        ]
+      },
+      {
+        "elementClass": "cityLabel",
+        "opts": [
+          "element"
+        ]
+      }
+    ],
+    "patchError": null,
+    "hasLegacy324": false,
+    "posUsesB": true,
+    "stateFallbackUsesPosBearing": true
+  }
+}

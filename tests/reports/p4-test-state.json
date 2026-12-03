@@ -1,26 +1,26 @@
 {
   "schema": "p4-test-state/v1",
-  "state": "skip-only",
-  "green": false,
+  "state": "green",
+  "green": true,
   "top": {
-    "pass": 1595,
+    "pass": 1469,
     "fail": 0,
-    "skip": 2
+    "skip": 4
   },
   "sub": {
-    "pass": 3409,
+    "pass": 3448,
     "fail": 0,
     "skip": 0
   },
-  "product_tests": 5006,
+  "product_tests": 4921,
   "p3_red_markers": 0,
   "infra_selftest_pass": 1,
   "failing_sample": [],
   "skips": [
+    "TestDefRealATSTree",
     "TestParserRealArchiveStreaming",
+    "TestParserRealFullChain",
     "TestSectorRealArchiveSample"
   ],
-  "unexpected_skips": [
-    "TestSectorRealArchiveSample"
-  ]
+  "unexpected_skips": []
 }

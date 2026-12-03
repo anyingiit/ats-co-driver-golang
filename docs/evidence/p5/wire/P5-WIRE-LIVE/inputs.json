@@ -1,0 +1,37 @@
+{
+  "schema": "p5/t4-inputs/v1",
+  "runId": "2026-12-03-p5-t4",
+  "capturedAt": "2026-12-03T00:21:10.959455+00:00",
+  "baseline": {
+    "kind": "dist 1.0.4",
+    "path": "/tmp/p5-dist/ATS Co-Driver 1.0.4",
+    "zipSha256": "8318229e045c7976",
+    "server": "Contents/Resources/app/server.mjs",
+    "node": "Contents/Resources/node/node v24.23.0",
+    "port": 18082
+  },
+  "candidate": {
+    "kind": "Go clean-room",
+    "commit": "c052964af9dac9c2936262f0db666a2f077180dc",
+    "binarySha256": "9ee395e80a6776ba302ddc9fcd9c8ac37960eeaa3e50ce42a87d20c905ebc394",
+    "port": 18083
+  },
+  "fixtures": {
+    "map": "real ATS parser output (270MB read-only symlinks)",
+    "graphSha256": "6619a992fc34b22694a430de4d2954fda85983a16d1500d72b5c4ed8b2e0f2b2",
+    "pluginStateSampleSha256": "7cf6eb9a3197f442d9611b0c3c5afa05c2b00d7d7b8b64d163178315997d553c"
+  },
+  "commands": {
+    "legacy": "CODRIVER_HOME=/tmp/p5t4/legacy-dist-home CODRIVER_PORT=18082 CODRIVER_PROGRAM_DIR=<app> CODRIVER_WEB_DIR=<app>/web CODRIVER_MAPLIBRE_DIR=<app>/maplibre CODRIVER_GAME_DOCS=/tmp/p5t4/game_docs CODRIVER_NO_BROWSER=1 <dist-node> <app>/server.mjs",
+    "go": "CODRIVER_TEST_MODE=1 /tmp/p5-ats --port=18083 --home=/tmp/p5t4/go-dist-home --map-dir=<real>/map/parser --graph-dir=<real>/map/gen --sprite-dir=<real>/map/sprites --game-docs=/tmp/p5t4/game_docs server",
+    "fakePlugin": "node scripts/p5/fake-plugin.mjs --port 25555 --frames 60 --interval 500",
+    "capture": "node scripts/p5/live-capture.mjs --base <url> --plugin-url http://127.0.0.1:25555 --home <home> --cmd <cli-wrapper> --out <evidence>/<impl>",
+    "wireDiff": "node scripts/p5/wire-contract-diff.mjs --legacy-fixture <evidence>/legacy --go-fixture <evidence>/go --out-dir <evidence>",
+    "behaviorDiff": "node scripts/p5/behavior-diff.mjs --baseline-dir <evidence>/legacy/behavior --candidate-dir <evidence>/go/behavior --out-dir <evidence>"
+  },
+  "notes": [
+    "fresh temp HOME for each impl; real map read-only symlinks",
+    "captures sequential; timestamps not synchronized",
+    "9 WS classes not triggered by fake plugin sequence"
+  ]
+}

@@ -190,7 +190,7 @@ func BuildMacPackage(o MacOptions) (MacResult, error) {
 	os.WriteFile(res.ManifestPath, append(b, '\n'), 0o644)
 	if !o.NoZip {
 		res.ZipPath = filepath.Join(o.Out, fmt.Sprintf("ATS-Co-Driver-%s-macOS.zip", o.Version))
-		if err := zipDir(o.Out, res.ZipPath); err != nil {
+		if err := zipDir(o.Out, res.ZipPath, o.Version); err != nil {
 			return res, err
 		}
 	}
@@ -250,12 +250,16 @@ func unsignedSHA(bin string) string {
 	return fileSHA(name)
 }
 
-func zipDir(dir, zipPath string) error {
-	stage, err := os.MkdirTemp(filepath.Dir(zipPath), "codriver-zip-")
+func zipDir(dir, zipPath, version string) error {
+	parent, err := os.MkdirTemp("", "codriver-zip-")
 	if err != nil {
 		return err
 	}
-	defer os.RemoveAll(stage)
+	defer os.RemoveAll(parent)
+	stage := filepath.Join(parent, "ATS Co-Driver "+version)
+	if err := os.MkdirAll(stage, 0o755); err != nil {
+		return err
+	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return err
@@ -281,7 +285,7 @@ func zipDir(dir, zipPath string) error {
 		}
 	}
 	os.Remove(zipPath)
-	cmd := exec.Command("ditto", "-c", "-k", "--norsrc", stage, zipPath)
+	cmd := exec.Command("ditto", "-c", "-k", "--norsrc", "--keepParent", stage, zipPath)
 	if out, err := cmd.CombinedOutput(); err != nil {
 		return fmt.Errorf("ditto: %s: %w", strings.TrimSpace(string(out)), err)
 	}

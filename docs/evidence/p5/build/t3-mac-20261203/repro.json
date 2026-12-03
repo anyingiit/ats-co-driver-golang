@@ -1,0 +1,10 @@
+{
+  "$schema": "p5/tree-digest-compare/v1",
+  "rules": "DB-03",
+  "baseline": "/tmp/p5-build/t3/build-go-mac-2",
+  "candidate": "/tmp/p5-build/t3/build-go-mac",
+  "baselineDigest": "c0c94674b071004b351a08a06076a23809fca58691141a6bdcdf3cc482ce151c",
+  "candidateDigest": "c0c94674b071004b351a08a06076a23809fca58691141a6bdcdf3cc482ce151c",
+  "status": "PASS",
+  "differences": []
+}

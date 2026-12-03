@@ -1,0 +1,370 @@
+# P5 behavior diff (scaffold run)
+
+- legacy: /tmp/p5t4/wire2/legacy/behavior
+- candidate: /tmp/p5t4/wire2/go/behavior
+- windowMs: 1000
+- status: **FAIL**
+- checks: {"total":40,"differences":360,"states":40,"routes":0,"events":0}
+
+## Differences
+
+- states[1].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[1].connected: type-or-value legacy=true 
+- states[1].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[1].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[1].timing: type-or-value legacy=null 
+- states[1].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[1].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[1].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[1].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[2].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[2].connected: type-or-value legacy=true 
+- states[2].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[2].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[2].timing: type-or-value legacy=null 
+- states[2].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[2].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[2].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[2].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[3].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[3].connected: type-or-value legacy=true 
+- states[3].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[3].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[3].timing: type-or-value legacy=null 
+- states[3].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[3].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[3].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[3].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[4].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[4].connected: type-or-value legacy=true 
+- states[4].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[4].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[4].timing: type-or-value legacy=null 
+- states[4].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[4].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[4].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[4].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[5].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[5].connected: type-or-value legacy=true 
+- states[5].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[5].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[5].timing: type-or-value legacy=null 
+- states[5].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[5].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[5].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[5].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[6].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[6].connected: type-or-value legacy=true 
+- states[6].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[6].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[6].timing: type-or-value legacy=null 
+- states[6].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[6].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[6].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[6].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[7].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[7].connected: type-or-value legacy=true 
+- states[7].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[7].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[7].timing: type-or-value legacy=null 
+- states[7].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[7].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[7].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[7].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[8].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[8].connected: type-or-value legacy=true 
+- states[8].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[8].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[8].timing: type-or-value legacy=null 
+- states[8].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[8].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[8].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[8].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[9].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[9].connected: type-or-value legacy=true 
+- states[9].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[9].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[9].timing: type-or-value legacy=null 
+- states[9].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[9].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[9].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[9].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[10].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[10].connected: type-or-value legacy=true 
+- states[10].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[10].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[10].timing: type-or-value legacy=null 
+- states[10].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[10].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[10].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[10].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[11].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[11].connected: type-or-value legacy=true 
+- states[11].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[11].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[11].timing: type-or-value legacy=null 
+- states[11].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[11].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[11].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[11].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[12].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[12].connected: type-or-value legacy=true 
+- states[12].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[12].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[12].timing: type-or-value legacy=null 
+- states[12].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[12].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[12].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[12].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[13].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[13].connected: type-or-value legacy=true 
+- states[13].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[13].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[13].timing: type-or-value legacy=null 
+- states[13].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[13].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[13].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[13].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[14].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[14].connected: type-or-value legacy=true 
+- states[14].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[14].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[14].timing: type-or-value legacy=null 
+- states[14].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[14].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[14].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[14].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[15].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[15].connected: type-or-value legacy=true 
+- states[15].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[15].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[15].timing: type-or-value legacy=null 
+- states[15].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[15].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[15].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[15].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[16].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[16].connected: type-or-value legacy=true 
+- states[16].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[16].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[16].timing: type-or-value legacy=null 
+- states[16].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[16].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[16].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[16].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[17].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[17].connected: type-or-value legacy=true 
+- states[17].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[17].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[17].timing: type-or-value legacy=null 
+- states[17].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[17].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[17].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[17].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[18].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[18].connected: type-or-value legacy=true 
+- states[18].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[18].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[18].timing: type-or-value legacy=null 
+- states[18].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[18].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[18].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[18].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[19].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[19].connected: type-or-value legacy=true 
+- states[19].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[19].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[19].timing: type-or-value legacy=null 
+- states[19].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[19].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[19].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[19].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[20].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[20].connected: type-or-value legacy=true 
+- states[20].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[20].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[20].timing: type-or-value legacy=null 
+- states[20].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[20].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[20].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[20].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[21].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[21].connected: type-or-value legacy=true 
+- states[21].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[21].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[21].timing: type-or-value legacy=null 
+- states[21].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[21].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[21].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[21].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[22].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[22].connected: type-or-value legacy=true 
+- states[22].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[22].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[22].timing: type-or-value legacy=null 
+- states[22].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[22].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[22].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[22].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[23].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[23].connected: type-or-value legacy=true 
+- states[23].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[23].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[23].timing: type-or-value legacy=null 
+- states[23].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[23].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[23].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[23].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[24].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[24].connected: type-or-value legacy=true 
+- states[24].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[24].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[24].timing: type-or-value legacy=null 
+- states[24].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[24].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[24].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[24].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[25].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[25].connected: type-or-value legacy=true 
+- states[25].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[25].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[25].timing: type-or-value legacy=null 
+- states[25].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[25].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[25].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[25].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[26].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[26].connected: type-or-value legacy=true 
+- states[26].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[26].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[26].timing: type-or-value legacy=null 
+- states[26].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[26].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[26].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[26].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[27].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[27].connected: type-or-value legacy=true 
+- states[27].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[27].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[27].timing: type-or-value legacy=null 
+- states[27].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[27].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[27].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[27].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[28].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[28].connected: type-or-value legacy=true 
+- states[28].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[28].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[28].timing: type-or-value legacy=null 
+- states[28].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[28].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[28].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[28].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[29].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[29].connected: type-or-value legacy=true 
+- states[29].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[29].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[29].timing: type-or-value legacy=null 
+- states[29].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[29].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[29].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[29].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[30].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[30].connected: type-or-value legacy=true 
+- states[30].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[30].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[30].timing: type-or-value legacy=null 
+- states[30].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[30].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[30].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[30].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[31].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[31].connected: type-or-value legacy=true 
+- states[31].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[31].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[31].timing: type-or-value legacy=null 
+- states[31].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[31].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[31].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[31].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[32].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[32].connected: type-or-value legacy=true 
+- states[32].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[32].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[32].timing: type-or-value legacy=null 
+- states[32].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[32].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[32].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[32].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[33].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[33].connected: type-or-value legacy=true 
+- states[33].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[33].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[33].timing: type-or-value legacy=null 
+- states[33].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[33].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[33].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[33].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[34].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[34].connected: type-or-value legacy=true 
+- states[34].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[34].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[34].timing: type-or-value legacy=null 
+- states[34].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[34].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[34].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[34].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[35].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[35].connected: type-or-value legacy=true 
+- states[35].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[35].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[35].timing: type-or-value legacy=null 
+- states[35].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[35].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[35].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[35].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[36].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[36].connected: type-or-value legacy=true 
+- states[36].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[36].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[36].timing: type-or-value legacy=null 
+- states[36].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[36].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[36].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[36].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[37].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[37].connected: type-or-value legacy=true 
+- states[37].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[37].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[37].timing: type-or-value legacy=null 
+- states[37].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[37].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[37].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[37].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[38].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[38].connected: type-or-value legacy=true 
+- states[38].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[38].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[38].timing: type-or-value legacy=null 
+- states[38].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[38].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[38].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[38].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[39].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[39].connected: type-or-value legacy=true 
+- states[39].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[39].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[39].timing: type-or-value legacy=null 
+- states[39].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[39].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[39].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[39].truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- states[40].t: outside-time-window legacy=1796257231463 candidate=1796257235627
+- states[40].connected: type-or-value legacy=true 
+- states[40].job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- states[40].plan: type-or-value legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} 
+- states[40].timing: type-or-value legacy=null 
+- states[40].truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- states[40].truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- states[40].truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- states[40].truck.speedMps: missing-baseline legacy="<missing>" candidate=22

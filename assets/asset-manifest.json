@@ -25,7 +25,7 @@
     },
     "web": {
       "files": 9,
-      "bytes": 195625
+      "bytes": 196573
     }
   },
   "files": [
@@ -1151,8 +1151,8 @@
     },
     {
       "path": "assets/web/app.js",
-      "sha256": "0acebc89ad9bd48a4b2324955f288d270e9d9f9104f42657d1758e87d95cbe7c",
-      "size": 73320,
+      "sha256": "e9eee46ed4bae21bbb6641fd6ad9227e96640a6bbc5be93eacb14def792c816a",
+      "size": 74268,
       "source": "src/packages/apps/codriver/web/app.js",
       "category": "web",
       "license": "GPL-3.0-or-later (ATS Co-Driver project)"

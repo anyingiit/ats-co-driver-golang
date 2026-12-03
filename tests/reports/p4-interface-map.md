@@ -1,3 +1,3 @@
 # P4 interface map (generated)
 
-- declarations: 1876, mapped: 164, missing: 1712
+- declarations: 1876, mapped: 166, missing: 1710

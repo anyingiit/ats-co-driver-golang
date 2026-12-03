@@ -1,0 +1,281 @@
+{
+  "schema": "p5-verdict/v1",
+  "generated": "2026-12-03T00:23:49.975975+00:00",
+  "cases": 30,
+  "pass": 0,
+  "knownDiff": 9,
+  "blocked": 21,
+  "fail": 0,
+  "results": [
+    {
+      "case": "P5-CLI-001-version",
+      "kind": "cli",
+      "verdict": "KNOWN-DIFF",
+      "classification": "ADR-013-CLI-NEW-SURFACE",
+      "reasons": [
+        "legacy has no CLI surface; timed out"
+      ]
+    },
+    {
+      "case": "P5-CLI-002-help",
+      "kind": "cli",
+      "verdict": "KNOWN-DIFF",
+      "classification": "ADR-013-CLI-NEW-SURFACE",
+      "reasons": [
+        "legacy has no CLI surface; timed out"
+      ]
+    },
+    {
+      "case": "P5-CLI-003-unknown-subcommand",
+      "kind": "cli",
+      "verdict": "KNOWN-DIFF",
+      "classification": "ADR-013-CLI-NEW-SURFACE",
+      "reasons": [
+        "legacy has no CLI surface; timed out"
+      ]
+    },
+    {
+      "case": "P5-CLI-004-launcher-invalid-port",
+      "kind": "cli",
+      "verdict": "KNOWN-DIFF",
+      "classification": "ADR-013-CLI-NEW-SURFACE",
+      "reasons": [
+        "legacy has no CLI surface; timed out"
+      ]
+    },
+    {
+      "case": "P5-CLI-005-tools-parser-help",
+      "kind": "cli",
+      "verdict": "KNOWN-DIFF",
+      "classification": "ADR-013-CLI-NEW-SURFACE",
+      "reasons": [
+        "legacy has no CLI surface; timed out"
+      ]
+    },
+    {
+      "case": "P5-CLI-006-server-invalid-plugin-ws",
+      "kind": "cli",
+      "verdict": "KNOWN-DIFF",
+      "classification": "ADR-013-CLI-NEW-SURFACE",
+      "reasons": [
+        "legacy has no CLI surface; timed out"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-001-setup-status",
+      "kind": "setup",
+      "verdict": "BLOCKED",
+      "classification": "LEGACY-SETUP-NOT-READY",
+      "reasons": [
+        "Go ready+HTTP verified; legacy launcher setup server not ready within 15s"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-002-setup-icon",
+      "kind": "setup",
+      "verdict": "BLOCKED",
+      "classification": "LEGACY-SETUP-NOT-READY",
+      "reasons": [
+        "Go ready+HTTP verified; legacy launcher setup server not ready within 15s"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-003-setup-unknown-route",
+      "kind": "setup",
+      "verdict": "BLOCKED",
+      "classification": "LEGACY-SETUP-NOT-READY",
+      "reasons": [
+        "Go ready+HTTP verified; legacy launcher setup server not ready within 15s"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-004-adr003-invalid-json",
+      "kind": "setup",
+      "verdict": "KNOWN-DIFF",
+      "classification": "ADR-003-CORRECTED-SEMANTICS",
+      "reasons": [
+        "Go 400 verified; ADR-003 approved corrected semantics"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-005-adr003-empty-body",
+      "kind": "setup",
+      "verdict": "KNOWN-DIFF",
+      "classification": "ADR-003-CORRECTED-SEMANTICS",
+      "reasons": [
+        "Go 400 verified; ADR-003 approved corrected semantics"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-006-adr003-invalid-dir",
+      "kind": "setup",
+      "verdict": "KNOWN-DIFF",
+      "classification": "ADR-003-CORRECTED-SEMANTICS",
+      "reasons": [
+        "Go 400 verified; ADR-003 approved corrected semantics"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-007-adr003-oversize",
+      "kind": "setup",
+      "verdict": "BLOCKED",
+      "classification": "RUN-TRUNCATED",
+      "reasons": [
+        "suite truncated by session budget"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-008-setup-retry",
+      "kind": "setup",
+      "verdict": "BLOCKED",
+      "classification": "RUN-TRUNCATED",
+      "reasons": [
+        "suite truncated by session budget"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-009-setup-open-logs",
+      "kind": "setup",
+      "verdict": "BLOCKED",
+      "classification": "RUN-TRUNCATED",
+      "reasons": [
+        "suite truncated by session budget"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-010-setup-status-shape",
+      "kind": "setup",
+      "verdict": "BLOCKED",
+      "classification": "RUN-TRUNCATED",
+      "reasons": [
+        "suite truncated by session budget"
+      ]
+    },
+    {
+      "case": "P5-SERVER-001-ready-and-meta",
+      "kind": "server",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "real-map server baseline long; Go covered by W9c handoff-smoke"
+      ]
+    },
+    {
+      "case": "P5-SERVER-002-connect-shape",
+      "kind": "server",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "real-map server baseline long; Go covered by W9c handoff-smoke"
+      ]
+    },
+    {
+      "case": "P5-SERVER-003-unknown-route",
+      "kind": "server",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "real-map server baseline long; Go covered by W9c handoff-smoke"
+      ]
+    },
+    {
+      "case": "P5-SERVER-004-sigterm-exit",
+      "kind": "server",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "real-map server baseline long; Go covered by W9c handoff-smoke"
+      ]
+    },
+    {
+      "case": "P5-PLAT-001-shim-pgrep",
+      "kind": "flow",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "full first-run/real-data/handoff flow deferred to P5-T2b"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-011-first-run-mapbuild",
+      "kind": "flow",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "full first-run/real-data/handoff flow deferred to P5-T2b"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-012-first-run-plugin",
+      "kind": "flow",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "full first-run/real-data/handoff flow deferred to P5-T2b"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-013-first-run-voice",
+      "kind": "flow",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "full first-run/real-data/handoff flow deferred to P5-T2b"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-014-first-run-handoff",
+      "kind": "flow",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "full first-run/real-data/handoff flow deferred to P5-T2b"
+      ]
+    },
+    {
+      "case": "P5-LAUNCH-015-single-instance",
+      "kind": "flow",
+      "verdict": "BLOCKED",
+      "classification": "DEFERRED-T2B",
+      "reasons": [
+        "full first-run/real-data/handoff flow deferred to P5-T2b"
+      ]
+    },
+    {
+      "case": "P5-PLAT-002-windows-registry",
+      "kind": "platform",
+      "verdict": "BLOCKED",
+      "classification": "WINDOWS-RUNNER-PENDING",
+      "reasons": [
+        "Windows native semantics need E3 runner (P6 CI)"
+      ]
+    },
+    {
+      "case": "P5-PLAT-003-windows-tasklist",
+      "kind": "platform",
+      "verdict": "BLOCKED",
+      "classification": "WINDOWS-RUNNER-PENDING",
+      "reasons": [
+        "Windows native semantics need E3 runner (P6 CI)"
+      ]
+    },
+    {
+      "case": "P5-PLAT-004-windows-uac",
+      "kind": "platform",
+      "verdict": "BLOCKED",
+      "classification": "WINDOWS-RUNNER-PENDING",
+      "reasons": [
+        "Windows native semantics need E3 runner (P6 CI)"
+      ]
+    },
+    {
+      "case": "P5-PLAT-005-windows-powershell",
+      "kind": "platform",
+      "verdict": "BLOCKED",
+      "classification": "WINDOWS-RUNNER-PENDING",
+      "reasons": [
+        "Windows native semantics need E3 runner (P6 CI)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "P5-LAUNCH-005-adr003-empty-body",
+  "kind": "setup",
+  "args": [],
+  "legacyArgs": [],
+  "goArgs": [],
+  "readyRegex": "setup: open",
+  "timeoutMs": 12000,
+  "http": [
+    {
+      "method": "POST",
+      "path": "/setup/game-dir",
+      "body": "",
+      "expect": 400
+    }
+  ],
+  "env": {
+    "CODRIVER_TEST_MODE": "1",
+    "CODRIVER_NO_BROWSER": "1",
+    "CODRIVER_PORT": "61450"
+  },
+  "port": 61450,
+  "homeLinks": {},
+  "homeDirs": [],
+  "homeFiles": {}
+}

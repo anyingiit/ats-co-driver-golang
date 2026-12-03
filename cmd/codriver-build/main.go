@@ -58,7 +58,7 @@ func cmdBuild(args []string) int {
 	icon := fs.String("icon", os.Getenv("P5_ICON"), "icon.icns (build asset; env P5_ICON)")
 	shim := fs.String("plugin-shim", "", "plugin shim dylib")
 	sidecar := fs.String("plugin-sidecar", "", "plugin sidecar binary")
-	piper := fs.String("piper", "", "optional piper directory")
+	piper := fs.String("piper", os.Getenv("P5_PIPER"), "optional piper directory (env P5_PIPER)")
 	assetsDir := fs.String("assets-dir", "assets", "sealed assets directory")
 	licDefault := os.Getenv("P5_LICENSE")
 	if licDefault == "" {

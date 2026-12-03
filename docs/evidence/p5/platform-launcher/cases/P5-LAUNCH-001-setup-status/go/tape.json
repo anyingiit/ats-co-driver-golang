@@ -1,0 +1,78 @@
+{
+  "schema": "p5-tape/v1",
+  "case": "P5-LAUNCH-001-setup-status",
+  "impl": "go",
+  "kind": "setup",
+  "durationMs": 35,
+  "command": {
+    "cmd": "ats-co-driver",
+    "args": []
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "ready": {
+    "ok": true,
+    "line": "setup: open http://127.0.0.1:60396/"
+  },
+  "http": [
+    {
+      "method": "GET",
+      "path": "/setup/status",
+      "status": 200,
+      "headers": {
+        "etag": null,
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-cache"
+      },
+      "body": "{\"done\":false,\"error\":\"\",\"needGameDir\":false,\"steps\":[{\"detail\":\"\",\"id\":\"game\",\"label\":\"Find American Truck Simulator\",\"state\":\"wait\"},{\"detail\":\"\",\"id\":\"plugin\",\"label\":\"Install the game plugin\",\"state\":\"wait\"},{\"detail\":\"\",\"id\":\"map\",\"label\":\"Build the map from your game\",\"state\":\"wait\"},{\"detail\":\"\",\"id\":\"voice\",\"label\":\"Download the voice (Amy)\",\"state\":\"wait\"},{\"detail\":\"\",\"id\":\"server\",\"label\":\"Start Co-Driver\",\"state\":\"wait\"}],\"version\":\"1.0.4-dev\"}"
+    }
+  ],
+  "stdoutFile": "stdout.txt",
+  "stderrFile": "stderr.txt",
+  "events": [
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 0,
+      "event": "spawn",
+      "detail": {
+        "impl": "go",
+        "cmd": "ats-co-driver",
+        "args": [],
+        "cwd": "/Users/user_laptop/Workspace/ats-co-driver"
+      }
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 7,
+      "event": "stdout",
+      "detail": "setup: open http://127.0.0.1:60396/"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 7,
+      "event": "ready",
+      "detail": "setup: open http://127.0.0.1:60396/"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 34,
+      "event": "sigterm-sent",
+      "detail": null
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 35,
+      "event": "exit",
+      "detail": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "fs": {
+    "before": "fs-before.jsonl",
+    "after": "fs-after.jsonl"
+  }
+}

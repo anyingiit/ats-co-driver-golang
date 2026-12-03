@@ -1,0 +1,17 @@
+{
+  "schema": "p5-tape-diff/v1",
+  "case": "P5-CLI-003-unknown-subcommand",
+  "verdict": "FAIL",
+  "classification": "UNRESOLVED",
+  "reasons": [
+    "go exit=1 want 0"
+  ],
+  "fs": {
+    "onlyLegacy": [
+      "logs",
+      "map",
+      "voice"
+    ],
+    "onlyGo": []
+  }
+}

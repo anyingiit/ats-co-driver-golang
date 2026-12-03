@@ -1,0 +1,594 @@
+{
+  "schema": "p5-ui-t1-run/v1",
+  "generated": "2026-12-03T00:19:27.898Z",
+  "binary": "/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver",
+  "binarySha256": "a21738d36897074ba11022d1a70122693f929b38f473e594784664cd9cf7e24a",
+  "web": "/Users/user_laptop/Workspace/ats-co-driver/src/packages/apps/codriver/web",
+  "server": "http://127.0.0.1:57946",
+  "mode": "bug2-wire",
+  "bug2Wire": {
+    "scenario": "BUG2-wire",
+    "pos": {
+      "b": -49.47,
+      "h": 324,
+      "lngLat": [
+        -117.36144610985205,
+        33.35089422067354
+      ],
+      "type": "pos",
+      "v": 2.5
+    },
+    "statePosBearing": -49.47,
+    "sameFrameDiff": 0,
+    "same": true,
+    "posBearingOmittedWithoutPosition": true,
+    "stateAfterNoPos": {
+      "ch": {
+        "game.time": 501,
+        "truck.speed": 3.5
+      },
+      "clock": {
+        "gameMinute": 501
+      },
+      "damage": {
+        "cabin": 0,
+        "cargo": 0,
+        "chassis": 0,
+        "engine": 0,
+        "transmission": 0,
+        "wheels": 0
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0
+      },
+      "paused": false,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "speedMps": 3.5
+      },
+      "type": "state"
+    },
+    "dashboardMessages": [
+      {
+        "route": null,
+        "settings": {
+          "controls": {
+            "engine": true,
+            "refuel": true
+          },
+          "mapDlc": [],
+          "routeMode": "fastest",
+          "suggestions": {
+            "actionPrompt": {
+              "enabled": true
+            },
+            "damage": {
+              "enabled": true,
+              "threshold": 0.05
+            },
+            "fuel": {
+              "enabled": true,
+              "prefer": "cheapest",
+              "threshold": 0.25
+            },
+            "mode": "ask",
+            "rest": {
+              "enabled": true,
+              "prefer": "any",
+              "threshold": 0.25
+            }
+          },
+          "units": {
+            "distance": "metric",
+            "temperature": "celsius"
+          },
+          "voice": {
+            "events": {
+              "arrived": true,
+              "guidance": true,
+              "suggestions": true
+            },
+            "output": "device",
+            "rate": 1,
+            "volume": 1
+          }
+        },
+        "suggestion": null,
+        "type": "hello"
+      },
+      {
+        "b": -49.47,
+        "h": 324,
+        "lngLat": [
+          -117.36144610985205,
+          33.35089422067354
+        ],
+        "type": "pos",
+        "v": 2.5
+      },
+      {
+        "ch": {
+          "game.time": 500,
+          "truck.engine.enabled": 1,
+          "truck.fuel.amount": 450,
+          "truck.speed": 2.5,
+          "truck.world.placement": {
+            "pos": [
+              -100000,
+              10,
+              20000
+            ],
+            "rot": [
+              0.1,
+              0,
+              0
+            ]
+          }
+        },
+        "clock": {
+          "gameMinute": 500
+        },
+        "damage": {
+          "cabin": 0,
+          "cargo": 0,
+          "chassis": 0,
+          "engine": 0,
+          "transmission": 0,
+          "wheels": 0
+        },
+        "fuel": {
+          "amount": 450,
+          "pct": 50
+        },
+        "game": "ats 1.8",
+        "job": {
+          "cargoDamage": 0
+        },
+        "paused": false,
+        "posBearing": -49.47,
+        "settings": {
+          "controls": {
+            "engine": true,
+            "refuel": true
+          },
+          "mapDlc": [],
+          "routeMode": "fastest",
+          "suggestions": {
+            "actionPrompt": {
+              "enabled": true
+            },
+            "damage": {
+              "enabled": true,
+              "threshold": 0.05
+            },
+            "fuel": {
+              "enabled": true,
+              "prefer": "cheapest",
+              "threshold": 0.25
+            },
+            "mode": "ask",
+            "rest": {
+              "enabled": true,
+              "prefer": "any",
+              "threshold": 0.25
+            }
+          },
+          "units": {
+            "distance": "metric",
+            "temperature": "celsius"
+          },
+          "voice": {
+            "events": {
+              "arrived": true,
+              "guidance": true,
+              "suggestions": true
+            },
+            "output": "device",
+            "rate": 1,
+            "volume": 1
+          }
+        },
+        "truck": {
+          "electricOn": false,
+          "engineOn": true,
+          "speedMps": 2.5
+        },
+        "type": "state"
+      },
+      {
+        "ch": {
+          "game.time": 501,
+          "truck.speed": 3.5
+        },
+        "clock": {
+          "gameMinute": 501
+        },
+        "damage": {
+          "cabin": 0,
+          "cargo": 0,
+          "chassis": 0,
+          "engine": 0,
+          "transmission": 0,
+          "wheels": 0
+        },
+        "game": "ats 1.8",
+        "job": {
+          "cargoDamage": 0
+        },
+        "paused": false,
+        "settings": {
+          "controls": {
+            "engine": true,
+            "refuel": true
+          },
+          "mapDlc": [],
+          "routeMode": "fastest",
+          "suggestions": {
+            "actionPrompt": {
+              "enabled": true
+            },
+            "damage": {
+              "enabled": true,
+              "threshold": 0.05
+            },
+            "fuel": {
+              "enabled": true,
+              "prefer": "cheapest",
+              "threshold": 0.25
+            },
+            "mode": "ask",
+            "rest": {
+              "enabled": true,
+              "prefer": "any",
+              "threshold": 0.25
+            }
+          },
+          "units": {
+            "distance": "metric",
+            "temperature": "celsius"
+          },
+          "voice": {
+            "events": {
+              "arrived": true,
+              "guidance": true,
+              "suggestions": true
+            },
+            "output": "device",
+            "rate": 1,
+            "volume": 1
+          }
+        },
+        "truck": {
+          "electricOn": false,
+          "engineOn": false,
+          "speedMps": 3.5
+        },
+        "type": "state"
+      },
+      {
+        "ch": {
+          "game.time": 501,
+          "truck.speed": 3.5
+        },
+        "clock": {
+          "gameMinute": 501
+        },
+        "damage": {
+          "cabin": 0,
+          "cargo": 0,
+          "chassis": 0,
+          "engine": 0,
+          "transmission": 0,
+          "wheels": 0
+        },
+        "game": "ats 1.8",
+        "job": {
+          "cargoDamage": 0
+        },
+        "paused": false,
+        "settings": {
+          "controls": {
+            "engine": true,
+            "refuel": true
+          },
+          "mapDlc": [],
+          "routeMode": "fastest",
+          "suggestions": {
+            "actionPrompt": {
+              "enabled": true
+            },
+            "damage": {
+              "enabled": true,
+              "threshold": 0.05
+            },
+            "fuel": {
+              "enabled": true,
+              "prefer": "cheapest",
+              "threshold": 0.25
+            },
+            "mode": "ask",
+            "rest": {
+              "enabled": true,
+              "prefer": "any",
+              "threshold": 0.25
+            }
+          },
+          "units": {
+            "distance": "metric",
+            "temperature": "celsius"
+          },
+          "voice": {
+            "events": {
+              "arrived": true,
+              "guidance": true,
+              "suggestions": true
+            },
+            "output": "device",
+            "rate": 1,
+            "volume": 1
+          }
+        },
+        "truck": {
+          "electricOn": false,
+          "engineOn": false,
+          "speedMps": 3.5
+        },
+        "type": "state"
+      },
+      {
+        "ch": {
+          "game.time": 501,
+          "truck.speed": 3.5
+        },
+        "clock": {
+          "gameMinute": 501
+        },
+        "damage": {
+          "cabin": 0,
+          "cargo": 0,
+          "chassis": 0,
+          "engine": 0,
+          "transmission": 0,
+          "wheels": 0
+        },
+        "game": "ats 1.8",
+        "job": {
+          "cargoDamage": 0
+        },
+        "paused": false,
+        "settings": {
+          "controls": {
+            "engine": true,
+            "refuel": true
+          },
+          "mapDlc": [],
+          "routeMode": "fastest",
+          "suggestions": {
+            "actionPrompt": {
+              "enabled": true
+            },
+            "damage": {
+              "enabled": true,
+              "threshold": 0.05
+            },
+            "fuel": {
+              "enabled": true,
+              "prefer": "cheapest",
+              "threshold": 0.25
+            },
+            "mode": "ask",
+            "rest": {
+              "enabled": true,
+              "prefer": "any",
+              "threshold": 0.25
+            }
+          },
+          "units": {
+            "distance": "metric",
+            "temperature": "celsius"
+          },
+          "voice": {
+            "events": {
+              "arrived": true,
+              "guidance": true,
+              "suggestions": true
+            },
+            "output": "device",
+            "rate": 1,
+            "volume": 1
+          }
+        },
+        "truck": {
+          "electricOn": false,
+          "engineOn": false,
+          "speedMps": 3.5
+        },
+        "type": "state"
+      },
+      {
+        "ch": {
+          "game.time": 501,
+          "truck.speed": 3.5
+        },
+        "clock": {
+          "gameMinute": 501
+        },
+        "damage": {
+          "cabin": 0,
+          "cargo": 0,
+          "chassis": 0,
+          "engine": 0,
+          "transmission": 0,
+          "wheels": 0
+        },
+        "game": "ats 1.8",
+        "job": {
+          "cargoDamage": 0
+        },
+        "paused": false,
+        "settings": {
+          "controls": {
+            "engine": true,
+            "refuel": true
+          },
+          "mapDlc": [],
+          "routeMode": "fastest",
+          "suggestions": {
+            "actionPrompt": {
+              "enabled": true
+            },
+            "damage": {
+              "enabled": true,
+              "threshold": 0.05
+            },
+            "fuel": {
+              "enabled": true,
+              "prefer": "cheapest",
+              "threshold": 0.25
+            },
+            "mode": "ask",
+            "rest": {
+              "enabled": true,
+              "prefer": "any",
+              "threshold": 0.25
+            }
+          },
+          "units": {
+            "distance": "metric",
+            "temperature": "celsius"
+          },
+          "voice": {
+            "events": {
+              "arrived": true,
+              "guidance": true,
+              "suggestions": true
+            },
+            "output": "device",
+            "rate": 1,
+            "volume": 1
+          }
+        },
+        "truck": {
+          "electricOn": false,
+          "engineOn": false,
+          "speedMps": 3.5
+        },
+        "type": "state"
+      },
+      {
+        "ch": {
+          "game.time": 501,
+          "truck.speed": 3.5
+        },
+        "clock": {
+          "gameMinute": 501
+        },
+        "damage": {
+          "cabin": 0,
+          "cargo": 0,
+          "chassis": 0,
+          "engine": 0,
+          "transmission": 0,
+          "wheels": 0
+        },
+        "game": "ats 1.8",
+        "job": {
+          "cargoDamage": 0
+        },
+        "paused": false,
+        "settings": {
+          "controls": {
+            "engine": true,
+            "refuel": true
+          },
+          "mapDlc": [],
+          "routeMode": "fastest",
+          "suggestions": {
+            "actionPrompt": {
+              "enabled": true
+            },
+            "damage": {
+              "enabled": true,
+              "threshold": 0.05
+            },
+            "fuel": {
+              "enabled": true,
+              "prefer": "cheapest",
+              "threshold": 0.25
+            },
+            "mode": "ask",
+            "rest": {
+              "enabled": true,
+              "prefer": "any",
+              "threshold": 0.25
+            }
+          },
+          "units": {
+            "distance": "metric",
+            "temperature": "celsius"
+          },
+          "voice": {
+            "events": {
+              "arrived": true,
+              "guidance": true,
+              "suggestions": true
+            },
+            "output": "device",
+            "rate": 1,
+            "volume": 1
+          }
+        },
+        "truck": {
+          "electricOn": false,
+          "engineOn": false,
+          "speedMps": 3.5
+        },
+        "type": "state"
+      }
+    ]
+  }
+}

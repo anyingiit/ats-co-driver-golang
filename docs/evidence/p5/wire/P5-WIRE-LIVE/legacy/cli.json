@@ -1,0 +1,21 @@
+{
+  "commands": [
+    {
+      "args": [
+        "help"
+      ],
+      "exit": 124,
+      "stdout": "\n  ATS Co-Driver 1.0.4\n  Keep this window open while you play, closing it stops Co-Driver.\n\n00:20:21 [game] ok /Users/user_laptop/Library/Application Support/Steam/steamapps/common/American Truck Simulator\n00:20:21 [plugin] ok Already installed\n00:20:21 [map] ok Up to date\n00:20:21 [voice] ok Amy is ready\n00:20:23 loading map + graph data (takes a minute)...\nreading usa map JSON files...\nℹ \u001b[33m304150\u001b[39m nodes\nℹ \u001b[33m41675\u001b[39m roads\nℹ \u001b[33m212\u001b[39m roadLooks\nℹ \u001b[33m17702\u001b[39m prefabs\nℹ \u001b[33m776\u001b[39m companies\nℹ \u001b[33m99\u001b[39m companyDefs\nℹ \u001b[33m0\u001b[39m ferries\nℹ \u001b[33m1391\u001b[39m prefabDescriptions\nℹ \u001b[33m50\u001b[39m cities\nℹ \u001b[33m3\u001b[39m countries\nℹ \u001b[33m940\u001b[39m signDescriptions\nℹ \u001b[33m34032\u001b[39m signs\nℹ \u001b[33m4411\u001b[39m pois\nℹ preserved \u001b[33m109266\u001b[39m / \u001b[33m304150\u001b[39m (36%) nodes\nreading usa graph data...\n66656 graph nodes\n571 service areas\nreading usa roundabouts data...\ncould not find usa roundabout data\nbuilding road and prefab rtree...\nbuilding graph node rtree...\nbuilding road rtree...\nbuilding sign rtree...\nunexpected road number for tx f1701\nunexpected road number for tx f558\nunexpected road number for tx l151\nunexpected road number for tx f3451\nunexpected road number for tx f3230\nunexpected road number for tx s380\nunexpected road number for tx f1727\nunexpected road number for tx f297\nunexpected road number for tx f3489\nunexpected road number for tx s24\nunexpected road number for tx s17\nunexpected road number for nv shields\nunexpected road number for az shields\n786 exit signs\n2040 name signs\n679 road number signs\nbuilding poi rtree...\n00:20:26 map DLCs mounted by the game: ARIZONA NEVADA; 15/70 guards enabled\n00:20:26 map data ready in 3 s: 66656 graph nodes, 571 service areas\n00:20:26 indexing map tiles...\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "version"
+      ],
+      "exit": 124,
+      "stdout": "\n  ATS Co-Driver 1.0.4\n  Keep this window open while you play, closing it stops Co-Driver.\n\n00:20:26 [game] ok /Users/user_laptop/Library/Application Support/Steam/steamapps/common/American Truck Simulator\n00:20:26 [plugin] ok Already installed\n00:20:26 [map] ok Up to date\n00:20:26 [voice] ok Amy is ready\n00:20:28 loading map + graph data (takes a minute)...\nreading usa map JSON files...\nℹ \u001b[33m304150\u001b[39m nodes\nℹ \u001b[33m41675\u001b[39m roads\nℹ \u001b[33m212\u001b[39m roadLooks\nℹ \u001b[33m17702\u001b[39m prefabs\nℹ \u001b[33m776\u001b[39m companies\nℹ \u001b[33m99\u001b[39m companyDefs\nℹ \u001b[33m0\u001b[39m ferries\nℹ \u001b[33m1391\u001b[39m prefabDescriptions\nℹ \u001b[33m50\u001b[39m cities\nℹ \u001b[33m3\u001b[39m countries\nℹ \u001b[33m940\u001b[39m signDescriptions\nℹ \u001b[33m34032\u001b[39m signs\nℹ \u001b[33m4411\u001b[39m pois\nℹ preserved \u001b[33m109266\u001b[39m / \u001b[33m304150\u001b[39m (36%) nodes\nreading usa graph data...\n66656 graph nodes\n571 service areas\nreading usa roundabouts data...\ncould not find usa roundabout data\nbuilding road and prefab rtree...\nbuilding graph node rtree...\n",
+      "stderr": ""
+    }
+  ],
+  "errors": []
+}

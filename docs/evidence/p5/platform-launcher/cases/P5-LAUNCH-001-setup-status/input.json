@@ -1,0 +1,25 @@
+{
+  "id": "P5-LAUNCH-001-setup-status",
+  "kind": "setup",
+  "args": [],
+  "legacyArgs": [],
+  "goArgs": [],
+  "readyRegex": "setup: open",
+  "timeoutMs": 12000,
+  "http": [
+    {
+      "method": "GET",
+      "path": "/setup/status",
+      "expect": 200
+    }
+  ],
+  "env": {
+    "CODRIVER_TEST_MODE": "1",
+    "CODRIVER_NO_BROWSER": "1",
+    "CODRIVER_PORT": "60396"
+  },
+  "port": 60396,
+  "homeLinks": {},
+  "homeDirs": [],
+  "homeFiles": {}
+}

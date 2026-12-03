@@ -1,0 +1,165 @@
+{
+  "schema": "p5-ui-t1-run/v1",
+  "generated": "2026-12-03T00:20:24.710Z",
+  "binary": "/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver",
+  "binarySha256": "a21738d36897074ba11022d1a70122693f929b38f473e594784664cd9cf7e24a",
+  "web": "/Users/user_laptop/Workspace/ats-co-driver/src/packages/apps/codriver/web",
+  "server": "http://127.0.0.1:58721",
+  "mode": "bug1-negative",
+  "bug1Negative": {
+    "scenario": "BUG1-negative",
+    "viewport": {
+      "width": 402,
+      "height": 791,
+      "dpr": 3
+    },
+    "frames": 239,
+    "uniqueValues": 2,
+    "maxAdjacentPx": 1,
+    "flips": 117,
+    "avgCenterY": 569.5983263598326,
+    "minY": 569,
+    "maxY": 570,
+    "layout": {
+      "inner": [
+        402,
+        791
+      ],
+      "map": 791,
+      "app": 791,
+      "appStyle": "\"map\" minmax(0px, 1fr) / 100%",
+      "dock": null,
+      "console": "none"
+    },
+    "markerOptions": [
+      {
+        "elementClass": "truck-marker",
+        "subpixelPositioning": false,
+        "opts": [
+          "element",
+          "rotationAlignment",
+          "pitchAlignment",
+          "subpixelPositioning"
+        ]
+      },
+      {
+        "elementClass": "cityLabel",
+        "subpixelPositioning": false,
+        "opts": [
+          "element",
+          "subpixelPositioning"
+        ]
+      }
+    ],
+    "diagnostics": {
+      "errors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "ct: AJAXError: Not Found (404): http://127.0.0.1:58721/sprites@2x.json\n    at http://127.0.0.1:58721/maplibre/maplibre-gl.js:42:9971\n    at Generator.next (<anonymous>)\n    at a (http://127.0.0.1:58721/maplibre/maplibre-gl.js:42:139)"
+      ]
+    },
+    "screenshot": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/ui/t1/bug1-negative.png",
+    "cameraTail": [
+      {
+        "bearing": 9.550647074202232,
+        "pitch": 48.99999999992542,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      },
+      {
+        "bearing": 9.787079294610578,
+        "pitch": 48.99999999994475,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      },
+      {
+        "bearing": 9.899934789705071,
+        "pitch": 48.99999999995477,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      },
+      {
+        "bearing": 9.972485878104237,
+        "pitch": 48.99999999996107,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      },
+      {
+        "bearing": 10.066458497359179,
+        "pitch": 48.99999999996812,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      }
+    ],
+    "framesRaw": [
+      {
+        "x": 201,
+        "y": 569,
+        "t": 2181.199999988079
+      },
+      {
+        "x": 201,
+        "y": 570,
+        "t": 2182.5
+      },
+      {
+        "x": 201,
+        "y": 569,
+        "t": 2194.699999988079
+      },
+      {
+        "x": 201,
+        "y": 569,
+        "t": 2210.5
+      },
+      {
+        "x": 201,
+        "y": 570,
+        "t": 2336.5999999940395
+      }
+    ],
+    "framesFile": "frames-negative.json"
+  }
+}

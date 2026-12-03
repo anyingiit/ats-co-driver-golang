@@ -1,0 +1,161 @@
+{
+  "schema": "p5-ui-t1-run/v1",
+  "generated": "2026-12-03T00:21:21.861Z",
+  "binary": "/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver",
+  "binarySha256": "a21738d36897074ba11022d1a70122693f929b38f473e594784664cd9cf7e24a",
+  "web": "/tmp/p5-baseline-web",
+  "server": "http://127.0.0.1:60049",
+  "mode": "bug1-main",
+  "bug1Main": {
+    "scenario": "BUG1-main",
+    "viewport": {
+      "width": 402,
+      "height": 791,
+      "dpr": 3
+    },
+    "frames": 239,
+    "uniqueValues": 2,
+    "maxAdjacentPx": 1,
+    "flips": 100,
+    "avgCenterY": 569.7071129707113,
+    "minY": 569,
+    "maxY": 570,
+    "layout": {
+      "inner": [
+        402,
+        791
+      ],
+      "map": 791,
+      "app": 791,
+      "appStyle": "\"map\" minmax(0px, 1fr) / 100%",
+      "dock": null,
+      "console": "none"
+    },
+    "markerOptions": [
+      {
+        "elementClass": "",
+        "opts": [
+          "element",
+          "rotationAlignment",
+          "pitchAlignment"
+        ]
+      },
+      {
+        "elementClass": "cityLabel",
+        "opts": [
+          "element"
+        ]
+      }
+    ],
+    "diagnostics": {
+      "errors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "ct: AJAXError: Not Found (404): http://127.0.0.1:60049/sprites@2x.json\n    at http://127.0.0.1:60049/maplibre/maplibre-gl.js:42:9971\n    at Generator.next (<anonymous>)\n    at a (http://127.0.0.1:60049/maplibre/maplibre-gl.js:42:139)"
+      ]
+    },
+    "screenshot": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/ui/t1/bug1-main.png",
+    "cameraTail": [
+      {
+        "bearing": 324,
+        "pitch": 48.99999999962812,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      },
+      {
+        "bearing": 324,
+        "pitch": 48.99999999972451,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      },
+      {
+        "bearing": 324,
+        "pitch": 48.9999999997744,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      },
+      {
+        "bearing": 324,
+        "pitch": 48.99999999980583,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      },
+      {
+        "bearing": 324,
+        "pitch": 48.999999999841044,
+        "padding": {
+          "top": 348,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "center": [
+          -100,
+          40
+        ]
+      }
+    ],
+    "framesRaw": [
+      {
+        "x": 201,
+        "y": 570,
+        "t": 1552.0999999940395
+      },
+      {
+        "x": 201,
+        "y": 569,
+        "t": 1593.800000011921
+      },
+      {
+        "x": 201,
+        "y": 570,
+        "t": 2012.5999999940395
+      },
+      {
+        "x": 201,
+        "y": 569,
+        "t": 2028.4000000059605
+      },
+      {
+        "x": 201,
+        "y": 570,
+        "t": 2043.800000011921
+      }
+    ],
+    "framesFile": "frames-main.json"
+  }
+}

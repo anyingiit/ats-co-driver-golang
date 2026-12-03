@@ -1,19 +1,136 @@
 {
-  "binary": true,
-  "version": "ATS Co-Driver dev",
-  "help_ok": true,
-  "cross_windows": true,
-  "server_smoke": "pass/pass",
-  "sigterm": "pass",
-  "handoff": "pass",
-  "handoff_summary": {
-    "real_data": "real_map",
-    "perf": {
-      "startup_s": 7.14,
-      "rss_kib": 915472,
-      "meta_s": 0.00052,
-      "cities_code": "200"
-    }
+  "schema": "p4-handoff-smoke/v1",
+  "binary": "/var/folders/z7/9fr77yfd4lzcb2mhpqbtcncw0000gn/T/tmp.590MRy7fTC/bin/ats-co-driver",
+  "real_data": "real_map",
+  "perf": {
+    "startup_s": 6.98,
+    "rss_kib": 915104,
+    "meta_s": 0.000605,
+    "cities_code": "200"
   },
-  "ok": true
+  "checks": [
+    {
+      "name": "build",
+      "status": "pass",
+      "detail": "scripts/build.sh host"
+    },
+    {
+      "name": "binary",
+      "status": "pass",
+      "detail": "/var/folders/z7/9fr77yfd4lzcb2mhpqbtcncw0000gn/T/tmp.590MRy7fTC/bin/ats-co-driver"
+    },
+    {
+      "name": "version",
+      "status": "pass",
+      "detail": "ATS Co-Driver handoff-smoke"
+    },
+    {
+      "name": "help",
+      "status": "pass",
+      "detail": "usage"
+    },
+    {
+      "name": "unknown-subcommand",
+      "status": "pass",
+      "detail": "exit=1"
+    },
+    {
+      "name": "tools-parser-help",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tools-generator-help",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tools-generator-map-help",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "tools-parser-dryrun",
+      "status": "pass",
+      "detail": "missing input rejected exit=2"
+    },
+    {
+      "name": "tools-unknown",
+      "status": "pass",
+      "detail": "exit=2"
+    },
+    {
+      "name": "server-ready",
+      "status": "pass",
+      "detail": "http://127.0.0.1:52759"
+    },
+    {
+      "name": "api-meta",
+      "status": "pass",
+      "detail": "200 {\"map\":{\"cities\":2,\"dlc\":[]},\"plugin\":{\"connected\":false},\"version\":\"handoff-smoke\"}"
+    },
+    {
+      "name": "ws-hello",
+      "status": "pass",
+      "detail": "{\"type\": \"hello\", \"keys\": [\"route\", \"settings\", \"suggestion\", \"type\"]}"
+    },
+    {
+      "name": "sigterm",
+      "status": "pass",
+      "detail": "exit=0 in 0.03 s"
+    },
+    {
+      "name": "port-released",
+      "status": "pass",
+      "detail": "port 52759"
+    },
+    {
+      "name": "launcher-setup",
+      "status": "pass",
+      "detail": "GET /setup/status 200"
+    },
+    {
+      "name": "launcher-sigterm",
+      "status": "pass",
+      "detail": "exit=0"
+    },
+    {
+      "name": "launcher-headless",
+      "status": "pass",
+      "detail": "child server ready"
+    },
+    {
+      "name": "launcher-headless-sigterm",
+      "status": "pass",
+      "detail": "exit=0"
+    },
+    {
+      "name": "fail-port0-no-testmode",
+      "status": "pass",
+      "detail": "exit=1 (runner errors map to 1)"
+    },
+    {
+      "name": "fail-invalid-port",
+      "status": "pass",
+      "detail": "exit=1"
+    },
+    {
+      "name": "fail-missing-home",
+      "status": "skip",
+      "detail": "CLI defaultHome() always non-empty; no missing-home failure path (implementation contract)"
+    },
+    {
+      "name": "fail-port-occupied",
+      "status": "pass",
+      "detail": "exit=1"
+    },
+    {
+      "name": "real-map-meta",
+      "status": "pass",
+      "detail": "200 startup=6.98 s rss=915104 KiB meta=0.000605 s cities=200"
+    }
+  ],
+  "pass": 23,
+  "fail": 0,
+  "skip": 1
 }

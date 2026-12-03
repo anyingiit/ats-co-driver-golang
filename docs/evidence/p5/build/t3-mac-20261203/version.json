@@ -1,0 +1,58 @@
+{
+  "$schema": "p5/version-derive/v1",
+  "version": "1.0.4",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "VERSION",
+      "ok": true,
+      "value": "1.0.4"
+    },
+    {
+      "id": "iss.AppVersion",
+      "file": "build/installer.iss",
+      "ok": false,
+      "detail": "AppVersion=1.0.4"
+    },
+    {
+      "id": "plist.CFBundleShortVersionString",
+      "file": "/tmp/p5-build/t3/baseline-node-mac/ATS Co-Driver.app/Contents/Info.plist",
+      "ok": true,
+      "detail": "1.0.4"
+    },
+    {
+      "id": "plist.CFBundleVersion",
+      "file": "/tmp/p5-build/t3/baseline-node-mac/ATS Co-Driver.app/Contents/Info.plist",
+      "ok": true,
+      "detail": "1.0.4"
+    },
+    {
+      "id": "plist.CFBundleGetInfoString",
+      "file": "/tmp/p5-build/t3/baseline-node-mac/ATS Co-Driver.app/Contents/Info.plist",
+      "ok": false,
+      "detail": null
+    },
+    {
+      "id": "plist.no-__VERSION__",
+      "file": "/tmp/p5-build/t3/baseline-node-mac/ATS Co-Driver.app/Contents/Info.plist",
+      "ok": true,
+      "detail": "residue check"
+    },
+    {
+      "id": "readme.version",
+      "file": "/tmp/p5-build/t3/baseline-node-mac/README-macOS.txt",
+      "ok": true,
+      "detail": "contains 1.0.4"
+    },
+    {
+      "id": "manifest.version",
+      "file": "/tmp/p5-build/t3/build-go-mac/build-manifest.json",
+      "ok": true,
+      "detail": "1.0.4"
+    }
+  ],
+  "errors": [
+    "E_VERSION_MISMATCH:iss.AppVersion",
+    "E_VERSION_MISMATCH:plist.CFBundleGetInfoString"
+  ]
+}

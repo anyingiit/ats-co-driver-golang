@@ -1,0 +1,10 @@
+{
+  "schema": "p5-verdict/v1",
+  "case": "P5-CLI-006-server-invalid-plugin-ws",
+  "verdict": "KNOWN-DIFF",
+  "classification": "ADR-013-CLI-NEW-SURFACE",
+  "reasons": [
+    "legacy exit=undefined want 1"
+  ],
+  "diff": "diff.json"
+}
