@@ -9,6 +9,8 @@
 
 #include <atomic>
 #include <chrono>
+#include <condition_variable>
+#include <cerrno>
 #include <cstdio>
 #include <mutex>
 #include <string>
@@ -25,6 +27,7 @@ typedef SOCKET shim_socket_t;
 #else
 #include <arpa/inet.h>
 #include <netinet/in.h>
+#include <sys/time.h>
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <unistd.h>
@@ -67,6 +70,12 @@ static unsigned char g_has[SHIM_CHANNEL_COUNT];
 static std::mutex g_lock;
 static std::mutex g_send_lock;
 static std::mutex g_press_lock;
+// REQ-SHIM-SHUTDOWN: wake-up channel for the worker threads. Workers wait here instead of
+// sleeping, so scs_telemetry_shutdown() returns in microseconds rather than after the longest
+// pending sleep (measured: 170 ms per init/shutdown round in host_rounds, and a visible stall when
+// the game unloads the plugin).
+static std::mutex g_wait_lock;
+static std::condition_variable g_wait_cv;
 static std::vector<std::pair<int,int>> g_press;
 static uint32_t g_input_types[SHIM_INPUT_COUNT];
 static std::atomic<int> g_run(0);
@@ -80,6 +89,12 @@ static char g_ipc[256] = "/tmp/ats-codriver-plugin.sock";
 #endif
 static std::thread g_thread, g_reader_th;
 static std::atomic<int> g_reader_on(0);
+
+static bool wait_for_interrupt(int ms) {
+  std::unique_lock<std::mutex> lk(g_wait_lock);
+  g_wait_cv.wait_for(lk, std::chrono::milliseconds(ms), []() { return g_run.load() == 0; });
+  return g_run.load() != 0;
+}
 static std::string g_game = "ats 1.8";
 static std::string g_game_id = "ats";
 static uint32_t g_game_version = 0x00010008u;
@@ -94,6 +109,10 @@ static uint64_t now_ns() {
       .count();
 }
 static void sleep_ms(int ms) { std::this_thread::sleep_for(std::chrono::milliseconds(ms)); }
+
+// wait_for_interrupt sleeps up to ms milliseconds but returns at once when shutdown flips g_run.
+// Returns false when the shim is shutting down.
+static bool wait_for_interrupt(int ms);
 
 #if defined(_WIN32)
 static void shim_socket_init() {
@@ -118,14 +137,27 @@ static bool shim_write_all(shim_socket_t s, const char *p, size_t n) {
   }
   return true;
 }
+// shim_read_some returns >0 bytes read, 0 on a closed connection, and -1 on an idle timeout that
+// must be retried.
 static int shim_read_some(shim_socket_t s, char *p, size_t n) {
 #if defined(_WIN32)
-  return recv(s, p, (int)n, 0);
+  int k = recv(s, p, (int)n, 0);
+  if (k == SOCKET_ERROR) {
+    int e = WSAGetLastError();
+    if (e == WSAETIMEDOUT || e == WSAEWOULDBLOCK) return -1;
+    return 0;
+  }
+  return k;
 #else
   ssize_t k = recv(s, p, n, 0);
+  if (k < 0) {
+    if (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR) return -1;
+    return 0;
+  }
   return (int)k;
 #endif
 }
+static bool shim_read_timeout(int n) { return n < 0; }
 static void log_line(const char *m) { if (g_log) g_log(SCS_LOG_TYPE_message, m); }
 
 static std::string json_quote(const char *s) {
@@ -207,6 +239,10 @@ static shim_socket_t connect_ipc() {
     if (inet_pton(AF_INET, host.c_str(), &a.sin_addr) != 1) { shim_close(s); return SHIM_INVALID_SOCKET; }
     a.sin_port = htons((uint16_t)port);
     if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
+    {
+      struct timeval tv; tv.tv_sec = 0; tv.tv_usec = 100000;
+      setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char *)&tv, sizeof tv);
+    }
     return s;
   }
 #if defined(_WIN32)
@@ -217,6 +253,10 @@ static shim_socket_t connect_ipc() {
   if (s == SHIM_INVALID_SOCKET) return SHIM_INVALID_SOCKET;
   struct sockaddr_un a; memset(&a, 0, sizeof a); a.sun_family = AF_UNIX; strncpy(a.sun_path, path, sizeof(a.sun_path) - 1);
   if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
+  // The reader thread blocks in recv; a short timeout keeps shutdown responsive and lets it notice a
+  // closed sidecar even when no frame arrives.
+  struct timeval tv; tv.tv_sec = 0; tv.tv_usec = 100000;
+  setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
   return s;
 #endif
 }
@@ -248,14 +288,15 @@ static void *sender(void *) {
   while (g_run.load()) {
     if (g_fd == SHIM_INVALID_SOCKET) {
       g_fd = connect_ipc();
-      if (g_fd == SHIM_INVALID_SOCKET) { g_reconnects.fetch_add(1); sleep_ms(300); continue; }
+      if (g_fd == SHIM_INVALID_SOCKET) { g_reconnects.fetch_add(1); if (!wait_for_interrupt(300)) break; continue; }
       g_connected.store(1); send_frame(T_HELLO, R"({"shim":"b2-sdk-abi"})");
       log_line("[ATS Co-Driver] telemetry ready (port 25555, this PC only)");
     }
     std::string body; build_telemetry(body);
-    if (!send_frame(T_TELEMETRY, body)) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; g_connected.store(0); g_reconnects.fetch_add(1); sleep_ms(300); continue; }
+    if (!send_frame(T_TELEMETRY, body)) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; g_connected.store(0); g_reconnects.fetch_add(1); if (!wait_for_interrupt(300)) break; continue; }
     g_frames.fetch_add(1);
-    uint64_t target = now_ns() + 16666666ull; uint64_t cur = now_ns(); if (cur < target) sleep_ms((int)((target - cur) / 1000000ull) + 1);
+    uint64_t target = now_ns() + 16666666ull; uint64_t cur = now_ns();
+    if (cur < target && !wait_for_interrupt((int)((target - cur) / 1000000ull) + 1)) break;
   }
   if (g_fd != SHIM_INVALID_SOCKET) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; g_connected.store(0); }
   return nullptr;
@@ -263,13 +304,26 @@ static void *sender(void *) {
 
 static void *reader(void *) {
   while (g_run.load()) {
-    if (g_fd == SHIM_INVALID_SOCKET) { sleep_ms(50); continue; }
+    if (g_fd == SHIM_INVALID_SOCKET) { if (!wait_for_interrupt(50)) break; continue; }
     unsigned char hdr[26]; size_t got = 0;
-    while (got < 26) { int n = shim_read_some(g_fd, (char *)hdr + got, 26 - got); if (n <= 0) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; got = 0; break; } got += (size_t)n; }
+    bool closed = false;
+    while (got < 26) {
+      int n = shim_read_some(g_fd, (char *)hdr + got, 26 - got);
+      if (shim_read_timeout(n)) { if (g_run.load() == 0) { closed = true; break; } continue; }
+      if (n <= 0) { closed = true; break; }
+      got += (size_t)n;
+    }
+    if (closed) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; continue; }
     if (got < 26) continue;
     uint32_t len = ((uint32_t)hdr[22] << 24) | ((uint32_t)hdr[23] << 16) | ((uint32_t)hdr[24] << 8) | hdr[25];
     if (len > 65536) continue;
-    std::string b(len, 0); size_t off = 0; while (off < len) { int n = shim_read_some(g_fd, b.data() + off, len - off); if (n <= 0) break; off += (size_t)n; }
+    std::string b(len, 0); size_t off = 0;
+    while (off < len) {
+      int n = shim_read_some(g_fd, b.data() + off, len - off);
+      if (shim_read_timeout(n)) { if (g_run.load() == 0) break; continue; }
+      if (n <= 0) break;
+      off += (size_t)n;
+    }
     if (off < len) continue;
     const char *mp = strstr(b.c_str(), "mix"); const char *hp = strstr(b.c_str(), "hold"); int mix = -1, hold = 0;
     if (mp) mix = atoi(mp + 5); if (hp) hold = atoi(hp + 6);
@@ -315,8 +369,17 @@ EXPORT scs_result_t scs_telemetry_init(const scs_u32_t version, const scs_teleme
   return SCS_RESULT_ok;
 }
 EXPORT void scs_telemetry_shutdown(void) {
-  if (g_run.exchange(0) && g_thread.joinable()) g_thread.join();
-  if (g_reader_on.exchange(0) && g_reader_th.joinable()) g_reader_th.join();
+  // Wake both workers first: they block in wait_for_interrupt/recv, and joining before waking them
+  // cost up to the longest pending sleep (see the note on g_wait_cv).
+  if (g_run.exchange(0)) {
+    if (g_fd != SHIM_INVALID_SOCKET) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; }
+    g_wait_cv.notify_all();
+    if (g_thread.joinable()) g_thread.join();
+  }
+  if (g_reader_on.exchange(0)) {
+    g_wait_cv.notify_all();
+    if (g_reader_th.joinable()) g_reader_th.join();
+  }
 }
 EXPORT scs_result_t scs_input_init(const scs_u32_t version, const scs_input_init_params_t *const params) {
   if (!params) return SCS_RESULT_invalid_parameter;

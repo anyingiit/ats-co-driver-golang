@@ -353,8 +353,20 @@ func Rounds(t *testing.T, n int) string {
 
 func (s *Sidecar) StartHostRun(secs int) (*exec.Cmd, *syncBuffer) {
 	s.T.Helper()
+	return s.startHostRunArgs("--run", fmt.Sprintf("%d", secs))
+}
+
+// StartHostFrames runs the fake host for a fixed number of SDK frames. Tests that only need one
+// complete telemetry frame use this instead of waiting whole seconds.
+func (s *Sidecar) StartHostFrames(frames int) (*exec.Cmd, *syncBuffer) {
+	s.T.Helper()
+	return s.startHostRunArgs("--frames", fmt.Sprintf("%d", frames))
+}
+
+func (s *Sidecar) startHostRunArgs(flag, value string) (*exec.Cmd, *syncBuffer) {
+	s.T.Helper()
 	buf := &syncBuffer{}
-	cmd := exec.Command(fakehostBin(s.T, "host_run"), shimPath(s.T), "--run", fmt.Sprintf("%d", secs))
+	cmd := exec.Command(fakehostBin(s.T, "host_run"), shimPath(s.T), flag, value)
 	cmd.Env = append(os.Environ(), "CODRIVER_PLUGIN_IPC=unix:"+s.IPC)
 	cmd.Stdout = buf
 	cmd.Stderr = buf
@@ -368,6 +380,17 @@ func (s *Sidecar) StartHostRun(secs int) (*exec.Cmd, *syncBuffer) {
 func (s *Sidecar) HostRun(secs int) string {
 	s.T.Helper()
 	cmd, buf := s.StartHostRun(secs)
+	return s.hostRunCmd(cmd, buf)
+}
+
+// HostFrames is HostRun for a fixed frame count (fast path for the integration suite).
+func (s *Sidecar) HostFrames(frames int) string {
+	s.T.Helper()
+	cmd, buf := s.StartHostFrames(frames)
+	return s.hostRunCmd(cmd, buf)
+}
+
+func (s *Sidecar) hostRunCmd(cmd *exec.Cmd, buf *syncBuffer) string {
 	if err := cmd.Wait(); err != nil {
 		s.T.Fatalf("host_run: %v: %s", err, buf.String())
 	}
@@ -419,6 +442,9 @@ func (s *Sidecar) SendFrames(typ byte, payloads [][]byte) error {
 
 func AssertTBD(t *testing.T, id string) {
 	t.Helper()
+	// Each case owns its own sidecar (unique IPC socket + free port) and temp home, so cases are
+	// independent; running them in parallel cuts the suite from wall-clock-sum to a few seconds.
+	t.Parallel()
 	if strings.HasPrefix(id, "TBD-IF-PLUG-") {
 		assertContract(t, id)
 		return
@@ -436,7 +462,7 @@ func AssertTBD(t *testing.T, id string) {
 		}
 	case id >= "TBD-PLUG-020a" && id <= "TBD-PLUG-029a":
 		s := Start(t)
-		s.HostRun(2)
+		s.HostFrames(6)
 		code, _, b := s.Get("/state")
 		if code != 200 {
 			t.Fatalf("state status %d", code)
@@ -502,7 +528,7 @@ func AssertTBD(t *testing.T, id string) {
 				t.Fatalf("ws12 missing %s: %s", ty, f)
 			}
 		}
-		s.HostRun(1)
+		s.HostFrames(4)
 		f := ReadText(c, r)
 		if !bytes.Contains(f, []byte("ats 1.8")) {
 			t.Fatalf("state frame: %s", f)
@@ -536,7 +562,7 @@ func AssertTBD(t *testing.T, id string) {
 		}
 	case id >= "TBD-PLUG-040a" && id <= "TBD-PLUG-043a":
 		s := Start(t)
-		cmd, out := s.StartHostRun(5)
+		cmd, out := s.StartHostFrames(400)
 		time.Sleep(500 * time.Millisecond)
 		s.SendPressWS("light", 200)
 		ok := waitContains(t, out, "PRESS 5", 3*time.Second)

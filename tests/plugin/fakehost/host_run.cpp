@@ -104,8 +104,11 @@ static void fire_events(void) {
 
 int main(int argc, char **argv) {
   if (argc < 2) { fprintf(stderr, "usage: host_run <shim> [--run S]"); putchar(10); return 2; }
-  const char *lib = argv[1]; int secs = 5;
-  for (int i = 2; i < argc; i++) if (!strcmp(argv[i], "--run") && i + 1 < argc) secs = atoi(argv[++i]);
+  const char *lib = argv[1]; int secs = 5; int framesArg = 0;
+  for (int i = 2; i < argc; i++) {
+    if (!strcmp(argv[i], "--run") && i + 1 < argc) secs = atoi(argv[++i]);
+    else if (!strcmp(argv[i], "--frames") && i + 1 < argc) framesArg = atoi(argv[++i]);
+  }
   void *h = dlopen(lib, RTLD_NOW | RTLD_LOCAL); if (!h) { fprintf(stderr, "dlopen failed"); putchar(10); return 1; }
   typedef scs_result_t (*ti_t)(const scs_u32_t, const scs_telemetry_init_params_t *const);
   typedef scs_result_t (*ii_t)(const scs_u32_t, const scs_input_init_params_t *const);
@@ -122,8 +125,12 @@ int main(int argc, char **argv) {
   int r2 = ii ? ii(SCS_INPUT_VERSION_1_00, &ip) : -1;
   printf("INIT telemetry=%d input=%d", r1, r2); putchar(10); fflush(stdout);
   printf("INPUTDEV count=%u", g_dev_inputs); putchar(10);
+  // --frames runs a fixed number of SDK frames instead of wall-clock seconds: the integration tests
+  // only need the shim to publish one full telemetry frame, and sleeping 2 s per case dominated the
+  // suite runtime (8 cases x 2 s).
+  const int totalFrames = framesArg > 0 ? framesArg : secs * 60;
   int frames = 0;
-  for (int t = 0; t < secs * 60; t++) {
+  for (int t = 0; t < totalFrames; t++) {
     if (t == 5 || t == 10) fire_events();
     emit_values();
     if (g_input_cb) {
