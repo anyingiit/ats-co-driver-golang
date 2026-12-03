@@ -1,12 +1,12 @@
 # P6 gate report (generated)
 
-- generated: 2026-12-03T03:17:56.642032+00:00
-- mode: report-only
-- gates: G1=pass, G2=fail, G3=pass, G4=fail, G5=pass, G6=pass, G7=pass, G8=pass, G9=pass
-- strict_ok: False
+- generated: 2026-12-03T10:23:51.737171+00:00
+- mode: strict
+- gates: G1=pass, G2=pass, G3=pass, G4=pass, G5=pass, G6=pass, G7=pass, G8=pass, G9=pass
+- strict_ok: True
 
-- perf: {"schema": "p6/perf/v1", "version_wall_ms": 455.4, "budget_ms": 2000, "ok": true}
-- coverage: {"schema": "p6-coverage/v1", "ok": false, "strict": true, "packages": [{"package": "cmd/ats-co-driver", "statements": 276, "covered": 276, "pct": 100.0, "blocksPct": 98.95}, {"package": "internal/app/server", "statements": 269, "covered": 240, "pct": 89.22, "blocksPct": 85.96}, {"package": "internal/assets", "statements": 45, "covered": 45, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/build", "statements": 684, "covered": 684, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/
+- perf: {"schema": "p6/perf/v1", "version_wall_ms": 447.24, "budget_ms": 2000, "ok": true}
+- coverage: {"schema": "p6-coverage/v1", "ok": true, "strict": true, "packages": [{"package": "cmd/ats-co-driver", "statements": 276, "covered": 276, "pct": 100.0, "blocksPct": 98.95}, {"package": "internal/app/server", "statements": 165, "covered": 165, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/assets", "statements": 45, "covered": 45, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/build", "statements": 684, "covered": 684, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/c
 - arch: {"schema": "p6/arch-audit/v1", "files": 183, "violations": [], "ok": true}
 - p5_ledger: {"schema": "p6/p5-ledger-check/v1", "ledger": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/diff-ledger-final.json", "ok": true, "errors": [], "warnings": [], "stats": {"entries": 71, "known": 20, "accepted": 1, "gapClosed": 7, "blocked": 12, "finalVerify": ["pass"], "unregistered": 0}}
 - docs: {"schema": "p6/docs-check/v1", "required": 5, "missing": [], "ok": true}

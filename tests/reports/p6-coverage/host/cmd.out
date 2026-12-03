@@ -984,7 +984,7 @@ ats-co-driver/internal/generator/serialize/serialize.go:99.2,100.19 2 1
 ats-co-driver/internal/generator/serialize/serialize.go:101.3,102.1 1 1
 ats-co-driver/internal/generator/serialize/serialize.go:103.2,103.33 1 1
 ats-co-driver/internal/generator/serialize/serialize.go:104.3,104.49 1 1
-ats-co-driver/internal/generator/serialize/serialize.go:105.4,106.1 1 0
+ats-co-driver/internal/generator/serialize/serialize.go:105.4,106.1 1 1
 ats-co-driver/internal/generator/serialize/serialize.go:108.2,108.13 1 1
 ats-co-driver/internal/generator/serialize/serialize.go:112.2,112.63 1 1
 ats-co-driver/internal/generator/serialize/serialize.go:113.3,114.1 1 0

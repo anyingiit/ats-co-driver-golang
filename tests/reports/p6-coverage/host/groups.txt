@@ -11,10 +11,3 @@ build 0
 integration 0
 internal 0
 cmd 0
-plugin 0
-web 0
-map 0
-build 0
-integration 0
-internal 0
-cmd 0

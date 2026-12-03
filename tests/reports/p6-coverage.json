@@ -1,6 +1,6 @@
 {
   "schema": "p6-coverage/v1",
-  "ok": false,
+  "ok": true,
   "strict": true,
   "packages": [
     {
@@ -12,10 +12,10 @@
     },
     {
       "package": "internal/app/server",
-      "statements": 269,
-      "covered": 240,
-      "pct": 89.22,
-      "blocksPct": 85.96
+      "statements": 165,
+      "covered": 165,
+      "pct": 100.0,
+      "blocksPct": 100.0
     },
     {
       "package": "internal/assets",
@@ -96,10 +96,10 @@
     },
     {
       "package": "internal/launcher",
-      "statements": 905,
+      "statements": 903,
       "covered": 903,
-      "pct": 99.78,
-      "blocksPct": 99.06
+      "pct": 100.0,
+      "blocksPct": 99.37
     },
     {
       "package": "internal/libs/base",
@@ -309,7 +309,7 @@
       "statements": 100,
       "covered": 100,
       "pct": 100.0,
-      "blocksPct": 98.41
+      "blocksPct": 100.0
     },
     {
       "package": "internal/server/suggest",
@@ -347,22 +347,7 @@
       "blocksPct": 100.0
     }
   ],
-  "packageGaps": [
-    {
-      "package": "internal/app/server",
-      "statements": 269,
-      "covered": 240,
-      "pct": 89.22,
-      "blocksPct": 85.96
-    },
-    {
-      "package": "internal/launcher",
-      "statements": 905,
-      "covered": 903,
-      "pct": 99.78,
-      "blocksPct": 99.06
-    }
-  ],
+  "packageGaps": [],
   "collectionGroups": [
     {
       "group": "libs",
@@ -415,34 +400,6 @@
     {
       "group": "cmd",
       "rc": 0
-    },
-    {
-      "group": "plugin",
-      "rc": 0
-    },
-    {
-      "group": "web",
-      "rc": 0
-    },
-    {
-      "group": "map",
-      "rc": 0
-    },
-    {
-      "group": "build",
-      "rc": 0
-    },
-    {
-      "group": "integration",
-      "rc": 0
-    },
-    {
-      "group": "internal",
-      "rc": 0
-    },
-    {
-      "group": "cmd",
-      "rc": 0
     }
   ],
   "testPackages": 41,
@@ -451,37 +408,23 @@
   ],
   "profiles": 13,
   "covdataDirs": 0,
-  "blocksProfile": 9171,
+  "blocksProfile": 9105,
   "statements": {
-    "covered": 13818,
-    "total": 13849,
-    "pct": 99.7762
+    "covered": 13743,
+    "total": 13743,
+    "pct": 100.0
   },
   "functions": {
-    "covered": 1506,
+    "covered": 1508,
     "total": 1508,
-    "pct": 99.8674
+    "pct": 100.0
   },
   "blocks": {
-    "covered": 9136,
-    "total": 9171,
-    "pct": 99.6184
+    "covered": 9097,
+    "total": 9105,
+    "pct": 99.9121
   },
-  "errors": [
-    "statements 99.78% < 100%",
-    "functions 99.87% < 100%"
-  ],
-  "uncoveredFunctions": [
-    {
-      "file": "internal/app/server/server.go",
-      "func": "Snapshot",
-      "pct": 0.0
-    },
-    {
-      "file": "internal/app/server/server.go",
-      "func": "SetPluginConnected",
-      "pct": 0.0
-    }
-  ],
+  "errors": [],
+  "uncoveredFunctions": [],
   "merged": "tests/reports/p6-coverage/merged.out"
 }

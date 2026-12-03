@@ -1,14 +1,14 @@
 # P6 coverage gaps (generated)
 
-- ok: False
-- statements: 13818/13849 (99.78%)
-- functions: 1506/1508 (99.87%)
-- blocks: 9136/9171 (99.62%)
+- ok: True
+- statements: 13743/13743 (100.0%)
+- functions: 1508/1508 (100.0%)
+- blocks: 9097/9105 (99.91%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
 | cmd/ats-co-driver | 276 | 276 | 100.00 | 98.95 |
-| internal/app/server | 269 | 240 | 89.22 | 85.96 |
+| internal/app/server | 165 | 165 | 100.00 | 100.00 |
 | internal/assets | 45 | 45 | 100.00 | 100.00 |
 | internal/build | 684 | 684 | 100.00 | 100.00 |
 | internal/cli | 103 | 103 | 100.00 | 100.00 |
@@ -20,7 +20,7 @@
 | internal/generator/roundabouts | 78 | 78 | 100.00 | 100.00 |
 | internal/generator/serialize | 57 | 57 | 100.00 | 100.00 |
 | internal/generator/spritesheet | 82 | 82 | 100.00 | 100.00 |
-| internal/launcher | 905 | 903 | 99.78 | 99.06 |
+| internal/launcher | 903 | 903 | 100.00 | 99.37 |
 | internal/libs/base | 199 | 199 | 100.00 | 100.00 |
 | internal/libs/geom | 105 | 105 | 100.00 | 100.00 |
 | internal/libs/ioutil | 57 | 57 | 100.00 | 100.00 |
@@ -50,7 +50,7 @@
 | internal/server/controls | 60 | 60 | 100.00 | 100.00 |
 | internal/server/dashboard | 2009 | 2009 | 100.00 | 100.00 |
 | internal/server/persistence | 218 | 218 | 100.00 | 100.00 |
-| internal/server/routing | 100 | 100 | 100.00 | 98.41 |
+| internal/server/routing | 100 | 100 | 100.00 | 100.00 |
 | internal/server/suggest | 76 | 76 | 100.00 | 100.00 |
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
