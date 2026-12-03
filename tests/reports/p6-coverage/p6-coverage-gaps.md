@@ -1,9 +1,9 @@
 # P6 coverage gaps (generated)
 
 - ok: True
-- statements: 13815/13815 (100.0%)
-- functions: 1515/1515 (100.0%)
-- blocks: 9142/9150 (99.91%)
+- statements: 13844/13844 (100.0%)
+- functions: 1518/1518 (100.0%)
+- blocks: 9162/9171 (99.9%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@
 | internal/libs/proj | 48 | 48 | 100.00 | 100.00 |
 | internal/libs/rtree | 32 | 32 | 100.00 | 100.00 |
 | internal/mapdata | 482 | 482 | 100.00 | 100.00 |
-| internal/nav | 963 | 963 | 100.00 | 100.00 |
+| internal/nav | 992 | 992 | 100.00 | 100.00 |
 | internal/parser/binary | 28 | 28 | 100.00 | 100.00 |
 | internal/parser/cli | 40 | 40 | 100.00 | 100.00 |
 | internal/parser/def | 1950 | 1950 | 100.00 | 100.00 |
@@ -50,7 +50,7 @@
 | internal/server/controls | 60 | 60 | 100.00 | 100.00 |
 | internal/server/dashboard | 2009 | 2009 | 100.00 | 100.00 |
 | internal/server/persistence | 218 | 218 | 100.00 | 100.00 |
-| internal/server/routing | 100 | 100 | 100.00 | 100.00 |
+| internal/server/routing | 100 | 100 | 100.00 | 98.41 |
 | internal/server/suggest | 76 | 76 | 100.00 | 100.00 |
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
