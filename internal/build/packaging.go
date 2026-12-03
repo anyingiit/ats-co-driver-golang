@@ -14,6 +14,13 @@ import (
 	"time"
 )
 
+// exec seams (tests inject fakes; production uses os/exec).
+var (
+	execLookPath = exec.LookPath
+	execCommand  = exec.Command
+)
+
+// MacOptions
 // MacOptions configures macOS .app/zip packaging (BS-09, P5 M1-M4).
 type MacOptions struct {
 	Version, Commit                                                   string
@@ -223,13 +230,13 @@ func copyTree(src, dst string) error {
 }
 
 func signMacApp(app string) error {
-	if _, err := exec.LookPath("codesign"); err != nil {
+	if _, err := execLookPath("codesign"); err != nil {
 		return err
 	}
-	if out, err := exec.Command("codesign", "--force", "--deep", "--sign", "-", app).CombinedOutput(); err != nil {
+	if out, err := execCommand("codesign", "--force", "--deep", "--sign", "-", app).CombinedOutput(); err != nil {
 		return fmt.Errorf("codesign: %s: %w", strings.TrimSpace(string(out)), err)
 	}
-	if out, err := exec.Command("codesign", "--verify", "--deep", "--strict", app).CombinedOutput(); err != nil {
+	if out, err := execCommand("codesign", "--verify", "--deep", "--strict", app).CombinedOutput(); err != nil {
 		return fmt.Errorf("codesign verify: %s: %w", strings.TrimSpace(string(out)), err)
 	}
 	return nil
@@ -246,7 +253,7 @@ func unsignedSHA(bin string) string {
 	if err := copyFile(bin, name, 0o755); err != nil {
 		return ""
 	}
-	_ = exec.Command("codesign", "--remove-signature", name).Run()
+	_ = execCommand("codesign", "--remove-signature", name).Run()
 	return fileSHA(name)
 }
 
@@ -285,7 +292,7 @@ func zipDir(dir, zipPath, version string) error {
 		}
 	}
 	os.Remove(zipPath)
-	cmd := exec.Command("ditto", "-c", "-k", "--norsrc", "--keepParent", stage, zipPath)
+	cmd := execCommand("ditto", "-c", "-k", "--norsrc", "--keepParent", stage, zipPath)
 	if out, err := cmd.CombinedOutput(); err != nil {
 		return fmt.Errorf("ditto: %s: %w", strings.TrimSpace(string(out)), err)
 	}

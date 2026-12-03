@@ -42,12 +42,12 @@ fi
 # G2 full tests
 say "[G2] full test suite"
 if [ "$DRY" = "1" ] || [ "$SKIP_TESTS" = "1" ]; then say "  skipped"; else
-  if go test ./... -count=1 -timeout 900s >>"$LOG" 2>&1; then G[2]="pass"; say "  PASS"; else G[2]="fail"; say "  FAIL (see log)"; fi
+  if go test -p 1 ./... -count=1 -timeout 900s >>"$LOG" 2>&1; then G[2]="pass"; say "  PASS"; else G[2]="fail"; say "  FAIL (see log)"; fi
 fi
 # G3 race + perf
 say "[G3] race + performance"
 if [ "$DRY" = "1" ]; then say "  skipped"; elif [ "$RACE" = "1" ]; then
-  if go test ./tests/... ./cmd/... -count=1 -race -short >>"$LOG" 2>&1; then G[3]="pass"; say "  race PASS"; else G[3]="fail"; say "  race FAIL"; fi
+  if go test -p 1 ./tests/... ./cmd/... -count=1 -race -short >>"$LOG" 2>&1; then G[3]="pass"; say "  race PASS"; else G[3]="fail"; say "  race FAIL"; fi
 else G[3]="skip"; say "  skipped (use --with-race)"; fi
 if [ "$DRY" != "1" ] && [ -x "$TMP/bin/ats-co-driver" ]; then
   START=$(python3 -c 'import time;print(time.time())')
