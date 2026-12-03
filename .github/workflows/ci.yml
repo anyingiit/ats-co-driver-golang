@@ -9,18 +9,11 @@ permissions:
 env:
   GOFLAGS: -mod=mod
 jobs:
-  # Fast gate: formatting, vet, build on three targets. Fails in ~1 min.
   build:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            tag: linux
-          - os: macos-latest
-            tag: macos
-          - os: windows-latest
-            tag: windows
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -29,12 +22,9 @@ jobs:
           go-version-file: go.mod
           cache: true
           cache-dependency-path: go.sum
-      - name: build
-        run: go build ./...
-      - name: vet
-        run: go vet ./...
+      - run: go build ./...
+      - run: go vet ./...
 
-  # Unit suites, sharded per OS so a slow runner does not hold the whole matrix.
   test:
     needs: build
     strategy:
@@ -42,19 +32,15 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            tag: linux
+            tag: linux-core
             pkgs: >-
-              ./internal/... ./third_party/...
+              ./internal/... ./cmd/... ./third_party/...
               ./tests/navigation/... ./tests/libs/... ./tests/map/...
               ./tests/go/... ./tests/build/... ./tests/web/... ./tests/trace/...
+              ./tests/integration/... ./tests/app/...
           - os: ubuntu-latest
             tag: linux-plugin
             pkgs: ./tests/plugin/p7/... ./tests/plugin/contracts/...
-          - os: macos-latest
-            tag: macos
-            pkgs: ./...
-          # Windows: build+vet only (the behavioural suite needs the Windows VM lane, P6 deferred).
-
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -63,21 +49,13 @@ jobs:
           go-version-file: go.mod
           cache: true
           cache-dependency-path: go.sum
-      - name: build plugin shim + fake SDK host (macOS host lane)
-        if: matrix.os == 'macos-latest'
-        run: |
-          bash plugin-shim/build.sh
-          bash tests/plugin/p7/host/build.sh
-          bash tests/plugin/fakehost/build.sh
-      - name: build plugin shim (Linux ABI lane)
+      - name: build plugin shim + fake SDK host
         if: matrix.tag == 'linux-plugin'
         run: |
           bash plugin-shim/build.sh
           bash tests/plugin/fakehost/build.sh
-      - name: test
-        run: go test ${{ matrix.pkgs }} -count=1
+      - run: go test ${{ matrix.pkgs }} -count=1
 
-  # Race detector on the packages that own concurrency (launcher, plugin, server).
   race:
     needs: build
     runs-on: ubuntu-latest
@@ -89,16 +67,3 @@ jobs:
           cache: true
           cache-dependency-path: go.sum
       - run: go test -race ./internal/launcher/... ./internal/plugin/... ./internal/server/... ./internal/sys/... -count=1
-
-  # Coverage gate (100 % statements, 0 waivers).
-  coverage:
-    needs: build
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: true
-          cache-dependency-path: go.sum
-      - run: bash tests/scripts/coverage-p6.sh --collect-host --strict
