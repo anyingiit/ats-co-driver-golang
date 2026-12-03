@@ -1,0 +1,3 @@
+# P6 gate-arch allowlist: <pkg>:<import>, one per line, lead-reviewed.
+# W1a baseline: empty — violations are reported as migration backlog until
+# W1b/W2/W3 move business packages onto internal/sys ports.
