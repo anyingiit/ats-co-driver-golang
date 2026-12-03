@@ -4,10 +4,14 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
 func TestBuildMacPackageCoverage(t *testing.T) {
+	if runtime.GOOS != "darwin" {
+		t.Skip("macOS packaging tooling (codesign/hdiutil) is macOS-only")
+	}
 	root := filepath.Join("..", "..")
 	bin := filepath.Join(t.TempDir(), "binary")
 	if err := os.WriteFile(bin, []byte("fake"), 0o755); err != nil {

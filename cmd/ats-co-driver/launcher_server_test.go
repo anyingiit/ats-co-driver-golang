@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -87,6 +88,9 @@ func TestLauncherServerSpawnTeeAndExit(t *testing.T) {
 }
 
 func TestLauncherServerStop(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("process termination semantics differ on Windows; covered by P6 Windows VM batch")
+	}
 	home := t.TempDir()
 	oldCmd := launcherServerCmd
 	defer func() { launcherServerCmd = oldCmd }()
