@@ -287,6 +287,14 @@ func TestWriteOutputsBranches(t *testing.T) {
 	if _, err := writeOutputs(bad, "usa", ModeAll, assembly, "", func(string, int, int) {}); err == nil {
 		t.Fatal("typed write error expected")
 	}
+	badDefs := t.TempDir()
+	if err := os.Mkdir(filepath.Join(badDefs, "usa-countries.json"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	defsAssembly := &mapfiles.Assembly{MapData: map[string]any{"countries": []any{}}}
+	if _, err := writeOutputs(badDefs, "usa", ModeDefs, defsAssembly, "", func(string, int, int) {}); err == nil {
+		t.Fatal("defs typed write error expected")
+	}
 	// Icons placeholder error: icons path is a file.
 	badIcons := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(badIcons, "icons", "usa-icons.png"), 0o755); err != nil {
@@ -306,5 +314,212 @@ func TestWriteOutputsBranches(t *testing.T) {
 	// countFiles error on missing dir.
 	if countFiles(filepath.Join(t.TempDir(), "missing")) != 0 {
 		t.Fatal("countFiles missing must return 0")
+	}
+}
+
+func testDefArchives(t *testing.T, withSector bool) ([]string, map[string]*scs.Archive) {
+	t.Helper()
+	base := newSynthArchive(t, "base.scs")
+	base.addDir(t, "", []string{"def"}, []string{"version.sii"})
+	base.addFile(t, "version.sii", []byte("SiiNunit {\npack : _nameless.1 {\n application: ats\n version: \"1.62.2.2\"\n}\n}\n"))
+	base.addDir(t, "def", []string{"company", "world", "photo_album", "sign"}, nil)
+	base.addDir(t, "def/company", nil, []string{".keep"})
+	base.addFile(t, "def/company/.keep", nil)
+	base.addDir(t, "def/world", nil, []string{".keep"})
+	base.addFile(t, "def/world/.keep", nil)
+	base.addDir(t, "def/photo_album", nil, []string{".keep"})
+	base.addFile(t, "def/photo_album/.keep", nil)
+	base.addDir(t, "def/sign", nil, []string{"mileage_targets.sii"})
+	base.addFile(t, "def/sign/mileage_targets.sii", []byte("SiiNunit {\n}\n"))
+	m := mapArchive(t, "base_map.scs", "usa.mbd", sectorWithNode())
+	if !withSector {
+		m = mapArchive(t, "base_map.scs", "usa.mbd", sectorWithNode())
+		// remove sector from archive entries: rebuild without .base file
+		s := newSynthArchive(t, "base_map.scs")
+		s.addDir(t, "", []string{"map"}, nil)
+		s.addDir(t, "map", []string{"usa"}, nil)
+		s.addDir(t, "map/usa", nil, []string{"usa.mbd"})
+		s.addFile(t, "map/usa/usa.mbd", []byte{1})
+		m = s.finish()
+	}
+	return []string{"/virtual/base.scs", "/virtual/base_map.scs"}, map[string]*scs.Archive{"/virtual/base.scs": base.finish(), "/virtual/base_map.scs": m}
+}
+
+func withInjectedArchives(t *testing.T, withSector bool) {
+	t.Helper()
+	paths, byPath := testDefArchives(t, withSector)
+	oldDiscover, oldOpen := discoverArchives, openArchive
+	discoverArchives = func(string, bool) ([]string, error) { return paths, nil }
+	openArchive = func(p string) (*scs.Archive, error) {
+		if a, ok := byPath[p]; ok {
+			return a, nil
+		}
+		return nil, os.ErrNotExist
+	}
+	t.Cleanup(func() { discoverArchives, openArchive = oldDiscover, oldOpen })
+}
+
+func TestRunSyntheticDefsAndAll(t *testing.T) {
+	withInjectedArchives(t, true)
+	out := t.TempDir()
+	res, err := Run(Options{InputDir: "virtual", OutputDir: out, Mode: ModeDefs})
+	if err != nil {
+		t.Fatalf("defs: %v", err)
+	}
+	if res.Version != "1.62.2.2" || res.Map != "usa" || res.Application != "ats" || res.Written == 0 {
+		t.Fatalf("defs result: %+v", res)
+	}
+	if _, err := os.Stat(filepath.Join(out, "usa-countries.json")); err != nil {
+		t.Fatalf("defs output: %v", err)
+	}
+	outAll := t.TempDir()
+	res, err = Run(Options{InputDir: "virtual", OutputDir: outAll, Mode: ModeAll})
+	if err != nil {
+		t.Fatalf("all: %v", err)
+	}
+	if res.Map != "usa" || res.Sectors != 1 || res.Written == 0 {
+		t.Fatalf("all result: %+v", res)
+	}
+	// Empty Mode defaults to all.
+	outDefault := t.TempDir()
+	if res, err = Run(Options{InputDir: "virtual", OutputDir: outDefault}); err != nil || res.Map != "usa" {
+		t.Fatalf("default mode: %+v %v", res, err)
+	}
+	// DryRun defs/all paths.
+	if _, err := Run(Options{InputDir: "virtual", Mode: ModeDefs, DryRun: true}); err != nil {
+		t.Fatalf("dry defs: %v", err)
+	}
+	if _, err := Run(Options{InputDir: "virtual", Mode: ModeAll, DryRun: true}); err != nil {
+		t.Fatalf("dry all: %v", err)
+	}
+}
+
+func TestRunSyntheticErrors(t *testing.T) {
+	// all mode without sectors.
+	withInjectedArchives(t, false)
+	if _, err := Run(Options{InputDir: "virtual", OutputDir: t.TempDir(), Mode: ModeAll}); err == nil {
+		t.Fatal("all without sectors must fail")
+	}
+	// output write failure for defs/all and icons.
+	withInjectedArchives(t, true)
+	blocker := filepath.Join(t.TempDir(), "file")
+	if err := os.WriteFile(blocker, []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, mode := range []string{ModeDefs, ModeAll, ModeIcons} {
+		if _, err := Run(Options{InputDir: "virtual", OutputDir: filepath.Join(blocker, "sub"), Mode: mode}); err == nil {
+			t.Fatalf("write failure mode=%s must fail", mode)
+		}
+	}
+}
+
+func TestRunCorruptMapAndVersionBranches(t *testing.T) {
+	// Corrupt map archive makes parseSectors fail inside Run mode=all.
+	base := newSynthArchive(t, "base.scs")
+	base.addDir(t, "", []string{"def"}, []string{"version.sii"})
+	base.addFile(t, "version.sii", []byte("SiiNunit {\npack : _nameless.1 {\n application: ats\n version: \"1.0\"\n}\n}\n"))
+	base.addDir(t, "def", []string{"company", "world", "photo_album", "sign"}, nil)
+	for _, d := range []string{"def/company", "def/world", "def/photo_album"} {
+		base.addDir(t, d, nil, []string{".keep"})
+		base.addFile(t, d+"/.keep", nil)
+	}
+	base.addDir(t, "def/sign", nil, []string{"mileage_targets.sii"})
+	base.addFile(t, "def/sign/mileage_targets.sii", []byte("SiiNunit {\n}\n"))
+	corrupt := newSynthArchive(t, "base_map.scs")
+	corrupt.addDir(t, "", nil, nil)
+	corrupt.archive.ByHash[scs.CityHash64([]byte(""))] = &scs.Entry{IsDir: true, Metas: []scs.Meta{{Type: 128, Plain: scs.PlainMeta{Compression: 0, CompressedSize: 2, Size: 2, Offset: 99}}}}
+	corrupt.archive.Bytes = []byte{0, 0}
+	oldDiscover, oldOpen := discoverArchives, openArchive
+	discoverArchives = func(string, bool) ([]string, error) { return []string{"base.scs", "base_map.scs"}, nil }
+	openArchive = func(p string) (*scs.Archive, error) {
+		if p == "base.scs" {
+			return base.finish(), nil
+		}
+		return corrupt.finish(), nil
+	}
+	t.Cleanup(func() { discoverArchives, openArchive = oldDiscover, oldOpen })
+	if _, err := Run(Options{InputDir: "virtual", OutputDir: t.TempDir(), Mode: ModeAll}); err == nil {
+		t.Fatal("corrupt map archive must fail")
+	}
+}
+
+func TestRunVersionEmptyAndApplication(t *testing.T) {
+	base := newSynthArchive(t, "base.scs")
+	base.addDir(t, "", []string{"def"}, []string{"version.sii"})
+	base.addFile(t, "version.sii", []byte("SiiNunit {\npack : _nameless.1 {\n application: eut2\n}\n}\n"))
+	base.addDir(t, "def", []string{"company", "world", "photo_album", "sign"}, nil)
+	for _, d := range []string{"def/company", "def/world", "def/photo_album"} {
+		base.addDir(t, d, nil, []string{".keep"})
+		base.addFile(t, d+"/.keep", nil)
+	}
+	base.addDir(t, "def/sign", nil, []string{"mileage_targets.sii"})
+	base.addFile(t, "def/sign/mileage_targets.sii", []byte("SiiNunit {\n}\n"))
+	oldDiscover, oldOpen := discoverArchives, openArchive
+	discoverArchives = func(string, bool) ([]string, error) { return []string{"base.scs"}, nil }
+	openArchive = func(string) (*scs.Archive, error) { return base.finish(), nil }
+	t.Cleanup(func() { discoverArchives, openArchive = oldDiscover, oldOpen })
+	var logs []string
+	res, err := Run(Options{InputDir: "virtual", OutputDir: t.TempDir(), Mode: ModeDefs, Log: func(f string, a ...any) { logs = append(logs, f) }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Application != "eut2" || res.Map != "europe" || res.Version != "" || len(logs) == 0 {
+		t.Fatalf("result: %+v logs=%v", res, logs)
+	}
+}
+
+func TestP1ValueUIDBranches(t *testing.T) {
+	in := map[string]any{
+		"a": []map[string]any{{"uid": 7}},
+		"u": map[string]any{"uid": 7, "x": -1, "y": int64(8), "z": float64(9), "bad": float64(1.5), "list": []any{uint64(1), 2}, "neg": int64(-1)},
+	}
+	out := p1Schema(in)
+	if out["a"].([]any)[0].(map[string]any)["uid"] != "7" {
+		t.Fatalf("[]map uid: %v", out["a"])
+	}
+	u := out["u"].(map[string]any)
+	if u["uid"] != "7" || u["y"] != int64(8) || u["z"] != float64(9) || u["bad"] != float64(1.5) || u["neg"] != int64(-1) {
+		t.Fatalf("uid branches: %#v", u)
+	}
+	if u["list"].([]any)[0] != uint64(1) || u["list"].([]any)[1] != 2 {
+		t.Fatalf("uid list: %v", u["list"])
+	}
+}
+
+func TestUIDStringBranches(t *testing.T) {
+	if uidString(int(-1)) != -1 || uidString(int(7)) != "7" {
+		t.Fatal("int")
+	}
+	if uidString(int64(-1)) != int64(-1) || uidString(int64(8)) != "8" {
+		t.Fatal("int64")
+	}
+	if uidString(float64(-1)) != float64(-1) || uidString(float64(1.5)) != float64(1.5) || uidString(float64(9)) != "9" {
+		t.Fatal("float")
+	}
+	list := uidString([]uint64{1, 2}).([]any)
+	if list[0] != "1" || list[1] != "2" {
+		t.Fatalf("uids %v", list)
+	}
+	anyList := uidString([]any{uint64(1), 2, "x"}).([]any)
+	if anyList[0] != "1" || anyList[1] != "2" || anyList[2] != "x" {
+		t.Fatalf("any %v", anyList)
+	}
+	if uidString("plain") != "plain" || uidString(map[string]any{}) == nil {
+		t.Fatal("default")
+	}
+}
+
+func TestRunAssembleError(t *testing.T) {
+	withInjectedArchives(t, true)
+	old := assemble
+	assemble = func(mapfiles.Input) (*mapfiles.Assembly, error) {
+		return nil, os.ErrInvalid
+	}
+	t.Cleanup(func() { assemble = old })
+	if _, err := Run(Options{InputDir: "virtual", OutputDir: t.TempDir(), Mode: ModeDefs}); err == nil {
+		t.Fatal("assemble error must fail defs")
+	}
+	if _, err := Run(Options{InputDir: "virtual", OutputDir: t.TempDir(), Mode: ModeAll}); err == nil {
+		t.Fatal("assemble error must fail all")
 	}
 }

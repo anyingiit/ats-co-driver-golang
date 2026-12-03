@@ -64,6 +64,12 @@ type Result struct {
 }
 
 var (
+	// Test seams: tests can inject in-memory archives without writing .scs
+	// fixtures to disk (default is the real filesystem path).
+	discoverArchives = DiscoverArchives
+	openArchive      = scs.Open
+	assemble         = mapfiles.PostProcess
+
 	appRe     = regexp.MustCompile("(?m)^[ \t]*application:[ \t]*\"?([A-Za-z0-9_]+)\"?")
 	versionRe = regexp.MustCompile("(?m)^[ \t]*version:[ \t]*\"?([0-9][0-9.]*)\"?")
 )
@@ -122,7 +128,7 @@ func Run(opts Options) (*Result, error) {
 	if progress == nil {
 		progress = func(string, int, int) {}
 	}
-	files, err := DiscoverArchives(opts.InputDir, opts.IncludeDlc)
+	files, err := discoverArchives(opts.InputDir, opts.IncludeDlc)
 	if err != nil {
 		return nil, err
 	}
@@ -134,7 +140,7 @@ func Run(opts Options) (*Result, error) {
 		}
 	}()
 	for _, f := range files {
-		a, err := scs.Open(f)
+		a, err := openArchive(f)
 		if err != nil {
 			return nil, fmt.Errorf("open %s: %w", filepath.Base(f), err)
 		}
@@ -187,7 +193,7 @@ func Run(opts Options) (*Result, error) {
 			return nil, fmt.Errorf("no map sectors found in %s", opts.InputDir)
 		}
 	}
-	assembly, err := mapfiles.PostProcess(mapfiles.Input{Def: snap, Sectors: sectors, FilterDefReferences: mode == ModeAll})
+	assembly, err := assemble(mapfiles.Input{Def: snap, Sectors: sectors, FilterDefReferences: mode == ModeAll})
 	if err != nil {
 		return nil, fmt.Errorf("assemble map: %w", err)
 	}
