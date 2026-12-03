@@ -1,51 +1,54 @@
 {
   "schema": "p5-ui-t1-run/v1",
-  "generated": "2026-12-03T00:21:59.869Z",
+  "generated": "2026-12-03T00:26:17.480Z",
   "binary": "/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver",
-  "binarySha256": "a21738d36897074ba11022d1a70122693f929b38f473e594784664cd9cf7e24a",
-  "web": "/Users/user_laptop/Workspace/ats-co-driver/src/packages/apps/codriver/web",
-  "server": "http://127.0.0.1:60835",
+  "binarySha256": "b401bbf7281fb2a4b7d33a01e561d0504146f04827d7565cd7ac9fc98741b62a",
+  "web": "embedded (go:embed)",
   "mode": "bug2-client",
   "bug2Client": {
     "scenario": "BUG2-client",
-    "cameraCalls": 95,
+    "cameraCalls": 100,
     "firstBearing": 0,
-    "lastBearing": 199.99958821241967,
+    "lastBearing": 324,
     "bearings": [
       0,
-      123.4,
-      123.39999999999998,
-      123.39999999999998,
-      123.39999999999998,
-      123.39999999999998,
-      123.39999999999998,
-      123.39999999999998,
-      123.39999999999998,
-      123.39999999999998,
-      123.39999999999998,
-      123.39999999999998
+      324,
+      324,
+      324,
+      324,
+      324,
+      324,
+      324,
+      324,
+      324,
+      324,
+      324
     ],
     "markerOptions": [
       {
-        "elementClass": "truck-marker",
-        "subpixelPositioning": true,
+        "elementClass": "",
         "opts": [
           "element",
           "rotationAlignment",
-          "pitchAlignment",
-          "subpixelPositioning"
+          "pitchAlignment"
         ]
       },
       {
-        "elementClass": "cityLabel",
+        "elementClass": "cityLabel major",
+        "opts": [
+          "element"
+        ]
+      },
+      {
+        "elementClass": "cityLabel major",
         "opts": [
           "element"
         ]
       }
     ],
     "patchError": null,
-    "hasLegacy324": false,
-    "posUsesB": true,
-    "stateFallbackUsesPosBearing": true
+    "hasLegacy324": true,
+    "posUsesB": false,
+    "stateFallbackUsesPosBearing": false
   }
 }

@@ -10,6 +10,7 @@ const { spawn } = require('child_process');
 const REPO = '/Users/user_laptop/Workspace/ats-co-driver';
 const CLEAN = '/Users/user_laptop/Workspace/ats-co-driver-golang';
 const WEB = process.env.P5_UI_WEB_DIR || path.join(REPO, 'src/packages/apps/codriver/web');
+const EMBEDDED = process.env.P5_UI_EMBEDDED === '1';
 const BIN = process.env.P5_UI_BIN || path.join(CLEAN, 'bin/ats-co-driver');
 const EVID = path.join(REPO, 'docs/refactor/evidence/p5/ui/t1');
 const { chromium } = require(path.join(REPO, 'src/node_modules/@playwright/test'));
@@ -68,14 +69,14 @@ async function startServer(pluginWS) {
   fs.writeFileSync(path.join(home, 'data', 'favourites.json'), '{"list":[]}\n');
   fs.writeFileSync(path.join(home, 'data', 'job-windows.json'), '{"map":{}}\n');
   fs.writeFileSync(path.join(home, 'game.log.txt'), '');
-  const args = [
-    '--port=0', '--home=' + home, '--plugin-ws=' + (pluginWS || ''),
-    '--web-dir=' + WEB,
-    '--maplibre-dir=' + path.join(CLEAN, 'assets/maplibre'),
-    '--map-dir=' + path.join(CLEAN, 'assets/golden/fixtures/mini-map/parser'),
-    '--graph-dir=' + path.join(CLEAN, 'assets/golden/fixtures/mini-map/gen'),
-    'server',
-  ];
+  const args = ['--port=0', '--home=' + home, '--plugin-ws=' + (pluginWS || '')];
+  if (!EMBEDDED) {
+    args.push('--web-dir=' + WEB);
+    args.push('--maplibre-dir=' + path.join(CLEAN, 'assets/maplibre'));
+  }
+  args.push('--map-dir=' + path.join(CLEAN, 'assets/golden/fixtures/mini-map/parser'));
+  args.push('--graph-dir=' + path.join(CLEAN, 'assets/golden/fixtures/mini-map/gen'));
+  args.push('server');
   const child = spawn(BIN, args, { cwd: CLEAN, env: { ...process.env, CODRIVER_TEST_MODE: '1', CODRIVER_HOME: home }, stdio: ['ignore', 'pipe', 'pipe'] });
   let out = '', err = '';
   child.stderr.on('data', d => { err += d.toString(); });
@@ -351,7 +352,7 @@ async function main() {
   fs.mkdirSync(EVID, { recursive: true });
   const server = await startServer();
   try {
-    const result = { schema: 'p5-ui-t1-run/v1', generated: new Date().toISOString(), binary: BIN, binarySha256: sha256(fs.readFileSync(BIN)), web: WEB, server: server.url, mode };
+    const result = { schema: 'p5-ui-t1-run/v1', generated: new Date().toISOString(), binary: BIN, binarySha256: sha256(fs.readFileSync(BIN)), web: EMBEDDED ? 'embedded (go:embed)' : WEB, mode };
     if (mode === 'bug1-main' || mode === 'all') result.bug1Main = await scenarioBug1(server, false);
     if (mode === 'bug1-negative' || mode === 'all') result.bug1Negative = await scenarioBug1(server, true);
     if (mode === 'bug2-client' || mode === 'all') result.bug2Client = await scenarioBug2Client(server);

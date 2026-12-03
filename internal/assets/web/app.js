@@ -268,8 +268,11 @@ map.on('style.load', applyIconSizes);
 
 // Truck marker: an arrow that rotates with the heading.
 const truckEl = document.createElement('div');
+truckEl.className = 'truck-marker';
 truckEl.innerHTML = '<svg class="truckMarker" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#3b9cff33"/><path d="M22 6 L34 36 L22 29 L10 36 Z" fill="#3b9cff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>';
-const truckMarker = new maplibregl.Marker({ element: truckEl, rotationAlignment: 'map', pitchAlignment: 'map' });
+// REQ-BUG-1: keep the marker on the true subpixel centre. Without this MapLibre rounds
+// every moveend to whole CSS pixels; an X.5 padded centre then flips 569/570 each frame.
+const truckMarker = new maplibregl.Marker({ element: truckEl, rotationAlignment: 'map', pitchAlignment: 'map', subpixelPositioning: true });
 let truckOnMap = false;
 
 // City labels as lightweight HTML markers (no font server needed, works offline).
@@ -377,9 +380,10 @@ function cycleTheme() {
 function updateThemeButton() { $('btnTheme').innerHTML = icon(themeIcon()); }
 updateThemeButton();
 
-function bearingOf(ch) {
-  const p = ch['truck.world.placement'];
-  return p ? ((1 - p.rot[0]) * 360) % 360 : 0;   // SDK heading: 0..1, counter-clockwise from north
+// REQ-BUG-2 (ADR-006): the server sends true-north pos.b and state.posBearing.
+// The old client-side grid-heading conversion (1 - rot[0]) * 360 is intentionally gone.
+function stateBearing(s) {
+  return Number.isFinite(s?.posBearing) ? s.posBearing : null;
 }
 // ---- smooth follow camera
 // Positions arrive ~10× per second. Moving the map only then looked like "tick tick tick" at highway
@@ -681,8 +685,16 @@ function render(s) {
   if (route && s.nav) updateJunction(s);
   else { jx.active = false; jx.target = null; $('laneStrip').hidden = true; $('navThen').hidden = true; }
 
-  // truck on map: the smooth camera (camFrame) moves car + map every frame from this fix
-  if (performance.now() - lastPosStream > 1000) camFix(s.lngLat, bearingOf(ch), Math.abs(ch['truck.speed'] ?? 0));
+  // truck on map: the smooth camera (camFrame) moves car + map every frame from this fix.
+  // Prefer the 60 Hz pos stream; the 10 Hz state fallback uses the true-north posBearing
+  // (REQ-BUG-2 / ADR-006), never the raw grid heading.
+  if (performance.now() - lastPosStream > 1000) {
+    // Go's state snapshot carries posBearing but not lngLat; keep the last known fix
+    // so the 10 Hz fallback can still apply the true-north bearing (REQ-BUG-2/ADR-006).
+    const statePos = s.lngLat ?? s.position ?? cam.fix?.pos ?? null;
+    const bearing = stateBearing(s);
+    if (statePos && bearing != null) camFix(statePos, bearing, Math.abs(ch['truck.speed'] ?? 0));
+  }
 
   // navigation banner + trip bar
   if (route && s.nav) {
@@ -1168,7 +1180,12 @@ function connect() {
   ws = new WebSocket(`ws://${location.host}/ws`);
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
-    if (m.type === 'pos') { lastPosStream = performance.now(); camFix(m.p, ((1 - m.h) * 360) % 360, Math.abs(m.v)); }
+    if (m.type === 'pos') {
+      lastPosStream = performance.now();
+      // Original pos used {p,h}; Go P4 adds {lngLat,b} (ADR-006). Use true-north b.
+      const pos = m.p ?? m.lngLat;
+      if (pos && Number.isFinite(m.b)) camFix(pos, m.b, Math.abs(m.v));
+    }
     else if (m.type === 'state') render(m);
     else if (m.type === 'refuel') { refuelActive = m.active; if (!m.active && m.pct != null) toast(`Fuel ${Math.round(m.pct)} %`); if (last) renderPlace(last.here); }
     else if (m.type === 'hello') {

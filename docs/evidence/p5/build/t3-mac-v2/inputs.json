@@ -1,0 +1,39 @@
+{
+  "schema": "p5/build-inputs/v2",
+  "date": "2026-12-03",
+  "p1": {
+    "commit": "aeffa2dce39ebee230d792358cf45474881ac165",
+    "frozen_method": "git archive HEAD (tag v1.0.4 lacks build/build-macos.mjs; use frozen P1 HEAD commit)",
+    "node": "v24.23.0 (bundled ~/.local/node24)"
+  },
+  "go": {
+    "commit": "ba685fe207047c196bb921d3e614f4857b00be19",
+    "toolchain": "go version go1.27.4 darwin/arm64"
+  },
+  "assets": {
+    "icon": "6e8456c80ab84926e8abd821ad217ca0fb62eaeb35c10605c6a9ba0b3065aa21",
+    "license": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "plugin": {
+    "shim_sha256": "1e2dd2b21494db6338dbdb2552e07d532fd56ed1eddd04c1b28919a0d6755f07",
+    "sidecar_sha256": "c0d08d535958147e0b596d0d1fe7540d551ffb5c8a0d952d9b1c8bd065192f1b"
+  },
+  "piper": {
+    "tree": "P5_PIPER=/tmp/p1-pristine/build/tools/piper-mac"
+  },
+  "artifacts": {
+    "p1AppBinary": "47d68f4da6429d32a4db3977628d9a3d639f54714a1e7b70c2afd482ee2f730e",
+    "p1Zip": "c83c891e06046db85c69a5c5d12ef8571534cbb688550d4258cd2265c1ed405f",
+    "goAppBinarySigned": "5551d79469dc2bdc1a843a8fbd13ef33cdb9771983b427939c3e36e8c927b9ec",
+    "goZip": "41985c9993b9b0d8311d1e73a90a1ba3032f6d5bdec768d9960c4ca956e53905",
+    "goManifest": "eacf7c5a199369649d20eb65f9f0a10931d3febb069d058646f961534a80fe8c"
+  },
+  "repro": {
+    "goUnsignedAppDigest": "e348aeecbd5788a0f4823b735a41fa281ddb4268121778e7453bf5c72aca2134",
+    "equal": true
+  },
+  "flags": {
+    "p1": "build/build-macos.mjs --deps src --node ~/.local/node24 --piper build/tools/piper-mac --keep-app",
+    "go": "P5_ICON=… P5_LICENSE=… P5_PIPER=… scripts/build.sh --targets host --out … --version 1.0.4"
+  }
+}

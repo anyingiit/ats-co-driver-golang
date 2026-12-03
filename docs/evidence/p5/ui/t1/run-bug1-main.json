@@ -1,10 +1,9 @@
 {
   "schema": "p5-ui-t1-run/v1",
-  "generated": "2026-12-03T00:21:50.056Z",
+  "generated": "2026-12-03T00:25:57.455Z",
   "binary": "/Users/user_laptop/Workspace/ats-co-driver-golang/bin/ats-co-driver",
-  "binarySha256": "a21738d36897074ba11022d1a70122693f929b38f473e594784664cd9cf7e24a",
-  "web": "/Users/user_laptop/Workspace/ats-co-driver/src/packages/apps/codriver/web",
-  "server": "http://127.0.0.1:60596",
+  "binarySha256": "b401bbf7281fb2a4b7d33a01e561d0504146f04827d7565cd7ac9fc98741b62a",
+  "web": "embedded (go:embed)",
   "mode": "bug1-main",
   "bug1Main": {
     "scenario": "BUG1-main",
@@ -14,12 +13,12 @@
       "dpr": 3
     },
     "frames": 239,
-    "uniqueValues": 1,
-    "maxAdjacentPx": 0,
-    "flips": 0,
-    "avgCenterY": 569.5,
-    "minY": 569.5,
-    "maxY": 569.5,
+    "uniqueValues": 2,
+    "maxAdjacentPx": 1,
+    "flips": 105,
+    "avgCenterY": 569.6903765690377,
+    "minY": 569,
+    "maxY": 570,
     "layout": {
       "inner": [
         402,
@@ -33,17 +32,21 @@
     },
     "markerOptions": [
       {
-        "elementClass": "truck-marker",
-        "subpixelPositioning": true,
+        "elementClass": "",
         "opts": [
           "element",
           "rotationAlignment",
-          "pitchAlignment",
-          "subpixelPositioning"
+          "pitchAlignment"
         ]
       },
       {
-        "elementClass": "cityLabel",
+        "elementClass": "cityLabel major",
+        "opts": [
+          "element"
+        ]
+      },
+      {
+        "elementClass": "cityLabel major",
         "opts": [
           "element"
         ]
@@ -55,14 +58,14 @@
         "Failed to load resource: the server responded with a status of 404 (Not Found)",
         "Failed to load resource: the server responded with a status of 404 (Not Found)",
         "Failed to load resource: the server responded with a status of 404 (Not Found)",
-        "ct: AJAXError: Not Found (404): http://127.0.0.1:60596/sprites@2x.json\n    at http://127.0.0.1:60596/maplibre/maplibre-gl.js:42:9971\n    at Generator.next (<anonymous>)\n    at a (http://127.0.0.1:60596/maplibre/maplibre-gl.js:42:139)"
+        "ct: AJAXError: Not Found (404): http://127.0.0.1:65012/sprites@2x.json\n    at http://127.0.0.1:65012/maplibre/maplibre-gl.js:42:9971\n    at Generator.next (<anonymous>)\n    at a (http://127.0.0.1:65012/maplibre/maplibre-gl.js:42:139)"
       ]
     },
     "screenshot": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/ui/t1/bug1-main.png",
     "cameraTail": [
       {
-        "bearing": 8.758867472908207,
-        "pitch": 48.999999999451234,
+        "bearing": 324,
+        "pitch": 48.9999999998832,
         "padding": {
           "top": 348,
           "bottom": 0,
@@ -75,8 +78,8 @@
         ]
       },
       {
-        "bearing": 8.990772957845763,
-        "pitch": 48.99999999959346,
+        "bearing": 324,
+        "pitch": 48.99999999991347,
         "padding": {
           "top": 348,
           "bottom": 0,
@@ -89,8 +92,8 @@
         ]
       },
       {
-        "bearing": 9.079676033601345,
-        "pitch": 48.99999999965019,
+        "bearing": 324,
+        "pitch": 48.99999999992552,
         "padding": {
           "top": 348,
           "bottom": 0,
@@ -103,8 +106,8 @@
         ]
       },
       {
-        "bearing": 9.187200457902918,
-        "pitch": 48.999999999713545,
+        "bearing": 324,
+        "pitch": 48.99999999993901,
         "padding": {
           "top": 348,
           "bottom": 0,
@@ -117,8 +120,8 @@
         ]
       },
       {
-        "bearing": 9.283465442795318,
-        "pitch": 48.99999999976549,
+        "bearing": 324,
+        "pitch": 48.999999999950056,
         "padding": {
           "top": 348,
           "bottom": 0,
@@ -134,28 +137,28 @@
     "framesRaw": [
       {
         "x": 201,
-        "y": 569.5,
-        "t": 1969.6000000238419
+        "y": 569,
+        "t": 1653.9000000059605
       },
       {
         "x": 201,
-        "y": 569.5,
-        "t": 1971.6000000238419
+        "y": 570,
+        "t": 1876.300000011921
       },
       {
         "x": 201,
-        "y": 569.5,
-        "t": 1976.9000000059605
+        "y": 570,
+        "t": 2101.699999988079
       },
       {
         "x": 201,
-        "y": 569.5,
-        "t": 1994.2000000178814
+        "y": 570,
+        "t": 2112.300000011921
       },
       {
         "x": 201,
-        "y": 569.5,
-        "t": 2062.300000011921
+        "y": 570,
+        "t": 2124.800000011921
       }
     ],
     "framesFile": "frames-main.json"
