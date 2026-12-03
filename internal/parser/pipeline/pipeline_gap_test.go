@@ -8,6 +8,10 @@ import (
 	"path"
 	"testing"
 
+	"os"
+	"path/filepath"
+
+	"ats-co-driver/internal/parser/mapfiles"
 	"ats-co-driver/internal/parser/scs"
 )
 
@@ -245,5 +249,62 @@ func TestPipelineInternalHelpers(t *testing.T) {
 	corrupt.archive.Bytes = []byte{0, 0}
 	if _, _, _, _, err := parseSectors([]*scs.Archive{corrupt.archive}, func(string, ...any) {}, func(string, int, int) {}); err == nil {
 		t.Fatal("corrupt directory parseSectors must fail")
+	}
+}
+
+func TestWriteOutputsBranches(t *testing.T) {
+	assembly := &mapfiles.Assembly{MapData: map[string]any{"nodes": []any{}}}
+	out := t.TempDir()
+	if _, err := writeOutputs(out, "usa", ModeDefs, assembly, "1.0", func(string, int, int) {}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := writeOutputs(out, "usa", ModeAll, assembly, "1.0", func(string, int, int) {}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := writeOutputs(out, "usa", ModeIcons, nil, "", func(string, int, int) {}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := writeOutputs(out, "usa", ModeIcons, assembly, "", func(string, int, int) {}); err != nil {
+		t.Fatal(err)
+	}
+	// MkdirAll error.
+	blocker := filepath.Join(t.TempDir(), "file")
+	if err := os.WriteFile(blocker, []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := writeOutputs(filepath.Join(blocker, "sub"), "usa", ModeIcons, nil, "", func(string, int, int) {}); err == nil {
+		t.Fatal("mkdir error expected")
+	}
+	// DatasetFromMap error.
+	if _, err := writeOutputs(t.TempDir(), "usa", ModeAll, &mapfiles.Assembly{MapData: map[string]any{"nodes": 1}}, "", func(string, int, int) {}); err == nil {
+		t.Fatal("dataset error expected")
+	}
+	// Typed write error: target JSON path is a directory.
+	bad := t.TempDir()
+	if err := os.Mkdir(filepath.Join(bad, "usa-nodes.json"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := writeOutputs(bad, "usa", ModeAll, assembly, "", func(string, int, int) {}); err == nil {
+		t.Fatal("typed write error expected")
+	}
+	// Icons placeholder error: icons path is a file.
+	badIcons := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(badIcons, "icons", "usa-icons.png"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := writeOutputs(badIcons, "usa", ModeIcons, nil, "", func(string, int, int) {}); err == nil {
+		t.Fatal("icons error expected")
+	}
+	// Version write error: version path is a directory.
+	badVer := t.TempDir()
+	if err := os.Mkdir(filepath.Join(badVer, "usa-version.txt"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := writeOutputs(badVer, "usa", ModeIcons, nil, "1.0", func(string, int, int) {}); err == nil {
+		t.Fatal("version write error expected")
+	}
+	// countFiles error on missing dir.
+	if countFiles(filepath.Join(t.TempDir(), "missing")) != 0 {
+		t.Fatal("countFiles missing must return 0")
 	}
 }
