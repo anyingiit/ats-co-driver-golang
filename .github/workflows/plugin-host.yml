@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p plugin-shim/out
-          x86_64-w64-mingw32-g++ -std=c++17 -O2 -shared -static-libgcc -static-libstdc++ -I assets/plugin-sdk/include -o plugin-shim/out/ats_codriver_shim.dll plugin-shim/shim.cpp
+          bash plugin-shim/build-windows.sh
           ls -l plugin-shim/out
       - name: build Windows binaries
         run: |
