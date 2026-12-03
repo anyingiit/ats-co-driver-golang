@@ -68,9 +68,6 @@ type Runtime struct {
 
 // New builds a Runtime without listening.
 func New(cfg Config) *Runtime {
-	if cfg.Port == 0 {
-		cfg.Port = 8080
-	}
 	if cfg.StateInterval <= 0 {
 		cfg.StateInterval = 100 * time.Millisecond
 	}
