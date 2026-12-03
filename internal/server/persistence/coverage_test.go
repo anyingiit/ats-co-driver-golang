@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"testing"
+	"time"
 )
 
 func TestDataDirAndEmptyJSON(t *testing.T) {
@@ -160,5 +161,40 @@ func TestFavouritesSameMillisecondKeepUniqueIDs(t *testing.T) {
 	}
 	if got := len(store.Favourites()); got != 200 {
 		t.Fatalf("favourites = %d want 200", got)
+	}
+}
+
+// TestFavouritesBumpPastExistingID covers the collision branch deterministically: favourites.json is
+// seeded with ids for the current millisecond and the next 500 ms, so adding a favourite has to walk
+// forward until it finds a free numeric id instead of reusing one.
+func TestFavouritesBumpPastExistingID(t *testing.T) {
+	store := New(t.TempDir())
+	if err := os.MkdirAll(store.DataDir(), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	base := time.Now().UnixMilli()
+	var list []Favourite
+	for i := int64(0); i <= 500; i++ {
+		id := strconv.FormatInt(base+i, 10)
+		list = append(list, Favourite{ID: id, Name: "seed-" + id, CreatedAt: base + i})
+	}
+	if err := os.WriteFile(filepath.Join(store.DataDir(), "favourites.json"), marshalLegacyJSON(favouritesFile{List: list}), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	got, err := store.AddFavourite("AfterSeeds", 1, 2)
+	if err != nil {
+		t.Fatalf("add: %v", err)
+	}
+	gotID, err := strconv.ParseInt(got.ID, 10, 64)
+	if err != nil {
+		t.Fatalf("id %q not numeric: %v", got.ID, err)
+	}
+	if gotID <= base+500 {
+		t.Fatalf("id %d did not bump past the seeded range (last seed %d)", gotID, base+500)
+	}
+	for _, e := range store.Favourites() {
+		if e.Name == "AfterSeeds" && e.ID != got.ID {
+			t.Fatalf("stored favourite id %s != returned %s", e.ID, got.ID)
+		}
 	}
 }

@@ -1,6 +1,6 @@
 {
   "schema": "p6-gate/v1",
-  "generated": "2026-12-03T19:40:08.161338+00:00",
+  "generated": "2026-12-03T20:31:38.841790+00:00",
   "mode": "strict",
   "with_race": true,
   "with_coverage": true,
@@ -20,7 +20,7 @@
   "main_repo": "/Users/user_laptop/Workspace/ats-co-driver",
   "perf": {
     "schema": "p6/perf/v1",
-    "version_wall_ms": 476.36,
+    "version_wall_ms": 247.46,
     "budget_ms": 2000,
     "ok": true
   },
@@ -325,8 +325,8 @@
       },
       {
         "package": "internal/server/persistence",
-        "statements": 218,
-        "covered": 218,
+        "statements": 223,
+        "covered": 223,
         "pct": 100.0,
         "blocksPct": 100.0
       },
@@ -434,10 +434,10 @@
     ],
     "profiles": 13,
     "covdataDirs": 0,
-    "blocksProfile": 9171,
+    "blocksProfile": 9176,
     "statements": {
-      "covered": 13844,
-      "total": 13844,
+      "covered": 13849,
+      "total": 13849,
       "pct": 100.0
     },
     "functions": {
@@ -446,8 +446,8 @@
       "pct": 100.0
     },
     "blocks": {
-      "covered": 9162,
-      "total": 9171,
+      "covered": 9167,
+      "total": 9176,
       "pct": 99.9019
     },
     "errors": [],
@@ -487,8 +487,8 @@
   "handoff": {
     "schema": "p6/handoff/v1",
     "binary": "repro1",
-    "repro_sha": "e3b09008493e9a84df889d5d4f0fd6aedb9f36a4ee52400a81f982d0350c7e4a",
-    "repro_sha2": "e3b09008493e9a84df889d5d4f0fd6aedb9f36a4ee52400a81f982d0350c7e4a",
+    "repro_sha": "00959f619d4d00f5516e2ba7347c2c42d6536a182af11d647ce0fff28fdd0e70",
+    "repro_sha2": "00959f619d4d00f5516e2ba7347c2c42d6536a182af11d647ce0fff28fdd0e70",
     "repro_equal": true,
     "version": "ATS Co-Driver dev",
     "help_ok": true,

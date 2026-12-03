@@ -1,9 +1,9 @@
 # P6 coverage gaps (generated)
 
 - ok: True
-- statements: 13844/13844 (100.0%)
+- statements: 13849/13849 (100.0%)
 - functions: 1518/1518 (100.0%)
-- blocks: 9162/9171 (99.9%)
+- blocks: 9168/9176 (99.91%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
@@ -49,8 +49,8 @@
 | internal/protocol | 71 | 71 | 100.00 | 100.00 |
 | internal/server/controls | 60 | 60 | 100.00 | 100.00 |
 | internal/server/dashboard | 2009 | 2009 | 100.00 | 100.00 |
-| internal/server/persistence | 218 | 218 | 100.00 | 100.00 |
-| internal/server/routing | 100 | 100 | 100.00 | 98.41 |
+| internal/server/persistence | 223 | 223 | 100.00 | 100.00 |
+| internal/server/routing | 100 | 100 | 100.00 | 100.00 |
 | internal/server/suggest | 76 | 76 | 100.00 | 100.00 |
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |

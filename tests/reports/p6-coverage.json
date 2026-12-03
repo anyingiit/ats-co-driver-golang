@@ -159,8 +159,8 @@
     },
     {
       "package": "internal/nav",
-      "statements": 963,
-      "covered": 963,
+      "statements": 992,
+      "covered": 992,
       "pct": 100.0,
       "blocksPct": 100.0
     },
@@ -299,8 +299,8 @@
     },
     {
       "package": "internal/server/persistence",
-      "statements": 218,
-      "covered": 218,
+      "statements": 223,
+      "covered": 223,
       "pct": 100.0,
       "blocksPct": 100.0
     },
@@ -408,21 +408,21 @@
   ],
   "profiles": 13,
   "covdataDirs": 0,
-  "blocksProfile": 9150,
+  "blocksProfile": 9176,
   "statements": {
-    "covered": 13815,
-    "total": 13815,
+    "covered": 13849,
+    "total": 13849,
     "pct": 100.0
   },
   "functions": {
-    "covered": 1515,
-    "total": 1515,
+    "covered": 1518,
+    "total": 1518,
     "pct": 100.0
   },
   "blocks": {
-    "covered": 9142,
-    "total": 9150,
-    "pct": 99.9126
+    "covered": 9168,
+    "total": 9176,
+    "pct": 99.9128
   },
   "errors": [],
   "uncoveredFunctions": [],
