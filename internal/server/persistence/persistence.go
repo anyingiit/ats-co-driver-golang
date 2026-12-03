@@ -9,17 +9,17 @@ import (
 	"os"
 	"path/filepath"
 	"sync"
+	"time"
 
 	"ats-co-driver/internal/protocol"
 )
 
 // Favourite is one saved map favourite (REQ-UIAPI-010..012).
 type Favourite struct {
-	ID        string  `json:"id"`
-	Name      string  `json:"name"`
-	Lat       float64 `json:"lat"`
-	Lng       float64 `json:"lng"`
-	CreatedAt int64   `json:"createdAt,omitempty"`
+	ID        string     `json:"id"`
+	CreatedAt int64      `json:"createdAt"`
+	LngLat    [2]float64 `json:"lngLat"`
+	Name      string     `json:"name"`
 }
 
 // Store owns the per-user data directory.
@@ -126,7 +126,7 @@ func (s *Store) AddFavourite(name string, lat, lng float64) (Favourite, error) {
 	defer s.mu.Unlock()
 	list := s.Favourites()
 	s.nextID++
-	f := Favourite{ID: fmt.Sprintf("fav-%d", s.nextID), Name: name, Lat: lat, Lng: lng}
+	f := Favourite{ID: fmt.Sprintf("%d", s.nextID), CreatedAt: nowMillis(), LngLat: [2]float64{lng, lat}, Name: name}
 	list = append(list, f)
 	if err := s.writeJSONAtomic("favourites.json", list); err != nil {
 		return Favourite{}, err
@@ -136,25 +136,33 @@ func (s *Store) AddFavourite(name string, lat, lng float64) (Favourite, error) {
 
 // DeleteFavourite removes one favourite by id; reports whether it existed.
 func (s *Store) DeleteFavourite(id string) (bool, error) {
+	_, err := s.RemoveFavourite(id)
+	return err == nil, err
+}
+
+// RemoveFavourite deletes and returns the removed favourite (legacy DELETE body).
+func (s *Store) RemoveFavourite(id string) (Favourite, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	list := s.Favourites()
 	out := make([]Favourite, 0, len(list))
+	var removed Favourite
 	found := false
 	for _, f := range list {
 		if f.ID == id {
 			found = true
+			removed = f
 			continue
 		}
 		out = append(out, f)
 	}
 	if !found {
-		return false, nil
+		return Favourite{}, errNotFound
 	}
 	if err := s.writeJSONAtomic("favourites.json", out); err != nil {
-		return false, err
+		return Favourite{}, err
 	}
-	return true, nil
+	return removed, nil
 }
 
 // JobWindows reads the earliest-delivery map (job key -> game minute).
@@ -172,3 +180,7 @@ func (s *Store) SetJobWindow(jobKey string, minute int64) error {
 	w[jobKey] = minute
 	return s.writeJSONAtomic("job-windows.json", w)
 }
+
+var errNotFound = errors.New("favourite not found")
+
+func nowMillis() int64 { return time.Now().UnixMilli() }

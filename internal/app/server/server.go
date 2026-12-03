@@ -142,7 +142,7 @@ func (r *Runtime) Start(ctx context.Context) error {
 			case <-runCtx.Done():
 				return
 			case <-ticker.C:
-				r.API.BroadcastState(r.Snapshot())
+				r.API.Hub.Broadcast(r.API.Tel.LegacyStateMessage(dashboard.PluginConnected))
 			}
 		}
 	}()
@@ -175,7 +175,7 @@ func (r *Runtime) FeedFrame(raw []byte) error {
 	}
 	if pos, ok := r.API.Tel.Pos(); ok {
 		r.API.Hub.Broadcast(map[string]any{
-			"type": "pos", "lngLat": pos.LngLat, "h": pos.H, "b": pos.B, "v": pos.V,
+			"type": "pos", "p": pos.P, "h": pos.H, "b": pos.B, "v": pos.V,
 		})
 	}
 	return nil
@@ -187,7 +187,9 @@ func (r *Runtime) Snapshot() protocol.DashboardState {
 }
 
 // BroadcastStateNow sends one state snapshot immediately.
-func (r *Runtime) BroadcastStateNow() { r.API.BroadcastState(r.Snapshot()) }
+func (r *Runtime) BroadcastStateNow() {
+	r.API.Hub.Broadcast(r.API.Tel.LegacyStateMessage(dashboard.PluginConnected))
+}
 
 // Shutdown stops the ticker, HTTP server and closes the listener (<= ctx).
 func (r *Runtime) Shutdown(ctx context.Context) error {

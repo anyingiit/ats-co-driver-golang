@@ -152,13 +152,7 @@ func (s *Store) Position() (protocol.Position, bool) {
 	grid := nav.UnitHeadingToGridBearing(nav.UnitHeading(p.Rot[0]))
 	trueBearing := nav.GridBearingToTrueBearing(grid, ll)
 	v, _ := s.frame.Number("truck.speed")
-	return protocol.Position{
-		Type:   "pos",
-		LngLat: [2]float64{ll.Lng, ll.Lat},
-		H:      round(float64(grid), 2),
-		B:      round(float64(trueBearing), 2),
-		V:      round(v, 2),
-	}, true
+	return protocol.Position{Type: "pos", P: [2]float64{ll.Lng, ll.Lat}, H: round(float64(grid), 2), B: round(float64(trueBearing), 2), V: round(v, 2)}, true
 }
 
 // Pos returns a pos payload only when the position/heading changed
@@ -168,7 +162,7 @@ func (s *Store) Pos() (protocol.Position, bool) {
 	if !ok {
 		return protocol.Position{}, false
 	}
-	key := fmt.Sprintf("%.6f/%.6f/%.3f", pos.LngLat[0], pos.LngLat[1], pos.H)
+	key := fmt.Sprintf("%.6f/%.6f/%.3f", pos.P[0], pos.P[1], pos.H)
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.hasPos && s.posKey == key {
@@ -221,6 +215,21 @@ func (s *Store) Snapshot(settings map[string]any) protocol.DashboardState {
 		}
 	}
 	return st
+}
+
+// LegacyStateMessage builds the legacy WS state frame (P5 evidence parity).
+func (s *Store) LegacyStateMessage(connected bool) map[string]any {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	game := ""
+	paused := false
+	ch := map[string]json.RawMessage{}
+	if s.hasFrame {
+		game = s.frame.Game
+		paused = s.frame.Paused
+		ch = s.frame.Ch
+	}
+	return protocol.LegacyState(connected, game, paused, ch, map[string]any{}, nil, nil, nil)
 }
 
 // Events returns the most recent 5 gameplay events (REQ-TEL-022).

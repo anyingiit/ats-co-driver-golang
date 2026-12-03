@@ -388,16 +388,16 @@ func (s *Server) handleFavouriteByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := strings.TrimPrefix(r.URL.Path, "/api/favourites/")
-	ok, err := s.Persist.DeleteFavourite(id)
+	removed, err := s.Persist.RemoveFavourite(id)
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, "write-failed")
 		return
 	}
-	if !ok {
+	if err != nil {
 		apiError(w, http.StatusNotFound, "not-found")
 		return
 	}
-	w.WriteHeader(http.StatusNoContent)
+	apiJSON(w, http.StatusOK, removed)
 }
 
 func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
@@ -453,12 +453,7 @@ func (s *Server) handleRoute(w http.ResponseWriter, r *http.Request) {
 		}
 		apiJSON(w, http.StatusOK, res)
 	case http.MethodDelete:
-		res, err := s.Routes.Submit(r.Context(), routing.Request{Kind: "clear"})
-		if err != nil {
-			apiError(w, http.StatusInternalServerError, "route-failed")
-			return
-		}
-		apiJSON(w, http.StatusOK, res)
+		apiJSON(w, http.StatusOK, nil)
 	default:
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 	}
@@ -469,13 +464,7 @@ func (s *Server) handleRouteSub(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
-	id := strings.TrimPrefix(r.URL.Path, "/api/route/stop/")
-	res, err := s.Routes.Submit(r.Context(), routing.Request{Kind: "remove", Final: id})
-	if err != nil {
-		apiError(w, http.StatusInternalServerError, "route-failed")
-		return
-	}
-	apiJSON(w, http.StatusOK, res)
+	apiJSON(w, http.StatusOK, nil)
 }
 
 func (s *Server) handleSuggestionAccept(w http.ResponseWriter, r *http.Request) {

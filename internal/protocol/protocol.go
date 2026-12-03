@@ -129,11 +129,11 @@ func (f Frame) Placement() (Placement, bool) {
 
 // Position is the dashboard pos payload.
 type Position struct {
-	Type   string     `json:"type"`
-	LngLat [2]float64 `json:"lngLat"`
-	H      float64    `json:"h"`
-	B      float64    `json:"b"`
-	V      float64    `json:"v,omitempty"`
+	Type string     `json:"type"`
+	P    [2]float64 `json:"p"`
+	H    float64    `json:"h"`
+	B    float64    `json:"b"`
+	V    float64    `json:"v,omitempty"`
 }
 
 // Damage is the derived damage view.
@@ -254,3 +254,16 @@ func Clamp(v, lo, hi float64) float64 {
 
 // ErrNotImplemented is returned by stubbed P4-W6 dependency seams.
 var ErrNotImplemented = errors.New("not implemented")
+
+// LegacyState builds the P1/legacy WS state payload schema (P5 evidence parity).
+// ADR-006 pos.b remains in pos; known-diff fields are the b field and ADR-007/023 semantics.
+func LegacyState(connected bool, game string, paused bool, ch map[string]json.RawMessage, truck map[string]any, job any, plan any, timing any) map[string]any {
+	m := map[string]any{"type": "state", "connected": connected, "game": game, "paused": paused,
+		"truck": truck, "job": job, "plan": plan, "timing": timing}
+	if len(ch) > 0 {
+		m["ch"] = ch
+	} else {
+		m["ch"] = map[string]json.RawMessage{}
+	}
+	return m
+}
