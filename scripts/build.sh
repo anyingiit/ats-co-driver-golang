@@ -13,7 +13,7 @@ while [ $# -gt 0 ]; do case "$1" in
   *) echo "unknown arg: $1" >&2; exit 2 ;;
 esac; done
 if [ -z "$P4_VERSION" ]; then P4_VERSION="1.0.4-dev"; fi
-if [ "$TARGETS" = "windows" ] || [ "$TARGETS" = "windows-iss" ] || [ "$TARGETS" = "linux-tar" ]; then PACKAGE_MACOS=0; fi
+if [ "$TARGETS" = "windows" ] || [ "$TARGETS" = "windows-iss" ] || [ "$TARGETS" = "windows-portable" ] || [ "$TARGETS" = "linux-tar" ]; then PACKAGE_MACOS=0; fi
 if [ -z "$P4_COMMIT" ]; then P4_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"; fi
 BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 mkdir -p "$OUT"
@@ -28,10 +28,15 @@ build_one() {
   CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" go build -trimpath -buildvcs=false -ldflags "$LDFLAGS" -o "$OUT/$name" ./cmd/ats-co-driver || exit 1
 }
 build_one "$(go env GOOS)" "$(go env GOARCH)" "ats-co-driver"
-if [ "$TARGETS" = "all" ] || [ "$TARGETS" = "windows" ] || [ "$TARGETS" = "windows-iss" ]; then
+if [ "$TARGETS" = "all" ] || [ "$TARGETS" = "windows" ] || [ "$TARGETS" = "windows-iss" ] || [ "$TARGETS" = "windows-portable" ]; then
   build_one windows amd64 "ats-co-driver-windows-amd64.exe"
   echo "[build] windows plugin sidecar"
   CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false -ldflags "$LDFLAGS" -o "$OUT/plugin-sidecar-windows-amd64.exe" ./cmd/plugin-sidecar || exit 1
+  if [ "$TARGETS" = "windows-portable" ]; then
+    echo "[build] Windows portable ZIP (primary, user-level; no admin)"
+    SHIM_ARG=""; if [ -f plugin-shim/out/ats_codriver_shim.dll ]; then SHIM_ARG="--shim plugin-shim/out/ats_codriver_shim.dll"; fi
+    go run ./cmd/codriver-build win-portable --out "$OUT/windows-portable" --binary "$OUT/ats-co-driver-windows-amd64.exe" --sidecar "$OUT/plugin-sidecar-windows-amd64.exe" --version "$P4_VERSION" --commit "$P4_COMMIT" --assets-dir assets $SHIM_ARG || exit 1
+  fi
   if [ "$TARGETS" = "windows-iss" ]; then
     echo "[build] Windows Inno .iss generator (ISCC compile requires Windows/VM)"
     go run ./cmd/codriver-build windows-iss --out "$OUT/windows-installer" --version "$P4_VERSION" --dist '..\dist\ATS Co-Driver' || exit 1

@@ -43,6 +43,8 @@ func run(args []string) int {
 		return cmdVerify(args[1:])
 	case "windows-iss":
 		return cmdWindowsISS(args[1:])
+	case "win-portable":
+		return cmdWinPortable(args[1:])
 	default:
 		fmt.Fprintf(os.Stderr, "codriver-build: unknown command %q\n", cmd)
 		return 2
@@ -194,6 +196,40 @@ func cmdWindowsISS(args []string) int {
 		return 1
 	}
 	j, _ := json.MarshalIndent(map[string]string{"iss": iss, "signTemplate": sign, "version": v, "note": "ISCC compile requires Windows/VM (pending)"}, "", "  ")
+	fmt.Fprintln(os.Stdout, string(j))
+	return 0
+}
+
+func cmdWinPortable(args []string) int {
+	fs := flag.NewFlagSet("win-portable", flag.ContinueOnError)
+	fs.SetOutput(os.Stderr)
+	out := fs.String("out", "dist/windows-portable", "output directory")
+	version := fs.String("version", "", "product version (else --version-file)")
+	versionFile := fs.String("version-file", "VERSION", "VERSION file")
+	binary := fs.String("binary", "", "ats-co-driver.exe")
+	sidecar := fs.String("sidecar", "", "plugin-sidecar.exe")
+	shim := fs.String("shim", "", "plugin shim dll")
+	commit := fs.String("commit", "", "commit")
+	license := fs.String("license", "LICENSE", "LICENSE path")
+	assets := fs.String("assets-dir", "assets", "sealed assets dir")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	v := *version
+	if v == "" {
+		sv, err := build.ReadVersionFile(*versionFile)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "codriver-build:", err)
+			return 2
+		}
+		v = sv.Raw
+	}
+	res, err := build.BuildWindowsPortable(build.WinPortableOptions{Version: v, Commit: *commit, Out: *out, Binary: *binary, Sidecar: *sidecar, Shim: *shim, LicensePath: *license, AssetsDir: *assets})
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "codriver-build:", err)
+		return 1
+	}
+	j, _ := json.MarshalIndent(res, "", "  ")
 	fmt.Fprintln(os.Stdout, string(j))
 	return 0
 }
