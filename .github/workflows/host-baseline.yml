@@ -18,7 +18,7 @@ env:
   GOFLAGS: -mod=mod
 jobs:
   macos-baseline:
-    runs-on: macos-latest
+    runs-on: [self-hosted, ats-mac]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
