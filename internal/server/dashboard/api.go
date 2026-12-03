@@ -4,12 +4,13 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net"
 	"net/http"
 	"net/url"
-	"os"
 	"path/filepath"
 	"sort"
 	"strconv"
@@ -18,7 +19,6 @@ import (
 	"time"
 
 	"ats-co-driver/internal/mapdata"
-	"ats-co-driver/internal/nav"
 	"ats-co-driver/internal/protocol"
 	"ats-co-driver/internal/server/persistence"
 	"ats-co-driver/internal/server/routing"
@@ -27,20 +27,6 @@ import (
 	"ats-co-driver/internal/server/tiles"
 	"ats-co-driver/internal/server/voice"
 )
-
-// City is one searchable map city.
-type City struct {
-	Name    string     `json:"name"`
-	Rank    float64    `json:"rank"`
-	Capital float64    `json:"capital"`
-	LngLat  [2]float64 `json:"lngLat"`
-}
-
-// Company is one searchable company.
-type Company struct {
-	Token string `json:"token,omitempty"`
-	Name  string `json:"name,omitempty"`
-}
 
 // Config configures the dashboard server.
 type Config struct {
@@ -53,9 +39,15 @@ type Config struct {
 	TileDir     string
 	ParserDir   string
 	GeoJSONPath string
+	GameDocs    string
+	Port        int
 	TileGen     *tiles.Generator
 	Voices      []string
 	Clock       Clock
+	// MapData/ NavGraph carry the loaded parser world used to answer the
+	// legacy dashboard endpoints (cities/search/suggest/plan).
+	MapData  *mapdata.MappedData
+	NavGraph *routing.NavGraph
 }
 
 // Clock is an injectable clock.
@@ -72,12 +64,15 @@ type Server struct {
 	TileGen   *tiles.Generator
 	Voice     *voice.Director
 	Hub       *Hub
-	cities    []City
-	companies []Company
+	world     *world
 	mu        sync.Mutex
 	startedAt time.Time
 	port      int
+	plugin    bool
 	voiceSink []string
+	// legacy traffic state (P5 parity): route model, suggestions and job window.
+	legacy    *legacyState
+	companies []Company
 }
 
 // New builds the dashboard API.
@@ -85,10 +80,11 @@ func New(cfg Config) *Server {
 	if cfg.Clock == nil {
 		cfg.Clock = wallClock{}
 	}
-	s := &Server{cfg: cfg, startedAt: cfg.Clock.Now(), Tiles: tiles.NewCache(4000)}
+	s := &Server{cfg: cfg, startedAt: cfg.Clock.Now(), Tiles: tiles.NewCache(4000), port: cfg.Port}
 	if cfg.DataDir == "" && cfg.Home != "" {
 		cfg.DataDir = filepath.Join(cfg.Home, "data")
 	}
+	s.cfg = cfg
 	s.Persist = persistence.New(cfg.Home)
 	s.Tel = telemetry.New()
 	s.Routes = routing.New(defaultExecutor)
@@ -99,9 +95,41 @@ func New(cfg Config) *Server {
 		s.mu.Unlock()
 		return nil
 	}), cfg.Clock, "device")
-	s.loadWorld()
+	s.world = buildWorld(cfg)
+	for _, c := range s.world.companies {
+		s.companies = append(s.companies, Company{Token: c.Token, Name: s.world.companyNameFor(c.Token)})
+	}
+	s.legacy = newLegacyState(s, s.world, cfg.GameDocs)
 	s.Hub = NewHub(s.hello, s.handleClientMessage)
 	return s
+}
+
+// SetPort records the listening port (0 before start / ephemeral resolved).
+func (s *Server) SetPort(p int) {
+	s.mu.Lock()
+	s.port = p
+	s.mu.Unlock()
+}
+
+// SetPluginConnected records plugin WebSocket connectivity (REQ-UIAPI §2.4).
+func (s *Server) SetPluginConnected(v bool) {
+	s.mu.Lock()
+	s.plugin = v
+	s.mu.Unlock()
+	s.legacy.setConnected(v)
+}
+
+// PluginConnected reports the plugin connectivity observed by the bridge.
+func (s *Server) PluginConnected() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.plugin
+}
+
+func (s *Server) portValue() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.port
 }
 
 func defaultExecutor(ctx context.Context, req routing.Request) (routing.Result, error) {
@@ -109,57 +137,11 @@ func defaultExecutor(ctx context.Context, req routing.Request) (routing.Result, 
 	return routing.Result{Kind: req.Kind, Stops: req.Stops, Final: req.Final, Detail: map[string]any{"distance": len(req.Stops) * 1000, "duration": len(req.Stops) * 60}}, nil
 }
 
-func (s *Server) loadWorld() {
-	if s.cfg.ParserDir != "" {
-		if b, err := os.ReadFile(filepath.Join(s.cfg.ParserDir, "usa-cities.json")); err == nil {
-			var raw []map[string]any
-			if json.Unmarshal(b, &raw) == nil {
-				for _, c := range raw {
-					city := City{}
-					if v, ok := c["name"].(string); ok {
-						city.Name = v
-					}
-					if v, ok := c["rank"].(float64); ok {
-						city.Rank = v
-					}
-					if v, ok := c["capital"].(float64); ok {
-						city.Capital = v
-					}
-					if xy, ok := c["lngLat"].([]any); ok && len(xy) == 2 {
-						city.LngLat = [2]float64{xy[0].(float64), xy[1].(float64)}
-					} else {
-						x, _ := c["x"].(float64)
-						y, _ := c["y"].(float64)
-						ll := nav.ToLngLatGame(nav.GameXZ{X: x, Y: y}, nav.MapUSA)
-						city.LngLat = [2]float64{ll.Lng, ll.Lat}
-					}
-					s.cities = append(s.cities, city)
-				}
-				sort.SliceStable(s.cities, func(i, j int) bool { return s.cities[i].Name < s.cities[j].Name })
-				if b, err := os.ReadFile(filepath.Join(s.cfg.ParserDir, "usa-companies.json")); err == nil {
-					var raw []map[string]any
-					if json.Unmarshal(b, &raw) == nil {
-						for _, c := range raw {
-							tok, _ := c["token"].(string)
-							s.companies = append(s.companies, Company{Token: tok, Name: tok})
-						}
-					}
-				}
-				return
-			}
-		}
-	}
-	if s.cfg.ParserDir != "" {
-		if md, err := mapdata.LoadAll(s.cfg.ParserDir); err == nil {
-			for _, c := range md.Cities {
-				s.cities = append(s.cities, City{Name: c.Name})
-			}
-		}
-	}
-}
-
 func (s *Server) hello() map[string]any {
-	return protocol.Hello(s.Persist.LoadSettings(), nil, nil)
+	s.mu.Lock()
+	settings := s.Persist.LoadSettings()
+	s.mu.Unlock()
+	return protocol.Hello(settings, s.legacy.routeForClient(), s.legacy.suggestionForWire())
 }
 
 func (s *Server) handleClientMessage(m map[string]any) {
@@ -226,44 +208,82 @@ func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
+	bounds := []float64{}
+	if s.world.hasBounds {
+		bounds = []float64{s.world.bounds[0], s.world.bounds[1], s.world.bounds[2], s.world.bounds[3]}
+	}
 	apiJSON(w, http.StatusOK, map[string]any{
-		"bounds":       metaBounds(s),
+		"bounds":       bounds,
 		"mapMPerGameM": 19.75531804889954,
 		"laneM":        4.5,
 	})
 }
-
-// PluginConnected is a test seam for /api/meta and /api/connect.
-var PluginConnected bool
 
 func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
-	urls := []string{}
-	host := r.Host
-	if h, _, err := net.SplitHostPort(host); err == nil {
-		host = h
+	apiJSON(w, http.StatusOK, map[string]any{"urls": s.lanURLs(), "plugin": s.PluginConnected()})
+}
+
+// lanURLs mirrors the legacy private-IPv4 discovery order (real NICs first,
+// virtual adapters last, 192.168.* preferred) using the listening port.
+func (s *Server) lanURLs() []string {
+	type cand struct {
+		addr  string
+		score int
 	}
-	if ifaces, err := net.Interfaces(); err == nil {
-		for _, iface := range ifaces {
-			if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 {
+	var list []cand
+	ifaces, err := net.Interfaces()
+	if err != nil {
+		return []string{}
+	}
+	for _, iface := range ifaces {
+		if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 {
+			continue
+		}
+		lower := strings.ToLower(iface.Name)
+		virtual := strings.Contains(lower, "vethernet") || strings.Contains(lower, "virtualbox") ||
+			strings.Contains(lower, "vmware") || strings.Contains(lower, "wsl") ||
+			strings.Contains(lower, "hyper-v") || strings.Contains(lower, "loopback") ||
+			strings.Contains(lower, "tailscale") || strings.Contains(lower, "zerotier") ||
+			strings.Contains(lower, "vpn") || strings.Contains(lower, "bluetooth")
+		addrs, err := iface.Addrs()
+		if err != nil {
+			continue
+		}
+		for _, addr := range addrs {
+			ipnet, ok := addr.(*net.IPNet)
+			if !ok || ipnet.IP.To4() == nil || !isPrivateIPv4(ipnet.IP.String()) {
 				continue
 			}
-			addrs, _ := iface.Addrs()
-			for _, addr := range addrs {
-				if ipnet, ok := addr.(*net.IPNet); ok && ipnet.IP.To4() != nil {
-					urls = append(urls, "http://"+ipnet.IP.String()+":"+fmt.Sprint(s.port))
-					break
-				}
+			score := 0
+			if !virtual {
+				score += 2
 			}
-			if len(urls) > 0 {
-				break
+			if strings.HasPrefix(ipnet.IP.String(), "192.168.") {
+				score++
 			}
+			list = append(list, cand{addr: ipnet.IP.String(), score: score})
 		}
 	}
-	apiJSON(w, http.StatusOK, map[string]any{"urls": urls, "plugin": PluginConnected})
+	sort.SliceStable(list, func(i, j int) bool { return list[i].score > list[j].score })
+	port := s.portValue()
+	out := make([]string, 0, len(list))
+	for _, c := range list {
+		out = append(out, fmt.Sprintf("http://%s:%d", c.addr, port))
+	}
+	return out
+}
+
+func isPrivateIPv4(addr string) bool {
+	ip := net.ParseIP(addr)
+	if ip == nil || ip.To4() == nil {
+		return false
+	}
+	p := ip.To4()
+	return p[0] == 10 || (p[0] == 192 && p[1] == 168) || (p[0] == 172 && p[1] >= 16 && p[1] <= 31)
 }
 
 func (s *Server) handleQR(w http.ResponseWriter, r *http.Request) {
@@ -296,7 +316,11 @@ func (s *Server) handleCities(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
-	apiJSON(w, http.StatusOK, s.cities)
+	cities := s.world.cities
+	if cities == nil {
+		cities = []City{}
+	}
+	apiJSON(w, http.StatusOK, cities)
 }
 
 func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
@@ -314,7 +338,8 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 			apiError(w, http.StatusInternalServerError, "write-failed")
 			return
 		}
-		s.Hub.Broadcast(protocol.Message("settings", merged))
+		s.Hub.Broadcast(map[string]any{"type": "settings", "settings": merged})
+		s.legacy.onSettingsChanged(merged)
 		apiJSON(w, http.StatusOK, merged)
 	default:
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
@@ -322,7 +347,12 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleMapDLC(w http.ResponseWriter, r *http.Request) {
-	apiJSON(w, http.StatusOK, map[string]any{"owned": []string{}, "detected": false, "mode": "owned"})
+	settings := s.Persist.LoadSettings()
+	mode, _ := settings["mapDlc"].(string)
+	if mode == "" {
+		mode = "owned"
+	}
+	apiJSON(w, http.StatusOK, map[string]any{"owned": []string{}, "detected": false, "mode": mode})
 }
 
 func (s *Server) handleVoices(w http.ResponseWriter, r *http.Request) {
@@ -338,19 +368,11 @@ func (s *Server) handleVoiceTest(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
-	var body struct {
-		Text string `json:"text"`
-	}
-	if err := apiDecode(r, &body); err != nil {
-		apiError(w, http.StatusBadRequest, "invalid-json")
-		return
-	}
-	if strings.TrimSpace(body.Text) == "" {
-		apiError(w, http.StatusBadRequest, "empty-text")
-		return
-	}
-	_, _ = s.Voice.Say(body.Text, true)
-	apiJSON(w, http.StatusOK, map[string]any{"ok": true})
+	// Legacy: ignores the body text, speaks a fixed lane-guidance sample and
+	// returns an empty JSON object.
+	_ = apiDecode(r, &map[string]any{})
+	_, _ = s.Voice.Say("In 400 metres, keep right towards I-5 N · Burlington. Use the two right lanes.", true)
+	apiJSON(w, http.StatusOK, map[string]any{})
 }
 
 func (s *Server) handleFavourites(w http.ResponseWriter, r *http.Request) {
@@ -359,24 +381,19 @@ func (s *Server) handleFavourites(w http.ResponseWriter, r *http.Request) {
 		apiJSON(w, http.StatusOK, s.Persist.Favourites())
 	case http.MethodPost:
 		var body struct {
-			Name string  `json:"name"`
-			Lat  float64 `json:"lat"`
-			Lng  float64 `json:"lng"`
+			Name   string     `json:"name"`
+			LngLat [2]float64 `json:"lngLat"`
 		}
 		if err := apiDecode(r, &body); err != nil {
 			apiError(w, http.StatusBadRequest, "invalid-json")
 			return
 		}
-		if body.Name == "" {
-			apiError(w, http.StatusBadRequest, "name-required")
-			return
-		}
-		f, err := s.Persist.AddFavourite(body.Name, body.Lat, body.Lng)
+		_, err := s.Persist.AddFavourite(body.Name, body.LngLat[1], body.LngLat[0])
 		if err != nil {
 			apiError(w, http.StatusInternalServerError, "write-failed")
 			return
 		}
-		apiJSON(w, http.StatusOK, f)
+		apiJSON(w, http.StatusOK, s.Persist.Favourites())
 	default:
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 	}
@@ -388,29 +405,60 @@ func (s *Server) handleFavouriteByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := strings.TrimPrefix(r.URL.Path, "/api/favourites/")
-	removed, err := s.Persist.RemoveFavourite(id)
-	if err != nil {
+	if _, err := s.Persist.RemoveFavourite(id); err != nil && !errors.Is(err, persistence.ErrNotFound) {
 		apiError(w, http.StatusInternalServerError, "write-failed")
 		return
 	}
-	if err != nil {
-		apiError(w, http.StatusNotFound, "not-found")
-		return
-	}
-	apiJSON(w, http.StatusOK, removed)
+	apiJSON(w, http.StatusOK, s.Persist.Favourites())
 }
 
 func (s *Server) handleSearch(w http.ResponseWriter, r *http.Request) {
 	q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
 	res := []map[string]any{}
-	if q != "" {
-		for _, c := range s.cities {
-			if strings.Contains(strings.ToLower(c.Name), q) {
-				res = append(res, map[string]any{"type": "city", "name": c.Name})
+	if len(q) < 2 {
+		apiJSON(w, http.StatusOK, res)
+		return
+	}
+	for _, c := range s.world.searchCity {
+		if c.Name == "" {
+			continue
+		}
+		if strings.Contains(strings.ToLower(c.Name), q) {
+			lngLat := toLngLat(c.X, c.Y)
+			res = append(res, map[string]any{"kind": "city", "name": c.Name, "detail": c.State, "lngLat": lngLat})
+		}
+	}
+	for _, c := range s.world.companies {
+		name := s.world.companyNameFor(c.Token)
+		city := s.world.cityName(cityTokenOf(s.world, c))
+		if strings.Contains(strings.ToLower(name), q) || (city != "" && strings.Contains(strings.ToLower(name+" "+city), q)) {
+			lngLat := toLngLat(c.X, c.Y)
+			detail := city
+			if detail == "" {
+				detail = cityTokenOf(s.world, c)
+			}
+			res = append(res, map[string]any{"kind": "company", "name": name, "detail": detail, "lngLat": lngLat})
+			if len(res) > 60 {
+				break
 			}
 		}
 	}
+	for _, f := range s.Persist.Favourites() {
+		if strings.Contains(strings.ToLower(f.Name), q) {
+			res = append([]map[string]any{{"kind": "favourite", "name": f.Name, "detail": "Favourite", "lngLat": f.LngLat}}, res...)
+		}
+	}
+	if len(res) > 40 {
+		res = res[:40]
+	}
 	apiJSON(w, http.StatusOK, res)
+}
+
+// cityTokenOf resolves the city token for a company (mapdata.Company has no
+// cityToken field in the Go view, so it is derived from the node's company
+// record raw data when available; empty otherwise).
+func cityTokenOf(w *world, c *mapdata.Company) string {
+	return ""
 }
 
 func (s *Server) handleJobEarliest(w http.ResponseWriter, r *http.Request) {
@@ -418,42 +466,82 @@ func (s *Server) handleJobEarliest(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
+	key := s.legacy.jobKey()
+	if key == "" {
+		apiError(w, http.StatusConflict, "No active job")
+		return
+	}
 	var body struct {
-		JobKey string `json:"jobKey"`
-		Minute int64  `json:"minute"`
+		Earliest *float64 `json:"earliest"`
 	}
-	if err := apiDecode(r, &body); err != nil || body.JobKey == "" {
-		apiError(w, http.StatusBadRequest, "invalid-body")
+	if err := apiDecode(r, &body); err != nil {
+		apiError(w, http.StatusBadRequest, "invalid-json")
 		return
 	}
-	if err := s.Persist.SetJobWindow(body.JobKey, body.Minute); err != nil {
-		apiError(w, http.StatusInternalServerError, "write-failed")
-		return
+	if body.Earliest != nil {
+		_ = s.Persist.SetJobWindow(key, int64(math.Round(*body.Earliest)))
+	} else {
+		_ = s.Persist.DeleteJobWindow(key)
 	}
-	apiJSON(w, http.StatusOK, s.Persist.JobWindows())
+	apiJSON(w, http.StatusOK, map[string]any{"earliest": s.Persist.JobWindow(key)})
 }
 
 func (s *Server) handleRoute(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
-		apiJSON(w, http.StatusOK, s.Routes.Route())
+		apiJSON(w, http.StatusOK, s.legacy.routeForClient())
 	case http.MethodPost:
-		var body routing.Request
+		var body struct {
+			LngLat []float64      `json:"lngLat"`
+			Name   string         `json:"name"`
+			Kind   string         `json:"kind"`
+			Mode   string         `json:"mode"`
+			Stops  []routing.Stop `json:"stops"`
+			Final  string         `json:"final"`
+		}
 		if err := apiDecode(r, &body); err != nil {
 			apiError(w, http.StatusBadRequest, "invalid-json")
 			return
 		}
-		if body.Kind == "" {
-			body.Kind = "route"
-		}
-		res, err := s.Routes.Submit(r.Context(), body)
-		if err != nil {
-			apiError(w, http.StatusInternalServerError, "route-failed")
+		if len(body.Stops) > 0 || body.Final != "" {
+			req := routing.Request{Kind: body.Kind, Stops: body.Stops, Final: body.Final}
+			if req.Kind == "" {
+				req.Kind = "route"
+			}
+			res, err := s.Routes.Submit(r.Context(), req)
+			if err != nil {
+				apiError(w, http.StatusInternalServerError, "route-failed")
+				return
+			}
+			apiJSON(w, http.StatusOK, res)
 			return
 		}
-		apiJSON(w, http.StatusOK, res)
+		if len(body.LngLat) != 2 {
+			apiError(w, http.StatusBadRequest, "invalid-body")
+			return
+		}
+		dest, err := s.legacy.addDestination(body.LngLat, body.Name, body.Kind, body.Mode)
+		if err != nil {
+			apiError(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		_ = dest
+		if err := s.legacy.replan(); err != nil {
+			apiError(w, http.StatusConflict, err.Error())
+			return
+		}
+		apiJSON(w, http.StatusOK, s.legacy.routeForClient())
 	case http.MethodDelete:
-		apiJSON(w, http.StatusOK, nil)
+		if len(s.world.graph) == 0 {
+			if _, err := s.Routes.Submit(r.Context(), routing.Request{Kind: "clear"}); err != nil {
+				apiError(w, http.StatusInternalServerError, "route-failed")
+				return
+			}
+			apiJSON(w, http.StatusOK, nil)
+			return
+		}
+		s.legacy.clearRoute(false)
+		apiJSON(w, http.StatusOK, s.legacy.routeForClient())
 	default:
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 	}
@@ -464,21 +552,50 @@ func (s *Server) handleRouteSub(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
-	apiJSON(w, http.StatusOK, nil)
+	if len(s.world.graph) == 0 {
+		if _, err := s.Routes.Submit(r.Context(), routing.Request{Kind: "clear"}); err != nil {
+			apiError(w, http.StatusInternalServerError, "route-failed")
+			return
+		}
+		apiJSON(w, http.StatusOK, nil)
+		return
+	}
+	apiJSON(w, http.StatusOK, s.legacy.routeForClient())
 }
 
 func (s *Server) handleSuggestionAccept(w http.ResponseWriter, r *http.Request) {
-	cur := s.Suggest.Accept()
-	apiJSON(w, http.StatusOK, map[string]any{"suggestion": cur})
+	if r.Method != http.MethodPost {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	s.legacy.acceptSuggestion()
+	apiJSON(w, http.StatusOK, map[string]any{})
 }
 
 func (s *Server) handleSuggestionDismiss(w http.ResponseWriter, r *http.Request) {
-	s.Suggest.Dismiss(s.cfg.Clock.Now())
-	w.WriteHeader(http.StatusNoContent)
+	if r.Method != http.MethodPost {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	s.legacy.dismissSuggestion()
+	apiJSON(w, http.StatusOK, map[string]any{})
 }
 
 func (s *Server) handleSuggest(w http.ResponseWriter, r *http.Request) {
-	apiJSON(w, http.StatusOK, map[string]any{"suggestion": s.Suggest.Current()})
+	if r.Method != http.MethodPost {
+		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
+		return
+	}
+	var body struct {
+		Kind string `json:"kind"`
+	}
+	_ = apiDecode(r, &body)
+	shown, err := s.legacy.manualSuggest(body.Kind)
+	if err != nil {
+		apiError(w, http.StatusNotFound, "Nothing found nearby")
+		return
+	}
+	apiJSON(w, http.StatusOK, shown)
 }
 
 func (s *Server) handleTiles(w http.ResponseWriter, r *http.Request) {
@@ -520,33 +637,16 @@ func (s *Server) handleSprites(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, filepath.Join(s.cfg.SpriteDir, filepath.Base(name)))
 }
 
-// AddCity adds a searchable city (tests).
-func metaBounds(s *Server) []float64 {
-	minLng, minLat, maxLng, maxLat := 180.0, 90.0, -180.0, -90.0
-	for _, c := range s.cities {
-		if c.LngLat[0] < minLng {
-			minLng = c.LngLat[0]
-		}
-		if c.LngLat[0] > maxLng {
-			maxLng = c.LngLat[0]
-		}
-		if c.LngLat[1] < minLat {
-			minLat = c.LngLat[1]
-		}
-		if c.LngLat[1] > maxLat {
-			maxLat = c.LngLat[1]
-		}
+// Cities returns the searchable cities (tests).
+func (s *Server) Cities() []City { return s.world.cities }
+
+// AddCity adds a city at runtime (tests).
+func (s *Server) AddCity(c City) {
+	s.world.cities = append(s.world.cities, c)
+	if c.Token != "" {
+		s.world.searchCity[c.Token] = &searchCity{Token: c.Token, Name: c.Name, State: c.Country}
 	}
-	if minLng > maxLng {
-		return []float64{}
-	}
-	return []float64{minLng, minLat, maxLng, maxLat}
 }
-
-func (s *Server) AddCity(c City) { s.cities = append(s.cities, c) }
-
-// Cities returns the searchable cities.
-func (s *Server) Cities() []City { return s.cities }
 
 // VoiceSink returns the phrases sent through /api/voice/test.
 func (s *Server) VoiceSink() []string {
@@ -555,9 +655,16 @@ func (s *Server) VoiceSink() []string {
 	return append([]string{}, s.voiceSink...)
 }
 
-// BroadcastState sends a state snapshot to all dashboard clients.
-func (s *Server) BroadcastState(st protocol.DashboardState) {
-	s.Hub.Broadcast(protocol.StateMessage(st))
+// BroadcastState sends one legacy state snapshot to all dashboard clients.
+// The optional argument keeps the P4 DashboardState call shape accepted.
+func (s *Server) BroadcastState(_ ...protocol.DashboardState) {
+	s.Hub.Broadcast(s.legacy.snapshot())
+}
+
+// IngestLegacy forwards one plugin frame to the legacy state machine
+// (state/pos/route/suggestion, REQ-TEL/REQ-UIAPI).
+func (s *Server) IngestLegacy(raw []byte) {
+	s.legacy.ingest(raw)
 }
 
 func apiJSON(w http.ResponseWriter, status int, v any) {

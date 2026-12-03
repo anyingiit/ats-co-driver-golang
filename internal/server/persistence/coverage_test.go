@@ -80,14 +80,14 @@ func TestFavouritesNilAndDeleteBranches(t *testing.T) {
 		t.Fatalf("null favourites = %v", got)
 	}
 	first, err := store.AddFavourite("Home", 1, 2)
-	if err != nil || first.ID != "fav-1" {
+	if err != nil || first.ID == "" || first.CreatedAt == 0 {
 		t.Fatalf("add favourite = %+v/%v", first, err)
 	}
 	second, err := store.AddFavourite("Work", 3, 4)
-	if err != nil || second.ID != "fav-2" {
+	if err != nil || second.ID == "" || second.ID == first.ID {
 		t.Fatalf("second favourite = %+v/%v", second, err)
 	}
-	if ok, err := store.DeleteFavourite("missing"); ok || err != nil {
+	if ok, err := store.DeleteFavourite("missing"); ok || !errors.Is(err, ErrNotFound) {
 		t.Fatalf("delete missing = %v/%v", ok, err)
 	}
 	if ok, err := store.DeleteFavourite(second.ID); !ok || err != nil {

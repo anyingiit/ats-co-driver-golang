@@ -314,7 +314,11 @@ func runtimeSuite(t *testing.T, reqID, caseName string) {
 	}
 	var meta map[string]any
 	_ = json.NewDecoder(resp.Body).Decode(&meta)
-	if meta["version"] != "test" {
+	// Legacy /api/meta payload: bounds/mapMPerGameM/laneM (no version field).
+	if _, ok := meta["bounds"]; !ok {
+		t.Fatalf("%s/%s: meta=%v", reqID, caseName, meta)
+	}
+	if _, ok := meta["mapMPerGameM"]; !ok {
 		t.Fatalf("%s/%s: meta=%v", reqID, caseName, meta)
 	}
 	rt.SetPluginConnected(true)
@@ -367,14 +371,15 @@ func httpSuite(t *testing.T, reqID, caseName string) {
 	check("POST", "/api/favourites", `{"name":"Home","lat":1,"lng":2}`, 200)
 	check("GET", "/api/voices", "", 200)
 	check("POST", "/api/voice/test", `{"text":"hello"}`, 200)
-	check("POST", "/api/voice/test", `{"text":""}`, 400)
+	check("POST", "/api/voice/test", `{"text":""}`, 200) // legacy ignores the body text
 	check("GET", "/api/cities", "", 200)
 	check("GET", "/api/search?q=", "", 200)
 	check("GET", "/api/mapdlc", "", 200)
-	check("PUT", "/api/job/earliest", `{"jobKey":"j1","minute":10}`, 200)
-	check("POST", "/api/suggestion/dismiss", "", 204)
+	check("PUT", "/api/job/earliest", `{"jobKey":"j1","minute":10}`, 409) // no active job
+	check("POST", "/api/suggest", `{}`, 404)                              // no plugin position in this fixture
+	check("POST", "/api/suggestion/dismiss", "", 200)
 	check("POST", "/api/suggestion/accept", "", 200)
-	check("GET", "/api/suggest", "", 200)
+	check("GET", "/api/suggest", "", 405) // legacy only serves POST
 	check("DELETE", "/api/route/stop/x", "", 200)
 	check("GET", "/unknown/path", "", 404)
 }

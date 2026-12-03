@@ -3,23 +3,27 @@
 package persistence
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
+	"strconv"
 	"sync"
 	"time"
 
 	"ats-co-driver/internal/protocol"
 )
 
-// Favourite is one saved map favourite (REQ-UIAPI-010..012).
+// Favourite is one saved map favourite in the legacy field order
+// {id, name, lngLat, createdAt} (REQ-UIAPI-010..012).
 type Favourite struct {
 	ID        string     `json:"id"`
-	CreatedAt int64      `json:"createdAt"`
-	LngLat    [2]float64 `json:"lngLat"`
 	Name      string     `json:"name"`
+	LngLat    [2]float64 `json:"lngLat"`
+	CreatedAt int64      `json:"createdAt"`
 }
 
 // Store owns the per-user data directory.
@@ -27,7 +31,6 @@ type Store struct {
 	mu      sync.Mutex
 	home    string
 	dataDir string
-	nextID  uint64
 }
 
 // New returns a Store rooted at home (CODRIVER_HOME).
@@ -60,15 +63,11 @@ func (s *Store) readJSON(name string, out any) error {
 	return json.Unmarshal(b, out)
 }
 
-func (s *Store) writeJSONAtomic(name string, v any) error {
+// writeJSONAtomic writes a pre-rendered payload (legacy JSON.stringify bytes).
+func (s *Store) writeJSONAtomicRaw(name string, b []byte) error {
 	if err := os.MkdirAll(s.dataDir, 0o755); err != nil {
 		return err
 	}
-	b, err := json.MarshalIndent(v, "", "  ")
-	if err != nil {
-		return err
-	}
-	b = append(b, '\n')
 	tmp, err := createTemp(s.dataDir, "."+name+".tmp-*")
 	if err != nil {
 		return err
@@ -89,6 +88,18 @@ func (s *Store) writeJSONAtomic(name string, v any) error {
 	return os.Rename(tmpName, s.path(name))
 }
 
+// writeJSONAtomic marshals v with the standard indented encoder.
+func (s *Store) writeJSONAtomic(name string, v any) error {
+	if b, ok := v.([]byte); ok {
+		return s.writeJSONAtomicRaw(name, b)
+	}
+	b, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return err
+	}
+	return s.writeJSONAtomicRaw(name, append(b, '\n'))
+}
+
 // LoadSettings reads settings.json and deep-merges it onto the defaults.
 // Missing/corrupt files fall back to defaults (REQ-UIAPI-006/125).
 func (s *Store) LoadSettings() map[string]any {
@@ -99,36 +110,57 @@ func (s *Store) LoadSettings() map[string]any {
 	return protocol.MergeDeep(protocol.DefaultSettings(), loaded)
 }
 
-// SaveSettings atomically writes settings.json and returns the merged value.
+// SaveSettings writes settings.json in the legacy key order and returns the merged value.
 func (s *Store) SaveSettings(in map[string]any) (map[string]any, error) {
 	merged := protocol.MergeDeep(protocol.DefaultSettings(), in)
-	if err := s.writeJSONAtomic("settings.json", merged); err != nil {
+	b, err := marshalLegacySettings(merged)
+	if err != nil {
+		return nil, err
+	}
+	if err := s.writeJSONAtomicRaw("settings.json", b); err != nil {
 		return nil, err
 	}
 	return merged, nil
 }
 
-// Favourites reads the favourites list (empty when the file is missing).
-func (s *Store) Favourites() []Favourite {
-	var list []Favourite
-	if err := s.readJSON("favourites.json", &list); err != nil {
-		return []Favourite{}
-	}
-	if list == nil {
-		return []Favourite{}
-	}
-	return list
+// favouritesFile is the legacy persisted shape {list: Favourite[]}.
+type favouritesFile struct {
+	List []Favourite `json:"list"`
 }
 
-// AddFavourite appends a favourite and returns it.
-func (s *Store) AddFavourite(name string, lat, lng float64) (Favourite, error) {
+// Favourites reads the favourites list (empty when the file is missing).
+func (s *Store) Favourites() []Favourite {
+	var file favouritesFile
+	if err := s.readJSON("favourites.json", &file); err != nil {
+		return []Favourite{}
+	}
+	if file.List == nil {
+		return []Favourite{}
+	}
+	return file.List
+}
+
+// AddFavourite appends a favourite (legacy id/createdAt = Date.now()) and returns it.
+func (s *Store) AddFavourite(name string, coords ...float64) (Favourite, error) {
+	var lngLat [2]float64
+	if len(coords) >= 2 {
+		lngLat = [2]float64{coords[1], coords[0]} // legacy callers pass lat,lng
+	} else if len(coords) == 1 {
+		lngLat = [2]float64{coords[0], 0}
+	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	list := s.Favourites()
-	s.nextID++
-	f := Favourite{ID: fmt.Sprintf("%d", s.nextID), CreatedAt: nowMillis(), LngLat: [2]float64{lng, lat}, Name: name}
+	now := nowMillis()
+	if name == "" {
+		name = "Favourite"
+	}
+	if len(name) > 60 {
+		name = name[:60]
+	}
+	f := Favourite{ID: strconv.FormatInt(now, 10), Name: name, LngLat: lngLat, CreatedAt: now}
 	list = append(list, f)
-	if err := s.writeJSONAtomic("favourites.json", list); err != nil {
+	if err := s.writeJSONAtomicRaw("favourites.json", marshalLegacyJSON(favouritesFile{List: list})); err != nil {
 		return Favourite{}, err
 	}
 	return f, nil
@@ -140,7 +172,7 @@ func (s *Store) DeleteFavourite(id string) (bool, error) {
 	return err == nil, err
 }
 
-// RemoveFavourite deletes and returns the removed favourite (legacy DELETE body).
+// RemoveFavourite deletes and returns the removed favourite.
 func (s *Store) RemoveFavourite(id string) (Favourite, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -159,17 +191,33 @@ func (s *Store) RemoveFavourite(id string) (Favourite, error) {
 	if !found {
 		return Favourite{}, errNotFound
 	}
-	if err := s.writeJSONAtomic("favourites.json", out); err != nil {
+	if err := s.writeJSONAtomicRaw("favourites.json", marshalLegacyJSON(favouritesFile{List: out})); err != nil {
 		return Favourite{}, err
 	}
 	return removed, nil
 }
 
+// jobWindowsFile is the legacy persisted shape {map: {jobKey: gameMinute}}.
+type jobWindowsFile struct {
+	Map map[string]int64 `json:"map"`
+}
+
 // JobWindows reads the earliest-delivery map (job key -> game minute).
 func (s *Store) JobWindows() map[string]int64 {
-	out := map[string]int64{}
-	_ = s.readJSON("job-windows.json", &out)
-	return out
+	var file jobWindowsFile
+	if err := s.readJSON("job-windows.json", &file); err != nil || file.Map == nil {
+		return map[string]int64{}
+	}
+	return file.Map
+}
+
+// JobWindow returns one stored earliest delivery minute.
+func (s *Store) JobWindow(key string) *int64 {
+	w := s.JobWindows()
+	if v, ok := w[key]; ok {
+		return &v
+	}
+	return nil
 }
 
 // SetJobWindow stores one earliest-delivery value.
@@ -178,9 +226,233 @@ func (s *Store) SetJobWindow(jobKey string, minute int64) error {
 	defer s.mu.Unlock()
 	w := s.JobWindows()
 	w[jobKey] = minute
-	return s.writeJSONAtomic("job-windows.json", w)
+	return s.writeJSONAtomicRaw("job-windows.json", marshalLegacyJSON(jobWindowsFile{Map: w}))
 }
 
-var errNotFound = errors.New("favourite not found")
+// DeleteJobWindow removes one stored earliest-delivery value.
+func (s *Store) DeleteJobWindow(jobKey string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	w := s.JobWindows()
+	delete(w, jobKey)
+	return s.writeJSONAtomicRaw("job-windows.json", marshalLegacyJSON(jobWindowsFile{Map: w}))
+}
+
+// ErrNotFound reports a missing row (favourite/job window).
+var ErrNotFound = errors.New("favourite not found")
+
+var errNotFound = ErrNotFound
 
 func nowMillis() int64 { return time.Now().UnixMilli() }
+
+// ---- legacy JSON encoding ---------------------------------------------
+
+// marshalLegacyJSON renders a value exactly like JSON.stringify(value, null, 2):
+// two-space indentation and no trailing newline. Struct field order is kept.
+func marshalLegacyJSON(v any) []byte {
+	var buf bytes.Buffer
+	writeLegacyValue(&buf, v, 0)
+	return buf.Bytes()
+}
+
+func writeLegacyIndent(buf *bytes.Buffer, level int) {
+	for i := 0; i < level; i++ {
+		buf.WriteString("  ")
+	}
+}
+
+func writeLegacyValue(buf *bytes.Buffer, v any, level int) {
+	switch val := v.(type) {
+	case nil:
+		buf.WriteString("null")
+	case bool:
+		if val {
+			buf.WriteString("true")
+		} else {
+			buf.WriteString("false")
+		}
+	case string:
+		b, _ := json.Marshal(val)
+		buf.Write(b)
+	case int:
+		buf.WriteString(strconv.Itoa(val))
+	case int64:
+		buf.WriteString(strconv.FormatInt(val, 10))
+	case float64:
+		writeLegacyNumber(buf, val)
+	case [2]float64:
+		writeLegacyArray(buf, []any{val[0], val[1]}, level, nil)
+	case []float64:
+		arr := make([]any, len(val))
+		for i := range val {
+			arr[i] = val[i]
+		}
+		writeLegacyArray(buf, arr, level, nil)
+	case []any:
+		writeLegacyArray(buf, val, level, nil)
+	case []Favourite:
+		arr := make([]any, len(val))
+		for i := range val {
+			arr[i] = val[i]
+		}
+		writeLegacyArray(buf, arr, level, nil)
+	case map[string]any:
+		writeLegacyObject(buf, val, level, nil)
+	default:
+		b, err := json.Marshal(val)
+		if err != nil {
+			buf.WriteString("null")
+			return
+		}
+		buf.Write(b)
+	}
+}
+
+func writeLegacyObject(buf *bytes.Buffer, m map[string]any, level int, order []string) {
+	if len(m) == 0 {
+		buf.WriteString("{}")
+		return
+	}
+	keys := orderedKeys(m, order)
+	buf.WriteString("{\n")
+	for i, k := range keys {
+		writeLegacyIndent(buf, level+1)
+		kb, _ := json.Marshal(k)
+		buf.Write(kb)
+		buf.WriteString(": ")
+		writeLegacyValue(buf, m[k], level+1)
+		if i != len(keys)-1 {
+			buf.WriteString(",")
+		}
+		buf.WriteString("\n")
+	}
+	writeLegacyIndent(buf, level)
+	buf.WriteString("}")
+}
+
+func writeLegacyArray(buf *bytes.Buffer, arr []any, level int, _ any) {
+	if len(arr) == 0 {
+		buf.WriteString("[]")
+		return
+	}
+	buf.WriteString("[\n")
+	for i, item := range arr {
+		writeLegacyIndent(buf, level+1)
+		writeLegacyValue(buf, item, level+1)
+		if i != len(arr)-1 {
+			buf.WriteString(",")
+		}
+		buf.WriteString("\n")
+	}
+	writeLegacyIndent(buf, level)
+	buf.WriteString("]")
+}
+
+func writeLegacyNumber(buf *bytes.Buffer, f float64) {
+	b, _ := json.Marshal(f)
+	buf.Write(b)
+}
+
+// orderedKeys returns map keys in template order first, then the remaining keys
+// sorted (legacy object spread keeps insertion order; unknown keys are appended).
+func orderedKeys(m map[string]any, order []string) []string {
+	keys := make([]string, 0, len(m))
+	seen := map[string]bool{}
+	for _, k := range order {
+		if _, ok := m[k]; ok && !seen[k] {
+			keys = append(keys, k)
+			seen[k] = true
+		}
+	}
+	var rest []string
+	for k := range m {
+		if !seen[k] {
+			rest = append(rest, k)
+		}
+	}
+	sort.Strings(rest)
+	return append(keys, rest...)
+}
+
+// settingsOrder is the legacy DEFAULT_SETTINGS key order.
+var settingsOrder = []string{
+	"units", "theme", "routeMode", "autoRouteJob", "suggestions", "fuel", "rest",
+	"speeding", "damage", "actionPrompt", "keepAwake", "delivery", "voice",
+	"mapDlc", "eta", "junction", "camera", "layouts", "telltales",
+	"telltalesHideOff", "buttons",
+}
+
+var settingsNestedOrder = map[string][]string{
+	"fuel":         {"enabled", "thresholdPct", "prefer"},
+	"rest":         {"enabled", "thresholdMin", "prefer", "planOnRoute", "useSpareTime", "durationMin"},
+	"speeding":     {"enabled", "toleranceMph"},
+	"damage":       {"enabled", "thresholdPct"},
+	"actionPrompt": {"enabled"},
+	"delivery":     {"windowHours"},
+	"voice":        {"output", "guidance", "stops", "suggestions", "rate", "volume", "pcVoice", "earlyM"},
+	"eta":          {"fuelStopMin", "serviceStopMin", "pointStopMin", "lightWaitSec", "stopSignWaitSec"},
+	"junction":     {"autoZoom", "leadSec", "lanes", "vibrate"},
+	"camera":       {"enabled", "autoOnReverse"},
+}
+
+// marshalLegacySettings renders settings.json in the legacy DEFAULT_SETTINGS order.
+func marshalLegacySettings(settings map[string]any) ([]byte, error) {
+	var buf bytes.Buffer
+	writeLegacySettingsObject(&buf, settings, 0)
+	return buf.Bytes(), nil
+}
+
+func writeLegacySettingsObject(buf *bytes.Buffer, m map[string]any, level int) {
+	if len(m) == 0 {
+		buf.WriteString("{}")
+		return
+	}
+	keys := orderedKeys(m, settingsOrder)
+	buf.WriteString("{\n")
+	for i, k := range keys {
+		writeLegacyIndent(buf, level+1)
+		kb, _ := json.Marshal(k)
+		buf.Write(kb)
+		buf.WriteString(": ")
+		if nested, ok := m[k].(map[string]any); ok {
+			writeLegacySettingsNested(buf, nested, k, level+1)
+		} else {
+			writeLegacyValue(buf, m[k], level+1)
+		}
+		if i != len(keys)-1 {
+			buf.WriteString(",")
+		}
+		buf.WriteString("\n")
+	}
+	writeLegacyIndent(buf, level)
+	buf.WriteString("}")
+}
+
+func writeLegacySettingsNested(buf *bytes.Buffer, m map[string]any, parent string, level int) {
+	if len(m) == 0 {
+		buf.WriteString("{}")
+		return
+	}
+	order := settingsNestedOrder[parent]
+	keys := orderedKeys(m, order)
+	buf.WriteString("{\n")
+	for i, k := range keys {
+		writeLegacyIndent(buf, level+1)
+		kb, _ := json.Marshal(k)
+		buf.Write(kb)
+		buf.WriteString(": ")
+		if nested, ok := m[k].(map[string]any); ok {
+			writeLegacySettingsNested(buf, nested, "", level+1)
+		} else {
+			writeLegacyValue(buf, m[k], level+1)
+		}
+		if i != len(keys)-1 {
+			buf.WriteString(",")
+		}
+		buf.WriteString("\n")
+	}
+	writeLegacyIndent(buf, level)
+	buf.WriteString("}")
+}
+
+var _ = fmt.Sprint

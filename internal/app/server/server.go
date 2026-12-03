@@ -11,6 +11,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -74,25 +75,41 @@ func New(cfg Config) *Runtime {
 	if cfg.ReadyWriter == nil {
 		cfg.ReadyWriter = os.Stdout
 	}
+	if cfg.GeoJSONPath == "" && cfg.Home != "" {
+		candidate := filepath.Join(cfg.Home, "map", "gen", "usa-map.geojson")
+		if _, err := os.Stat(candidate); err == nil {
+			cfg.GeoJSONPath = candidate
+		}
+	}
+	var rt *Runtime
+	var navGraph *routing.NavGraph
+	if cfg.ParserDir != "" {
+		if ng, err := routing.LoadNavGraph(cfg.ParserDir, cfg.GraphDir); err == nil {
+			navGraph = &ng
+		}
+	}
+	var md *mapdata.MappedData
+	if cfg.ParserDir != "" {
+		if loaded, err := mapdata.LoadAll(cfg.ParserDir); err == nil {
+			md = loaded
+		}
+	}
 	api := dashboard.New(dashboard.Config{
 		Version: cfg.Version, Home: cfg.Home, DataDir: cfg.DataDir,
 		WebDir: cfg.WebDir, MapLibreDir: cfg.MapLibreDir, SpriteDir: cfg.SpriteDir,
 		TileDir: cfg.TileDir, ParserDir: cfg.ParserDir, Voices: cfg.Voices, Clock: cfg.Clock,
-		GeoJSONPath: cfg.GeoJSONPath,
+		GeoJSONPath: cfg.GeoJSONPath, GameDocs: cfg.GameDocs, Port: cfg.Port,
+		MapData: md, NavGraph: navGraph,
 	})
 	if cfg.GeoJSONPath != "" {
 		api.TileGen = tiles.NewGenerator(cfg.GeoJSONPath, tiles.DefaultPlan())
 	}
-	if cfg.ParserDir != "" {
-		if ng, err := routing.LoadNavGraph(cfg.ParserDir, cfg.GraphDir); err == nil {
-			api.Routes = routing.New(routing.NewNavExecutor(ng, nav.Fastest))
-		}
+	if navGraph != nil {
+		api.Routes = routing.New(routing.NewNavExecutor(*navGraph, nav.Fastest))
 	}
-	rt := &Runtime{cfg: cfg, API: api}
-	if cfg.ParserDir != "" {
-		if md, err := mapdata.LoadAll(cfg.ParserDir); err == nil {
-			rt.mapData = md
-		}
+	rt = &Runtime{cfg: cfg, API: api, mapData: md}
+	if cfg.PluginWS != "" {
+		rt.bridge = telemetry.NewBridge(cfg.PluginWS)
 	}
 	return rt
 }
@@ -109,11 +126,16 @@ func (r *Runtime) Start(ctx context.Context) error {
 	}
 	r.ln = ln
 	r.httpSrv = &http.Server{Handler: r.Handler()}
+	if addr, ok := ln.Addr().(*net.TCPAddr); ok {
+		r.API.SetPort(addr.Port)
+	}
 	runCtx, cancel := context.WithCancel(ctx)
 	r.cancel = cancel
-	if r.cfg.PluginWS != "" {
-		r.bridge = telemetry.NewBridge(r.cfg.PluginWS)
+	if r.bridge != nil {
 		r.bridge.SetFrameHandler(func(raw []byte) { _ = r.FeedFrame(raw) })
+		r.bridge.SetStateHandler(func(connected bool) {
+			r.API.SetPluginConnected(connected)
+		})
 		go r.bridge.Run(runCtx)
 	}
 	if r.cfg.GameLogPath != "" {
@@ -139,7 +161,7 @@ func (r *Runtime) Start(ctx context.Context) error {
 			case <-runCtx.Done():
 				return
 			case <-ticker.C:
-				r.API.Hub.Broadcast(r.API.Tel.LegacyStateMessage(dashboard.PluginConnected))
+				r.API.BroadcastState()
 			}
 		}
 	}()
@@ -170,11 +192,7 @@ func (r *Runtime) FeedFrame(raw []byte) error {
 	if err := r.API.Tel.Ingest(raw); err != nil {
 		return err
 	}
-	if pos, ok := r.API.Tel.Pos(); ok {
-		r.API.Hub.Broadcast(map[string]any{
-			"type": "pos", "p": pos.P, "h": pos.H, "b": pos.B, "v": pos.V,
-		})
-	}
+	r.API.IngestLegacy(raw)
 	return nil
 }
 
@@ -185,7 +203,7 @@ func (r *Runtime) Snapshot() protocol.DashboardState {
 
 // BroadcastStateNow sends one state snapshot immediately.
 func (r *Runtime) BroadcastStateNow() {
-	r.API.Hub.Broadcast(r.API.Tel.LegacyStateMessage(dashboard.PluginConnected))
+	r.API.BroadcastState()
 }
 
 // Shutdown stops the ticker, HTTP server and closes the listener (<= ctx).
@@ -214,7 +232,7 @@ func (r *Runtime) Shutdown(ctx context.Context) error {
 }
 
 // SetPluginConnected updates plugin connectivity as seen by /api/meta.
-func (r *Runtime) SetPluginConnected(v bool) { dashboard.PluginConnected = v }
+func (r *Runtime) SetPluginConnected(v bool) { r.API.SetPluginConnected(v) }
 
 // PluginWSURL returns the configured plugin WS URL.
 func (r *Runtime) PluginWSURL() string { return r.cfg.PluginWS }
@@ -281,7 +299,7 @@ func (r *Runtime) Validate() error {
 	if r.cfg.Home == "" {
 		return errors.New("server: Home (CODRIVER_HOME) is required")
 	}
-	if r.cfg.Port <= 0 || r.cfg.Port > 65535 {
+	if r.cfg.Port < 0 || r.cfg.Port > 65535 {
 		return fmt.Errorf("server: invalid port %d", r.cfg.Port)
 	}
 	if !strings.HasPrefix(r.cfg.PluginWS, "ws://") && r.cfg.PluginWS != "" {

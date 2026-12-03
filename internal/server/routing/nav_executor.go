@@ -14,9 +14,10 @@ import (
 
 // NavGraph is the route graph + node lookup injected into the nav executor.
 type NavGraph struct {
-	Graph   nav.GraphData
-	LUT     nav.NodeLUT
-	Enabled map[int]bool
+	Graph        nav.GraphData
+	LUT          nav.NodeLUT
+	Enabled      map[int]bool
+	ServiceAreas map[uint64]mapdata.ServiceArea
 }
 
 // LoadNavGraph reads usa-graph.json from graphDir and usa-nodes.json from
@@ -55,7 +56,13 @@ func NavGraphFrom(gd *mapdata.GraphData, md *mapdata.MappedData) NavGraph {
 			lut[nav.NodeUid(uid)] = nav.XZ{X: n.X, Y: n.Y}
 		}
 	}
-	return NavGraph{Graph: graph, LUT: lut, Enabled: map[int]bool{0: true}}
+	areas := map[uint64]mapdata.ServiceArea{}
+	if gd != nil {
+		for _, sa := range gd.ServiceAreas {
+			areas[sa.UID] = sa.Area
+		}
+	}
+	return NavGraph{Graph: graph, LUT: lut, Enabled: map[int]bool{0: true}, ServiceAreas: areas}
 }
 
 func convertNeighbors(in []*mapdata.Neighbor) []nav.Neighbor {

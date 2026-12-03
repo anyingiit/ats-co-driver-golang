@@ -33,6 +33,7 @@ type Bridge struct {
 	mu        sync.Mutex
 	conn      net.Conn
 	onFrame   func([]byte)
+	onState   func(bool)
 	closed    chan struct{}
 	closeOnce sync.Once
 	metrics   BridgeMetrics
@@ -51,6 +52,13 @@ func NewBridge(rawURL string) *Bridge {
 func (b *Bridge) SetFrameHandler(f func([]byte)) {
 	b.mu.Lock()
 	b.onFrame = f
+	b.mu.Unlock()
+}
+
+// SetStateHandler installs a plugin-connectivity callback (REQ-UIAPI state.connected).
+func (b *Bridge) SetStateHandler(f func(bool)) {
+	b.mu.Lock()
+	b.onState = f
 	b.mu.Unlock()
 }
 
@@ -122,7 +130,16 @@ func (b *Bridge) serveOnce(ctx context.Context) error {
 	}
 	b.mu.Lock()
 	b.metrics.Reconnects++
+	state := b.onState
 	b.mu.Unlock()
+	if state != nil {
+		state(true)
+	}
+	defer func() {
+		if state != nil {
+			state(false)
+		}
+	}()
 	for {
 		select {
 		case <-ctx.Done():

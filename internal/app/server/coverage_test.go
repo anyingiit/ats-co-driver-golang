@@ -28,8 +28,9 @@ func freePort(t *testing.T) int {
 
 func TestNewDefaultsAndAccessors(t *testing.T) {
 	rt := New(Config{})
-	if rt.cfg.Port != 8080 {
-		t.Fatalf("default port = %d", rt.cfg.Port)
+	// ADR-013: the CLI defaults to 8080; the runtime keeps 0 = ephemeral.
+	if rt.cfg.Port != 0 {
+		t.Fatalf("runtime port = %d", rt.cfg.Port)
 	}
 	if rt.cfg.StateInterval != 100*time.Millisecond {
 		t.Fatalf("default state interval = %v", rt.cfg.StateInterval)
@@ -37,7 +38,7 @@ func TestNewDefaultsAndAccessors(t *testing.T) {
 	if rt.cfg.ReadyWriter == nil {
 		t.Fatal("default ready writer nil")
 	}
-	if got := rt.Addr(); got != "127.0.0.1:8080" {
+	if got := rt.Addr(); got != "127.0.0.1:0" {
 		t.Fatalf("addr before start = %q", got)
 	}
 	if rt.Started() {
