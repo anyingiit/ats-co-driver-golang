@@ -32,7 +32,9 @@ func TestRunToolsCoverage(t *testing.T) {
 	}{
 		{cli.Parsed{Tool: "parser", Args: []string{"--help"}}, 0},
 		{cli.Parsed{Tool: "parser", Args: []string{"-i", "x"}}, 1},
-		{cli.Parsed{Tool: "parser", Args: []string{"-i", "x", "-o", "y"}}, 2},
+		// Real pipeline now reports a missing input directory (exit 1); the old
+		// "pipeline integration pending" stub returned 2.
+		{cli.Parsed{Tool: "parser", Args: []string{"-i", "x", "-o", "y"}}, 1},
 		{cli.Parsed{Tool: "generator", Args: []string{"--help"}}, 0},
 		{cli.Parsed{Tool: "bogus"}, 2},
 	}

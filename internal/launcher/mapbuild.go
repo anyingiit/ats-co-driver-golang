@@ -11,13 +11,20 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
 
 var scsFileRe = regexp.MustCompile("^(base_map|base|def|version|core|locale)\\.scs$|^dlc_.*\\.scs$")
 
-// Fingerprint hashes the game map files (name|size|mtime, sorted, 16 hex).
+// Fingerprint hashes the game map files (name|size|mtimeMs, sorted, 16 hex).
+//
+// mtimeMs is the legacy JS stat.mtimeMs float (seconds*1000 + nanos/1e6,
+// interpolated with `${st.mtimeMs}` in launcher.ts) - REQ-LAUNCH-MAP-001.
+// FormatFloat('f', -1) produces the same shortest round-trip decimal that JS
+// Number#toString emits for these magnitudes, so existing P1 stamps match
+// (P5 reference game dir: 27ca33457c2ac10c).
 func Fingerprint(gameDir string) (string, error) {
 	entries, err := os.ReadDir(gameDir)
 	if err != nil {
@@ -36,7 +43,9 @@ func Fingerprint(gameDir string) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		fmt.Fprintf(h, "%s|%d|%d\n", n, st.Size(), st.ModTime().UnixNano())
+		mod := st.ModTime()
+		mtimeMs := float64(mod.Unix())*1000 + float64(mod.Nanosecond())/1e6
+		fmt.Fprintf(h, "%s|%d|%s\n", n, st.Size(), strconv.FormatFloat(mtimeMs, 'f', -1, 64))
 	}
 	return hex.EncodeToString(h.Sum(nil))[:16], nil
 }

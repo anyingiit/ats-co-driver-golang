@@ -525,6 +525,10 @@ func (l *DefaultLauncher) execTool(ctx context.Context, argv []string, logPath s
 		"NO_COLOR":            "1",
 		"FORCE_COLOR":         "0",
 		"CODRIVER_NATIVE_DIR": filepath.Join(l.cfg.ProgramDir, "native"),
+		// Map-phase tools must emit the P1 product file names (graph.json ->
+		// <map>-graph.json, map.geojson -> {ats,ets2}.geojson) and accept the
+		// launcher short flags; the standalone CLI keeps its P4 contract.
+		"CODRIVER_LAUNCHER_TOOLS": "1",
 	})
 	runErr := cmd.Run()
 	if file != nil {

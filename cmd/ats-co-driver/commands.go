@@ -15,9 +15,7 @@ import (
 	"time"
 
 	"ats-co-driver/internal/cli"
-	gencli "ats-co-driver/internal/generator/cli"
 	pl "ats-co-driver/internal/launcher"
-	parsercli "ats-co-driver/internal/parser/cli"
 )
 
 // Test seams (P4-G4b): process/listener/IO/exec are injected so headless and
@@ -169,22 +167,11 @@ func runHeadless(ctx context.Context, p cli.Parsed, home string) (int, error) {
 func runTools(ctx context.Context, p cli.Parsed) (int, error) {
 	switch p.Tool {
 	case "parser":
-		if len(p.Args) == 0 || hasArg(p.Args, "--help") || hasArg(p.Args, "-h") {
-			fmt.Fprintln(stdoutW, parserHelp)
-			return 0, nil
-		}
-		if _, errs := parsercli.ParseOptions(p.Args); len(errs) > 0 {
-			for _, e := range errs {
-				fmt.Fprintln(stderrW, "parser:", e)
-			}
-			return parsercli.ExitCode(errs), nil
-		}
-		fmt.Fprintln(stderrW, "parser: pipeline integration pending P4-W3b (task-137)")
-		return 2, nil
+		return runParserTool(p.Args), nil
 	case "generator":
-		return gencli.New(os.Stdout, os.Stderr).Run(p.Args), nil
+		return runGeneratorTool(p.Args), nil
 	default:
-		fmt.Fprintf(os.Stderr, "unknown tool %q (want parser|generator)\n", p.Tool)
+		fmt.Fprintf(stderrW, "unknown tool %q (want parser|generator)\n", p.Tool)
 		return 2, nil
 	}
 }

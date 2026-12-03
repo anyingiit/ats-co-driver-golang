@@ -71,6 +71,23 @@ func ParseOptions(args []string) (Options, []string) {
 	return o, errs
 }
 
+// ExpandHome expands a leading ~ (when followed by end, / or \) to home,
+// mirroring the P1 untildify() coerce (REQ-PARSER-CLI-006). An empty home
+// leaves the path unchanged.
+func ExpandHome(p, home string) string {
+	if home == "" || p == "" || p[0] != '~' {
+		return p
+	}
+	if len(p) == 1 {
+		return home
+	}
+	switch p[1] {
+	case '/', '\\':
+		return home + p[1:]
+	}
+	return p
+}
+
 // ExitCode returns the parser process exit code for an error list.
 func ExitCode(errs []string) int {
 	if len(errs) == 0 {

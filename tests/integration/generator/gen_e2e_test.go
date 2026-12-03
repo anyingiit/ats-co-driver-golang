@@ -409,7 +409,7 @@ func TestGeneratorCLIErrorPaths(t *testing.T) {
 	if r := runCLI(t, "tools", "generator"); r.Exit == 0 {
 		t.Fatalf("no command must fail")
 	}
-	// parser CLI contracts (pipeline integration itself pending; see report gap).
+	// parser CLI contracts (real pipeline wired in P5-GAP3).
 	if r := runCLI(t, "tools", "parser", "--help"); r.Exit != 0 {
 		t.Fatalf("parser help exit=%d", r.Exit)
 	}
@@ -417,8 +417,8 @@ func TestGeneratorCLIErrorPaths(t *testing.T) {
 		t.Fatalf("parser missing value must fail")
 	}
 	r := runCLI(t, "tools", "parser", "-i", "/nonexistent", "-o", t.TempDir())
-	if r.Exit != 2 || !bytes.Contains([]byte(r.Stderr), []byte("pending")) {
-		t.Fatalf("parser pipeline gap contract changed: exit=%d stderr=%s", r.Exit, r.Stderr)
+	if r.Exit != 1 || !bytes.Contains([]byte(r.Stderr), []byte("parser:")) {
+		t.Fatalf("parser missing input contract changed: exit=%d stderr=%s", r.Exit, r.Stderr)
 	}
 	if r := runCLI(t, "tools", "nope"); r.Exit != 2 {
 		t.Fatalf("unknown tool exit=%d", r.Exit)
