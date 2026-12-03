@@ -11,6 +11,9 @@ import (
 	"ats-co-driver/internal/sys"
 )
 
+// launcherOSExecutable is a test seam for the executable lookup.
+var launcherOSExecutable = os.Executable
+
 // spawnServerViaSupervisor starts the server child through the P6
 // ServerSupervisor port (ADR-026): stdout is scanned for the ready line and the
 // exit code is forwarded to the handoff loop. StopServer sends SIGTERM and
@@ -28,7 +31,7 @@ func (l *DefaultLauncher) spawnServerViaSupervisor(ctx context.Context) (<-chan 
 			return nil, nil, err
 		}
 	} else {
-		self, err := os.Executable()
+		self, err := launcherOSExecutable()
 		if err != nil {
 			return nil, nil, err
 		}

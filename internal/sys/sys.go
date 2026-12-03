@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"sort"
 	"strconv"
@@ -146,8 +147,10 @@ func NewForTest(kind Kind, env map[string]string, runner CommandRunner) *System 
 }
 
 // HostKind maps runtime.GOOS to Kind.
-func HostKind() Kind {
-	switch runtime.GOOS {
+func HostKind() Kind { return kindFromGOOS(runtime.GOOS) }
+
+func kindFromGOOS(goos string) Kind {
+	switch goos {
 	case "darwin":
 		return KindDarwin
 	case "windows":
@@ -158,6 +161,20 @@ func HostKind() Kind {
 		return KindUnknown
 	}
 }
+
+// Test seams for host-specific branches.
+var (
+	homeDirFunc          = os.UserHomeDir
+	executableFunc       = os.Executable
+	gameDocsDocumentsDir = func(s *System) (string, error) { return s.DocumentsDir() }
+	lookupStringFunc     = func(s *System, root, path, value string) (string, bool, error) {
+		return s.LookupString(root, path, value)
+	}
+	netListenFunc      = net.Listen
+	httpDoFunc         = func(req *http.Request) (*http.Response, error) { return http.DefaultClient.Do(req) }
+	netInterfacesFunc  = net.Interfaces
+	interfaceAddrsFunc = func(iface net.Interface) ([]net.Addr, error) { return iface.Addrs() }
+)
 
 // Kind returns the system kind.
 func (s *System) Kind() Kind { return s.kind }
@@ -189,7 +206,7 @@ func (s *System) Getenv(key string) string {
 	return os.Getenv(key)
 }
 func (s *System) Environ() []string        { return os.Environ() }
-func (s *System) HomeDir() (string, error) { return os.UserHomeDir() }
+func (s *System) HomeDir() (string, error) { return homeDirFunc() }
 func (s *System) TempDir() string          { return os.TempDir() }
 
 // --- Paths ---
@@ -232,7 +249,7 @@ func (s *System) DocumentsDir() (string, error) {
 		return "", err
 	}
 	if s.kind == KindWindows {
-		if out, ok := s.registryLookupString("HKCU", "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders", "Personal"); ok {
+		if out, ok, _ := lookupStringFunc(s, "HKCU", "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders", "Personal"); ok {
 			return expandWinEnv(s, out), nil
 		}
 	}
@@ -254,7 +271,7 @@ func (s *System) GameDocsDir() (string, error) {
 	case KindDarwin:
 		return filepath.Join(home, "Library", "Application Support", "American Truck Simulator"), nil
 	case KindWindows, KindLinux:
-		docs, err := s.DocumentsDir()
+		docs, err := gameDocsDocumentsDir(s)
 		if err != nil {
 			return "", err
 		}
@@ -275,7 +292,7 @@ func (s *System) ProgramDir() (string, error) {
 	}
 	return filepath.Dir(exe), nil
 }
-func (s *System) Executable() (string, error) { return os.Executable() }
+func (s *System) Executable() (string, error) { return executableFunc() }
 func (s *System) Join(elem ...string) string  { return filepath.Join(elem...) }
 
 func expandHome(p, home string) string {
@@ -286,8 +303,12 @@ func expandHome(p, home string) string {
 }
 
 func expandWinEnv(s *System, p string) string {
-	return os.Expand(p, func(k string) string { return s.Getenv(k) })
+	return winEnvRe.ReplaceAllStringFunc(p, func(m string) string {
+		return s.Getenv(strings.Trim(m, "%"))
+	})
 }
+
+var winEnvRe = regexp.MustCompile("%([^%]+)%")
 
 // --- FileSystem ---
 func (s *System) ReadFile(p string) ([]byte, error)                 { return os.ReadFile(p) }
@@ -353,7 +374,7 @@ func ExitCode(err error) int {
 // --- Network ---
 
 func (s *System) FreePort() (int, error) {
-	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	ln, err := netListenFunc("tcp", "127.0.0.1:0")
 	if err != nil {
 		return 0, err
 	}
@@ -362,7 +383,7 @@ func (s *System) FreePort() (int, error) {
 }
 
 func (s *System) ListenLoopback(port int) (net.Listener, error) {
-	return net.Listen("tcp", "127.0.0.1:"+strconv.Itoa(port))
+	return netListenFunc("tcp", "127.0.0.1:"+strconv.Itoa(port))
 }
 
 func (s *System) ProbeHTTP(ctx context.Context, url string) (int, []byte, error) {
@@ -370,7 +391,7 @@ func (s *System) ProbeHTTP(ctx context.Context, url string) (int, []byte, error)
 	if err != nil {
 		return 0, nil, err
 	}
-	res, err := http.DefaultClient.Do(req)
+	res, err := httpDoFunc(req)
 	if err != nil {
 		return 0, nil, err
 	}

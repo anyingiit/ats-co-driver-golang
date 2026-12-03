@@ -19,7 +19,7 @@ type LANNetwork interface {
 // loopback. Interface order and per-interface address order match
 // net.Interfaces so the dashboard can preserve the legacy URL ordering.
 func (s *System) LocalIPv4s() ([]InterfaceIPv4, error) {
-	ifaces, err := net.Interfaces()
+	ifaces, err := netInterfacesFunc()
 	if err != nil {
 		return nil, err
 	}
@@ -28,7 +28,7 @@ func (s *System) LocalIPv4s() ([]InterfaceIPv4, error) {
 		if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagLoopback != 0 {
 			continue
 		}
-		addrs, err := iface.Addrs()
+		addrs, err := interfaceAddrsFunc(iface)
 		if err != nil {
 			continue
 		}
