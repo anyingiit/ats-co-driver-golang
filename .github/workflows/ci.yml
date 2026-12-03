@@ -1,31 +1,105 @@
 name: ci
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+env:
+  GOFLAGS: -mod=mod
 jobs:
-  macos:
-    runs-on: macos-latest
+  # Fast gate: formatting, vet, build on three targets. Fails in ~1 min.
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            tag: linux
+          - os: macos-latest
+            tag: macos
+          - os: windows-latest
+            tag: windows
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
-        with: { go-version-file: go.mod, cache: true }
-      - run: go build ./...
-      - run: go vet ./...
-      - run: go test ./... -count=1
-  linux:
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: build
+        run: go build ./...
+      - name: vet
+        run: go vet ./...
+
+  # Unit suites, sharded per OS so a slow runner does not hold the whole matrix.
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            tag: linux
+            pkgs: >-
+              ./internal/... ./third_party/...
+              ./tests/navigation/... ./tests/libs/... ./tests/map/...
+              ./tests/go/... ./tests/build/... ./tests/web/... ./tests/trace/...
+          - os: ubuntu-latest
+            tag: linux-plugin
+            pkgs: ./tests/plugin/p7/... ./tests/plugin/contracts/...
+          - os: macos-latest
+            tag: macos
+            pkgs: ./...
+          - os: windows-latest
+            tag: windows
+            pkgs: ./internal/... ./tests/navigation/... ./tests/libs/...
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: build plugin shim + fake SDK host (macOS host lane)
+        if: matrix.os == 'macos-latest'
+        run: |
+          bash plugin-shim/build.sh
+          bash tests/plugin/p7/host/build.sh
+          bash tests/plugin/fakehost/build.sh
+      - name: build plugin shim (Linux ABI lane)
+        if: matrix.tag == 'linux-plugin'
+        run: |
+          bash plugin-shim/build.sh
+          bash tests/plugin/fakehost/build.sh
+      - name: test
+        run: go test ${{ matrix.pkgs }} -count=1
+
+  # Race detector on the packages that own concurrency (launcher, plugin, server).
+  race:
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
-        with: { go-version-file: go.mod, cache: true }
-      - run: go build ./...
-      - run: go vet ./...
-      - name: test (portable; plugin integration is macOS-only in this lane)
-        run: go test $(go list ./... | grep -v 'tests/plugin/integration') -count=1
-  windows:
-    runs-on: windows-latest
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - run: go test -race ./internal/launcher/... ./internal/plugin/... ./internal/server/... ./internal/sys/... -count=1
+
+  # Coverage gate (100 % statements, 0 waivers).
+  coverage:
+    needs: build
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
-        with: { go-version-file: go.mod, cache: true }
-      - run: go build ./...
-      - run: go vet ./...
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - run: bash tests/scripts/coverage-p6.sh --collect-host --strict
