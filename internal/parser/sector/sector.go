@@ -766,9 +766,7 @@ func parseSign(r *reader, h hdr) map[string]any {
 				case 4:
 					r.f32()
 				case 5:
-					if v := r.u64String(); v != "" {
-						text = append(text, v)
-					}
+					text = append(text, r.u64String())
 				case 6:
 					r.u64()
 				default:
