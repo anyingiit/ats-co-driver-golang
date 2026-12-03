@@ -24,8 +24,10 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-          cache: true
-          cache-dependency-path: go.sum
+          # Self-hosted: the module/build caches are already on this machine. cache: true makes
+          # setup-go upload ~1.6 GB of build cache to GitHub on every run (observed as a 3+ minute
+          # "Post Run actions/setup-go" upload), which is the opposite of what we want here.
+          cache: false
       - name: build shim + SDK hosts
         run: |
           bash plugin-shim/build.sh
