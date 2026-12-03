@@ -3,12 +3,13 @@
 # Usage: bash scripts/build.sh [--targets host|all] [--out DIR] [--version V] [--commit SHA]
 set -o pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
-TARGETS="host"; OUT="$ROOT/bin"; P4_VERSION=""; P4_COMMIT=""
+TARGETS="host"; OUT="$ROOT/bin"; P4_VERSION=""; P4_COMMIT=""; PACKAGE_MACOS=1
 while [ $# -gt 0 ]; do case "$1" in
   --targets) TARGETS="$2"; shift 2 ;;
   --out) OUT="$2"; shift 2 ;;
   --version) P4_VERSION="$2"; shift 2 ;;
   --commit) P4_COMMIT="$2"; shift 2 ;;
+  --no-package-macos) PACKAGE_MACOS=0; shift ;;
   *) echo "unknown arg: $1" >&2; exit 2 ;;
 esac; done
 if [ -z "$P4_VERSION" ]; then P4_VERSION="1.0.4-dev"; fi
@@ -35,4 +36,13 @@ echo "[build] verify output layout/forbidden entries"
 go run ./scripts/verify_assets.go --out "$OUT" || exit 1
 echo "[build] generate build-manifest.json"
 python3 scripts/gen_manifest.py --out "$OUT" --version "$P4_VERSION" --commit "$P4_COMMIT" --built-at "$BUILT_AT" "$TARGETS" || exit 1
+if [ "$(go env GOOS)" = "darwin" ] && [ "$PACKAGE_MACOS" = "1" ]; then
+  echo "[build] codriver-build macOS package"
+  PKG_OUT="$OUT/package"; rm -rf "$PKG_OUT"
+  go build -o "$OUT/plugin-sidecar" ./cmd/plugin-sidecar || exit 1
+  SHIM_ARG=""; if [ -f plugin-shim/out/libats_codriver_shim.dylib ]; then SHIM_ARG="--plugin-shim plugin-shim/out/libats_codriver_shim.dylib"; fi
+  go run ./cmd/codriver-build build --out "$PKG_OUT" --binary "$OUT/ats-co-driver" --version "$P4_VERSION" --commit "$P4_COMMIT" --assets-dir assets $SHIM_ARG --plugin-sidecar "$OUT/plugin-sidecar" || exit 1
+  cp -R "$PKG_OUT"/. "$OUT"/ 2>/dev/null || true
+  rm -rf "$PKG_OUT"
+fi
 echo "[build] OK -> $OUT"
