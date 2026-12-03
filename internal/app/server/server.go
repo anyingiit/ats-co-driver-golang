@@ -44,6 +44,7 @@ type Config struct {
 	GameLogPath   string
 	DLCInterval   time.Duration
 	GeoJSONPath   string
+	Stat          func(string) (os.FileInfo, error)
 	Listeners     ListenerFactory
 	Dialer        Dialer
 	Ports         PortAllocator
@@ -272,7 +273,11 @@ func (r *Runtime) MapData() *mapdata.MappedData {
 func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
 	var lastMod time.Time
 	var lastSize int64
-	if info, err := os.Stat(r.cfg.GameLogPath); err == nil {
+	stat := os.Stat
+	if r.cfg.Stat != nil {
+		stat = r.cfg.Stat
+	}
+	if info, err := stat(r.cfg.GameLogPath); err == nil {
 		lastMod = info.ModTime()
 		lastSize = info.Size()
 	}
@@ -283,7 +288,7 @@ func (r *Runtime) watchDLC(ctx context.Context, interval time.Duration) {
 		case <-ctx.Done():
 			return
 		case <-ticker.C:
-			info, err := os.Stat(r.cfg.GameLogPath)
+			info, err := stat(r.cfg.GameLogPath)
 			if err != nil || (info.ModTime().Equal(lastMod) && info.Size() == lastSize) {
 				continue
 			}
