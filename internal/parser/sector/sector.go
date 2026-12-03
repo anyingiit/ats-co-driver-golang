@@ -82,12 +82,15 @@ func token64(v uint64) string {
 		return ""
 	}
 	var out []byte
-	for v > 0 {
-		out = append(out, tokenAlphabet[v%38])
+	for {
+		c := tokenAlphabet[v%38]
+		if c != 0 {
+			out = append(out, c)
+		}
 		v /= 38
-	}
-	for i, j := 0, len(out)-1; i < j; i, j = i+1, j-1 {
-		out[i], out[j] = out[j], out[i]
+		if v == 0 {
+			break
+		}
 	}
 	return string(out)
 }
@@ -763,7 +766,9 @@ func parseSign(r *reader, h hdr) map[string]any {
 				case 4:
 					r.f32()
 				case 5:
-					text = append(text, r.u64String())
+					if v := r.u64String(); v != "" {
+						text = append(text, v)
+					}
 				case 6:
 					r.u64()
 				default:

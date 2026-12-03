@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"sort"
 
+	"ats-co-driver/internal/libs/jsonx"
+
 	"ats-co-driver/internal/parser/output"
 	"ats-co-driver/internal/parser/sector"
 )
@@ -45,10 +47,11 @@ type DefSnapshot struct {
 }
 
 type Input struct {
-	Def     DefSnapshot
-	Sectors []SectorInput
-	Icons   map[string]bool
-	L10n    map[string]string
+	Def         DefSnapshot
+	MaxDLCGuard int
+	Sectors     []SectorInput
+	Icons       map[string]bool
+	L10n        map[string]string
 }
 
 type SectorInput struct {
@@ -112,11 +115,26 @@ func PostProcess(in Input) (*Assembly, error) {
 	}
 	prefabsByUID := map[uint64]map[string]any{}
 	cityByToken := map[string]map[string]any{}
+	citySeen := map[string]bool{}
 	for _, c := range in.Def.CitiesJSON {
-		if m, ok := c.(map[string]any); ok {
-			if tok, ok := m["token"].(string); ok {
-				cityByToken[tok] = m
+		m := map[string]any{}
+		switch v := c.(type) {
+		case map[string]any:
+			m = v
+		case jsonx.KVList:
+			for _, kv := range v {
+				m[kv.Key] = kv.Value
 			}
+		default:
+			continue
+		}
+		if tok, ok := m["token"].(string); ok {
+			if in.MaxDLCGuard > 0 {
+				if g, ok := m["dlcGuard"].(float64); ok && int(g) > in.MaxDLCGuard {
+					continue
+				}
+			}
+			cityByToken[tok] = m
 		}
 	}
 	ferryItems := map[string]map[string]any{}
@@ -135,6 +153,7 @@ func PostProcess(in Input) (*Assembly, error) {
 			c["y"] = it["y"]
 			c["width"] = it["width"]
 			c["height"] = it["height"]
+			citySeen[tok] = true
 		case 3: // Road
 			token, _ := it["roadLookToken"].(string)
 			if !in.Def.RoadLooks[token] && token != "" {
@@ -195,7 +214,8 @@ func PostProcess(in Input) (*Assembly, error) {
 			checkNodes(it["nodeUid"])
 			token, _ := it["token"].(string)
 			if _, ok := in.Def.Signs[token]; !ok {
-				a.logf("unknown sign token %s", token)
+				a.logf("skipping unknown sign token %s", token)
+				continue
 			}
 			add("signs", it)
 		case 5: // Model
@@ -208,6 +228,7 @@ func PostProcess(in Input) (*Assembly, error) {
 					continue
 				}
 				a.logf("unknown model token %s", token)
+				continue
 			}
 			checkNodes(it["nodeUid"])
 			add("models", it)
@@ -237,6 +258,9 @@ func PostProcess(in Input) (*Assembly, error) {
 	}
 	sort.Strings(tokens)
 	for _, tok := range tokens {
+		if !citySeen[tok] {
+			continue
+		}
 		cities = append(cities, cityByToken[tok])
 	}
 	a.MapData["cities"] = cities
@@ -266,8 +290,17 @@ func PostProcess(in Input) (*Assembly, error) {
 		})
 	}
 	a.MapData["ferries"] = ferries
-	nodesOut := make([]any, 0, len(nodesByUID))
-	for _, n := range nodesByUID {
+	nodesOut := make([]any, 0, len(referenced))
+	refUIDs := make([]uint64, 0, len(referenced))
+	for uid := range referenced {
+		refUIDs = append(refUIDs, uid)
+	}
+	sort.Slice(refUIDs, func(i, j int) bool { return refUIDs[i] < refUIDs[j] })
+	for _, uid := range refUIDs {
+		n, ok := nodesByUID[uid]
+		if !ok {
+			continue
+		}
 		nodesOut = append(nodesOut, map[string]any{
 			"uid": n.UID, "x": n.X, "y": n.Y, "z": n.Z,
 			"rotation": n.Rotation, "forwardItemUid": n.ForwardItemUID,
@@ -361,7 +394,7 @@ func (a *Assembly) addFerryPOI(it map[string]any, nodes map[uint64]sector.Node, 
 }
 
 func (a *Assembly) addCompanyPOI(it map[string]any, nodes map[uint64]sector.Node, prefabs map[uint64]map[string]any, token string, def DefSnapshot, icons map[string]bool) {
-	if !icons[token] {
+	if icons != nil && !icons[token] {
 		a.logf("unknown company icon %s", token)
 		return
 	}

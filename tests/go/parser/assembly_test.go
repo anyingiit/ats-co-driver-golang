@@ -92,7 +92,7 @@ func TestASMPostProcess(t *testing.T) {
 		t.Fatal(err)
 	}
 	nodes, _ := a.MapData["nodes"].([]any)
-	if len(nodes) != 3 {
+	if len(nodes) != 2 {
 		t.Fatalf("nodes %d", len(nodes))
 	}
 	if len(a.MapData["cities"].([]any)) != 1 || len(a.MapData["ferries"].([]any)) != 2 {
