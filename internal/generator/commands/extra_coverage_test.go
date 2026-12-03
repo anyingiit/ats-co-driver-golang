@@ -21,7 +21,7 @@ func TestInternalCommandsExtraCoverage(t *testing.T) {
 	}
 	// write failure: pre-create the target file path as a directory.
 	out2 := t.TempDir()
-	os.MkdirAll(filepath.Join(out2, "data-subset", "usa-nodes.json"), 0o755)
+	os.MkdirAll(filepath.Join(out2, "usa-nodes.json"), 0o755)
 	if err := ds.Run(Args{Flags: map[string]string{"input": fixture, "output": out2}}); err == nil {
 		t.Fatalf("subset write error")
 	}

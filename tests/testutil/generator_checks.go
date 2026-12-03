@@ -280,12 +280,12 @@ func genCheckCommand(t *testing.T, idx int) error {
 		return fmt.Errorf("run: %w", err)
 	}
 	expected := map[string]string{
-		"map": "map.geojson", "graph": "graph.json", "spritesheet": "sprites.json",
-		"roundabouts": "roundabouts.json", "extra-labels": "extra-labels.geojson",
-		"footprints": "footprints.geojson", "contours": "contours.geojson",
-		"achievements": "achievements.geojson", "search": "search.geojson",
-		"data-subset":   filepath.Join("data-subset", "usa-nodes.json"),
-		"ets2-villages": "ets2-villages.geojson", "prefab-curves": "prefab-curves.geojson",
+		"map": "ats.geojson", "graph": "usa-graph.json", "spritesheet": "sprites.json",
+		"roundabouts": "usa-roundabouts.json", "extra-labels": "extra-labels.geojson",
+		"footprints": "ats-footprints.geojson", "contours": "ats-contours.geojson",
+		"achievements": "ats-achievements.geojson", "search": "ats-search.geojson",
+		"data-subset":   "usa-nodes.json",
+		"ets2-villages": "ets2-villages.geojson", "prefab-curves": "usa-prefab-curves.geojson",
 	}
 	path := filepath.Join(out, expected[spec.Name])
 	st, err := os.Stat(path)
@@ -296,7 +296,7 @@ func genCheckCommand(t *testing.T, idx int) error {
 		return fmt.Errorf("empty output %s", expected[spec.Name])
 	}
 	if spec.Name == "spritesheet" {
-		for _, f := range []string{"sprites.png", "sprites@2x.png"} {
+		for _, f := range []string{"sprites.png", "sprites@2x.png", "sprites@2x.json"} {
 			if _, err := os.Stat(filepath.Join(out, f)); err != nil {
 				return fmt.Errorf("missing %s", f)
 			}

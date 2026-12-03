@@ -59,6 +59,11 @@ func TestInternalSpritesheetExtraCoverage(t *testing.T) {
 	if err := Write(dir3, res); err == nil {
 		t.Fatalf("sprites.png write error")
 	}
+	dir5 := t.TempDir()
+	os.MkdirAll(filepath.Join(dir5, "sprites@2x.json"), 0o755)
+	if err := Write(dir5, res); err == nil {
+		t.Fatalf("@2x.json write error")
+	}
 	dir4 := t.TempDir()
 	os.MkdirAll(filepath.Join(dir4, "sprites@2x.png"), 0o755)
 	if err := Write(dir4, res); err == nil {

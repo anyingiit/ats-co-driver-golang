@@ -11,7 +11,7 @@ func TestInternalCLIExtraCoverage(t *testing.T) {
 	if code := r.Run([]string{"map", "--help"}); code != 0 {
 		t.Fatalf("help branch")
 	}
-	if code := r.Run([]string{"map", "--"}); code != 2 {
+	if code := r.Run([]string{"map", "--"}); code != 1 {
 		t.Fatalf("parse error branch=%d", code)
 	}
 	fixture := "/Users/user_laptop/Workspace/ats-co-driver-golang/assets/golden/fixtures/mini-map/parser"

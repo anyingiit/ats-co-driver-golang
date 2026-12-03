@@ -226,9 +226,8 @@ func TestRunGeneratorToolLauncherContract(t *testing.T) {
 	}
 }
 
-// TestRunGeneratorToolDefaultNaming locks the standalone tools CLI contract:
-// without the launcher marker the P4 names (graph.json) are kept, so the
-// generator integration tests and P5 harness see the documented CLI surface.
+// TestRunGeneratorToolDefaultNaming locks the unified CLI contract: P1 output
+// names apply to every entry point (no launcher-only bridge).
 func TestRunGeneratorToolDefaultNaming(t *testing.T) {
 	old, had := os.LookupEnv("CODRIVER_LAUNCHER_TOOLS")
 	os.Unsetenv("CODRIVER_LAUNCHER_TOOLS")
@@ -244,11 +243,11 @@ func TestRunGeneratorToolDefaultNaming(t *testing.T) {
 	if code := runGeneratorTool([]string{"graph", "--input", parserDir, "--output", outDir}); code != 0 {
 		t.Fatalf("graph: code=%d", code)
 	}
-	if _, err := os.Stat(filepath.Join(outDir, "graph.json")); err != nil {
-		t.Fatalf("standalone graph.json missing: %v", err)
+	if _, err := os.Stat(filepath.Join(outDir, "usa-graph.json")); err != nil {
+		t.Fatalf("usa-graph.json missing: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(outDir, "usa-graph.json")); !os.IsNotExist(err) {
-		t.Fatalf("standalone CLI must not use the launcher rename: %v", err)
+	if _, err := os.Stat(filepath.Join(outDir, "graph.json")); !os.IsNotExist(err) {
+		t.Fatalf("unified CLI must use P1 names: %v", err)
 	}
 }
 

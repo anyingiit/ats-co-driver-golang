@@ -63,31 +63,13 @@ func runParserTool(args []string) int {
 	return 0
 }
 
-// runGeneratorTool implements "tools generator <cmd>" (REQ-GEN-001..007) with
-// the launcher argv/output bridges described in bridgeGeneratorArgs.
+// runGeneratorTool implements "tools generator <cmd>" (REQ-GEN-001..007).
+// P1 short flags, spritesheet icons/ input and P1 output file names now live in
+// internal/generator/commands, so the launcher env bridge is no longer needed
+// for standalone or launcher invocations alike (thin helpers below kept for
+// compatibility/coverage).
 func runGeneratorTool(args []string) int {
-	if len(args) == 0 {
-		return gencli.New(stdoutW, stderrW).Run(args)
-	}
-	launcherMode := getenv("CODRIVER_LAUNCHER_TOOLS") != ""
-	sub := args[0]
-	bridged := args[1:]
-	if launcherMode {
-		// Only the launcher gets the P1 argv/output bridge; the standalone
-		// tools generator CLI keeps its documented P4 names (graph.json/map.geojson).
-		bridged = bridgeGeneratorArgs(args[1:])
-		if sub == "spritesheet" {
-			bridged = bridgeSpritesheetInput(bridged)
-		}
-	}
-	code := gencli.New(stdoutW, stderrW).Run(append([]string{sub}, bridged...))
-	if code != 0 {
-		return code
-	}
-	if launcherMode {
-		finalizeGeneratorOutputs(sub, bridged)
-	}
-	return 0
+	return gencli.New(stdoutW, stderrW).Run(args)
 }
 
 // bridgeGeneratorArgs converts the P1 short flags used by the launcher

@@ -328,7 +328,7 @@ func TestGeneratorCLIEndToEnd(t *testing.T) {
 	if r1.Exit != 0 || r2.Exit != 0 {
 		t.Fatalf("graph exit=%d/%d stderr=%s%s", r1.Exit, r2.Exit, r1.Stderr, r2.Stderr)
 	}
-	g1, g2 := filepath.Join(out1, "graph.json"), filepath.Join(out2, "graph.json")
+	g1, g2 := filepath.Join(out1, "usa-graph.json"), filepath.Join(out2, "usa-graph.json")
 	graw, err := os.ReadFile(g1)
 	if err != nil {
 		t.Fatalf("graph output: %v", err)
@@ -349,7 +349,7 @@ func TestGeneratorCLIEndToEnd(t *testing.T) {
 	if mr1.Exit != 0 || mr2.Exit != 0 {
 		t.Fatalf("map exit=%d/%d stderr=%s%s", mr1.Exit, mr2.Exit, mr1.Stderr, mr2.Stderr)
 	}
-	mp1, mp2 := filepath.Join(m1, "map.geojson"), filepath.Join(m2, "map.geojson")
+	mp1, mp2 := filepath.Join(m1, "ats.geojson"), filepath.Join(m2, "ats.geojson")
 	mraw, err := os.ReadFile(mp1)
 	if err != nil {
 		t.Fatalf("map output: %v", err)

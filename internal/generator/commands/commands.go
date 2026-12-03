@@ -1,4 +1,6 @@
-// Package commands implements the 12 generator subcommands (REQ-GEN-017..028).
+// Package commands implements the 12 generator subcommands with the P1
+// tools-generator CLI semantics (short flags -m/-i/-o/-t, P1 output file names,
+// parser icons/ spritesheet input). REQ-GEN-017..028, REQ-LAUNCH-MAP-009.
 package commands
 
 import (
@@ -25,10 +27,19 @@ type Args struct {
 	Force      bool
 }
 
+// Flag is one P1-compatible option (short/long/type/help) advertised by --help.
+type Flag struct {
+	Short string
+	Long  string
+	Type  string
+	Help  string
+}
+
 // Spec is one generator subcommand.
 type Spec struct {
 	Name        string
 	Description string
+	Flags       []Flag
 	Run         func(Args) error
 }
 
@@ -49,14 +60,22 @@ func (a Args) outDir() string {
 	}
 	return "out"
 }
-func (a Args) mapName() string { return a.flag("map", "usa") }
+func (a Args) mapName() string  { return a.flag("map", "usa") }
+func (a Args) graphDir() string { return a.flag("graphDir", "") }
+func (a Args) types() string    { return a.flag("type", "geojson") }
+func gamePrefix(mapName string) string {
+	if mapName == "europe" {
+		return "ets2"
+	}
+	return "ats"
+}
 
 var extraKeys = []string{"mapAreas", "signs", "models", "modelDescriptions", "achievements", "mileageTargets", "companyDefs", "cargoes"}
 
 func loadInput(a Args) (*loader.Data, error) {
 	in := a.input()
 	if in == "" {
-		return nil, fmt.Errorf("--input is required")
+		return nil, fmt.Errorf("-i/--inputDir is required")
 	}
 	return loader.Load(in, a.mapName(), loader.Options{Keys: extraKeys, IncludeHidden: true})
 }
@@ -74,7 +93,10 @@ func runMap(a Args) error {
 		return err
 	}
 	features, _ := geojson.MapFeatureCollection(d)
-	return writeFeatures(a, "map.geojson", features)
+	if a.DryRun {
+		return nil
+	}
+	return serialize.WriteGeoJSON(filepath.Join(a.outDir(), gamePrefix(a.mapName())+".geojson"), features)
 }
 func runGraph(a Args) error {
 	d, err := loadInput(a)
@@ -85,13 +107,23 @@ func runGraph(a Args) error {
 	if a.DryRun {
 		return nil
 	}
-	g, s := graphMaps(res)
-	return serialize.WriteGraphFile(filepath.Join(a.outDir(), "graph.json"), g, s)
+	out := filepath.Join(a.outDir(), a.mapName()+"-graph.json")
+	if a.Flags["demo"] == "true" {
+		out = filepath.Join(a.outDir(), a.mapName()+"-graph-demo.json")
+	}
+	g, sa := graphMaps(res)
+	if err := serialize.WriteGraphFile(out, g, sa); err != nil {
+		return err
+	}
+	return nil
 }
 func runSpritesheet(a Args) error {
 	dir := a.input()
 	if dir == "" {
-		return fmt.Errorf("--input is required")
+		return fmt.Errorf("-i/--inputDir is required")
+	}
+	if st, err := os.Stat(filepath.Join(dir, "icons")); err == nil && st.IsDir() {
+		dir = filepath.Join(dir, "icons")
 	}
 	icons, err := spritesheet.LoadDir(dir)
 	if err != nil {
@@ -124,14 +156,14 @@ func runRoundabouts(a Args) error {
 	for _, s := range res.Scores {
 		descs = append(descs, map[string]any{"prefabUid": s.PrefabUID, "score": s.Score, "nodes": s.Nodes, "facilities": s.Facilities})
 	}
-	return serialize.WriteRoundaboutsFile(filepath.Join(a.outDir(), "roundabouts.json"), tokens, descs)
+	return serialize.WriteRoundaboutsFile(filepath.Join(a.outDir(), a.mapName()+"-roundabouts.json"), tokens, descs)
 }
 func runAchievements(a Args) error {
 	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "achievements.geojson", geojson.Achievements(d, d.Achievements))
+	return writeFeatures(a, gamePrefix(a.mapName())+"-achievements.geojson", geojson.Achievements(d, d.Achievements))
 }
 func runExtraLabels(a Args) error {
 	d, err := loadInput(a)
@@ -145,38 +177,38 @@ func runFootprints(a Args) error {
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "footprints.geojson", geojson.Footprints(d))
+	return writeFeatures(a, gamePrefix(a.mapName())+"-footprints.geojson", geojson.Footprints(d))
 }
 func runContours(a Args) error {
 	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "contours.geojson", geojson.Contours(d))
+	return writeFeatures(a, gamePrefix(a.mapName())+"-contours.geojson", geojson.Contours(d))
 }
 func runSearch(a Args) error {
 	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "search.geojson", geojson.Search(d))
+	return writeFeatures(a, gamePrefix(a.mapName())+"-search.geojson", geojson.Search(d))
 }
 func runPrefabCurves(a Args) error {
 	d, err := loadInput(a)
 	if err != nil {
 		return err
 	}
-	return writeFeatures(a, "prefab-curves.geojson", geojson.PrefabCurves(d))
+	return writeFeatures(a, a.mapName()+"-prefab-curves.geojson", geojson.PrefabCurves(d))
 }
 func runDataSubset(a Args) error {
 	in := a.input()
 	if in == "" {
-		return fmt.Errorf("--input is required")
+		return fmt.Errorf("-i/--inputDir is required")
 	}
 	if a.DryRun {
 		return nil
 	}
-	out := filepath.Join(a.outDir(), "data-subset")
+	out := a.outDir()
 	if err := os.MkdirAll(out, 0o755); err != nil {
 		return err
 	}
@@ -201,7 +233,7 @@ func runDataSubset(a Args) error {
 func runEts2Villages(a Args) error {
 	in := a.input()
 	if in == "" {
-		return fmt.Errorf("--input is required")
+		return fmt.Errorf("-i/--inputDir is required")
 	}
 	f, err := os.Open(in)
 	if err != nil {
@@ -237,21 +269,45 @@ func graphMaps(res *graph.Result) (map[uint64]map[string]any, map[uint64]map[str
 	return g, s
 }
 
-// All returns the 12 subcommands.
+var commonFlags = []Flag{
+	{Short: "-m", Long: "--map", Type: "strings", Help: "Source map. Can only specify one."},
+	{Short: "-i", Long: "--inputDir", Type: "string", Help: "Path to dir containing parser-generated JSON files"},
+	{Short: "-o", Long: "--outputDir", Type: "string", Help: "Path to dir output files should be written to"},
+}
+
+// All returns the 12 subcommands with P1-compatible flags/help.
 func All() []Spec {
 	return []Spec{
-		{"map", "Generate map GeoJSON", runMap},
-		{"graph", "Generate routing graph", runGraph},
-		{"spritesheet", "Generate spritesheet atlas", runSpritesheet},
-		{"roundabouts", "Analyze roundabouts", runRoundabouts},
-		{"extra-labels", "Generate extra labels", runExtraLabels},
-		{"footprints", "Generate footprints", runFootprints},
-		{"contours", "Generate contours", runContours},
-		{"achievements", "Generate achievements", runAchievements},
-		{"search", "Generate search layer", runSearch},
-		{"data-subset", "Copy a data subset", runDataSubset},
-		{"ets2-villages", "Generate ETS2 villages", runEts2Villages},
-		{"prefab-curves", "Generate prefab curves", runPrefabCurves},
+		{"map", "Generates {ats,ets2}.geojson from map-parser JSON files", append(append([]Flag{}, commonFlags...),
+			Flag{Short: "-t", Long: "--type", Type: "strings", Help: "Type of files to write (only geojson is implemented)"},
+			Flag{Short: "-f", Long: "--focusCity", Type: "string", Help: "City to focus on"},
+			Flag{Short: "-c", Long: "--focusGameCoords", Type: "string", Help: "Game coords x,y focus"},
+			Flag{Short: "-r", Long: "--focusRadius", Type: "number", Help: "Focus radius in meters"},
+			Flag{Short: "-h", Long: "--includeHidden", Type: "boolean", Help: "Include hidden roads/prefabs"},
+			Flag{Short: "-d", Long: "--includeDebug", Type: "boolean", Help: "Include debug features"},
+			Flag{Long: "--skipCoalescing", Type: "boolean", Help: "Skip road coalescing"},
+			Flag{Long: "--dataOverridesPath", Type: "string", Help: "Path to overrides.json file"},
+			Flag{Long: "--minAttrs", Type: "boolean", Help: "Don't write unused GeoJSON attrs in pmtiles/mbtiles"},
+			Flag{Long: "--dryRun", Type: "boolean", Help: "Don't write any files"}), runMap},
+		{"graph", "Generates routing graph data from map-parser JSON files", append(append([]Flag{}, commonFlags...),
+			Flag{Short: "-c", Long: "--check", Type: "boolean", Help: "Run a simple validity check"},
+			Flag{Short: "-d", Long: "--demo", Type: "boolean", Help: "Output a graph tailored for the demo-app"},
+			Flag{Long: "--dryRun", Type: "boolean", Help: "Don't write any files"},
+			Flag{Long: "--debugType", Type: "string", Help: "Output graph-debug.geojson (overview|detail)"}), runGraph},
+		{"spritesheet", "Creates spritesheet from parser icons", append(append([]Flag{}, commonFlags...),
+			Flag{Long: "--dryRun", Type: "boolean", Help: "Don't write any files"}), runSpritesheet},
+		{"roundabouts", "Generates {map}-roundabouts.json from map-parser JSON files", append(append([]Flag{}, commonFlags...),
+			Flag{Short: "-g", Long: "--graphDir", Type: "string", Help: "Path to dir containing {map}-graph.json"},
+			Flag{Long: "--debug", Type: "boolean", Help: "Write debug geojson"}), runRoundabouts},
+		{"extra-labels", "Generates extra-labels.geojson", append(append([]Flag{}, commonFlags...),
+			Flag{Short: "-t", Long: "--meta", Type: "strings", Help: "Paths to metadata JSON files"}, Flag{Long: "--no-meta", Type: "boolean", Help: "Do not use default metadata"}, Flag{Short: "-a", Long: "--all", Type: "boolean", Help: "Write all labels"}, Flag{Short: "-j", Long: "--json", Type: "boolean", Help: "Write extra-labels.json metadata"}, Flag{Long: "--token", Type: "string", Help: "Dump debug info for a mileage target token"}), runExtraLabels},
+		{"footprints", "Generates {ats,ets2}-footprints.geojson", append(append([]Flag{}, commonFlags...), Flag{Short: "-t", Long: "--type", Type: "strings", Help: "Type of files to write"}, Flag{Long: "--dryRun", Type: "boolean"}), runFootprints},
+		{"contours", "Generates {ats,ets2}-contours.geojson", append(append([]Flag{}, commonFlags...), Flag{Short: "-t", Long: "--type", Type: "strings", Help: "Type of files to write"}, Flag{Long: "--dryRun", Type: "boolean"}), runContours},
+		{"achievements", "Generates {ats,ets2}-achievements.geojson", append(append([]Flag{}, commonFlags...), Flag{Long: "--dryRun", Type: "boolean"}), runAchievements},
+		{"search", "Generates {ats,ets2}-search.geojson", append(append([]Flag{}, commonFlags...), Flag{Short: "-x", Long: "--extraLabels", Type: "string", Help: "Path to extra-labels.geojson"}), runSearch},
+		{"data-subset", "Generates a map data subset", append(append([]Flag{}, commonFlags...), Flag{Short: "-f", Long: "--focusCity", Type: "string"}, Flag{Short: "-c", Long: "--focusGameCoords", Type: "string"}, Flag{Short: "-r", Long: "--focusRadius", Type: "number"}, Flag{Long: "--dryRun", Type: "boolean"}), runDataSubset},
+		{"ets2-villages", "Generates ets2-villages.geojson", []Flag{{Short: "-i", Long: "--inputDir", Type: "string", Help: "Path to dir containing parser-generated JSON files"}, {Short: "-o", Long: "--outputDir", Type: "string", Help: "Path to dir ets2-villages.geojson should be written to"}}, runEts2Villages},
+		{"prefab-curves", "Generates {map}-prefab-curves.geojson", append(append([]Flag{}, commonFlags...), Flag{Short: "-f", Long: "--focusCity", Type: "string"}, Flag{Short: "-c", Long: "--focusGameCoords", Type: "string"}, Flag{Short: "-r", Long: "--focusRadius", Type: "number"}), runPrefabCurves},
 	}
 }
 
@@ -265,32 +321,84 @@ func Find(name string) (Spec, bool) {
 	return Spec{}, false
 }
 
-// Parse parses flags ("--key=value"/"--key value", "--dry-run", "--force") and positionals.
+var aliases = map[string]string{
+	"-m": "map", "--map": "map",
+	"-i": "input", "--inputDir": "input", "--input": "input", "--input-dir": "input",
+	"-o": "output", "--outputDir": "output", "--output": "output", "--output-dir": "output",
+	"-g": "graphDir", "--graphDir": "graphDir", "--graph-dir": "graphDir",
+	"-t": "type", "--type": "type",
+	"-f": "focusCity", "--focusCity": "focusCity",
+	"-c": "focusGameCoords", "--focusGameCoords": "focusGameCoords",
+	"-r": "focusRadius", "--focusRadius": "focusRadius",
+	"-h": "help", "--help": "help",
+	"--debugType": "debugType", "-x": "extraLabels", "--extraLabels": "extraLabels", "--meta": "meta", "--token": "token", "--dataOverridesPath": "dataOverridesPath",
+}
+var boolAliases = map[string]string{
+	"-c": "check", "--check": "check",
+	"-d": "demo", "--demo": "demo",
+	"--dryRun": "dryRun", "--dry-run": "dryRun", "-n": "dryRun", "--force": "force",
+	"--includeHidden": "includeHidden", "-h": "includeHidden",
+	"--includeDebug": "includeDebug", "--skipCoalescing": "skipCoalescing",
+	"--debug": "debug", "--no-meta": "no-meta", "-a": "all", "--all": "all", "-j": "json", "--json": "json", "--minAttrs": "minAttrs",
+}
+
+// Parse parses P1 short/long flags and aliases; --key=value form is supported.
 func Parse(args []string) (Args, error) {
 	a := Args{Flags: map[string]string{}}
 	for i := 0; i < len(args); i++ {
 		arg := args[i]
-		switch {
-		case arg == "--dry-run":
-			a.DryRun = true
-		case arg == "--force":
-			a.Force = true
-		case strings.HasPrefix(arg, "--"):
-			kv := strings.TrimPrefix(arg, "--")
-			if kv == "" || strings.HasPrefix(kv, "=") {
-				return Args{}, fmt.Errorf("invalid flag %q", arg)
-			}
-			if eq := strings.IndexByte(kv, '='); eq >= 0 {
-				a.Flags[kv[:eq]] = kv[eq+1:]
-			} else if i+1 < len(args) && !strings.HasPrefix(args[i+1], "--") {
-				a.Flags[kv] = args[i+1]
-				i++
-			} else {
-				a.Flags[kv] = "true"
-			}
-		default:
-			a.Positional = append(a.Positional, arg)
+		var key, val string
+		if arg == "--" {
+			return Args{}, fmt.Errorf("invalid option %q", arg)
 		}
+		if strings.HasPrefix(arg, "-") && arg != "-" {
+			if eq := strings.IndexByte(arg, '='); eq >= 0 {
+				key, val = arg[:eq], arg[eq+1:]
+			} else {
+				key = arg
+				if _, isBool := boolAliases[key]; isBool {
+					val = "true"
+				} else if i+1 < len(args) && !strings.HasPrefix(args[i+1], "-") {
+					val = args[i+1]
+					i++
+				} else {
+					val = "true"
+				}
+			}
+			if canonical, ok := aliases[key]; ok {
+				if canonical == "help" {
+					a.Flags["help"] = "true"
+					continue
+				}
+				a.Flags[canonical] = val
+				if canonical == "input" && val == "" {
+					a.Flags[canonical] = val
+				}
+				continue
+			}
+			if canonical, ok := boolAliases[key]; ok {
+				if key == "--dryRun" || key == "--dry-run" || key == "-n" {
+					a.DryRun = true
+				}
+				if key == "--includeHidden" || key == "-h" {
+					continue
+				}
+				if canonical == "force" || key == "--force" {
+					a.Force = true
+				}
+				a.Flags[canonical] = "true"
+				continue
+			}
+			// Generic P4-compatible flags are tolerated (--flag=value); P1 flags above
+			// remain authoritative. This keeps the stable CLI surface for plugins.
+			key = strings.TrimLeft(key, "-")
+			a.Flags[key] = val
+			if key == "force" {
+				a.Force = true
+			}
+			continue
+		}
+		a.Positional = append(a.Positional, arg)
 	}
 	return a, nil
 }

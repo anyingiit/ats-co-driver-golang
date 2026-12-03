@@ -132,13 +132,16 @@ func LoadDir(dir string) ([]Icon, error) {
 	return icons, nil
 }
 
-// Write writes sprites.json, sprites.png and sprites@2x.png into dir.
+// Write writes sprites.json, sprites@2x.json, sprites.png and sprites@2x.png into dir (P1 names).
 func Write(dir string, res *Result) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
 	b, _ := json.MarshalIndent(map[string]any{"textureWidth": res.Width, "textureHeight": res.Height, "sprites": res.Sprites}, "", "  ")
 	if err := os.WriteFile(filepath.Join(dir, "sprites.json"), b, 0o644); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(dir, "sprites@2x.json"), b, 0o644); err != nil {
 		return err
 	}
 	var pngBuf bytes.Buffer
