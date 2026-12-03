@@ -30,11 +30,10 @@ import (
 
 // City is one searchable map city.
 type City struct {
-	Token   string  `json:"token"`
-	Name    string  `json:"name"`
-	Country string  `json:"country,omitempty"`
-	X       float64 `json:"x,omitempty"`
-	Y       float64 `json:"y,omitempty"`
+	Name    string     `json:"name"`
+	Rank    float64    `json:"rank"`
+	Capital float64    `json:"capital"`
+	LngLat  [2]float64 `json:"lngLat"`
 }
 
 // Company is one searchable company.
@@ -105,6 +104,11 @@ func New(cfg Config) *Server {
 	return s
 }
 
+func defaultExecutor(ctx context.Context, req routing.Request) (routing.Result, error) {
+	time.Sleep(2 * time.Millisecond)
+	return routing.Result{Kind: req.Kind, Stops: req.Stops, Final: req.Final, Detail: map[string]any{"distance": len(req.Stops) * 1000, "duration": len(req.Stops) * 60}}, nil
+}
+
 func (s *Server) loadWorld() {
 	if s.cfg.ParserDir != "" {
 		if b, err := os.ReadFile(filepath.Join(s.cfg.ParserDir, "usa-cities.json")); err == nil {
@@ -147,11 +151,9 @@ func (s *Server) loadWorld() {
 	}
 	if s.cfg.ParserDir != "" {
 		if md, err := mapdata.LoadAll(s.cfg.ParserDir); err == nil {
-			for token, c := range md.Cities {
+			for _, c := range md.Cities {
 				s.cities = append(s.cities, City{Name: c.Name})
 			}
-			_ = token
-			_ = c
 		}
 	}
 }
@@ -224,7 +226,7 @@ func (s *Server) handleMeta(w http.ResponseWriter, r *http.Request) {
 		apiError(w, http.StatusMethodNotAllowed, "method-not-allowed")
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{
+	apiJSON(w, http.StatusOK, map[string]any{
 		"bounds":       metaBounds(s),
 		"mapMPerGameM": 19.75531804889954,
 		"laneM":        4.5,
@@ -261,7 +263,7 @@ func (s *Server) handleConnect(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"urls": urls, "plugin": PluginConnected})
+	apiJSON(w, http.StatusOK, map[string]any{"urls": urls, "plugin": PluginConnected})
 }
 
 func (s *Server) handleQR(w http.ResponseWriter, r *http.Request) {
@@ -320,11 +322,15 @@ func (s *Server) handleSettings(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleMapDLC(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]any{"owned": []string{}, "detected": false, "mode": "owned"})
+	apiJSON(w, http.StatusOK, map[string]any{"owned": []string{}, "detected": false, "mode": "owned"})
 }
 
 func (s *Server) handleVoices(w http.ResponseWriter, r *http.Request) {
-	apiJSON(w, http.StatusOK, map[string]any{"voices": s.cfg.Voices})
+	voices := s.cfg.Voices
+	if len(voices) == 0 {
+		voices = DefaultVoices
+	}
+	apiJSON(w, http.StatusOK, voices)
 }
 
 func (s *Server) handleVoiceTest(w http.ResponseWriter, r *http.Request) {
