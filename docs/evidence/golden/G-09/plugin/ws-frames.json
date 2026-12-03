@@ -1,0 +1,78 @@
+{
+  "$schema": "golden/ws-frames/v1",
+  "description": "RFC 6455 frame samples for plugin WS codec: text/close/ping/binary/long/unmasked/masked; P3 Go codec must encode/decode identically.",
+  "frames": [
+    {
+      "name": "text-hello",
+      "expected": {
+        "fin": true,
+        "opcode": 1,
+        "masked": false,
+        "length": 5,
+        "text": "hello"
+      },
+      "file": "G-09/plugin/ws/text-hello.bin",
+      "bytesLen": 7
+    },
+    {
+      "name": "close-1000",
+      "expected": {
+        "fin": true,
+        "opcode": 8,
+        "masked": false,
+        "length": 2,
+        "closeCode": 1000
+      },
+      "file": "G-09/plugin/ws/close-1000.bin",
+      "bytesLen": 4
+    },
+    {
+      "name": "ping",
+      "expected": {
+        "fin": true,
+        "opcode": 9,
+        "masked": false,
+        "length": 4,
+        "text": "ping"
+      },
+      "file": "G-09/plugin/ws/ping.bin",
+      "bytesLen": 6
+    },
+    {
+      "name": "binary-5000",
+      "expected": {
+        "fin": true,
+        "opcode": 2,
+        "masked": false,
+        "length": 5000,
+        "sha256": "f302a3f85503eeb1a105c81a5fbea0aa461417fb3893919572949cadbfee86a7"
+      },
+      "file": "G-09/plugin/ws/binary-5000.bin",
+      "bytesLen": 5004
+    },
+    {
+      "name": "unmasked-client-text",
+      "expected": {
+        "fin": true,
+        "opcode": 1,
+        "masked": false,
+        "length": 6,
+        "text": "client"
+      },
+      "file": "G-09/plugin/ws/unmasked-client-text.bin",
+      "bytesLen": 8
+    },
+    {
+      "name": "masked-client-text",
+      "expected": {
+        "fin": true,
+        "opcode": 1,
+        "masked": true,
+        "length": 6,
+        "text": "client"
+      },
+      "file": "G-09/plugin/ws/masked-client-text.bin",
+      "bytesLen": 12
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "commands": [
+    {
+      "args": [
+        "help"
+      ],
+      "exit": 0,
+      "stdout": "ATS Co-Driver\n\nUsage: ats-co-driver [command]\n\nCommands:\n  launcher (default)\n  server\n  tools parser|generator <args>\n  version\n  help\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "ATS Co-Driver dev\n",
+      "stderr": ""
+    }
+  ],
+  "errors": []
+}

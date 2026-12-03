@@ -1,0 +1,35 @@
+{
+  "$schema": "p5/tree-digest-compare/v1",
+  "rules": "DB-03",
+  "baseline": "/tmp/p5-build/t3/baseline-node-mac-2",
+  "candidate": "/tmp/p5-build/t3/baseline-node-mac",
+  "baselineDigest": "9a3936a299611d85b6be2c5b3f26139337c84802469d640f8779e35094f542b6",
+  "candidateDigest": "4458de846bf072120b0d501c7e55155aad74d18bb20452b9b6964fcd08ddb8fb",
+  "status": "FAIL",
+  "differences": [
+    {
+      "path": "ATS Co-Driver.app/Contents/Resources/app/web/app.js",
+      "reason": "size",
+      "baseline": 74268,
+      "candidate": 73320
+    },
+    {
+      "path": "ATS Co-Driver.app/Contents/Resources/app/web/app.js",
+      "reason": "sha256",
+      "baseline": "e9eee46ed4bae21bbb6641fd6ad9227e96640a6bbc5be93eacb14def792c816a",
+      "candidate": "0acebc89ad9bd48a4b2324955f288d270e9d9f9104f42657d1758e87d95cbe7c"
+    },
+    {
+      "path": "ATS Co-Driver.app/Contents/_CodeSignature/CodeDirectory",
+      "reason": "sha256",
+      "baseline": "79fc0968b39c784894cc5cb80c4fa2f586e75d48f42af113eb674f603ecc09a1",
+      "candidate": "6880431a2b55004cb8d7b77a6045fc09d4f1554de0939752d2f83b908757033c"
+    },
+    {
+      "path": "ATS Co-Driver.app/Contents/_CodeSignature/CodeResources",
+      "reason": "sha256",
+      "baseline": "3e0f5e8063b16b71799c5baa8e7caa4b2b68cdf959d2329c3b150d551253eebe",
+      "candidate": "3c30e6465644f498f330634a099226a10a4c8e04a8c4ac2261d24dfae3c47996"
+    }
+  ]
+}

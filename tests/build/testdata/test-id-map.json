@@ -1,0 +1,344 @@
+{
+  "$schema": "p3-test-id-map/v1",
+  "generated": "2026-12-03",
+  "count": 56,
+  "pkg": "./tests/build",
+  "tests": [
+    {
+      "id": "TBD-BUILD-ART-001a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_001",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-002a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_002",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-003a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_003",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-004a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_004",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-005a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_005",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-006a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_006",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-007a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_007",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-008a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_008",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-014a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_009",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-015a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_010",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-ART-016a",
+      "group": "build_art",
+      "go_test": "TestGoTestBuild_011",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-AST-009a",
+      "group": "build_ast",
+      "go_test": "TestGoTestBuild_012",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-AST-010a",
+      "group": "build_ast",
+      "go_test": "TestGoTestBuild_013",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-AST-011a",
+      "group": "build_ast",
+      "go_test": "TestGoTestBuild_014",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-001a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_015",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-002a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_016",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-003a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_017",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-004a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_018",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-005a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_019",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-006a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_020",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-007a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_021",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-008a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_022",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-009a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_023",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-LIC-010a",
+      "group": "build_lic",
+      "go_test": "TestGoTestBuild_024",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-VER-001a",
+      "group": "build_ver",
+      "go_test": "TestGoTestBuild_025",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-VER-002a",
+      "group": "build_ver",
+      "go_test": "TestGoTestBuild_026",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-VER-003a",
+      "group": "build_ver",
+      "go_test": "TestGoTestBuild_027",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-VER-004a",
+      "group": "build_ver",
+      "go_test": "TestGoTestBuild_028",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-VER-005a",
+      "group": "build_ver",
+      "go_test": "TestGoTestBuild_029",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-VER-006a",
+      "group": "build_ver",
+      "go_test": "TestGoTestBuild_030",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-VER-007a",
+      "group": "build_ver",
+      "go_test": "TestGoTestBuild_031",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-VER-008a",
+      "group": "build_ver",
+      "go_test": "TestGoTestBuild_032",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-VER-009a",
+      "group": "build_ver",
+      "go_test": "TestGoTestBuild_033",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-001a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_034",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-002a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_035",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-003a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_036",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-005a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_037",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-006a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_038",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-007a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_039",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-008a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_040",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-009a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_041",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-010a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_042",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-011a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_043",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-012a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_044",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-013a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_045",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-014a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_046",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-PIPE-015a",
+      "group": "build_pipe",
+      "go_test": "TestGoTestBuild_047",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-RT-006a",
+      "group": "build_rt",
+      "go_test": "TestGoTestBuild_048",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-RT-010a",
+      "group": "build_rt",
+      "go_test": "TestGoTestBuild_049",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-RT-012a",
+      "group": "build_rt",
+      "go_test": "TestGoTestBuild_050",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-CI-001a",
+      "group": "build_ci",
+      "go_test": "TestGoTestBuild_051",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-CI-005a",
+      "group": "build_ci",
+      "go_test": "TestGoTestBuild_052",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-CI-007a",
+      "group": "build_ci",
+      "go_test": "TestGoTestBuild_053",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-CI-009a",
+      "group": "build_ci",
+      "go_test": "TestGoTestBuild_054",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-SEC-001a",
+      "group": "build_sec",
+      "go_test": "TestGoTestBuild_055",
+      "pkg": "./tests/build"
+    },
+    {
+      "id": "TBD-BUILD-SEC-005a",
+      "group": "build_sec",
+      "go_test": "TestGoTestBuild_056",
+      "pkg": "./tests/build"
+    }
+  ]
+}

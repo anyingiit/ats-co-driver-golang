@@ -1,0 +1,35 @@
+{
+  "schema": "p5/build-verdict/v1",
+  "run": "t3-mac-20261203",
+  "platform": "macOS arm64",
+  "status": "FAIL/BLOCKED",
+  "gates": {
+    "p1BaselineBuild": "PASS",
+    "goHostBuild": "PASS",
+    "treeCompare": "FAIL",
+    "infoPlist": "BLOCKED (Go no plist; P1 15 keys PASS)",
+    "sign": "PARTIAL (both verify ok; no Go .app)",
+    "versionDerive": "FAIL",
+    "notices": "BLOCKED (no Go artifact)",
+    "container": "BLOCKED",
+    "repro": "PASS (Go two builds equal; P1 second build pending)",
+    "p1Repro": "FAIL",
+    "goRepro": "PASS"
+  },
+  "counts": {
+    "baselineEntries": null,
+    "goEntries": null,
+    "compareDifferences": 461,
+    "onlyBaseline": 459,
+    "onlyCandidate": 2,
+    "diffGoPass": 6,
+    "diffGoFail": 5,
+    "diffGoPending": 2,
+    "diffGoNA": 5,
+    "unregistered": 2
+  },
+  "blocker": "Go macOS product packaging (codriver-build packager) not implemented in P4; clean-room scripts/build.sh emits only host binary+manifest. T3 M1-M4 cannot run until packager exists.",
+  "evidence": "docs/refactor/evidence/p5/build/t3-mac-20261203/",
+  "windows": "deferred-pending (P6)",
+  "linux": "P6"
+}

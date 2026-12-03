@@ -1,0 +1,16 @@
+{
+  "schema": "p5/version/v2",
+  "VERSION": "1.0.4",
+  "plist": "1.0.4",
+  "plist_version_fields": {
+    "CFBundleShortVersionString": "1.0.4",
+    "CFBundleVersion": "1.0.4"
+  },
+  "zip_name": true,
+  "readme_contains": true,
+  "uninstall_contains": true,
+  "manifest_version": "1.0.4",
+  "cli_version": "ATS Co-Driver 1.0.4",
+  "no_placeholder": true,
+  "status": "PASS"
+}

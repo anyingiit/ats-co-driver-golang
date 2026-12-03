@@ -1,0 +1,100 @@
+{
+  "schema": "p5-tape/v1",
+  "case": "P5-CLI-002-help",
+  "impl": "go",
+  "kind": "cli",
+  "durationMs": 15,
+  "command": {
+    "cmd": "ats-co-driver",
+    "args": [
+      "--help"
+    ]
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "ready": {
+    "ok": false,
+    "line": null
+  },
+  "http": [],
+  "stdoutFile": "stdout.txt",
+  "stderrFile": "stderr.txt",
+  "events": [
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 1,
+      "event": "spawn",
+      "detail": {
+        "impl": "go",
+        "cmd": "ats-co-driver",
+        "args": [
+          "--help"
+        ],
+        "cwd": "/Users/user_laptop/Workspace/ats-co-driver"
+      }
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 11,
+      "event": "stdout",
+      "detail": "ATS Co-Driver"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 11,
+      "event": "stdout",
+      "detail": "Usage: ats-co-driver [command]"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 11,
+      "event": "stdout",
+      "detail": "Commands:"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 11,
+      "event": "stdout",
+      "detail": "  launcher (default)"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 11,
+      "event": "stdout",
+      "detail": "  server"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 11,
+      "event": "stdout",
+      "detail": "  tools parser|generator <args>"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 11,
+      "event": "stdout",
+      "detail": "  version"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 11,
+      "event": "stdout",
+      "detail": "  help"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 14,
+      "event": "exit",
+      "detail": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "fs": {
+    "before": "fs-before.jsonl",
+    "after": "fs-after.jsonl"
+  }
+}

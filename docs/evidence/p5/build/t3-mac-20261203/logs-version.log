@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "version": "1.0.4",
+  "errors": [
+    "E_VERSION_MISMATCH:iss.AppVersion",
+    "E_VERSION_MISMATCH:plist.CFBundleShortVersionString",
+    "E_VERSION_MISMATCH:plist.CFBundleVersion",
+    "E_VERSION_MISMATCH:plist.CFBundleGetInfoString",
+    "E_VERSION_MISMATCH:plist.no-__VERSION__",
+    "E_VERSION_MISMATCH:readme.version",
+    "E_VERSION_MISMATCH:manifest.version"
+  ],
+  "output": "docs/refactor/evidence/p5/build/t3-mac-20261203/version.json"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "p5/container/v1",
+  "status": "blocked",
+  "p1Zip": null,
+  "goZip": null,
+  "reason": "P1 baseline rebuilt with --no-zip per runbook; Go product packaging (codriver-build .app/zip) not implemented in P4, so no Go container to unpack. Container comparison deferred/blocked.",
+  "p1README": "2ecbaec17588bf4d647082801e9f19b57c21db1a37a7d5719c24594698378daa",
+  "p1Uninstall": "8e4e845c9be7928eb2d8b4dbf725e0bfab0e7f02095d325c405b6383afa86027"
+}

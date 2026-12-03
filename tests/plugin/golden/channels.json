@@ -1,0 +1,222 @@
+{
+  "$schema": "p3-golden/v1",
+  "status": "filled",
+  "source": "real P1 plugin registration via P7-E2 official SDK host (tests/plugin/p7/testdata/real-plugin-registration.json)",
+  "entries": [
+    {
+      "name": "game.time",
+      "type": 3,
+      "flags": 2
+    },
+    {
+      "name": "local.scale",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "rest.stop",
+      "type": 2,
+      "flags": 2
+    },
+    {
+      "name": "truck.world.placement",
+      "type": 11,
+      "flags": 2
+    },
+    {
+      "name": "truck.speed",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.engine.rpm",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.engine.gear",
+      "type": 2,
+      "flags": 2
+    },
+    {
+      "name": "truck.displayed.gear",
+      "type": 2,
+      "flags": 2
+    },
+    {
+      "name": "truck.cruise_control",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.effective.throttle",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.effective.brake",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.effective.steering",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.brake.parking",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.fuel.amount",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.fuel.warning",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.fuel.consumption.average",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.fuel.range",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.oil.temperature",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.water.temperature",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.battery.voltage",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.electric.enabled",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.engine.enabled",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.lblinker",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.rblinker",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.hazard.warning",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.parking",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.beam.low",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.beam.high",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.beacon",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.brake",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.reverse",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.wipers",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.dashboard.backlight",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.engine",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.transmission",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.cabin",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.chassis",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.wheels",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.odometer",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.navigation.distance",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.navigation.time",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.navigation.speed.limit",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "job.cargo.damage",
+      "type": 5,
+      "flags": 2
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "p5/build-verdict/v2",
+  "run": "t3-mac-v2",
+  "platform": "macOS arm64",
+  "status": "PASS",
+  "p1": {
+    "frozenMethod": "git archive HEAD (tag v1.0.4 lacks build/build-macos.mjs)",
+    "commit": "aeffa2dce39ebee230d792358cf45474881ac165",
+    "appEntries": 405,
+    "zipSha": "c83c891e06046db85c69a5c5d12ef8571534cbb688550d4258cd2265c1ed405f"
+  },
+  "go": {
+    "commit": "ba685fe207047c196bb921d3e614f4857b00be19",
+    "appEntries": 369,
+    "zipSha": "41985c9993b9b0d8311d1e73a90a1ba3032f6d5bdec768d9960c4ca956e53905",
+    "reproUnsignedEqual": true,
+    "unsignedDigest": "e348aeecbd5788a0f4823b735a41fa281ddb4268121778e7453bf5c72aca2134"
+  },
+  "m1": {
+    "InfoPlist15Keys": true,
+    "PlistSemanticEqual": true,
+    "PkgInfoExact": true,
+    "LICENSEExact": true,
+    "IconExact": true,
+    "NoLegacyNodeDirs": true,
+    "NoticesApprovedGoBaseline": true,
+    "PluginB2": true,
+    "PiperExternal": true,
+    "Manifest": true
+  },
+  "m2": {
+    "stagingRootEqual": true,
+    "unpackEntriesGo": 744,
+    "unpackEntriesP1": 865,
+    "goNoMacOSX": true,
+    "p1HasMacOSXExcluded": true,
+    "unregisteredDiff": 0
+  },
+  "sign": {
+    "p1Verify": "ok",
+    "goVerify": "ok",
+    "signatureBytesCompared": false,
+    "normalization": "DB-04 remove-signature/verify; bytes differ by design"
+  },
+  "version": {
+    "value": "1.0.4",
+    "plist": true,
+    "zipName": true,
+    "readme": true,
+    "uninstall": true,
+    "manifest": true,
+    "cli": true
+  },
+  "diffGoCounts": {
+    "pass": 13,
+    "na": 5,
+    "fail": 0,
+    "pending": 0
+  },
+  "unregisteredDifferences": [],
+  "rawTreeCompare": {
+    "status": "FAIL",
+    "differences": 853,
+    "reason": "expected internal Node vs Go layout differences; tested user-visible normalized compare PASS/unregistered 0 (see user-visible-compare.json)"
+  },
+  "windows": "deferred-pending (P6)",
+  "linux": "P6",
+  "evidence": "docs/refactor/evidence/p5/build/t3-mac-v2/",
+  "notes": [
+    "P1 zip contains __MACOSX (excluded per DB-17); Go zip does not.",
+    "README/Uninstall/notices are new Go texts per plan M3/M4/DIFF-GO-07 and lead-approved notices baseline.",
+    "container-unpack.mjs CLI currently rejects --zip (scaffold bug: falls through to tree-digest usage); T3 used direct unzip + custom container.json; fix before scripted rerun."
+  ]
+}

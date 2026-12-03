@@ -1,0 +1,956 @@
+{
+  "$schema": "p3-test-id-map/v1",
+  "generated": "2026-12-03",
+  "count": 158,
+  "pkg": "./tests/app",
+  "tests": [
+    {
+      "id": "TBD-PLAT-FLAG-001",
+      "group": "FLAG",
+      "go_test": "TestGoTestPLAT_FLAG_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-FLAG-002",
+      "group": "FLAG",
+      "go_test": "TestGoTestPLAT_FLAG_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-RANGE-001a",
+      "group": "RANGE",
+      "go_test": "TestGoTestPLAT_RANGE_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-RANGE-002a",
+      "group": "RANGE",
+      "go_test": "TestGoTestPLAT_RANGE_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-DIR-001",
+      "group": "DIR",
+      "go_test": "TestGoTestPLAT_DIR_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-DIR-002",
+      "group": "DIR",
+      "go_test": "TestGoTestPLAT_DIR_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-DIR-003",
+      "group": "DIR",
+      "go_test": "TestGoTestPLAT_DIR_003",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-DIR-004",
+      "group": "DIR",
+      "go_test": "TestGoTestPLAT_DIR_004",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-GAME-001",
+      "group": "GAME",
+      "go_test": "TestGoTestPLAT_GAME_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-GAME-002",
+      "group": "GAME",
+      "go_test": "TestGoTestPLAT_GAME_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-GAME-003",
+      "group": "GAME",
+      "go_test": "TestGoTestPLAT_GAME_003",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-GAME-004",
+      "group": "GAME",
+      "go_test": "TestGoTestPLAT_GAME_004",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-GAME-005",
+      "group": "GAME",
+      "go_test": "TestGoTestPLAT_GAME_005",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-GAME-006",
+      "group": "GAME",
+      "go_test": "TestGoTestPLAT_GAME_006",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-GAME-007a",
+      "group": "GAME",
+      "go_test": "TestGoTestPLAT_GAME_007",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PLUG-001",
+      "group": "PLUG",
+      "go_test": "TestGoTestPLAT_PLUG_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PLUG-002",
+      "group": "PLUG",
+      "go_test": "TestGoTestPLAT_PLUG_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PLUG-003",
+      "group": "PLUG",
+      "go_test": "TestGoTestPLAT_PLUG_003",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PLUG-004",
+      "group": "PLUG",
+      "go_test": "TestGoTestPLAT_PLUG_004",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PLUG-005",
+      "group": "PLUG",
+      "go_test": "TestGoTestPLAT_PLUG_005",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PLUG-006",
+      "group": "PLUG",
+      "go_test": "TestGoTestPLAT_PLUG_006",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PROC-001",
+      "group": "PROC",
+      "go_test": "TestGoTestPLAT_PROC_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-CTRL-001",
+      "group": "CTRL",
+      "go_test": "TestGoTestPLAT_CTRL_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-CTRL-002",
+      "group": "CTRL",
+      "go_test": "TestGoTestPLAT_CTRL_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-CTRL-003",
+      "group": "CTRL",
+      "go_test": "TestGoTestPLAT_CTRL_003",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-CTRL-004",
+      "group": "CTRL",
+      "go_test": "TestGoTestPLAT_CTRL_004",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-CTRL-005",
+      "group": "CTRL",
+      "go_test": "TestGoTestPLAT_CTRL_005",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-CTRL-006",
+      "group": "CTRL",
+      "go_test": "TestGoTestPLAT_CTRL_006",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-CTRL-007",
+      "group": "CTRL",
+      "go_test": "TestGoTestPLAT_CTRL_007",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-OPEN-001",
+      "group": "OPEN",
+      "go_test": "TestGoTestPLAT_OPEN_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-OPEN-002",
+      "group": "OPEN",
+      "go_test": "TestGoTestPLAT_OPEN_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-OPEN-003",
+      "group": "OPEN",
+      "go_test": "TestGoTestPLAT_OPEN_003",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-001",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-002",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-003",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_003",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-004",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_004",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-005",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_005",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-006",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_006",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-007",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_007",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-008",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_008",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-009",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_009",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-010",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_010",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-011",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_011",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPE-012",
+      "group": "PIPE",
+      "go_test": "TestGoTestPLAT_PIPE_012",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPER-EXE-001",
+      "group": "PIPER-EXE",
+      "go_test": "TestGoTestPLAT_PIPER_EXE_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-PIPER-EXE-002",
+      "group": "PIPER-EXE",
+      "go_test": "TestGoTestPLAT_PIPER_EXE_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-VOICE-001",
+      "group": "VOICE",
+      "go_test": "TestGoTestPLAT_VOICE_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-VOICE-002",
+      "group": "VOICE",
+      "go_test": "TestGoTestPLAT_VOICE_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-VOICE-003",
+      "group": "VOICE",
+      "go_test": "TestGoTestPLAT_VOICE_003",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-VOICE-004",
+      "group": "VOICE",
+      "go_test": "TestGoTestPLAT_VOICE_004",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-VOICE-005",
+      "group": "VOICE",
+      "go_test": "TestGoTestPLAT_VOICE_005",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-VOICE-006",
+      "group": "VOICE",
+      "go_test": "TestGoTestPLAT_VOICE_006",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-VOICE-007",
+      "group": "VOICE",
+      "go_test": "TestGoTestPLAT_VOICE_007",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-VOICE-008",
+      "group": "VOICE",
+      "go_test": "TestGoTestPLAT_VOICE_008",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-WIN-001",
+      "group": "WIN",
+      "go_test": "TestGoTestPLAT_WIN_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-WIN-002",
+      "group": "WIN",
+      "go_test": "TestGoTestPLAT_WIN_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-WIN-003",
+      "group": "WIN",
+      "go_test": "TestGoTestPLAT_WIN_003",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-WIN-004",
+      "group": "WIN",
+      "go_test": "TestGoTestPLAT_WIN_004",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-WIN-005",
+      "group": "WIN",
+      "go_test": "TestGoTestPLAT_WIN_005",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-WIN-006",
+      "group": "WIN",
+      "go_test": "TestGoTestPLAT_WIN_006",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-WIN-007",
+      "group": "WIN",
+      "go_test": "TestGoTestPLAT_WIN_007",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-WIN-008",
+      "group": "WIN",
+      "go_test": "TestGoTestPLAT_WIN_008",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-MAC-001",
+      "group": "MAC",
+      "go_test": "TestGoTestPLAT_MAC_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-MAC-002",
+      "group": "MAC",
+      "go_test": "TestGoTestPLAT_MAC_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-MAC-003",
+      "group": "MAC",
+      "go_test": "TestGoTestPLAT_MAC_003",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-MAC-004",
+      "group": "MAC",
+      "go_test": "TestGoTestPLAT_MAC_004",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-MAC-005",
+      "group": "MAC",
+      "go_test": "TestGoTestPLAT_MAC_005",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-MAC-006",
+      "group": "MAC",
+      "go_test": "TestGoTestPLAT_MAC_006",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-MAC-007",
+      "group": "MAC",
+      "go_test": "TestGoTestPLAT_MAC_007",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-MAC-008",
+      "group": "MAC",
+      "go_test": "TestGoTestPLAT_MAC_008",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-FACTORY-001",
+      "group": "FACTORY",
+      "go_test": "TestGoTestPLAT_FACTORY_001",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-PLAT-FACTORY-002",
+      "group": "FACTORY",
+      "go_test": "TestGoTestPLAT_FACTORY_002",
+      "pkg": "./tests/app/platform"
+    },
+    {
+      "id": "TBD-LAUNCH-FLOW-001",
+      "group": "FLOW",
+      "go_test": "TestGoTestLAUNCH_FLOW_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-FLOW-002",
+      "group": "FLOW",
+      "go_test": "TestGoTestLAUNCH_FLOW_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-FLOW-003",
+      "group": "FLOW",
+      "go_test": "TestGoTestLAUNCH_FLOW_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-FLOW-004",
+      "group": "FLOW",
+      "go_test": "TestGoTestLAUNCH_FLOW_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-FLOW-005",
+      "group": "FLOW",
+      "go_test": "TestGoTestLAUNCH_FLOW_005",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-FLOW-006",
+      "group": "FLOW",
+      "go_test": "TestGoTestLAUNCH_FLOW_006",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-FLOW-007",
+      "group": "FLOW",
+      "go_test": "TestGoTestLAUNCH_FLOW_007",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-HOME-001",
+      "group": "HOME",
+      "go_test": "TestGoTestLAUNCH_HOME_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-HOME-002",
+      "group": "HOME",
+      "go_test": "TestGoTestLAUNCH_HOME_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-HOME-003",
+      "group": "HOME",
+      "go_test": "TestGoTestLAUNCH_HOME_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-STATE-001",
+      "group": "STATE",
+      "go_test": "TestGoTestLAUNCH_STATE_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-STATE-002",
+      "group": "STATE",
+      "go_test": "TestGoTestLAUNCH_STATE_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-STATE-003",
+      "group": "STATE",
+      "go_test": "TestGoTestLAUNCH_STATE_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-STATE-004",
+      "group": "STATE",
+      "go_test": "TestGoTestLAUNCH_STATE_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SETUP-001",
+      "group": "SETUP",
+      "go_test": "TestGoTestLAUNCH_SETUP_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SETUP-002",
+      "group": "SETUP",
+      "go_test": "TestGoTestLAUNCH_SETUP_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SETUP-003",
+      "group": "SETUP",
+      "go_test": "TestGoTestLAUNCH_SETUP_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SETUP-004",
+      "group": "SETUP",
+      "go_test": "TestGoTestLAUNCH_SETUP_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SETUP-005",
+      "group": "SETUP",
+      "go_test": "TestGoTestLAUNCH_SETUP_005",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SETUP-006",
+      "group": "SETUP",
+      "go_test": "TestGoTestLAUNCH_SETUP_006",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SETUP-007",
+      "group": "SETUP",
+      "go_test": "TestGoTestLAUNCH_SETUP_007",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PAGE-001",
+      "group": "PAGE",
+      "go_test": "TestGoTestLAUNCH_PAGE_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PAGE-002",
+      "group": "PAGE",
+      "go_test": "TestGoTestLAUNCH_PAGE_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PAGE-003",
+      "group": "PAGE",
+      "go_test": "TestGoTestLAUNCH_PAGE_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PAGE-004",
+      "group": "PAGE",
+      "go_test": "TestGoTestLAUNCH_PAGE_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PAGE-005",
+      "group": "PAGE",
+      "go_test": "TestGoTestLAUNCH_PAGE_005",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GAME-001",
+      "group": "GAME",
+      "go_test": "TestGoTestLAUNCH_GAME_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GAME-002",
+      "group": "GAME",
+      "go_test": "TestGoTestLAUNCH_GAME_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GAME-003",
+      "group": "GAME",
+      "go_test": "TestGoTestLAUNCH_GAME_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GAME-004",
+      "group": "GAME",
+      "go_test": "TestGoTestLAUNCH_GAME_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GAME-005",
+      "group": "GAME",
+      "go_test": "TestGoTestLAUNCH_GAME_005",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PLUGIN-001",
+      "group": "PLUGIN",
+      "go_test": "TestGoTestLAUNCH_PLUGIN_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PLUGIN-002",
+      "group": "PLUGIN",
+      "go_test": "TestGoTestLAUNCH_PLUGIN_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PLUGIN-003",
+      "group": "PLUGIN",
+      "go_test": "TestGoTestLAUNCH_PLUGIN_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PLUGIN-004",
+      "group": "PLUGIN",
+      "go_test": "TestGoTestLAUNCH_PLUGIN_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PLUGIN-005",
+      "group": "PLUGIN",
+      "go_test": "TestGoTestLAUNCH_PLUGIN_005",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PLUGIN-006",
+      "group": "PLUGIN",
+      "go_test": "TestGoTestLAUNCH_PLUGIN_006",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PLUGIN-007",
+      "group": "PLUGIN",
+      "go_test": "TestGoTestLAUNCH_PLUGIN_007",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PLUGIN-008",
+      "group": "PLUGIN",
+      "go_test": "TestGoTestLAUNCH_PLUGIN_008",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-PLUGIN-009",
+      "group": "PLUGIN",
+      "go_test": "TestGoTestLAUNCH_PLUGIN_009",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-001",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-002",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-003",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-004",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-005",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_005",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-006",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_006",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-007",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_007",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-008",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_008",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-009",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_009",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-010",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_010",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-011",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_011",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-MAP-012",
+      "group": "MAP",
+      "go_test": "TestGoTestLAUNCH_MAP_012",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-ERR-001",
+      "group": "ERR",
+      "go_test": "TestGoTestLAUNCH_ERR_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-ERR-002",
+      "group": "ERR",
+      "go_test": "TestGoTestLAUNCH_ERR_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-ERR-003",
+      "group": "ERR",
+      "go_test": "TestGoTestLAUNCH_ERR_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-ERR-004",
+      "group": "ERR",
+      "go_test": "TestGoTestLAUNCH_ERR_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-ERR-005",
+      "group": "ERR",
+      "go_test": "TestGoTestLAUNCH_ERR_005",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-ERR-006",
+      "group": "ERR",
+      "go_test": "TestGoTestLAUNCH_ERR_006",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-ERR-007",
+      "group": "ERR",
+      "go_test": "TestGoTestLAUNCH_ERR_007",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-ERR-008",
+      "group": "ERR",
+      "go_test": "TestGoTestLAUNCH_ERR_008",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-ERR-009",
+      "group": "ERR",
+      "go_test": "TestGoTestLAUNCH_ERR_009",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-VOICE-001",
+      "group": "VOICE",
+      "go_test": "TestGoTestLAUNCH_VOICE_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-VOICE-002",
+      "group": "VOICE",
+      "go_test": "TestGoTestLAUNCH_VOICE_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-VOICE-003",
+      "group": "VOICE",
+      "go_test": "TestGoTestLAUNCH_VOICE_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-VOICE-004",
+      "group": "VOICE",
+      "go_test": "TestGoTestLAUNCH_VOICE_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SERVER-001",
+      "group": "SERVER",
+      "go_test": "TestGoTestLAUNCH_SERVER_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SERVER-002",
+      "group": "SERVER",
+      "go_test": "TestGoTestLAUNCH_SERVER_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SERVER-003",
+      "group": "SERVER",
+      "go_test": "TestGoTestLAUNCH_SERVER_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SERVER-004",
+      "group": "SERVER",
+      "go_test": "TestGoTestLAUNCH_SERVER_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-SERVER-005",
+      "group": "SERVER",
+      "go_test": "TestGoTestLAUNCH_SERVER_005",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-CLI-001a",
+      "group": "CLI",
+      "go_test": "TestGoTestLAUNCH_CLI_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-CLI-002a",
+      "group": "CLI",
+      "go_test": "TestGoTestLAUNCH_CLI_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-CLI-003a",
+      "group": "CLI",
+      "go_test": "TestGoTestLAUNCH_CLI_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-CLI-004a",
+      "group": "CLI",
+      "go_test": "TestGoTestLAUNCH_CLI_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-001a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_001",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-002a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_002",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-003a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_003",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-004a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_004",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-005a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_005",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-006a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_006",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-009a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_009",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-010a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_010",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-011a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_011",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-012a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_012",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-007a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_007",
+      "pkg": "./tests/app/launcher"
+    },
+    {
+      "id": "TBD-LAUNCH-GO-008a",
+      "group": "GO",
+      "go_test": "TestGoTestLAUNCH_GO_008",
+      "pkg": "./tests/app/launcher"
+    }
+  ]
+}

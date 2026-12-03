@@ -1,0 +1,210 @@
+{
+  "schema": "p5-env-lock/v1",
+  "generatedAt": "2026-12-03T00:15:56.500346+00:00",
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "macOS": "27.2.1"
+  },
+  "node24": {
+    "path": "/Users/user_laptop/.local/node24/bin/node",
+    "version": "v24.23.0",
+    "npm": "/Users/user_laptop/.local/node24/bin/npm",
+    "npmVersion": "11.21.3",
+    "tsx": "node_modules/tsx/dist/cli.mjs",
+    "tsxVersion": "4.20.6"
+  },
+  "playwright": {
+    "package": "@playwright/test",
+    "version": "1.55.0",
+    "browsersJson": {
+      "chromium": "1187",
+      "chromium-headless-shell": "1187",
+      "chromium-tip-of-tree": "1357",
+      "chromium-tip-of-tree-headless-shell": "1357",
+      "firefox": "1490",
+      "firefox-beta": "1485",
+      "webkit": "2203",
+      "ffmpeg": "1011",
+      "winldd": "1007",
+      "android": "1001"
+    },
+    "cacheDir": "/Users/user_laptop/Library/Caches/ms-playwright",
+    "installedCacheDirs": [
+      "chromium-1187",
+      "chromium_headless_shell-1187",
+      "ffmpeg-1011",
+      "firefox-1490"
+    ],
+    "chromiumVersion": "140.0.7339.16",
+    "chromiumHeadlessShellVersion": "140.0.7339.16",
+    "firefoxVersion": "141.0"
+  },
+  "originalSource": {
+    "server": "/Users/user_laptop/Workspace/ats-co-driver/src/packages/apps/codriver/server.ts",
+    "startCommand": "CODRIVER_HOME=<tmp> CODRIVER_PORT=<free> CODRIVER_NO_BROWSER=1 <node24> src/node_modules/tsx/dist/cli.mjs server.ts",
+    "readyLine": "ATS Co-Driver ready: open http://<ip>:<port> on your phone/tablet",
+    "readySeconds": 4.14,
+    "apiMeta": {
+      "status": 200,
+      "timeSeconds": 0.003051
+    },
+    "rssKiB": 57600
+  },
+  "dist": {
+    "zip": "/Users/user_laptop/Workspace/ats-co-driver/dist/ATS-Co-Driver-1.0.4-macOS.zip",
+    "zipSize": 56609176,
+    "zipSha256": "8318229e045c79767beecb3e804f5411cf43918e0b1ffc7db3f7cae90b2b2f5b",
+    "extractedRoot": "/tmp/p5-dist/ATS Co-Driver 1.0.4",
+    "tree": {
+      "exists": true,
+      "files": 865,
+      "bytes": 178780499,
+      "executables": [
+        "ATS Co-Driver 1.0.4/Uninstall ATS Co-Driver.command",
+        "ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/MacOS/ATS Co-Driver",
+        "ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/tools/generator.mjs",
+        "ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/tools/parser.mjs",
+        "ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/native/cityhash.node",
+        "ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/native/gdeflate.node",
+        "ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/plugin/ats_codriver.dylib",
+        "ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/piper/libpiper_phonemize.1.dylib",
+        "ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/piper/piper",
+        "ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/node/node"
+      ]
+    },
+    "containsNodeRuntime": true,
+    "bundledNodeVersion": "v24.23.0",
+    "serverBundle": "/tmp/p5-dist/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/server.mjs",
+    "launcherBundle": "/tmp/p5-dist/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/launcher.mjs",
+    "tools": [
+      "generator.mjs",
+      "parser.mjs"
+    ]
+  },
+  "assets": {
+    "realMap": {
+      "root": "/Users/user_laptop/Library/Application Support/ATS Co-Driver/map",
+      "parser": {
+        "exists": true,
+        "files": 699,
+        "bytes": 282004980,
+        "executables": []
+      },
+      "gen": {
+        "exists": true,
+        "files": 2,
+        "bytes": 71208778,
+        "executables": []
+      },
+      "sprites": {
+        "exists": true,
+        "files": 4,
+        "bytes": 2635006,
+        "executables": []
+      },
+      "keyHashes": {
+        "parser/usa-graph.json": {
+          "path": "/Users/user_laptop/Library/Application Support/ATS Co-Driver/map/parser/usa-graph.json",
+          "exists": true,
+          "sha256": "6619a992fc34b22694a430de4d2954fda85983a16d1500d72b5c4ed8b2e0f2b2",
+          "size": 38052059
+        },
+        "gen/usa-map.geojson": {
+          "path": "/Users/user_laptop/Library/Application Support/ATS Co-Driver/map/gen/usa-map.geojson",
+          "exists": true,
+          "sha256": "faecd5da4e50e7eb62ff370916d38e5e3122981e3b59efcb8c3b7ef8e65525cd",
+          "size": 33156719
+        }
+      }
+    },
+    "piper": {
+      "root": "/tmp/p5-dist/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/piper",
+      "tree": {
+        "exists": true,
+        "files": 360,
+        "bytes": 40668450,
+        "executables": [
+          "libpiper_phonemize.1.dylib",
+          "piper"
+        ]
+      },
+      "keyHashes": {
+        "piper": {
+          "path": "/tmp/p5-dist/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/piper/piper",
+          "exists": true,
+          "sha256": "9faced31caaea693291538e627317d873d93ee1095edf94f5511447229c0f2fe",
+          "size": 655040
+        },
+        "libonnxruntime": {
+          "path": "/tmp/p5-dist/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/piper/libonnxruntime.1.14.1.dylib",
+          "exists": true,
+          "sha256": "0c0a5b5d5e0dda1c6c664f6a617ae4660ffc3d9f20dccb18c3b08a1ff5c65dbd",
+          "size": 21042768
+        },
+        "libpiper_phonemize": {
+          "path": "/tmp/p5-dist/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/piper/libpiper_phonemize.1.dylib",
+          "exists": true,
+          "sha256": "5eb7c61fa2b8ba066d151c6d26df2eb0154cf77ee9a978aa7e976b1d9c754dbe",
+          "size": 422768
+        },
+        "libespeak-ng": {
+          "path": "/tmp/p5-dist/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/piper/libespeak-ng.1.dylib",
+          "exists": true,
+          "sha256": "6e9d2d2d884b28a0e381ff06f81b7125e3295d80e776fc14a5929fd94ec6969d",
+          "size": 555152
+        }
+      }
+    },
+    "plugin": {
+      "hashes": {
+        "/tmp/p5-dist/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/plugin/ats_codriver.dylib": "c332d677769987f8128882367ad4d563c831c0c05f038fcc5d891edb4eb70612"
+      },
+      "distDylib": "/tmp/p5-dist/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app/plugin/ats_codriver.dylib"
+    },
+    "voice": {
+      "root": "/Users/user_laptop/Library/Application Support/ATS Co-Driver/voice",
+      "files": {
+        "en_US-amy-medium.onnx": {
+          "size": 63221984,
+          "sha256": "cf9ccdec59f05adee47173f6fb4d89e8b0c5f30c178748d2572fe4efd1d2724c"
+        },
+        "en_US-amy-medium.onnx.json": {
+          "size": 6289,
+          "sha256": "27490c2197e3e7b566b051fc0b1dae21200e72b44c209731419effdbbe0789e5"
+        }
+      }
+    },
+    "golden": {
+      "mainRepoManifest": {
+        "path": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/golden/MANIFEST.json",
+        "exists": true
+      },
+      "cleanroomManifest": {
+        "path": "/Users/user_laptop/Workspace/ats-co-driver-golang/assets/golden/MANIFEST.json",
+        "sha256": "8ef76464c3628b088eaf35a7be25d0e088f46e41d4dff6728a5dc7cd801b6066",
+        "size": 27325
+      }
+    },
+    "nativeAddons": {
+      "src/node_modules/trucksim-telemetry/build/Release/scsSDKTelemetry.node": {
+        "size": 51624,
+        "sha256": "5e1b3e1474856861a1fe09ce3be469017748e7b2450be938e8748c8aab1a5484"
+      },
+      "src/packages/clis/parser/build/Release/cityhash.node": {
+        "size": 57424,
+        "sha256": "aa83475683229cfaeb61bdeb02d6d8b3014c9408a6f50602e6679a0edf6aac25"
+      },
+      "src/packages/clis/parser/build/Release/gdeflate.node": {
+        "size": 76656,
+        "sha256": "54497812e88093179c07859c633a46ee8214d263d5b3b4d0b5532c849376c8a1"
+      }
+    }
+  },
+  "missing": [],
+  "notes": [
+    "Original TS server runs under node24+tsx with real map; dist bundle server also runs with bundled node24 (RSS 1.08GB).",
+    "Firefox browser was downloaded but first launch exceeded 120s on this host; Chromium launch self-check PASS. T1 must verify Firefox or mark DOM-only.",
+    "WebKit not installed (plan optional; T1 decides)."
+  ]
+}

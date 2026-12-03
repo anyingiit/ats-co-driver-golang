@@ -1,0 +1,25 @@
+{
+  "id": "P5-LAUNCH-002-setup-icon",
+  "kind": "setup",
+  "args": [],
+  "legacyArgs": [],
+  "goArgs": [],
+  "readyRegex": "setup: open",
+  "timeoutMs": 12000,
+  "http": [
+    {
+      "method": "GET",
+      "path": "/icon.svg",
+      "expect": 200
+    }
+  ],
+  "env": {
+    "CODRIVER_TEST_MODE": "1",
+    "CODRIVER_NO_BROWSER": "1",
+    "CODRIVER_PORT": "60680"
+  },
+  "port": 60680,
+  "homeLinks": {},
+  "homeDirs": [],
+  "homeFiles": {}
+}

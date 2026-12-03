@@ -1,0 +1,68 @@
+{
+  "sample": {
+    "schema": "plugin-state/v1",
+    "description": "Synthetic /state sample derived from a real plugin.log snap frame: channel keys sorted, values from the log; absolute paths sanitized.",
+    "game": "ats 1.8",
+    "paused": false,
+    "ch": {
+      "game.time": 22825,
+      "job.cargo.damage": 0.0001454,
+      "local.scale": 20,
+      "rest.stop": 822,
+      "truck.battery.voltage": 13.72,
+      "truck.brake.parking": false,
+      "truck.cruise_control": 0,
+      "truck.dashboard.backlight": 0.7519,
+      "truck.displayed.gear": 11,
+      "truck.effective.brake": 0,
+      "truck.effective.steering": 0.0001653,
+      "truck.effective.throttle": 1.401e-45,
+      "truck.electric.enabled": true,
+      "truck.engine.enabled": true,
+      "truck.engine.gear": 11,
+      "truck.engine.rpm": 1198,
+      "truck.fuel.amount": 755.1,
+      "truck.fuel.consumption.average": 0.4032,
+      "truck.fuel.range": 1534,
+      "truck.fuel.warning": false,
+      "truck.hazard.warning": false,
+      "truck.lblinker": false,
+      "truck.light.beacon": false,
+      "truck.light.beam.high": false,
+      "truck.light.beam.low": false,
+      "truck.light.brake": false,
+      "truck.light.parking": false,
+      "truck.light.reverse": false,
+      "truck.navigation.distance": 832200,
+      "truck.navigation.speed.limit": 20.12,
+      "truck.navigation.time": 36410,
+      "truck.odometer": 104100,
+      "truck.oil.temperature": 83.62,
+      "truck.rblinker": false,
+      "truck.speed": 8.599,
+      "truck.water.temperature": 57.66,
+      "truck.wear.cabin": 0.05278,
+      "truck.wear.chassis": 0.06597,
+      "truck.wear.engine": 0.002913,
+      "truck.wear.transmission": 0.001959,
+      "truck.wear.wheels": 0.2751,
+      "truck.wipers": false,
+      "truck.world.placement": {
+        "pos": [
+          -111593.019,
+          10.003,
+          8948.749
+        ],
+        "rot": [
+          0.22064,
+          -0.00065,
+          -0.00001
+        ]
+      }
+    },
+    "cfg": {},
+    "events": []
+  },
+  "channelCount": 43,
+  "source": "plugin.log snap (sanitized)"
+}

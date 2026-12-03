@@ -1,0 +1,5 @@
+{"schema":"p5-process-trace/v1","elapsedMs":0,"event":"spawn","detail":{"impl":"go","cmd":"ats-co-driver","args":[],"cwd":"/Users/user_laptop/Workspace/ats-co-driver"}}
+{"schema":"p5-process-trace/v1","elapsedMs":7,"event":"stdout","detail":"setup: open http://127.0.0.1:61181/"}
+{"schema":"p5-process-trace/v1","elapsedMs":7,"event":"ready","detail":"setup: open http://127.0.0.1:61181/"}
+{"schema":"p5-process-trace/v1","elapsedMs":33,"event":"sigterm-sent","detail":null}
+{"schema":"p5-process-trace/v1","elapsedMs":34,"event":"exit","detail":{"code":0,"signal":null}}

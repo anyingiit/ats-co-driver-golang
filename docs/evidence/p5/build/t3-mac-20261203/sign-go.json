@@ -1,0 +1,20 @@
+{
+  "$schema": "p5/sign-normalize/v1",
+  "platform": "darwin",
+  "file": "/tmp/p5-build/t3/build-go-mac/ats-co-driver",
+  "shaOriginal": "268e9792bca79defb85bfd2ae8d7b3fd23a5d7bd14e823ba50bf202a69c6b7af",
+  "verify": {
+    "ok": true,
+    "code": 0,
+    "stderr": null
+  },
+  "unsigned": {
+    "removalOk": true,
+    "code": 0,
+    "stderr": null,
+    "sha256": "6e3091b6622e5076fa8fe8f65b295ddaaf934501e0ca41211a6e2c24e97ca3b1",
+    "size": 8844016
+  },
+  "status": "ok",
+  "normalizedEqual": false
+}

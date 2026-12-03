@@ -1,0 +1,58 @@
+{
+  "schema": "p5-tape/v1",
+  "case": "P5-CLI-003-unknown-subcommand",
+  "impl": "go",
+  "kind": "cli",
+  "durationMs": 9,
+  "command": {
+    "cmd": "ats-co-driver",
+    "args": [
+      "bogus"
+    ]
+  },
+  "exit": {
+    "code": 1,
+    "signal": null
+  },
+  "ready": {
+    "ok": false,
+    "line": null
+  },
+  "http": [],
+  "stdoutFile": "stdout.txt",
+  "stderrFile": "stderr.txt",
+  "events": [
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 0,
+      "event": "spawn",
+      "detail": {
+        "impl": "go",
+        "cmd": "ats-co-driver",
+        "args": [
+          "bogus"
+        ],
+        "cwd": "/Users/user_laptop/Workspace/ats-co-driver"
+      }
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 7,
+      "event": "stderr",
+      "detail": "usage: unknown subcommand \"bogus\""
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 8,
+      "event": "exit",
+      "detail": {
+        "code": 1,
+        "signal": null
+      }
+    }
+  ],
+  "fs": {
+    "before": "fs-before.jsonl",
+    "after": "fs-after.jsonl"
+  }
+}

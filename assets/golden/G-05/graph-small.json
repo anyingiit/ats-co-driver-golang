@@ -1,0 +1,126 @@
+{
+  "graph": [
+    [
+      "1",
+      {
+        "forward": [
+          {
+            "nodeUid": "5",
+            "distance": 10.5,
+            "duration": 1.2,
+            "direction": "forward",
+            "dlcGuard": 0
+          },
+          {
+            "nodeUid": "2",
+            "distance": 5,
+            "duration": 0.5,
+            "direction": "forward",
+            "dlcGuard": 0
+          }
+        ],
+        "backward": [
+          {
+            "nodeUid": "1",
+            "distance": 10.5,
+            "duration": 1.2,
+            "direction": "backward",
+            "dlcGuard": 0
+          },
+          {
+            "nodeUid": "1",
+            "distance": 5,
+            "duration": 0.5,
+            "direction": "backward",
+            "dlcGuard": 0
+          }
+        ]
+      }
+    ],
+    [
+      "2",
+      {
+        "forward": [
+          {
+            "nodeUid": "3",
+            "distance": 2.5,
+            "duration": 0.4,
+            "direction": "forward",
+            "dlcGuard": 0
+          }
+        ],
+        "backward": [
+          {
+            "nodeUid": "2",
+            "distance": 5,
+            "duration": 0.5,
+            "direction": "backward",
+            "dlcGuard": 0
+          }
+        ]
+      }
+    ],
+    [
+      "3",
+      {
+        "forward": [],
+        "backward": [
+          {
+            "nodeUid": "3",
+            "distance": 2.5,
+            "duration": 0.4,
+            "direction": "backward",
+            "dlcGuard": 0
+          }
+        ]
+      }
+    ],
+    [
+      "4",
+      {
+        "forward": [],
+        "backward": []
+      }
+    ],
+    [
+      "5",
+      {
+        "forward": [],
+        "backward": [
+          {
+            "nodeUid": "5",
+            "distance": 10.5,
+            "duration": 1.2,
+            "direction": "backward",
+            "dlcGuard": 0
+          }
+        ]
+      }
+    ]
+  ],
+  "serviceAreas": [
+    [
+      "5",
+      {
+        "facilities": [
+          "gas_ico",
+          "parking_ico"
+        ],
+        "itemUid": "40",
+        "itemType": 2,
+        "description": "Test fuel + parking"
+      }
+    ],
+    [
+      "1",
+      {
+        "facilities": [
+          "service_ico"
+        ],
+        "itemUid": "41",
+        "itemType": 2,
+        "description": "Test service"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,717 @@
+# P5 wire contract diff (scaffold run)
+
+- legacy: /tmp/p5t4/wire2/legacy
+- candidate: /tmp/p5t4/wire2/go
+- rules: p5-normalize/v1
+- status: **FAIL**
+- checks: {"http":21,"ws":14,"cli":2,"plugin":1,"home":3,"totalChecks":5,"differences":707}
+
+## Differences
+
+- http.DELETE /api/favourites/:id.status: value legacy=200 candidate=404
+- http.DELETE /api/favourites/:id.body.0: missing-candidate legacy={"createdAt":1796257216195,"id":"1796257216195","lngLat":[-96.1,38.2],"name":"Home Depot"} candidate="<missing>"
+- http.DELETE /api/favourites/:id.body.error: missing-baseline legacy="<missing>" candidate="not-found"
+- http.DELETE /api/route.status: value legacy=200 candidate=500
+- http.DELETE /api/route.body: type-or-value legacy=null candidate={"error":"route-failed"}
+- http.DELETE /api/route/stop/:id.status: value legacy=200 candidate=500
+- http.DELETE /api/route/stop/:id.body: type-or-value legacy=null candidate={"error":"route-failed"}
+- http.GET /api/cities.body[0].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[0].lngLat: missing-candidate legacy=[-118.91073842341727,35.286246594037905] candidate="<missing>"
+- http.GET /api/cities.body[0].name: type-or-value legacy="Bakersfield" candidate="Sacramento"
+- http.GET /api/cities.body[0].rank: missing-candidate legacy=6 candidate="<missing>"
+- http.GET /api/cities.body[0].token: missing-baseline legacy="<missing>" candidate="sacramento"
+- http.GET /api/cities.body[1].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[1].lngLat: missing-candidate legacy=[-116.96713117221559,34.83516336813692] candidate="<missing>"
+- http.GET /api/cities.body[1].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[1].token: missing-baseline legacy="<missing>" candidate="barstow"
+- http.GET /api/cities.body[2].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[2].lngLat: missing-candidate legacy=[-114.71342220581256,33.6837035315117] candidate="<missing>"
+- http.GET /api/cities.body[2].name: type-or-value legacy="Blythe" candidate="Elko"
+- http.GET /api/cities.body[2].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[2].token: missing-baseline legacy="<missing>" candidate="elko"
+- http.GET /api/cities.body[3].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[3].lngLat: missing-candidate legacy=[-115.48778180964314,32.92108172752626] candidate="<missing>"
+- http.GET /api/cities.body[3].name: type-or-value legacy="El Centro" candidate="San Diego"
+- http.GET /api/cities.body[3].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[3].token: missing-baseline legacy="<missing>" candidate="san_diego"
+- http.GET /api/cities.body[4].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[4].lngLat: missing-candidate legacy=[-124.24982285020772,40.62016672936327] candidate="<missing>"
+- http.GET /api/cities.body[4].name: type-or-value legacy="Eureka" candidate="Kayenta"
+- http.GET /api/cities.body[4].rank: missing-candidate legacy=4 candidate="<missing>"
+- http.GET /api/cities.body[4].token: missing-baseline legacy="<missing>" candidate="kayenta"
+- http.GET /api/cities.body[5].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[5].lngLat: missing-candidate legacy=[-119.61313250892036,36.51775638673254] candidate="<missing>"
+- http.GET /api/cities.body[5].name: type-or-value legacy="Fresno" candidate="Reno"
+- http.GET /api/cities.body[5].rank: missing-candidate legacy=4 candidate="<missing>"
+- http.GET /api/cities.body[5].token: missing-baseline legacy="<missing>" candidate="reno"
+- http.GET /api/cities.body[6].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[6].lngLat: missing-candidate legacy=[-122.62784157324492,41.88400488674785] candidate="<missing>"
+- http.GET /api/cities.body[6].name: type-or-value legacy="Hilt" candidate="Clifton"
+- http.GET /api/cities.body[6].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[6].token: missing-baseline legacy="<missing>" candidate="clifton"
+- http.GET /api/cities.body[7].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[7].lngLat: missing-candidate legacy=[-120.04986643861497,36.142098774057324] candidate="<missing>"
+- http.GET /api/cities.body[7].name: type-or-value legacy="Huron" candidate="Ely"
+- http.GET /api/cities.body[7].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[7].token: missing-baseline legacy="<missing>" candidate="ely"
+- http.GET /api/cities.body[8].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[8].lngLat: missing-candidate legacy=[-115.99193274935854,33.517924511733675] candidate="<missing>"
+- http.GET /api/cities.body[8].name: type-or-value legacy="Indio" candidate="El Centro"
+- http.GET /api/cities.body[8].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[8].token: missing-baseline legacy="<missing>" candidate="el_centro"
+- http.GET /api/cities.body[9].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[9].lngLat: missing-candidate legacy=[-118.02383867703226,33.89725671938461] candidate="<missing>"
+- http.GET /api/cities.body[9].name: type-or-value legacy="Los Angeles" candidate="Santa Cruz"
+- http.GET /api/cities.body[9].rank: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[9].token: missing-baseline legacy="<missing>" candidate="santa_cruz"
+- http.GET /api/cities.body[10].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[10].lngLat: missing-candidate legacy=[-120.58250020273111,37.424673962125134] candidate="<missing>"
+- http.GET /api/cities.body[10].name: type-or-value legacy="Modesto" candidate="Kingman"
+- http.GET /api/cities.body[10].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[10].token: missing-baseline legacy="<missing>" candidate="kingman"
+- http.GET /api/cities.body[11].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[11].lngLat: missing-candidate legacy=[-118.16713695119864,34.89417702272999] candidate="<missing>"
+- http.GET /api/cities.body[11].name: type-or-value legacy="Mojave" candidate="Flagstaff"
+- http.GET /api/cities.body[11].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[11].token: missing-baseline legacy="<missing>" candidate="flagstaff"
+- http.GET /api/cities.body[12].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[12].lngLat: missing-candidate legacy=[-121.67129645526347,37.65280666034934] candidate="<missing>"
+- http.GET /api/cities.body[12].name: type-or-value legacy="Oakland" candidate="San Francisco"
+- http.GET /api/cities.body[12].rank: missing-candidate legacy=6 candidate="<missing>"
+- http.GET /api/cities.body[12].token: missing-baseline legacy="<missing>" candidate="san_francisc"
+- http.GET /api/cities.body[13].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[13].lngLat: missing-candidate legacy=[-119.09606122212527,34.20092165909312] candidate="<missing>"
+- http.GET /api/cities.body[13].name: type-or-value legacy="Oxnard" candidate="Las Vegas"
+- http.GET /api/cities.body[13].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[13].token: missing-baseline legacy="<missing>" candidate="las_vegas"
+- http.GET /api/cities.body[14].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[14].lngLat: missing-candidate legacy=[-122.46981878312391,40.80470238106282] candidate="<missing>"
+- http.GET /api/cities.body[14].name: type-or-value legacy="Redding" candidate="Primm"
+- http.GET /api/cities.body[14].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[14].token: missing-baseline legacy="<missing>" candidate="primm"
+- http.GET /api/cities.body[15].capital: missing-candidate legacy=1 candidate="<missing>"
+- http.GET /api/cities.body[15].lngLat: missing-candidate legacy=[-121.7465952374415,38.7208692966183] candidate="<missing>"
+- http.GET /api/cities.body[15].name: type-or-value legacy="Sacramento" candidate="Mojave"
+- http.GET /api/cities.body[15].rank: missing-candidate legacy=3 candidate="<missing>"
+- http.GET /api/cities.body[15].token: missing-baseline legacy="<missing>" candidate="mojave"
+- http.GET /api/cities.body[16].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[16].lngLat: missing-candidate legacy=[-116.98466971457243,32.78010049727559] candidate="<missing>"
+- http.GET /api/cities.body[16].name: type-or-value legacy="San Diego" candidate="Santa Maria"
+- http.GET /api/cities.body[16].rank: missing-candidate legacy=2 candidate="<missing>"
+- http.GET /api/cities.body[16].token: missing-baseline legacy="<missing>" candidate="santa_maria"
+- http.GET /api/cities.body[17].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[17].lngLat: missing-candidate legacy=[-122.1995179197082,37.68303138551111] candidate="<missing>"
+- http.GET /api/cities.body[17].name: type-or-value legacy="San Francisco" candidate="Truckee"
+- http.GET /api/cities.body[17].rank: missing-candidate legacy=1 candidate="<missing>"
+- http.GET /api/cities.body[17].token: missing-baseline legacy="<missing>" candidate="truckee"
+- http.GET /api/cities.body[18].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[18].lngLat: missing-candidate legacy=[-121.74849614803142,37.16628301152241] candidate="<missing>"
+- http.GET /api/cities.body[18].name: type-or-value legacy="San Jose" candidate="Camp Verde"
+- http.GET /api/cities.body[18].rank: missing-candidate legacy=3 candidate="<missing>"
+- http.GET /api/cities.body[18].token: missing-baseline legacy="<missing>" candidate="camp_verde"
+- http.GET /api/cities.body[19].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[19].lngLat: missing-candidate legacy=[-121.83029522144882,36.72084455173712] candidate="<missing>"
+- http.GET /api/cities.body[19].name: type-or-value legacy="Santa Cruz" candidate="Phoenix"
+- http.GET /api/cities.body[19].rank: missing-candidate legacy=6 candidate="<missing>"
+- http.GET /api/cities.body[19].token: missing-baseline legacy="<missing>" candidate="phoenix"
+- http.GET /api/cities.body[20].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[20].lngLat: missing-candidate legacy=[-120.38333582851442,34.801373804959525] candidate="<missing>"
+- http.GET /api/cities.body[20].name: type-or-value legacy="Santa Maria" candidate="Los Angeles"
+- http.GET /api/cities.body[20].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[20].token: missing-baseline legacy="<missing>" candidate="los_angeles"
+- http.GET /api/cities.body[21].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[21].lngLat: missing-candidate legacy=[-120.96832058397547,37.98291642184527] candidate="<missing>"
+- http.GET /api/cities.body[21].name: type-or-value legacy="Stockton" candidate="Oxnard"
+- http.GET /api/cities.body[21].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[21].token: missing-baseline legacy="<missing>" candidate="oxnard"
+- http.GET /api/cities.body[22].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[22].lngLat: missing-candidate legacy=[-120.75161266981787,39.41348001059869] candidate="<missing>"
+- http.GET /api/cities.body[22].name: type-or-value legacy="Truckee" candidate="Modesto"
+- http.GET /api/cities.body[22].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[22].token: missing-baseline legacy="<missing>" candidate="modesto"
+- http.GET /api/cities.body[23].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[23].lngLat: missing-candidate legacy=[-123.22541695117718,39.26408132298489] candidate="<missing>"
+- http.GET /api/cities.body[23].name: type-or-value legacy="Ukiah" candidate="Stockton"
+- http.GET /api/cities.body[23].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[23].token: missing-baseline legacy="<missing>" candidate="stockton"
+- http.GET /api/cities.body[24].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[24].lngLat: missing-candidate legacy=[-111.87081272716306,34.46344720373055] candidate="<missing>"
+- http.GET /api/cities.body[24].name: type-or-value legacy="Camp Verde" candidate="Lake Havasu City"
+- http.GET /api/cities.body[24].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[24].token: missing-baseline legacy="<missing>" candidate="lake_havasu"
+- http.GET /api/cities.body[25].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[25].lngLat: missing-candidate legacy=[-109.27171980933926,33.16932011069277] candidate="<missing>"
+- http.GET /api/cities.body[25].name: type-or-value legacy="Clifton" candidate="Bakersfield"
+- http.GET /api/cities.body[25].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[25].token: missing-baseline legacy="<missing>" candidate="bakersfield"
+- http.GET /api/cities.body[26].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[26].lngLat: missing-candidate legacy=[-111.4513922537361,35.42358817826338] candidate="<missing>"
+- http.GET /api/cities.body[26].name: type-or-value legacy="Flagstaff" candidate="Nogales"
+- http.GET /api/cities.body[26].rank: missing-candidate legacy=4 candidate="<missing>"
+- http.GET /api/cities.body[26].token: missing-baseline legacy="<missing>" candidate="nogales"
+- http.GET /api/cities.body[27].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[27].lngLat: missing-candidate legacy=[-112.2036903365846,36.10198575450376] candidate="<missing>"
+- http.GET /api/cities.body[27].name: type-or-value legacy="Grand Canyon Village" candidate="Blythe"
+- http.GET /api/cities.body[27].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[27].token: missing-baseline legacy="<missing>" candidate="blythe"
+- http.GET /api/cities.body[28].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[28].lngLat: missing-candidate legacy=[-110.31245417177844,36.74282463720146] candidate="<missing>"
+- http.GET /api/cities.body[28].name: type-or-value legacy="Kayenta" candidate="San Simon"
+- http.GET /api/cities.body[28].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[28].token: missing-baseline legacy="<missing>" candidate="san_simon"
+- http.GET /api/cities.body[29].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[29].lngLat: missing-candidate legacy=[-113.96870326408958,35.15683378233209] candidate="<missing>"
+- http.GET /api/cities.body[29].name: type-or-value legacy="Kingman" candidate="Show Low"
+- http.GET /api/cities.body[29].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[29].token: missing-baseline legacy="<missing>" candidate="show_low"
+- http.GET /api/cities.body[30].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[30].lngLat: missing-candidate legacy=[-113.7662349684598,34.319265614143156] candidate="<missing>"
+- http.GET /api/cities.body[30].name: type-or-value legacy="Lake Havasu City" candidate="Pioche"
+- http.GET /api/cities.body[30].rank: missing-candidate legacy=8 candidate="<missing>"
+- http.GET /api/cities.body[30].token: missing-baseline legacy="<missing>" candidate="pioche"
+- http.GET /api/cities.body[31].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[31].lngLat: missing-candidate legacy=[-110.92720257458025,31.398835111237997] candidate="<missing>"
+- http.GET /api/cities.body[31].name: type-or-value legacy="Nogales" candidate="Fresno"
+- http.GET /api/cities.body[31].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[31].token: missing-baseline legacy="<missing>" candidate="fresno"
+- http.GET /api/cities.body[32].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[32].lngLat: missing-candidate legacy=[-111.49330062517602,37.00326181558474] candidate="<missing>"
+- http.GET /api/cities.body[32].name: type-or-value legacy="Page" candidate="Oakland"
+- http.GET /api/cities.body[32].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[32].token: missing-baseline legacy="<missing>" candidate="oakland"
+- http.GET /api/cities.body[33].capital: missing-candidate legacy=1 candidate="<missing>"
+- http.GET /api/cities.body[33].lngLat: missing-candidate legacy=[-112.30633777592956,33.43652370558145] candidate="<missing>"
+- http.GET /api/cities.body[33].name: type-or-value legacy="Phoenix" candidate="Grand Canyon Village"
+- http.GET /api/cities.body[33].rank: missing-candidate legacy=2 candidate="<missing>"
+- http.GET /api/cities.body[33].token: missing-baseline legacy="<missing>" candidate="g_canyon_vlg"
+- http.GET /api/cities.body[34].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[34].lngLat: missing-candidate legacy=[-109.17129061537193,32.316473521090984] candidate="<missing>"
+- http.GET /api/cities.body[34].name: type-or-value legacy="San Simon" candidate="Winslow"
+- http.GET /api/cities.body[34].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[34].token: missing-baseline legacy="<missing>" candidate="winslow"
+- http.GET /api/cities.body[35].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[35].lngLat: missing-candidate legacy=[-110.15438900417864,34.175287795021944] candidate="<missing>"
+- http.GET /api/cities.body[35].name: type-or-value legacy="Show Low" candidate="Indio"
+- http.GET /api/cities.body[35].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[35].token: missing-baseline legacy="<missing>" candidate="indio"
+- http.GET /api/cities.body[36].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[36].lngLat: missing-candidate legacy=[-110.22395106246158,31.544355806636432] candidate="<missing>"
+- http.GET /api/cities.body[36].name: type-or-value legacy="Sierra Vista" candidate="Redding"
+- http.GET /api/cities.body[36].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[36].token: missing-baseline legacy="<missing>" candidate="redding"
+- http.GET /api/cities.body[37].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[37].lngLat: missing-candidate legacy=[-110.99890892449639,32.35014202483634] candidate="<missing>"
+- http.GET /api/cities.body[37].name: type-or-value legacy="Tucson" candidate="Carson City"
+- http.GET /api/cities.body[37].rank: missing-candidate legacy=4 candidate="<missing>"
+- http.GET /api/cities.body[37].token: missing-baseline legacy="<missing>" candidate="carson_city"
+- http.GET /api/cities.body[38].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[38].lngLat: missing-candidate legacy=[-110.52717975407808,35.107529555252434] candidate="<missing>"
+- http.GET /api/cities.body[38].name: type-or-value legacy="Winslow" candidate="San Jose"
+- http.GET /api/cities.body[38].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[38].token: missing-baseline legacy="<missing>" candidate="san_jose"
+- http.GET /api/cities.body[39].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[39].lngLat: missing-candidate legacy=[-114.73555173902054,32.693481775451545] candidate="<missing>"
+- http.GET /api/cities.body[39].name: type-or-value legacy="Yuma" candidate="Huron"
+- http.GET /api/cities.body[39].rank: missing-candidate legacy=6 candidate="<missing>"
+- http.GET /api/cities.body[39].token: missing-baseline legacy="<missing>" candidate="huron"
+- http.GET /api/cities.body[40].capital: missing-candidate legacy=1 candidate="<missing>"
+- http.GET /api/cities.body[40].lngLat: missing-candidate legacy=[-119.45887603628327,38.66440992691033] candidate="<missing>"
+- http.GET /api/cities.body[40].name: type-or-value legacy="Carson City" candidate="Ukiah"
+- http.GET /api/cities.body[40].rank: missing-candidate legacy=6 candidate="<missing>"
+- http.GET /api/cities.body[40].token: missing-baseline legacy="<missing>" candidate="ukiah"
+- http.GET /api/cities.body[41].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[41].lngLat: missing-candidate legacy=[-115.65919367324213,40.892485362658434] candidate="<missing>"
+- http.GET /api/cities.body[41].name: type-or-value legacy="Elko" candidate="Yuma"
+- http.GET /api/cities.body[41].rank: missing-candidate legacy=4 candidate="<missing>"
+- http.GET /api/cities.body[41].token: missing-baseline legacy="<missing>" candidate="yuma"
+- http.GET /api/cities.body[42].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[42].lngLat: missing-candidate legacy=[-114.9149519290687,39.2798736610163] candidate="<missing>"
+- http.GET /api/cities.body[42].name: type-or-value legacy="Ely" candidate="Hilt"
+- http.GET /api/cities.body[42].rank: missing-candidate legacy=6 candidate="<missing>"
+- http.GET /api/cities.body[42].token: missing-baseline legacy="<missing>" candidate="hilt"
+- http.GET /api/cities.body[43].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[43].lngLat: missing-candidate legacy=[-114.75498711101399,41.997786426640666] candidate="<missing>"
+- http.GET /api/cities.body[43].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[43].token: missing-baseline legacy="<missing>" candidate="jackpot"
+- http.GET /api/cities.body[44].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[44].lngLat: missing-candidate legacy=[-114.79710701202033,36.28170902852245] candidate="<missing>"
+- http.GET /api/cities.body[44].name: type-or-value legacy="Las Vegas" candidate="Sierra Vista"
+- http.GET /api/cities.body[44].rank: missing-candidate legacy=3 candidate="<missing>"
+- http.GET /api/cities.body[44].token: missing-baseline legacy="<missing>" candidate="sierra_vista"
+- http.GET /api/cities.body[45].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[45].lngLat: missing-candidate legacy=[-114.46899918508286,38.362812148968835] candidate="<missing>"
+- http.GET /api/cities.body[45].name: type-or-value legacy="Pioche" candidate="Winnemucca"
+- http.GET /api/cities.body[45].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[45].token: missing-baseline legacy="<missing>" candidate="winnemucca"
+- http.GET /api/cities.body[46].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[46].lngLat: missing-candidate legacy=[-115.2289932686887,35.6801695309398] candidate="<missing>"
+- http.GET /api/cities.body[46].name: type-or-value legacy="Primm" candidate="Tonopah"
+- http.GET /api/cities.body[46].rank: missing-candidate legacy=10 candidate="<missing>"
+- http.GET /api/cities.body[46].token: missing-baseline legacy="<missing>" candidate="tonopah"
+- http.GET /api/cities.body[47].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[47].lngLat: missing-candidate legacy=[-119.92753418853138,39.488154196708706] candidate="<missing>"
+- http.GET /api/cities.body[47].name: type-or-value legacy="Reno" candidate="Tucson"
+- http.GET /api/cities.body[47].rank: missing-candidate legacy=4 candidate="<missing>"
+- http.GET /api/cities.body[47].token: missing-baseline legacy="<missing>" candidate="tucson"
+- http.GET /api/cities.body[48].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[48].lngLat: missing-candidate legacy=[-117.34286625726776,38.03256213757996] candidate="<missing>"
+- http.GET /api/cities.body[48].name: type-or-value legacy="Tonopah" candidate="Page"
+- http.GET /api/cities.body[48].rank: missing-candidate legacy=8 candidate="<missing>"
+- http.GET /api/cities.body[48].token: missing-baseline legacy="<missing>" candidate="page"
+- http.GET /api/cities.body[49].capital: missing-candidate legacy=0 candidate="<missing>"
+- http.GET /api/cities.body[49].lngLat: missing-candidate legacy=[-117.69380177098478,40.990866925554414] candidate="<missing>"
+- http.GET /api/cities.body[49].name: type-or-value legacy="Winnemucca" candidate="Eureka"
+- http.GET /api/cities.body[49].rank: missing-candidate legacy=7 candidate="<missing>"
+- http.GET /api/cities.body[49].token: missing-baseline legacy="<missing>" candidate="eureka"
+- http.GET /api/connect.body.plugin: type-or-value legacy=true candidate={"connected":false}
+- http.GET /api/connect.body.urls: array-length legacy=1 candidate=0
+- http.GET /api/mapdlc.body.detected: missing-candidate legacy=false candidate="<missing>"
+- http.GET /api/mapdlc.body.mode: missing-candidate legacy="owned" candidate="<missing>"
+- http.GET /api/mapdlc.body.rebuiltAt: missing-baseline legacy="<missing>" candidate=null
+- http.GET /api/meta.body.bounds: missing-candidate legacy=[-124.24982285020772,31.398835111237997,-109.17129061537193,41.997786426640666] candidate="<missing>"
+- http.GET /api/meta.body.laneM: missing-candidate legacy=4.5 candidate="<missing>"
+- http.GET /api/meta.body.map: missing-baseline legacy="<missing>" candidate={"cities":50,"dlc":[]}
+- http.GET /api/meta.body.mapMPerGameM: missing-candidate legacy=19.75531804889954 candidate="<missing>"
+- http.GET /api/meta.body.plugin: missing-baseline legacy="<missing>" candidate={"connected":false}
+- http.GET /api/meta.body.version: missing-baseline legacy="<missing>" candidate="dev"
+- http.GET /api/search?q=.body: array-length legacy=9 candidate=0
+- http.GET /api/settings (demo).body.actionPrompt: missing-candidate legacy={"enabled":true} candidate="<missing>"
+- http.GET /api/settings (demo).body.autoRouteJob: missing-candidate legacy=true candidate="<missing>"
+- http.GET /api/settings (demo).body.buttons: missing-candidate legacy=["engine","light","hblight","flasher4way","lblinker","rblinker","wipers","parkingbrake","cruiectrl","horn","parking_cams","beacon"] candidate="<missing>"
+- http.GET /api/settings (demo).body.camera: missing-candidate legacy={"autoOnReverse":true,"enabled":true} candidate="<missing>"
+- http.GET /api/settings (demo).body.controls: missing-baseline legacy="<missing>" candidate={"engine":true,"refuel":true}
+- http.GET /api/settings (demo).body.damage: missing-candidate legacy={"enabled":true,"thresholdPct":10} candidate="<missing>"
+- http.GET /api/settings (demo).body.delivery: missing-candidate legacy={"windowHours":5} candidate="<missing>"
+- http.GET /api/settings (demo).body.eta: missing-candidate legacy={"fuelStopMin":15,"lightWaitSec":15,"pointStopMin":0,"serviceStopMin":25,"stopSignWaitSec":4} candidate="<missing>"
+- http.GET /api/settings (demo).body.fuel: missing-candidate legacy={"enabled":true,"prefer":"nearest","thresholdPct":25} candidate="<missing>"
+- http.GET /api/settings (demo).body.junction: missing-candidate legacy={"autoZoom":true,"lanes":true,"leadSec":15,"vibrate":true} candidate="<missing>"
+- http.GET /api/settings (demo).body.keepAwake: missing-candidate legacy=true candidate="<missing>"
+- http.GET /api/settings (demo).body.layouts: missing-candidate legacy={} candidate="<missing>"
+- http.GET /api/settings (demo).body.mapDlc: type-or-value legacy="owned" candidate=[]
+- http.GET /api/settings (demo).body.rest: missing-candidate legacy={"durationMin":600,"enabled":true,"planOnRoute":true,"prefer":"any","thresholdMin":60,"useSpareTime":true} candidate="<missing>"
+- http.GET /api/settings (demo).body.speeding: missing-candidate legacy={"enabled":true,"toleranceMph":5} candidate="<missing>"
+- http.GET /api/settings (demo).body.suggestions: type-or-value legacy="ask" candidate={"actionPrompt":{"enabled":true},"damage":{"enabled":true,"threshold":0.05},"fuel":{"enabled":true,"prefer":"cheapest","threshold":0.25},"mode":"ask","rest":{"enabled":true,"prefer":"any","threshold":0.25}}
+- http.GET /api/settings (demo).body.telltales: missing-candidate legacy=null candidate="<missing>"
+- http.GET /api/settings (demo).body.telltalesHideOff: missing-candidate legacy=false candidate="<missing>"
+- http.GET /api/settings (demo).body.units: type-or-value legacy="imperial" candidate={"distance":"metric","temperature":"celsius"}
+- http.GET /api/settings (demo).body.voice.earlyM: missing-candidate legacy=2000 candidate="<missing>"
+- http.GET /api/settings (demo).body.voice.events: missing-baseline legacy="<missing>" candidate={"arrived":true,"guidance":true,"suggestions":true}
+- http.GET /api/settings (demo).body.voice.guidance: missing-candidate legacy=true candidate="<missing>"
+- http.GET /api/settings (demo).body.voice.output: type-or-value legacy="pc" candidate="device"
+- http.GET /api/settings (demo).body.voice.pcVoice: missing-candidate legacy="" candidate="<missing>"
+- http.GET /api/settings (demo).body.voice.stops: missing-candidate legacy=true candidate="<missing>"
+- http.GET /api/settings (demo).body.voice.suggestions: missing-candidate legacy=true candidate="<missing>"
+- http.GET /api/settings (demo).body.voice.volume: number-out-of-tolerance legacy=90 candidate=1
+- http.GET /api/voices.body.0: missing-candidate legacy="Albert" candidate="<missing>"
+- http.GET /api/voices.body.1: missing-candidate legacy="Alice" candidate="<missing>"
+- http.GET /api/voices.body.10: missing-candidate legacy="Bahh" candidate="<missing>"
+- http.GET /api/voices.body.100: missing-candidate legacy="Mónica" candidate="<missing>"
+- http.GET /api/voices.body.101: missing-candidate legacy="Montse" candidate="<missing>"
+- http.GET /api/voices.body.102: missing-candidate legacy="Nora" candidate="<missing>"
+- http.GET /api/voices.body.103: missing-candidate legacy="Ona" candidate="<missing>"
+- http.GET /api/voices.body.104: missing-candidate legacy="Organ" candidate="<missing>"
+- http.GET /api/voices.body.105: missing-candidate legacy="Paulina" candidate="<missing>"
+- http.GET /api/voices.body.106: missing-candidate legacy="Piya" candidate="<missing>"
+- http.GET /api/voices.body.107: missing-candidate legacy="Superstar" candidate="<missing>"
+- http.GET /api/voices.body.108: missing-candidate legacy="Ralph" candidate="<missing>"
+- http.GET /api/voices.body.109: missing-candidate legacy="Reed (German (Germany))" candidate="<missing>"
+- http.GET /api/voices.body.11: missing-candidate legacy="Bells" candidate="<missing>"
+- http.GET /api/voices.body.110: missing-candidate legacy="Reed (English (UK))" candidate="<missing>"
+- http.GET /api/voices.body.111: missing-candidate legacy="Reed (English (US))" candidate="<missing>"
+- http.GET /api/voices.body.112: missing-candidate legacy="Reed (Spanish (Spain))" candidate="<missing>"
+- http.GET /api/voices.body.113: missing-candidate legacy="Reed (Spanish (Mexico))" candidate="<missing>"
+- http.GET /api/voices.body.114: missing-candidate legacy="Reed (Finnish (Finland))" candidate="<missing>"
+- http.GET /api/voices.body.115: missing-candidate legacy="Reed (French (Canada))" candidate="<missing>"
+- http.GET /api/voices.body.116: missing-candidate legacy="Reed (Italian (Italy))" candidate="<missing>"
+- http.GET /api/voices.body.117: missing-candidate legacy="Reed (Japanese (Japan))" candidate="<missing>"
+- http.GET /api/voices.body.118: missing-candidate legacy="Reed (Korean (South Korea))" candidate="<missing>"
+- http.GET /api/voices.body.119: missing-candidate legacy="Reed (Portuguese (Brazil))" candidate="<missing>"
+- http.GET /api/voices.body.12: missing-candidate legacy="Boing" candidate="<missing>"
+- http.GET /api/voices.body.120: missing-candidate legacy="Reed (Chinese (China mainland))" candidate="<missing>"
+- http.GET /api/voices.body.121: missing-candidate legacy="Reed (Chinese (Taiwan))" candidate="<missing>"
+- http.GET /api/voices.body.122: missing-candidate legacy="Rishi" candidate="<missing>"
+- http.GET /api/voices.body.123: missing-candidate legacy="Rocko (German (Germany))" candidate="<missing>"
+- http.GET /api/voices.body.124: missing-candidate legacy="Rocko (English (UK))" candidate="<missing>"
+- http.GET /api/voices.body.125: missing-candidate legacy="Rocko (English (US))" candidate="<missing>"
+- http.GET /api/voices.body.126: missing-candidate legacy="Rocko (Spanish (Spain))" candidate="<missing>"
+- http.GET /api/voices.body.127: missing-candidate legacy="Rocko (Spanish (Mexico))" candidate="<missing>"
+- http.GET /api/voices.body.128: missing-candidate legacy="Rocko (Finnish (Finland))" candidate="<missing>"
+- http.GET /api/voices.body.129: missing-candidate legacy="Rocko (French (Canada))" candidate="<missing>"
+- http.GET /api/voices.body.13: missing-candidate legacy="Bubbles" candidate="<missing>"
+- http.GET /api/voices.body.130: missing-candidate legacy="Rocko (French (France))" candidate="<missing>"
+- http.GET /api/voices.body.131: missing-candidate legacy="Rocko (Italian (Italy))" candidate="<missing>"
+- http.GET /api/voices.body.132: missing-candidate legacy="Rocko (Japanese (Japan))" candidate="<missing>"
+- http.GET /api/voices.body.133: missing-candidate legacy="Rocko (Korean (South Korea))" candidate="<missing>"
+- http.GET /api/voices.body.134: missing-candidate legacy="Rocko (Portuguese (Brazil))" candidate="<missing>"
+- http.GET /api/voices.body.135: missing-candidate legacy="Rocko (Chinese (China mainland))" candidate="<missing>"
+- http.GET /api/voices.body.136: missing-candidate legacy="Rocko (Chinese (Taiwan))" candidate="<missing>"
+- http.GET /api/voices.body.137: missing-candidate legacy="Samantha (English (US))" candidate="<missing>"
+- http.GET /api/voices.body.138: missing-candidate legacy="Sandy (German (Germany))" candidate="<missing>"
+- http.GET /api/voices.body.139: missing-candidate legacy="Sandy (English (UK))" candidate="<missing>"
+- http.GET /api/voices.body.14: missing-candidate legacy="Carmit" candidate="<missing>"
+- http.GET /api/voices.body.140: missing-candidate legacy="Sandy (English (US))" candidate="<missing>"
+- http.GET /api/voices.body.141: missing-candidate legacy="Sandy (Spanish (Spain))" candidate="<missing>"
+- http.GET /api/voices.body.142: missing-candidate legacy="Sandy (Spanish (Mexico))" candidate="<missing>"
+- http.GET /api/voices.body.143: missing-candidate legacy="Sandy (Finnish (Finland))" candidate="<missing>"
+- http.GET /api/voices.body.144: missing-candidate legacy="Sandy (French (Canada))" candidate="<missing>"
+- http.GET /api/voices.body.145: missing-candidate legacy="Sandy (French (France))" candidate="<missing>"
+- http.GET /api/voices.body.146: missing-candidate legacy="Sandy (Italian (Italy))" candidate="<missing>"
+- http.GET /api/voices.body.147: missing-candidate legacy="Sandy (Japanese (Japan))" candidate="<missing>"
+- http.GET /api/voices.body.148: missing-candidate legacy="Sandy (Korean (South Korea))" candidate="<missing>"
+- http.GET /api/voices.body.149: missing-candidate legacy="Sandy (Portuguese (Brazil))" candidate="<missing>"
+- http.GET /api/voices.body.15: missing-candidate legacy="Cellos" candidate="<missing>"
+- http.GET /api/voices.body.150: missing-candidate legacy="Sandy (Chinese (China mainland))" candidate="<missing>"
+- http.GET /api/voices.body.151: missing-candidate legacy="Sandy (Chinese (Taiwan))" candidate="<missing>"
+- http.GET /api/voices.body.152: missing-candidate legacy="Sara" candidate="<missing>"
+- http.GET /api/voices.body.153: missing-candidate legacy="Satu" candidate="<missing>"
+- http.GET /api/voices.body.154: missing-candidate legacy="Shelley (German (Germany))" candidate="<missing>"
+- http.GET /api/voices.body.155: missing-candidate legacy="Shelley (English (UK))" candidate="<missing>"
+- http.GET /api/voices.body.156: missing-candidate legacy="Shelley (English (US))" candidate="<missing>"
+- http.GET /api/voices.body.157: missing-candidate legacy="Shelley (Spanish (Spain))" candidate="<missing>"
+- http.GET /api/voices.body.158: missing-candidate legacy="Shelley (Spanish (Mexico))" candidate="<missing>"
+- http.GET /api/voices.body.159: missing-candidate legacy="Shelley (Finnish (Finland))" candidate="<missing>"
+- http.GET /api/voices.body.16: missing-candidate legacy="Damayanti" candidate="<missing>"
+- http.GET /api/voices.body.160: missing-candidate legacy="Shelley (French (Canada))" candidate="<missing>"
+- http.GET /api/voices.body.161: missing-candidate legacy="Shelley (French (France))" candidate="<missing>"
+- http.GET /api/voices.body.162: missing-candidate legacy="Shelley (Italian (Italy))" candidate="<missing>"
+- http.GET /api/voices.body.163: missing-candidate legacy="Shelley (Japanese (Japan))" candidate="<missing>"
+- http.GET /api/voices.body.164: missing-candidate legacy="Shelley (Korean (South Korea))" candidate="<missing>"
+- http.GET /api/voices.body.165: missing-candidate legacy="Shelley (Portuguese (Brazil))" candidate="<missing>"
+- http.GET /api/voices.body.166: missing-candidate legacy="Shelley (Chinese (China mainland))" candidate="<missing>"
+- http.GET /api/voices.body.167: missing-candidate legacy="Shelley (Chinese (Taiwan))" candidate="<missing>"
+- http.GET /api/voices.body.168: missing-candidate legacy="Sinji" candidate="<missing>"
+- http.GET /api/voices.body.169: missing-candidate legacy="Tara" candidate="<missing>"
+- http.GET /api/voices.body.17: missing-candidate legacy="Daniel (English (UK))" candidate="<missing>"
+- http.GET /api/voices.body.170: missing-candidate legacy="Tessa" candidate="<missing>"
+- http.GET /api/voices.body.171: missing-candidate legacy="Thomas" candidate="<missing>"
+- http.GET /api/voices.body.172: missing-candidate legacy="Tina" candidate="<missing>"
+- http.GET /api/voices.body.173: missing-candidate legacy="Tingting (Chinese (China mainland))" candidate="<missing>"
+- http.GET /api/voices.body.174: missing-candidate legacy="Trinoids" candidate="<missing>"
+- http.GET /api/voices.body.175: missing-candidate legacy="Vani" candidate="<missing>"
+- http.GET /api/voices.body.176: missing-candidate legacy="Whisper" candidate="<missing>"
+- http.GET /api/voices.body.177: missing-candidate legacy="Xander" candidate="<missing>"
+- http.GET /api/voices.body.178: missing-candidate legacy="Yelda" candidate="<missing>"
+- http.GET /api/voices.body.179: missing-candidate legacy="Yuna" candidate="<missing>"
+- http.GET /api/voices.body.18: missing-candidate legacy="Daria" candidate="<missing>"
+- http.GET /api/voices.body.180: missing-candidate legacy="Zarvox" candidate="<missing>"
+- http.GET /api/voices.body.181: missing-candidate legacy="Zosia" candidate="<missing>"
+- http.GET /api/voices.body.182: missing-candidate legacy="Zuzana" candidate="<missing>"
+- http.GET /api/voices.body.19: missing-candidate legacy="Wobble" candidate="<missing>"
+- http.GET /api/voices.body.2: missing-candidate legacy="Soumya" candidate="<missing>"
+- http.GET /api/voices.body.20: missing-candidate legacy="Eddy (German (Germany))" candidate="<missing>"
+- http.GET /api/voices.body.21: missing-candidate legacy="Eddy (English (UK))" candidate="<missing>"
+- http.GET /api/voices.body.22: missing-candidate legacy="Eddy (English (US))" candidate="<missing>"
+- http.GET /api/voices.body.23: missing-candidate legacy="Eddy (Spanish (Spain))" candidate="<missing>"
+- http.GET /api/voices.body.24: missing-candidate legacy="Eddy (Spanish (Mexico))" candidate="<missing>"
+- http.GET /api/voices.body.25: missing-candidate legacy="Eddy (Finnish (Finland))" candidate="<missing>"
+- http.GET /api/voices.body.26: missing-candidate legacy="Eddy (French (Canada))" candidate="<missing>"
+- http.GET /api/voices.body.27: missing-candidate legacy="Eddy (French (France))" candidate="<missing>"
+- http.GET /api/voices.body.28: missing-candidate legacy="Eddy (Italian (Italy))" candidate="<missing>"
+- http.GET /api/voices.body.29: missing-candidate legacy="Eddy (Japanese (Japan))" candidate="<missing>"
+- http.GET /api/voices.body.3: missing-candidate legacy="Alva" candidate="<missing>"
+- http.GET /api/voices.body.30: missing-candidate legacy="Eddy (Korean (South Korea))" candidate="<missing>"
+- http.GET /api/voices.body.31: missing-candidate legacy="Eddy (Portuguese (Brazil))" candidate="<missing>"
+- http.GET /api/voices.body.32: missing-candidate legacy="Eddy (Chinese (China mainland))" candidate="<missing>"
+- http.GET /api/voices.body.33: missing-candidate legacy="Eddy (Chinese (Taiwan))" candidate="<missing>"
+- http.GET /api/voices.body.34: missing-candidate legacy="Ellen" candidate="<missing>"
+- http.GET /api/voices.body.35: missing-candidate legacy="Flo (German (Germany))" candidate="<missing>"
+- http.GET /api/voices.body.36: missing-candidate legacy="Flo (English (UK))" candidate="<missing>"
+- http.GET /api/voices.body.37: missing-candidate legacy="Flo (English (US))" candidate="<missing>"
+- http.GET /api/voices.body.38: missing-candidate legacy="Flo (Spanish (Spain))" candidate="<missing>"
+- http.GET /api/voices.body.39: missing-candidate legacy="Flo (Spanish (Mexico))" candidate="<missing>"
+- http.GET /api/voices.body.4: missing-candidate legacy="Aman" candidate="<missing>"
+- http.GET /api/voices.body.40: missing-candidate legacy="Flo (Finnish (Finland))" candidate="<missing>"
+- http.GET /api/voices.body.41: missing-candidate legacy="Flo (French (Canada))" candidate="<missing>"
+- http.GET /api/voices.body.42: missing-candidate legacy="Flo (French (France))" candidate="<missing>"
+- http.GET /api/voices.body.43: missing-candidate legacy="Flo (Italian (Italy))" candidate="<missing>"
+- http.GET /api/voices.body.44: missing-candidate legacy="Flo (Japanese (Japan))" candidate="<missing>"
+- http.GET /api/voices.body.45: missing-candidate legacy="Flo (Korean (South Korea))" candidate="<missing>"
+- http.GET /api/voices.body.46: missing-candidate legacy="Flo (Portuguese (Brazil))" candidate="<missing>"
+- http.GET /api/voices.body.47: missing-candidate legacy="Flo (Chinese (China mainland))" candidate="<missing>"
+- http.GET /api/voices.body.48: missing-candidate legacy="Flo (Chinese (Taiwan))" candidate="<missing>"
+- http.GET /api/voices.body.49: missing-candidate legacy="Fred" candidate="<missing>"
+- http.GET /api/voices.body.5: missing-candidate legacy="Amélie" candidate="<missing>"
+- http.GET /api/voices.body.50: missing-candidate legacy="Geeta" candidate="<missing>"
+- http.GET /api/voices.body.51: missing-candidate legacy="Good News" candidate="<missing>"
+- http.GET /api/voices.body.52: missing-candidate legacy="Grandma (German (Germany))" candidate="<missing>"
+- http.GET /api/voices.body.53: missing-candidate legacy="Grandma (English (UK))" candidate="<missing>"
+- http.GET /api/voices.body.54: missing-candidate legacy="Grandma (English (US))" candidate="<missing>"
+- http.GET /api/voices.body.55: missing-candidate legacy="Grandma (Spanish (Spain))" candidate="<missing>"
+- http.GET /api/voices.body.56: missing-candidate legacy="Grandma (Spanish (Mexico))" candidate="<missing>"
+- http.GET /api/voices.body.57: missing-candidate legacy="Grandma (Finnish (Finland))" candidate="<missing>"
+- http.GET /api/voices.body.58: missing-candidate legacy="Grandma (French (Canada))" candidate="<missing>"
+- http.GET /api/voices.body.59: missing-candidate legacy="Grandma (French (France))" candidate="<missing>"
+- http.GET /api/voices.body.6: missing-candidate legacy="Amira" candidate="<missing>"
+- http.GET /api/voices.body.60: missing-candidate legacy="Grandma (Italian (Italy))" candidate="<missing>"
+- http.GET /api/voices.body.61: missing-candidate legacy="Grandma (Japanese (Japan))" candidate="<missing>"
+- http.GET /api/voices.body.62: missing-candidate legacy="Grandma (Korean (South Korea))" candidate="<missing>"
+- http.GET /api/voices.body.63: missing-candidate legacy="Grandma (Portuguese (Brazil))" candidate="<missing>"
+- http.GET /api/voices.body.64: missing-candidate legacy="Grandma (Chinese (China mainland))" candidate="<missing>"
+- http.GET /api/voices.body.65: missing-candidate legacy="Grandma (Chinese (Taiwan))" candidate="<missing>"
+- http.GET /api/voices.body.66: missing-candidate legacy="Grandpa (German (Germany))" candidate="<missing>"
+- http.GET /api/voices.body.67: missing-candidate legacy="Grandpa (English (UK))" candidate="<missing>"
+- http.GET /api/voices.body.68: missing-candidate legacy="Grandpa (English (US))" candidate="<missing>"
+- http.GET /api/voices.body.69: missing-candidate legacy="Grandpa (Spanish (Spain))" candidate="<missing>"
+- http.GET /api/voices.body.7: missing-candidate legacy="Anna" candidate="<missing>"
+- http.GET /api/voices.body.70: missing-candidate legacy="Grandpa (Spanish (Mexico))" candidate="<missing>"
+- http.GET /api/voices.body.71: missing-candidate legacy="Grandpa (Finnish (Finland))" candidate="<missing>"
+- http.GET /api/voices.body.72: missing-candidate legacy="Grandpa (French (Canada))" candidate="<missing>"
+- http.GET /api/voices.body.73: missing-candidate legacy="Grandpa (French (France))" candidate="<missing>"
+- http.GET /api/voices.body.74: missing-candidate legacy="Grandpa (Italian (Italy))" candidate="<missing>"
+- http.GET /api/voices.body.75: missing-candidate legacy="Grandpa (Japanese (Japan))" candidate="<missing>"
+- http.GET /api/voices.body.76: missing-candidate legacy="Grandpa (Korean (South Korea))" candidate="<missing>"
+- http.GET /api/voices.body.77: missing-candidate legacy="Grandpa (Portuguese (Brazil))" candidate="<missing>"
+- http.GET /api/voices.body.78: missing-candidate legacy="Grandpa (Chinese (China mainland))" candidate="<missing>"
+- http.GET /api/voices.body.79: missing-candidate legacy="Grandpa (Chinese (Taiwan))" candidate="<missing>"
+- http.GET /api/voices.body.8: missing-candidate legacy="Aru" candidate="<missing>"
+- http.GET /api/voices.body.80: missing-candidate legacy="Jester" candidate="<missing>"
+- http.GET /api/voices.body.81: missing-candidate legacy="Ioana" candidate="<missing>"
+- http.GET /api/voices.body.82: missing-candidate legacy="Jacques" candidate="<missing>"
+- http.GET /api/voices.body.83: missing-candidate legacy="Joana" candidate="<missing>"
+- http.GET /api/voices.body.84: missing-candidate legacy="Junior" candidate="<missing>"
+- http.GET /api/voices.body.85: missing-candidate legacy="Kanya" candidate="<missing>"
+- http.GET /api/voices.body.86: missing-candidate legacy="Karen" candidate="<missing>"
+- http.GET /api/voices.body.87: missing-candidate legacy="Kathy" candidate="<missing>"
+- http.GET /api/voices.body.88: missing-candidate legacy="Kyoko" candidate="<missing>"
+- http.GET /api/voices.body.89: missing-candidate legacy="Lana" candidate="<missing>"
+- http.GET /api/voices.body.9: missing-candidate legacy="Bad News" candidate="<missing>"
+- http.GET /api/voices.body.90: missing-candidate legacy="Laura" candidate="<missing>"
+- http.GET /api/voices.body.91: missing-candidate legacy="Lekha" candidate="<missing>"
+- http.GET /api/voices.body.92: missing-candidate legacy="Lesya" candidate="<missing>"
+- http.GET /api/voices.body.93: missing-candidate legacy="Linh" candidate="<missing>"
+- http.GET /api/voices.body.94: missing-candidate legacy="Luciana" candidate="<missing>"
+- http.GET /api/voices.body.95: missing-candidate legacy="Tünde" candidate="<missing>"
+- http.GET /api/voices.body.96: missing-candidate legacy="Meijia" candidate="<missing>"
+- http.GET /api/voices.body.97: missing-candidate legacy="Melina" candidate="<missing>"
+- http.GET /api/voices.body.98: missing-candidate legacy="Milena" candidate="<missing>"
+- http.GET /api/voices.body.99: missing-candidate legacy="Moira" candidate="<missing>"
+- http.GET /api/voices.body.voices: missing-baseline legacy="<missing>" candidate=null
+- http.POST /api/favourites.body.0: missing-candidate legacy={"createdAt":1796257216195,"id":"1796257216195","lngLat":[-96.1,38.2],"name":"Home Depot"} candidate="<missing>"
+- http.POST /api/favourites.body.id: missing-baseline legacy="<missing>" candidate="fav-1"
+- http.POST /api/favourites.body.lat: missing-baseline legacy="<missing>" candidate=0
+- http.POST /api/favourites.body.lng: missing-baseline legacy="<missing>" candidate=0
+- http.POST /api/favourites.body.name: missing-baseline legacy="<missing>" candidate="Home Depot"
+- http.POST /api/route.status: value legacy=400 candidate=500
+- http.POST /api/route.body.error: type-or-value legacy="No road near that point" candidate="route-failed"
+- http.POST /api/route/job.status: value legacy=404 candidate=405
+- http.POST /api/route/job.body.error: type-or-value legacy="No active job" candidate="method-not-allowed"
+- http.POST /api/suggest.body.detour: missing-candidate legacy=187.27962087515152 candidate="<missing>"
+- http.POST /api/suggest.body.distance: missing-candidate legacy=2268.2 candidate="<missing>"
+- http.POST /api/suggest.body.duration: missing-candidate legacy=92.24979850161648 candidate="<missing>"
+- http.POST /api/suggest.body.facilities: missing-candidate legacy=["gas_ico"] candidate="<missing>"
+- http.POST /api/suggest.body.lngLat: missing-candidate legacy=[-120.3029347086802,34.74293984769424] candidate="<missing>"
+- http.POST /api/suggest.body.name: missing-candidate legacy="Fuel station" candidate="<missing>"
+- http.POST /api/suggest.body.suggestion: missing-baseline legacy="<missing>" candidate=null
+- http.POST /api/suggestion/accept.body.suggestion: missing-baseline legacy="<missing>" candidate=null
+- http.POST /api/suggestion/dismiss.status: value legacy=200 candidate=204
+- http.POST /api/suggestion/dismiss.headers.content-type: type-or-value legacy="application/json" candidate=""
+- http.POST /api/suggestion/dismiss.body: type-or-value legacy={} candidate=""
+- http.POST /api/voice/test.body.ok: missing-baseline legacy="<missing>" candidate=true
+- http.PUT /api/job/earliest.status: value legacy=409 candidate=400
+- http.PUT /api/job/earliest.body.error: type-or-value legacy="No active job" candidate="invalid-body"
+- http.PUT /api/settings.body.actionPrompt: missing-candidate legacy={"enabled":true} candidate="<missing>"
+- http.PUT /api/settings.body.autoRouteJob: missing-candidate legacy=true candidate="<missing>"
+- http.PUT /api/settings.body.buttons: missing-candidate legacy=["engine","light","hblight","flasher4way","lblinker","rblinker","wipers","parkingbrake","cruiectrl","horn","parking_cams","beacon"] candidate="<missing>"
+- http.PUT /api/settings.body.camera: missing-candidate legacy={"autoOnReverse":true,"enabled":true} candidate="<missing>"
+- http.PUT /api/settings.body.controls: missing-baseline legacy="<missing>" candidate={"engine":true,"refuel":true}
+- http.PUT /api/settings.body.damage: missing-candidate legacy={"enabled":true,"thresholdPct":10} candidate="<missing>"
+- http.PUT /api/settings.body.delivery: missing-candidate legacy={"windowHours":5} candidate="<missing>"
+- http.PUT /api/settings.body.eta: missing-candidate legacy={"fuelStopMin":15,"lightWaitSec":15,"pointStopMin":0,"serviceStopMin":25,"stopSignWaitSec":4} candidate="<missing>"
+- http.PUT /api/settings.body.fuel: missing-candidate legacy={"enabled":true,"prefer":"nearest","thresholdPct":25} candidate="<missing>"
+- http.PUT /api/settings.body.junction: missing-candidate legacy={"autoZoom":true,"lanes":true,"leadSec":15,"vibrate":true} candidate="<missing>"
+- http.PUT /api/settings.body.keepAwake: missing-candidate legacy=true candidate="<missing>"
+- http.PUT /api/settings.body.layouts: missing-candidate legacy={} candidate="<missing>"
+- http.PUT /api/settings.body.mapDlc: type-or-value legacy="owned" candidate=[]
+- http.PUT /api/settings.body.rest: missing-candidate legacy={"durationMin":600,"enabled":true,"planOnRoute":true,"prefer":"any","thresholdMin":60,"useSpareTime":true} candidate="<missing>"
+- http.PUT /api/settings.body.speeding: missing-candidate legacy={"enabled":true,"toleranceMph":5} candidate="<missing>"
+- http.PUT /api/settings.body.suggestions: type-or-value legacy="ask" candidate={"actionPrompt":{"enabled":true},"damage":{"enabled":true,"threshold":0.05},"fuel":{"enabled":true,"prefer":"cheapest","threshold":0.25},"mode":"ask","rest":{"enabled":true,"prefer":"any","threshold":0.25}}
+- http.PUT /api/settings.body.telltales: missing-candidate legacy=null candidate="<missing>"
+- http.PUT /api/settings.body.telltalesHideOff: missing-candidate legacy=false candidate="<missing>"
+- http.PUT /api/settings.body.units: type-or-value legacy="imperial" candidate={"distance":"metric","temperature":"celsius"}
+- http.PUT /api/settings.body.voice.earlyM: missing-candidate legacy=2000 candidate="<missing>"
+- http.PUT /api/settings.body.voice.events: missing-baseline legacy="<missing>" candidate={"arrived":true,"guidance":true,"suggestions":true}
+- http.PUT /api/settings.body.voice.guidance: missing-candidate legacy=true candidate="<missing>"
+- http.PUT /api/settings.body.voice.output: type-or-value legacy="pc" candidate="device"
+- http.PUT /api/settings.body.voice.pcVoice: missing-candidate legacy="" candidate="<missing>"
+- http.PUT /api/settings.body.voice.stops: missing-candidate legacy=true candidate="<missing>"
+- http.PUT /api/settings.body.voice.suggestions: missing-candidate legacy=true candidate="<missing>"
+- http.PUT /api/settings.body.voice.volume: number-out-of-tolerance legacy=90 candidate=1
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.state: duplicate-key  
+- ws.hello.body.route: type-or-value legacy={"destination":{"final":true,"id":"1","kind":"service","lngLat":[-119.03453,34.14405],"n":1,"name":"Service station (Freightliner)"},"distance":181569.8,"duration":7384.700242677583,"finalIsJob":false,"hasJob":false,"line":[[-120.32697,34.733],[-120.32736,34.73733],[-120.32752,34.73786],[-120.3278,34.73827],[-120.32819,34.73862],[-120.32841,34.73875],[-120.32866,34.73886],[-120.32917,34.73898],[-120.32994,34.73901],[-120.33193,34.7387],[-120.35128,34.73761],[-120.35128,34.73761],[-120.35387,34.73766],[-120.35439,34.7376],[-120.35475,34.7375],[-120.35493,34.73741],[-120.35508,34.73729],[-120.35531,34.73699],[-120.3555,34.73646],[-120.35555,34.73554],[-120.35552,34.7348],[-120.35548,34.73139],[-120.35549,34.72918],[-120.35515,34.72698],[-120.3547,34.7248],[-120.35413,34.72263],[-120.35344,34.72049],[-120.35262,34.71839],[-120.35188,34.71626],[-120.35151,34.71514],[-120.35096,34.71429],[-120.34923,34.71191],[-120.34764,34.70947],[-120.34769,34.70905],[-120.34661,34.70636],[-120.34538,34.70372],[-120.34432,34.70104],[-120.34325,34.69834],[-120.34325,34.69834],[-120.34168,34.69228],[-120.34076,34.68658],[-120.3399,34.68086],[-120.33922,34.6729],[-120.33912,34.66992],[-120.33765,34.66288],[-120.33738,34.6625],[-120.3362,34.65141],[-120.33597,34.64931],[-120.33563,34.64722],[-120.33519,34.64514],[-120.33465,34.64308],[-120.33392,34.64075],[-120.33305,34.63844],[-120.33207,34.63617],[-120.33096,34.63393],[-120.32974,34.63173],[-120.32841,34.62958],[-120.32697,34.62748],[-120.32562,34.62569],[-120.32419,34.62393],[-120.32268,34.62222],[-120.32109,34.62056],[-120.31025,34.60963],[-120.3088,34.6081],[-120.30742,34.60652],[-120.30611,34.60489],[-120.30488,34.60322],[-120.30336,34.60094],[-120.30197,34.5986],[-120.3007,34.5962],[-120.29956,34.59377],[-120.29853,34.5913],[-120.29762,34.58881],[-120.29682,34.58628],[-120.29612,34.58372],[-120.29552,34.58116],[-120.29016,34.556],[-120.28975,34.55429],[-120.28925,34.55258],[-120.28867,34.55089],[-120.28801,34.54923],[-120.28702,34.54704],[-120.28589,34.54489],[-120.28464,34.54278],[-120.28328,34.54072],[-120.28182,34.53871],[-120.28026,34.53676],[-120.2786,34.53485],[-120.27685,34.53299],[-120.27502,34.53119],[-120.26577,34.52241],[-120.26305,34.51971],[-120.26047,34.51692],[-120.25853,34.51463],[-120.25671,34.51226],[-120.25502,34.50983],[-120.25347,34.50734],[-120.25208,34.50479],[-120.25106,34.50262],[-120.25016,34.50042],[-120.2494,34.49818],[-120.24412,34.48155],[-120.24209,34.47538],[-120.23979,34.46927],[-120.23217,34.45084],[-120.23111,34.44803],[-120.2302,34.44517],[-120.22946,34.44228],[-120.22888,34.43936],[-120.22845,34.43644],[-120.22819,34.43349],[-120.22807,34.43053],[-120.22811,34.42757],[-120.22829,34.42461],[-120.22861,34.42167],[-120.2334,34.38616],[-120.23376,34.38252],[-120.2339,34.37887],[-120.23384,34.37522],[-120.23343,34.36975],[-120.2327,34.3643],[-120.22724,34.32962],[-120.22685,34.32754],[-120.22633,34.32547],[-120.22569,34.32342],[-120.22493,34.3214],[-120.22406,34.31942],[-120.22308,34.31747],[-120.22142,34.31464],[-120.21952,34.31188],[-120.21739,34.30923],[-120.21506,34.30669],[-120.21254,34.30427],[-120.20984,34.302],[-120.20698,34.29989],[-120.20398,34.29796],[-120.20188,34.29675],[-120.19971,34.29563],[-120.19749,34.29458],[-120.1952,34.29363],[-120.19287,34.29276],[-120.1905,34.29199],[-120.15384,34.28098],[-120.07398,34.25685],[-120.0702,34.25578],[-120.06638,34.25483],[-120.06252,34.25401],[-120.05862,34.2533],[-120.05339,34.25255],[-120.0481,34.252],[-120.04279,34.25167],[-120.03746,34.25153],[-120.03213,34.2516],[-120.02683,34.25187],[-120.02153,34.25233],[-120.01625,34.25298],[-120.01102,34.25383],[-119.97647,34.26058],[-119.97329,34.26109],[-119.97009,34.2615],[-119.96686,34.2618],[-119.96363,34.26199],[-119.96039,34.26207],[-119.95634,34.26203],[-119.95229,34.26182],[-119.94826,34.26145],[-119.94426,34.26091],[-119.94029,34.26022],[-119.93637,34.25937],[-119.93249,34.25836],[-119.92869,34.2572],[-119.9257,34.25616],[-119.92277,34.25501],[-119.91989,34.25377],[-119.91707,34.25244],[-119.91433,34.25101],[-119.88216,34.23347],[-119.8702,34.22694],[-119.85143,34.2167],[-119.84474,34.21321],[-119.83788,34.20997],[-119.83086,34.20697],[-119.82369,34.20422],[-119.81639,34.20171],[-119.80898,34.19946],[-119.80146,34.19747],[-119.79384,34.19573],[-119.72325,34.18064],[-119.69836,34.17538],[-119.69565,34.17507],[-119.69297,34.17468],[-119.69026,34.17438],[-119.68754,34.17419],[-119.68482,34.1741],[-119.6821,34.17412],[-119.67804,34.17432],[-119.67399,34.17475],[-119.66996,34.1754],[-119.66598,34.17626],[-119.66207,34.17732],[-119.65826,34.17858],[-119.65457,34.18003],[-119.65103,34.18167],[-119.64873,34.18288],[-119.64649,34.18417],[-119.64432,34.18554],[-119.64224,34.187],[-119.64023,34.18853],[-119.63832,34.19014],[-119.63184,34.19557],[-119.61685,34.20822],[-119.60051,34.22235],[-119.59842,34.2241],[-119.59625,34.22578],[-119.59398,34.22737],[-119.59164,34.22888],[-119.58922,34.2303],[-119.58671,34.23163],[-119.58415,34.23287],[-119.58152,34.23402],[-119.57883,34.23506],[-119.57609,34.23601],[-119.5733,34.23685],[-119.57046,34.23759],[-119.54778,34.24305],[-119.50621,34.25301],[-119.47085,34.26166],[-119.47085,34.26166],[-119.44629,34.26794],[-119.43155,34.27146],[-119.41714,34.27489],[-119.41383,34.27583],[-119.41042,34.27646],[-119.40697,34.27698],[-119.4035,34.27738],[-119.40001,34.27765],[-119.39652,34.27779],[-119.39303,34.2778],[-119.39001,34.27768],[-119.38698,34.27746],[-119.38397,34.27712],[-119.38097,34.27666],[-119.37801,34.27608],[-119.37509,34.27538],[-119.37222,34.27456],[-119.36943,34.2736],[-119.34597,34.26496],[-119.32992,34.25903],[-119.30186,34.24845],[-119.27857,34.23941],[-119.24173,34.22556],[-119.23472,34.22311],[-119.22759,34.22093],[-119.22195,34.21943],[-119.21624,34.21812],[-119.21047,34.21702],[-119.20464,34.21613],[-119.19878,34.21547],[-119.19261,34.21508],[-119.18642,34.21495],[-119.18023,34.21501],[-119.12279,34.21595],[-119.12279,34.21595],[-119.12047,34.21576],[-119.11817,34.21571],[-119.10816,34.21517],[-119.09728,34.2143],[-119.0962,34.21441],[-119.08092,34.21322],[-119.06518,34.21147],[-119.06518,34.21147],[-119.06411,34.21116],[-119.0631,34.211],[-119.06286,34.21091],[-119.06243,34.21068],[-119.06205,34.21039],[-119.06171,34.21006],[-119.06151,34.2098],[-119.06136,34.20952],[-119.06117,34.2089],[-119.06113,34.20858],[-119.06113,34.20794],[-119.06078,34.207],[-119.06093,34.20161],[-119.06124,34.19625],[-119.06131,34.19086],[-119.0617,34.18548],[-119.0617,34.17713],[-119.06156,34.17234],[-119.06117,34.16703],[-119.06079,34.15378],[-119.06039,34.14846],[-119.05928,34.1432],[-119.05928,34.1432],[-119.05896,34.14043],[-119.05884,34.13958],[-119.05866,34.13902],[-119.05841,34.13848],[-119.05816,34.13808],[-119.05782,34.13772],[-119.05727,34.13731],[-119.05667,34.13698],[-119.05602,34.13672],[-119.05532,34.13655],[-119.05461,34.1365],[-119.05162,34.13636],[-119.04685,34.13605],[-119.04045,34.13657],[-119.03755,34.13742],[-119.03755,34.13742],[-119.03634,34.13765],[-119.03563,34.13776],[-119.03541,34.13784],[-119.03497,34.13809],[-119.03463,34.13843],[-119.03437,34.13884],[-119.03419,34.1393],[-119.03406,34.13979],[-119.03397,34.14079],[-119.03421,34.14146],[-119.03453,34.14405],[-119.03453,34.14405],[-119.03453,34.14405]],"steps":[{"direction":"2","distance":140.78,"duration":5.725770941611408,"lanes":[{"active":2,"branches":[0,2]},{"branches":[12,12,0]}],"lngLat":[-120.328962,34.73606],"then":"2"},{"direction":"2","distance":247.74,"duration":10.076068672953411,"lanes":[{"active":2,"branches":[2,2]},{"branches":[0]},{"branches":[0]}],"lngLat":[-120.353347,34.734833],"then":"-1"},{"direction":"-1","distance":6154.549999999999,"duration":250.31442349148932,"lngLat":[-120.341576,34.689616]},{"direction":"0","distance":1708.37,"duration":69.48145503157514,"lanes":[{"active":0,"branches":[0]},{"active":0,"branches":[0,11]},{"branches":[11]}],"lngLat":[-119.458571,34.264804]},{"banner":"Exit 60","direction":"11","distance":270.51,"duration":11.001831165610094,"lanes":[{"branches":[0]},{"branches":[0,11]},{"active":11,"branches":[11]}],"lngLat":[-119.110034,34.215026],"then":"12"},{"direction":"12","distance":394.85,"duration":16.059580400914832,"lanes":[{"branches":[0,2]},{"active":12,"branches":[12,12,0]}],"lngLat":[-119.062919,34.209235]},{"direction":"2","distance":128.91,"duration":5.2427776932672225,"lanes":[{"active":2,"branches":[2,2]},{"branches":[0]},{"branches":[0,12,12]}],"lngLat":[-119.05577,34.139786],"then":"2"},{"direction":"2","distance":47.43,"duration":1.9288049288175813,"lanes":[{"active":2,"branches":[2]},{"branches":[0]},{"branches":[0,12]}],"lngLat":[-119.035723,34.139412]},{"banner":"Service station (Freightliner)","direction":"-3","distance":0,"duration":0,"lngLat":[-119.03452879227764,34.14404747508881]}],"stops":[{"final":true,"id":"1","kind":"service","lngLat":[-119.03453,34.14405],"n":1,"name":"Service station (Freightliner)"}]} candidate=null
+- ws.hello.body.settings.actionPrompt: missing-candidate legacy={"enabled":true} candidate="<missing>"
+- ws.hello.body.settings.autoRouteJob: missing-candidate legacy=true candidate="<missing>"
+- ws.hello.body.settings.buttons: missing-candidate legacy=["engine","light","hblight","flasher4way","lblinker","rblinker","wipers","parkingbrake","cruiectrl","horn","parking_cams","beacon"] candidate="<missing>"
+- ws.hello.body.settings.camera: missing-candidate legacy={"autoOnReverse":true,"enabled":true} candidate="<missing>"
+- ws.hello.body.settings.controls: missing-baseline legacy="<missing>" candidate={"engine":true,"refuel":true}
+- ws.hello.body.settings.damage: missing-candidate legacy={"enabled":true,"thresholdPct":10} candidate="<missing>"
+- ws.hello.body.settings.delivery: missing-candidate legacy={"windowHours":5} candidate="<missing>"
+- ws.hello.body.settings.eta: missing-candidate legacy={"fuelStopMin":15,"lightWaitSec":15,"pointStopMin":0,"serviceStopMin":25,"stopSignWaitSec":4} candidate="<missing>"
+- ws.hello.body.settings.fuel: missing-candidate legacy={"enabled":true,"prefer":"nearest","thresholdPct":25} candidate="<missing>"
+- ws.hello.body.settings.junction: missing-candidate legacy={"autoZoom":true,"lanes":true,"leadSec":15,"vibrate":true} candidate="<missing>"
+- ws.hello.body.settings.keepAwake: missing-candidate legacy=true candidate="<missing>"
+- ws.hello.body.settings.layouts: missing-candidate legacy={} candidate="<missing>"
+- ws.hello.body.settings.mapDlc: type-or-value legacy="owned" candidate=[]
+- ws.hello.body.settings.rest: missing-candidate legacy={"durationMin":600,"enabled":true,"planOnRoute":true,"prefer":"any","thresholdMin":60,"useSpareTime":true} candidate="<missing>"
+- ws.hello.body.settings.speeding: missing-candidate legacy={"enabled":true,"toleranceMph":5} candidate="<missing>"
+- ws.hello.body.settings.suggestions: type-or-value legacy="ask" candidate={"actionPrompt":{"enabled":true},"damage":{"enabled":true,"threshold":0.05},"fuel":{"enabled":true,"prefer":"cheapest","threshold":0.25},"mode":"ask","rest":{"enabled":true,"prefer":"any","threshold":0.25}}
+- ws.hello.body.settings.telltales: missing-candidate legacy=null candidate="<missing>"
+- ws.hello.body.settings.telltalesHideOff: missing-candidate legacy=false candidate="<missing>"
+- ws.hello.body.settings.units: type-or-value legacy="imperial" candidate={"distance":"metric","temperature":"celsius"}
+- ws.hello.body.settings.voice.earlyM: missing-candidate legacy=2000 candidate="<missing>"
+- ws.hello.body.settings.voice.events: missing-baseline legacy="<missing>" candidate={"arrived":true,"guidance":true,"suggestions":true}
+- ws.hello.body.settings.voice.guidance: missing-candidate legacy=true candidate="<missing>"
+- ws.hello.body.settings.voice.output: type-or-value legacy="pc" candidate="device"
+- ws.hello.body.settings.voice.pcVoice: missing-candidate legacy="" candidate="<missing>"
+- ws.hello.body.settings.voice.stops: missing-candidate legacy=true candidate="<missing>"
+- ws.hello.body.settings.voice.suggestions: missing-candidate legacy=true candidate="<missing>"
+- ws.hello.body.settings.voice.volume: number-out-of-tolerance legacy=90 candidate=1
+- ws.hello.body.suggestion: type-or-value legacy={"id":"1796257217135","kind":"fuel","reason":"Easiest fuel to add to your route","stop":{"detour":187.27962087515152,"distance":2268.2,"duration":92.24979850161648,"facilities":["gas_ico"],"lngLat":[-120.3029347086802,34.74293984769424],"name":"Fuel station"}} candidate=null
+- ws.state.body.clock: missing-baseline legacy="<missing>" candidate={"gameMinute":22884}
+- ws.state.body.clockTz: missing-candidate legacy={"abbr":"PT","shift":0} candidate="<missing>"
+- ws.state.body.connected: missing-candidate legacy=true candidate="<missing>"
+- ws.state.body.damage.cabin: missing-baseline legacy="<missing>" candidate=0.05278
+- ws.state.body.damage.cargo: missing-baseline legacy="<missing>" candidate=0.0001454
+- ws.state.body.damage.chassis: missing-baseline legacy="<missing>" candidate=0.06597
+- ws.state.body.damage.engine: missing-baseline legacy="<missing>" candidate=0.002913
+- ws.state.body.damage.max: missing-candidate legacy=27.5 candidate="<missing>"
+- ws.state.body.damage.parts: missing-candidate legacy={"body":5.3,"chassis":6.6,"engine":0.3,"transmission":0.2,"wheels":27.5} candidate="<missing>"
+- ws.state.body.damage.transmission: missing-baseline legacy="<missing>" candidate=0.001959
+- ws.state.body.damage.wheels: missing-baseline legacy="<missing>" candidate=0.2751
+- ws.state.body.damage.worst: missing-candidate legacy="wheels" candidate="<missing>"
+- ws.state.body.events: missing-candidate legacy=[] candidate="<missing>"
+- ws.state.body.fuel: missing-baseline legacy="<missing>" candidate={"amount":755.1,"pct":83.9,"rangeM":1534}
+- ws.state.body.fuelPct: missing-candidate legacy=null candidate="<missing>"
+- ws.state.body.here: missing-candidate legacy=null candidate="<missing>"
+- ws.state.body.job: type-or-value legacy=null candidate={"cargoDamage":0.0001454}
+- ws.state.body.jobProgress: missing-candidate legacy=null candidate="<missing>"
+- ws.state.body.lngLat: missing-candidate legacy=[-120.32857738203603,34.737982448403436] candidate="<missing>"
+- ws.state.body.nav: missing-candidate legacy={"after":{"direction":"-1","distance":6154.549999999999,"duration":250.31442349148932,"lngLat":[-120.341576,34.689616]},"eta":7359.132530273441,"next":{"direction":"2","distance":247.74,"duration":10.076068672953411,"lanes":[{"active":2,"branches":[2,2]},{"branches":[0]},{"branches":[0]}],"lngLat":[-120.353347,34.734833],"then":"-1"},"nextIndex":1,"offRoute":false,"progress":0,"progressIndex":3,"remaining":180941.15912425413,"toNext":109.11855501632137} candidate="<missing>"
+- ws.state.body.plan: missing-candidate legacy={"cal":1,"driveMin":122.66930929794043,"lights":4,"signs":0,"stopMin":0,"stops":[{"arriveMin":125.66930929794043,"id":"1","kind":"service","n":1,"name":"Service station (Freightliner)","stayMin":0}],"totalMin":125.66930929794043,"waitMin":3} candidate="<missing>"
+- ws.state.body.posBearing: missing-baseline legacy="<missing>" candidate=-72.58
+- ws.state.body.restPlan: missing-candidate legacy=null candidate="<missing>"
+- ws.state.body.settings: missing-baseline legacy="<missing>" candidate={"controls":{"engine":true,"refuel":true},"mapDlc":[],"routeMode":"fastest","suggestions":{"actionPrompt":{"enabled":true},"damage":{"enabled":true,"threshold":0.05},"fuel":{"enabled":true,"prefer":"cheapest","threshold":0.25},"mode":"ask","rest":{"enabled":true,"prefer":"any","threshold":0.25}},"theme":"night","units":{"distance":"metric","temperature":"celsius"},"voice":{"events":{"arrived":true,"guidance":true,"suggestions":true},"output":"device","rate":1,"volume":1}}
+- ws.state.body.timing: missing-candidate legacy=null candidate="<missing>"
+- ws.state.body.truck.electricOn: missing-baseline legacy="<missing>" candidate=false
+- ws.state.body.truck.engineOn: missing-baseline legacy="<missing>" candidate=false
+- ws.state.body.truck.odometer: missing-baseline legacy="<missing>" candidate=104100
+- ws.state.body.truck.speedMps: missing-baseline legacy="<missing>" candidate=22
+- ws.pos: missing-baseline  
+- ws.route: missing-baseline  
+- ws.suggestion: missing-baseline  
+- ws.settings: missing-baseline  
+- ws.arrived: missing-baseline  
+- ws.notice: missing-baseline  
+- ws.mapdata: missing-baseline  
+- ws.say: missing-baseline  
+- ws.refuel: missing-baseline  
+- ws.unknown: missing-baseline  
+- cli.commands[0].exit: number-out-of-tolerance legacy=124 candidate=0
+- cli.commands[0].stdout: type-or-value legacy="\n  ATS Co-Driver 1.0.4\n  Keep this window open while you play, closing it stops Co-Driver.\n\n00:20:21 [game] ok /Users/user_laptop/Library/Application Support/Steam/steamapps/common/American Truck Simulator\n00:20:21 [plugin] ok Already installed\n00:20:21 [map] ok Up to date\n00:20:21 [voice] ok Amy is ready\n00:20:23 loading map + graph data (takes a minute)...\nreading usa map JSON files...\nℹ \u001b[33m304150\u001b[39m nodes\nℹ \u001b[33m41675\u001b[39m roads\nℹ \u001b[33m212\u001b[39m roadLooks\nℹ \u001b[33m17702\u001b[39m prefabs\nℹ \u001b[33m776\u001b[39m companies\nℹ \u001b[33m99\u001b[39m companyDefs\nℹ \u001b[33m0\u001b[39m ferries\nℹ \u001b[33m1391\u001b[39m prefabDescriptions\nℹ \u001b[33m50\u001b[39m cities\nℹ \u001b[33m3\u001b[39m countries\nℹ \u001b[33m940\u001b[39m signDescriptions\nℹ \u001b[33m34032\u001b[39m signs\nℹ \u001b[33m4411\u001b[39m pois\nℹ preserved \u001b[33m109266\u001b[39m / \u001b[33m304150\u001b[39m (36%) nodes\nreading usa graph data...\n66656 graph nodes\n571 service areas\nreading usa roundabouts data...\ncould not find usa roundabout data\nbuilding road and prefab rtree...\nbuilding graph node rtree...\nbuilding road rtree...\nbuilding sign rtree...\nunexpected road number for tx f1701\nunexpected road number for tx f558\nunexpected road number for tx l151\nunexpected road number for tx f3451\nunexpected road number for tx f3230\nunexpected road number for tx s380\nunexpected road number for tx f1727\nunexpected road number for tx f297\nunexpected road number for tx f3489\nunexpected road number for tx s24\nunexpected road number for tx s17\nunexpected road number for nv shields\nunexpected road number for az shields\n786 exit signs\n2040 name signs\n679 road number signs\nbuilding poi rtree...\n00:20:26 map DLCs mounted by the game: ARIZONA NEVADA; 15/70 guards enabled\n00:20:26 map data ready in 3 s: 66656 graph nodes, 571 service areas\n00:20:26 indexing map tiles...\n" candidate="ATS Co-Driver\n\nUsage: ats-co-driver [command]\n\nCommands:\n  launcher (default)\n  server\n  tools parser|generator <args>\n  version\n  help\n"
+- cli.commands[1].exit: number-out-of-tolerance legacy=124 candidate=0
+- cli.commands[1].stdout: type-or-value legacy="\n  ATS Co-Driver 1.0.4\n  Keep this window open while you play, closing it stops Co-Driver.\n\n00:20:26 [game] ok /Users/user_laptop/Library/Application Support/Steam/steamapps/common/American Truck Simulator\n00:20:26 [plugin] ok Already installed\n00:20:26 [map] ok Up to date\n00:20:26 [voice] ok Amy is ready\n00:20:28 loading map + graph data (takes a minute)...\nreading usa map JSON files...\nℹ \u001b[33m304150\u001b[39m nodes\nℹ \u001b[33m41675\u001b[39m roads\nℹ \u001b[33m212\u001b[39m roadLooks\nℹ \u001b[33m17702\u001b[39m prefabs\nℹ \u001b[33m776\u001b[39m companies\nℹ \u001b[33m99\u001b[39m companyDefs\nℹ \u001b[33m0\u001b[39m ferries\nℹ \u001b[33m1391\u001b[39m prefabDescriptions\nℹ \u001b[33m50\u001b[39m cities\nℹ \u001b[33m3\u001b[39m countries\nℹ \u001b[33m940\u001b[39m signDescriptions\nℹ \u001b[33m34032\u001b[39m signs\nℹ \u001b[33m4411\u001b[39m pois\nℹ preserved \u001b[33m109266\u001b[39m / \u001b[33m304150\u001b[39m (36%) nodes\nreading usa graph data...\n66656 graph nodes\n571 service areas\nreading usa roundabouts data...\ncould not find usa roundabout data\nbuilding road and prefab rtree...\nbuilding graph node rtree...\n" candidate="ATS Co-Driver dev\n"
+- home.settings.actionPrompt: missing-candidate legacy={"enabled":true} candidate="<missing>"
+- home.settings.autoRouteJob: missing-candidate legacy=true candidate="<missing>"
+- home.settings.buttons: missing-candidate legacy=["engine","light","hblight","flasher4way","lblinker","rblinker","wipers","parkingbrake","cruiectrl","horn","parking_cams","beacon"] candidate="<missing>"
+- home.settings.camera: missing-candidate legacy={"autoOnReverse":true,"enabled":true} candidate="<missing>"
+- home.settings.controls: missing-baseline legacy="<missing>" candidate={"engine":true,"refuel":true}
+- home.settings.damage: missing-candidate legacy={"enabled":true,"thresholdPct":10} candidate="<missing>"
+- home.settings.delivery: missing-candidate legacy={"windowHours":5} candidate="<missing>"
+- home.settings.eta: missing-candidate legacy={"fuelStopMin":15,"lightWaitSec":15,"pointStopMin":0,"serviceStopMin":25,"stopSignWaitSec":4} candidate="<missing>"
+- home.settings.fuel: missing-candidate legacy={"enabled":true,"prefer":"nearest","thresholdPct":25} candidate="<missing>"
+- home.settings.junction: missing-candidate legacy={"autoZoom":true,"lanes":true,"leadSec":15,"vibrate":true} candidate="<missing>"
+- home.settings.keepAwake: missing-candidate legacy=true candidate="<missing>"
+- home.settings.layouts: missing-candidate legacy={} candidate="<missing>"
+- home.settings.mapDlc: type-or-value legacy="owned" candidate=[]
+- home.settings.rest: missing-candidate legacy={"durationMin":600,"enabled":true,"planOnRoute":true,"prefer":"any","thresholdMin":60,"useSpareTime":true} candidate="<missing>"
+- home.settings.speeding: missing-candidate legacy={"enabled":true,"toleranceMph":5} candidate="<missing>"
+- home.settings.suggestions: type-or-value legacy="ask" candidate={"actionPrompt":{"enabled":true},"damage":{"enabled":true,"threshold":0.05},"fuel":{"enabled":true,"prefer":"cheapest","threshold":0.25},"mode":"ask","rest":{"enabled":true,"prefer":"any","threshold":0.25}}
+- home.settings.telltales: missing-candidate legacy=null candidate="<missing>"
+- home.settings.telltalesHideOff: missing-candidate legacy=false candidate="<missing>"
+- home.settings.units: type-or-value legacy="imperial" candidate={"distance":"metric","temperature":"celsius"}
+- home.settings.voice.earlyM: missing-candidate legacy=2000 candidate="<missing>"
+- home.settings.voice.events: missing-baseline legacy="<missing>" candidate={"arrived":true,"guidance":true,"suggestions":true}
+- home.settings.voice.guidance: missing-candidate legacy=true candidate="<missing>"
+- home.settings.voice.output: type-or-value legacy="pc" candidate="device"
+- home.settings.voice.pcVoice: missing-candidate legacy="" candidate="<missing>"
+- home.settings.voice.stops: missing-candidate legacy=true candidate="<missing>"
+- home.settings.voice.suggestions: missing-candidate legacy=true candidate="<missing>"
+- home.settings.voice.volume: number-out-of-tolerance legacy=90 candidate=1
+- home.favourites.0: missing-baseline legacy="<missing>" candidate={"id":"fav-1","lat":0,"lng":0,"name":"Home Depot"}
+- home.favourites.list: missing-candidate legacy=[{"createdAt":1796257216195,"id":"1796257216195","lngLat":[-96.1,38.2],"name":"Home Depot"}] candidate="<missing>"

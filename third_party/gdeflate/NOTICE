@@ -1,0 +1,9 @@
+GDeflate Go decoder port.
+
+Algorithm/spec: NVIDIA GDeflate (DEFLATE64 variant; 32 bit-streams, deferred copy)
+and libdeflate reference semantics (MIT portions). Upstream GDeflate code and
+specification are licensed under Apache License 2.0; libdeflate is MIT.
+This implementation is a clean-room Go port written for ATS Co-Driver (P4-W3),
+not a copy of the C sources. Preserve this NOTICE when redistributing.
+
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0

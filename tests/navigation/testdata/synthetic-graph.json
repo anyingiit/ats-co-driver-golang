@@ -1,0 +1,88 @@
+{
+  "description": "P3 synthetic navigation fixture v0 (5 nodes, mixed DLC guards, one-way, service area). Route/step goldens point to sealed assets/golden/G-03 and G-05; this v0 only feeds local smoke tests.",
+  "map": "usa",
+  "nodes": [
+    {
+      "uid": "1",
+      "x": 0,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "uid": "2",
+      "x": 100,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "uid": "3",
+      "x": 200,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "uid": "4",
+      "x": 200,
+      "z": 100,
+      "rotation": 1.5707963267948966
+    },
+    {
+      "uid": "5",
+      "x": 200,
+      "z": 200,
+      "rotation": 3.141592653589793
+    }
+  ],
+  "edges": [
+    {
+      "from": "1",
+      "to": "2",
+      "distance": 100,
+      "duration": 10.8,
+      "direction": "forward",
+      "dlcGuard": 0
+    },
+    {
+      "from": "2",
+      "to": "3",
+      "distance": 100,
+      "duration": 10.8,
+      "direction": "forward",
+      "dlcGuard": 31
+    },
+    {
+      "from": "3",
+      "to": "4",
+      "distance": 100,
+      "duration": 12,
+      "direction": "forward",
+      "dlcGuard": 0
+    },
+    {
+      "from": "4",
+      "to": "5",
+      "distance": 100,
+      "duration": 12,
+      "direction": "forward",
+      "dlcGuard": 0
+    },
+    {
+      "from": "2",
+      "to": "4",
+      "distance": 141.4,
+      "duration": 16,
+      "direction": "forward",
+      "dlcGuard": 31
+    }
+  ],
+  "serviceAreas": [
+    {
+      "nodeUid": "3",
+      "facilities": [
+        "gas_ico",
+        "parking_ico"
+      ],
+      "description": "Synthetic Service Area"
+    }
+  ]
+}

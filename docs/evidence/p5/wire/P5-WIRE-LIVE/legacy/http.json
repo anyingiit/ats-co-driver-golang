@@ -1,0 +1,3743 @@
+[
+  {
+    "id": "GET /api/cities",
+    "method": "GET",
+    "path": "/api/cities",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": [
+      {
+        "name": "Bakersfield",
+        "rank": 6,
+        "capital": 0,
+        "lngLat": [
+          -118.91073842341727,
+          35.286246594037905
+        ]
+      },
+      {
+        "name": "Barstow",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -116.96713117221559,
+          34.83516336813692
+        ]
+      },
+      {
+        "name": "Blythe",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -114.71342220581256,
+          33.6837035315117
+        ]
+      },
+      {
+        "name": "El Centro",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -115.48778180964314,
+          32.92108172752626
+        ]
+      },
+      {
+        "name": "Eureka",
+        "rank": 4,
+        "capital": 0,
+        "lngLat": [
+          -124.24982285020772,
+          40.62016672936327
+        ]
+      },
+      {
+        "name": "Fresno",
+        "rank": 4,
+        "capital": 0,
+        "lngLat": [
+          -119.61313250892036,
+          36.51775638673254
+        ]
+      },
+      {
+        "name": "Hilt",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -122.62784157324492,
+          41.88400488674785
+        ]
+      },
+      {
+        "name": "Huron",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -120.04986643861497,
+          36.142098774057324
+        ]
+      },
+      {
+        "name": "Indio",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -115.99193274935854,
+          33.517924511733675
+        ]
+      },
+      {
+        "name": "Los Angeles",
+        "rank": 0,
+        "capital": 0,
+        "lngLat": [
+          -118.02383867703226,
+          33.89725671938461
+        ]
+      },
+      {
+        "name": "Modesto",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -120.58250020273111,
+          37.424673962125134
+        ]
+      },
+      {
+        "name": "Mojave",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -118.16713695119864,
+          34.89417702272999
+        ]
+      },
+      {
+        "name": "Oakland",
+        "rank": 6,
+        "capital": 0,
+        "lngLat": [
+          -121.67129645526347,
+          37.65280666034934
+        ]
+      },
+      {
+        "name": "Oxnard",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -119.09606122212527,
+          34.20092165909312
+        ]
+      },
+      {
+        "name": "Redding",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -122.46981878312391,
+          40.80470238106282
+        ]
+      },
+      {
+        "name": "Sacramento",
+        "rank": 3,
+        "capital": 1,
+        "lngLat": [
+          -121.7465952374415,
+          38.7208692966183
+        ]
+      },
+      {
+        "name": "San Diego",
+        "rank": 2,
+        "capital": 0,
+        "lngLat": [
+          -116.98466971457243,
+          32.78010049727559
+        ]
+      },
+      {
+        "name": "San Francisco",
+        "rank": 1,
+        "capital": 0,
+        "lngLat": [
+          -122.1995179197082,
+          37.68303138551111
+        ]
+      },
+      {
+        "name": "San Jose",
+        "rank": 3,
+        "capital": 0,
+        "lngLat": [
+          -121.74849614803142,
+          37.16628301152241
+        ]
+      },
+      {
+        "name": "Santa Cruz",
+        "rank": 6,
+        "capital": 0,
+        "lngLat": [
+          -121.83029522144882,
+          36.72084455173712
+        ]
+      },
+      {
+        "name": "Santa Maria",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -120.38333582851442,
+          34.801373804959525
+        ]
+      },
+      {
+        "name": "Stockton",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -120.96832058397547,
+          37.98291642184527
+        ]
+      },
+      {
+        "name": "Truckee",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -120.75161266981787,
+          39.41348001059869
+        ]
+      },
+      {
+        "name": "Ukiah",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -123.22541695117718,
+          39.26408132298489
+        ]
+      },
+      {
+        "name": "Camp Verde",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -111.87081272716306,
+          34.46344720373055
+        ]
+      },
+      {
+        "name": "Clifton",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -109.27171980933926,
+          33.16932011069277
+        ]
+      },
+      {
+        "name": "Flagstaff",
+        "rank": 4,
+        "capital": 0,
+        "lngLat": [
+          -111.4513922537361,
+          35.42358817826338
+        ]
+      },
+      {
+        "name": "Grand Canyon Village",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -112.2036903365846,
+          36.10198575450376
+        ]
+      },
+      {
+        "name": "Kayenta",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -110.31245417177844,
+          36.74282463720146
+        ]
+      },
+      {
+        "name": "Kingman",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -113.96870326408958,
+          35.15683378233209
+        ]
+      },
+      {
+        "name": "Lake Havasu City",
+        "rank": 8,
+        "capital": 0,
+        "lngLat": [
+          -113.7662349684598,
+          34.319265614143156
+        ]
+      },
+      {
+        "name": "Nogales",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -110.92720257458025,
+          31.398835111237997
+        ]
+      },
+      {
+        "name": "Page",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -111.49330062517602,
+          37.00326181558474
+        ]
+      },
+      {
+        "name": "Phoenix",
+        "rank": 2,
+        "capital": 1,
+        "lngLat": [
+          -112.30633777592956,
+          33.43652370558145
+        ]
+      },
+      {
+        "name": "San Simon",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -109.17129061537193,
+          32.316473521090984
+        ]
+      },
+      {
+        "name": "Show Low",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -110.15438900417864,
+          34.175287795021944
+        ]
+      },
+      {
+        "name": "Sierra Vista",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -110.22395106246158,
+          31.544355806636432
+        ]
+      },
+      {
+        "name": "Tucson",
+        "rank": 4,
+        "capital": 0,
+        "lngLat": [
+          -110.99890892449639,
+          32.35014202483634
+        ]
+      },
+      {
+        "name": "Winslow",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -110.52717975407808,
+          35.107529555252434
+        ]
+      },
+      {
+        "name": "Yuma",
+        "rank": 6,
+        "capital": 0,
+        "lngLat": [
+          -114.73555173902054,
+          32.693481775451545
+        ]
+      },
+      {
+        "name": "Carson City",
+        "rank": 6,
+        "capital": 1,
+        "lngLat": [
+          -119.45887603628327,
+          38.66440992691033
+        ]
+      },
+      {
+        "name": "Elko",
+        "rank": 4,
+        "capital": 0,
+        "lngLat": [
+          -115.65919367324213,
+          40.892485362658434
+        ]
+      },
+      {
+        "name": "Ely",
+        "rank": 6,
+        "capital": 0,
+        "lngLat": [
+          -114.9149519290687,
+          39.2798736610163
+        ]
+      },
+      {
+        "name": "Jackpot",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -114.75498711101399,
+          41.997786426640666
+        ]
+      },
+      {
+        "name": "Las Vegas",
+        "rank": 3,
+        "capital": 0,
+        "lngLat": [
+          -114.79710701202033,
+          36.28170902852245
+        ]
+      },
+      {
+        "name": "Pioche",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -114.46899918508286,
+          38.362812148968835
+        ]
+      },
+      {
+        "name": "Primm",
+        "rank": 10,
+        "capital": 0,
+        "lngLat": [
+          -115.2289932686887,
+          35.6801695309398
+        ]
+      },
+      {
+        "name": "Reno",
+        "rank": 4,
+        "capital": 0,
+        "lngLat": [
+          -119.92753418853138,
+          39.488154196708706
+        ]
+      },
+      {
+        "name": "Tonopah",
+        "rank": 8,
+        "capital": 0,
+        "lngLat": [
+          -117.34286625726776,
+          38.03256213757996
+        ]
+      },
+      {
+        "name": "Winnemucca",
+        "rank": 7,
+        "capital": 0,
+        "lngLat": [
+          -117.69380177098478,
+          40.990866925554414
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GET /api/favourites",
+    "method": "GET",
+    "path": "/api/favourites",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": []
+  },
+  {
+    "id": "POST /api/favourites",
+    "method": "POST",
+    "path": "/api/favourites",
+    "request": {
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "name": "Home Depot",
+        "lngLat": [
+          -96.1,
+          38.2
+        ]
+      }
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": [
+      {
+        "id": "1796257216195",
+        "name": "Home Depot",
+        "lngLat": [
+          -96.1,
+          38.2
+        ],
+        "createdAt": 1796257216195
+      }
+    ]
+  },
+  {
+    "id": "DELETE /api/favourites/:id",
+    "method": "DELETE",
+    "path": "/api/favourites/fav_1",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": [
+      {
+        "id": "1796257216195",
+        "name": "Home Depot",
+        "lngLat": [
+          -96.1,
+          38.2
+        ],
+        "createdAt": 1796257216195
+      }
+    ]
+  },
+  {
+    "id": "GET /api/search?q=",
+    "method": "GET",
+    "path": "/api/search?q=home",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": [
+      {
+        "kind": "favourite",
+        "name": "Home Depot",
+        "detail": "Favourite",
+        "lngLat": [
+          -96.1,
+          38.2
+        ]
+      },
+      {
+        "kind": "company",
+        "name": "Home Store",
+        "detail": "Los Angeles",
+        "lngLat": [
+          -118.19214214531345,
+          33.63631022641439
+        ]
+      },
+      {
+        "kind": "company",
+        "name": "Home Store",
+        "detail": "Modesto",
+        "lngLat": [
+          -120.35457646332416,
+          37.31014865708478
+        ]
+      },
+      {
+        "kind": "company",
+        "name": "Home Store",
+        "detail": "Truckee",
+        "lngLat": [
+          -120.74538110341008,
+          39.420638258626795
+        ]
+      },
+      {
+        "kind": "company",
+        "name": "Home Store",
+        "detail": "Redding",
+        "lngLat": [
+          -122.15778315906375,
+          40.61625742229269
+        ]
+      },
+      {
+        "kind": "company",
+        "name": "Home Store",
+        "detail": "Santa Cruz",
+        "lngLat": [
+          -121.7540751556225,
+          36.76006776863519
+        ]
+      },
+      {
+        "kind": "company",
+        "name": "Home Store",
+        "detail": "San Jose",
+        "lngLat": [
+          -121.88883564924976,
+          37.08810965572041
+        ]
+      },
+      {
+        "kind": "company",
+        "name": "Home Store",
+        "detail": "Kingman",
+        "lngLat": [
+          -113.97539421817581,
+          35.265665723687206
+        ]
+      },
+      {
+        "kind": "company",
+        "name": "Home Store",
+        "detail": "Lake Havasu City",
+        "lngLat": [
+          -113.8075940560353,
+          34.33713326957825
+        ]
+      }
+    ]
+  },
+  {
+    "id": "POST /api/route",
+    "method": "POST",
+    "path": "/api/route",
+    "request": {
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "lngLat": [
+          -96.1,
+          38.2
+        ],
+        "name": "Depot",
+        "kind": "job",
+        "mode": "fastest"
+      }
+    },
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": "No road near that point"
+    }
+  },
+  {
+    "id": "POST /api/route/job",
+    "method": "POST",
+    "path": "/api/route/job",
+    "status": 404,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": "No active job"
+    }
+  },
+  {
+    "id": "DELETE /api/route",
+    "method": "DELETE",
+    "path": "/api/route",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": null
+  },
+  {
+    "id": "DELETE /api/route/stop/:id",
+    "method": "DELETE",
+    "path": "/api/route/stop/stop_1",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": null
+  },
+  {
+    "id": "POST /api/suggestion/accept",
+    "method": "POST",
+    "path": "/api/suggestion/accept",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {}
+  },
+  {
+    "id": "POST /api/suggestion/dismiss",
+    "method": "POST",
+    "path": "/api/suggestion/dismiss",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {}
+  },
+  {
+    "id": "GET /api/mapdlc",
+    "method": "GET",
+    "path": "/api/mapdlc",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "owned": [],
+      "detected": false,
+      "mode": "owned"
+    }
+  },
+  {
+    "id": "GET /api/voices",
+    "method": "GET",
+    "path": "/api/voices",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": [
+      "Albert",
+      "Alice",
+      "Soumya",
+      "Alva",
+      "Aman",
+      "Amélie",
+      "Amira",
+      "Anna",
+      "Aru",
+      "Bad News",
+      "Bahh",
+      "Bells",
+      "Boing",
+      "Bubbles",
+      "Carmit",
+      "Cellos",
+      "Damayanti",
+      "Daniel (English (UK))",
+      "Daria",
+      "Wobble",
+      "Eddy (German (Germany))",
+      "Eddy (English (UK))",
+      "Eddy (English (US))",
+      "Eddy (Spanish (Spain))",
+      "Eddy (Spanish (Mexico))",
+      "Eddy (Finnish (Finland))",
+      "Eddy (French (Canada))",
+      "Eddy (French (France))",
+      "Eddy (Italian (Italy))",
+      "Eddy (Japanese (Japan))",
+      "Eddy (Korean (South Korea))",
+      "Eddy (Portuguese (Brazil))",
+      "Eddy (Chinese (China mainland))",
+      "Eddy (Chinese (Taiwan))",
+      "Ellen",
+      "Flo (German (Germany))",
+      "Flo (English (UK))",
+      "Flo (English (US))",
+      "Flo (Spanish (Spain))",
+      "Flo (Spanish (Mexico))",
+      "Flo (Finnish (Finland))",
+      "Flo (French (Canada))",
+      "Flo (French (France))",
+      "Flo (Italian (Italy))",
+      "Flo (Japanese (Japan))",
+      "Flo (Korean (South Korea))",
+      "Flo (Portuguese (Brazil))",
+      "Flo (Chinese (China mainland))",
+      "Flo (Chinese (Taiwan))",
+      "Fred",
+      "Geeta",
+      "Good News",
+      "Grandma (German (Germany))",
+      "Grandma (English (UK))",
+      "Grandma (English (US))",
+      "Grandma (Spanish (Spain))",
+      "Grandma (Spanish (Mexico))",
+      "Grandma (Finnish (Finland))",
+      "Grandma (French (Canada))",
+      "Grandma (French (France))",
+      "Grandma (Italian (Italy))",
+      "Grandma (Japanese (Japan))",
+      "Grandma (Korean (South Korea))",
+      "Grandma (Portuguese (Brazil))",
+      "Grandma (Chinese (China mainland))",
+      "Grandma (Chinese (Taiwan))",
+      "Grandpa (German (Germany))",
+      "Grandpa (English (UK))",
+      "Grandpa (English (US))",
+      "Grandpa (Spanish (Spain))",
+      "Grandpa (Spanish (Mexico))",
+      "Grandpa (Finnish (Finland))",
+      "Grandpa (French (Canada))",
+      "Grandpa (French (France))",
+      "Grandpa (Italian (Italy))",
+      "Grandpa (Japanese (Japan))",
+      "Grandpa (Korean (South Korea))",
+      "Grandpa (Portuguese (Brazil))",
+      "Grandpa (Chinese (China mainland))",
+      "Grandpa (Chinese (Taiwan))",
+      "Jester",
+      "Ioana",
+      "Jacques",
+      "Joana",
+      "Junior",
+      "Kanya",
+      "Karen",
+      "Kathy",
+      "Kyoko",
+      "Lana",
+      "Laura",
+      "Lekha",
+      "Lesya",
+      "Linh",
+      "Luciana",
+      "Tünde",
+      "Meijia",
+      "Melina",
+      "Milena",
+      "Moira",
+      "Mónica",
+      "Montse",
+      "Nora",
+      "Ona",
+      "Organ",
+      "Paulina",
+      "Piya",
+      "Superstar",
+      "Ralph",
+      "Reed (German (Germany))",
+      "Reed (English (UK))",
+      "Reed (English (US))",
+      "Reed (Spanish (Spain))",
+      "Reed (Spanish (Mexico))",
+      "Reed (Finnish (Finland))",
+      "Reed (French (Canada))",
+      "Reed (Italian (Italy))",
+      "Reed (Japanese (Japan))",
+      "Reed (Korean (South Korea))",
+      "Reed (Portuguese (Brazil))",
+      "Reed (Chinese (China mainland))",
+      "Reed (Chinese (Taiwan))",
+      "Rishi",
+      "Rocko (German (Germany))",
+      "Rocko (English (UK))",
+      "Rocko (English (US))",
+      "Rocko (Spanish (Spain))",
+      "Rocko (Spanish (Mexico))",
+      "Rocko (Finnish (Finland))",
+      "Rocko (French (Canada))",
+      "Rocko (French (France))",
+      "Rocko (Italian (Italy))",
+      "Rocko (Japanese (Japan))",
+      "Rocko (Korean (South Korea))",
+      "Rocko (Portuguese (Brazil))",
+      "Rocko (Chinese (China mainland))",
+      "Rocko (Chinese (Taiwan))",
+      "Samantha (English (US))",
+      "Sandy (German (Germany))",
+      "Sandy (English (UK))",
+      "Sandy (English (US))",
+      "Sandy (Spanish (Spain))",
+      "Sandy (Spanish (Mexico))",
+      "Sandy (Finnish (Finland))",
+      "Sandy (French (Canada))",
+      "Sandy (French (France))",
+      "Sandy (Italian (Italy))",
+      "Sandy (Japanese (Japan))",
+      "Sandy (Korean (South Korea))",
+      "Sandy (Portuguese (Brazil))",
+      "Sandy (Chinese (China mainland))",
+      "Sandy (Chinese (Taiwan))",
+      "Sara",
+      "Satu",
+      "Shelley (German (Germany))",
+      "Shelley (English (UK))",
+      "Shelley (English (US))",
+      "Shelley (Spanish (Spain))",
+      "Shelley (Spanish (Mexico))",
+      "Shelley (Finnish (Finland))",
+      "Shelley (French (Canada))",
+      "Shelley (French (France))",
+      "Shelley (Italian (Italy))",
+      "Shelley (Japanese (Japan))",
+      "Shelley (Korean (South Korea))",
+      "Shelley (Portuguese (Brazil))",
+      "Shelley (Chinese (China mainland))",
+      "Shelley (Chinese (Taiwan))",
+      "Sinji",
+      "Tara",
+      "Tessa",
+      "Thomas",
+      "Tina",
+      "Tingting (Chinese (China mainland))",
+      "Trinoids",
+      "Vani",
+      "Whisper",
+      "Xander",
+      "Yelda",
+      "Yuna",
+      "Zarvox",
+      "Zosia",
+      "Zuzana"
+    ]
+  },
+  {
+    "id": "POST /api/voice/test",
+    "method": "POST",
+    "path": "/api/voice/test",
+    "request": {
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "text": "hello"
+      }
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {}
+  },
+  {
+    "id": "PUT /api/settings",
+    "method": "PUT",
+    "path": "/api/settings",
+    "request": {
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "theme": "night"
+      }
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "units": "imperial",
+      "theme": "night",
+      "routeMode": "fastest",
+      "autoRouteJob": true,
+      "suggestions": "ask",
+      "fuel": {
+        "enabled": true,
+        "thresholdPct": 25,
+        "prefer": "nearest"
+      },
+      "rest": {
+        "enabled": true,
+        "thresholdMin": 60,
+        "prefer": "any",
+        "planOnRoute": true,
+        "useSpareTime": true,
+        "durationMin": 600
+      },
+      "speeding": {
+        "enabled": true,
+        "toleranceMph": 5
+      },
+      "damage": {
+        "enabled": true,
+        "thresholdPct": 10
+      },
+      "actionPrompt": {
+        "enabled": true
+      },
+      "keepAwake": true,
+      "delivery": {
+        "windowHours": 5
+      },
+      "voice": {
+        "output": "pc",
+        "guidance": true,
+        "stops": true,
+        "suggestions": true,
+        "rate": 1,
+        "volume": 90,
+        "pcVoice": "",
+        "earlyM": 2000
+      },
+      "mapDlc": "owned",
+      "eta": {
+        "fuelStopMin": 15,
+        "serviceStopMin": 25,
+        "pointStopMin": 0,
+        "lightWaitSec": 15,
+        "stopSignWaitSec": 4
+      },
+      "junction": {
+        "autoZoom": true,
+        "leadSec": 15,
+        "lanes": true,
+        "vibrate": true
+      },
+      "camera": {
+        "enabled": true,
+        "autoOnReverse": true
+      },
+      "layouts": {},
+      "telltales": null,
+      "telltalesHideOff": false,
+      "buttons": [
+        "engine",
+        "light",
+        "hblight",
+        "flasher4way",
+        "lblinker",
+        "rblinker",
+        "wipers",
+        "parkingbrake",
+        "cruiectrl",
+        "horn",
+        "parking_cams",
+        "beacon"
+      ]
+    }
+  },
+  {
+    "id": "PUT /api/job/earliest",
+    "method": "PUT",
+    "path": "/api/job/earliest",
+    "request": {
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "earliest": 480
+      }
+    },
+    "status": 409,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "error": "No active job"
+    }
+  },
+  {
+    "id": "GET /sprites.json",
+    "method": "GET",
+    "path": "/sprites.json",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "triangle": {
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "is70": {
+        "x": 64,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "wld_frm_str": {
+        "x": 0,
+        "y": 64,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "flv_food_str": {
+        "x": 0,
+        "y": 96,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "syn_che_plnt": {
+        "x": 128,
+        "y": 0,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is29": {
+        "x": 128,
+        "y": 32,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "evg_frm": {
+        "x": 128,
+        "y": 96,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is680": {
+        "x": 192,
+        "y": 32,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "is80": {
+        "x": 0,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "equ_whs": {
+        "x": 64,
+        "y": 128,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "vor_oil_str1": {
+        "x": 64,
+        "y": 160,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "flv_food_pln": {
+        "x": 0,
+        "y": 192,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "tay_con_grg": {
+        "x": 128,
+        "y": 192,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "garc_train": {
+        "x": 0,
+        "y": 224,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is670": {
+        "x": 256,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "is35": {
+        "x": 256,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "jns_rail_wrk": {
+        "x": 128,
+        "y": 224,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "stopsign": {
+        "x": 256,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "hs_mkt": {
+        "x": 0,
+        "y": 256,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "nmq_min_plnt": {
+        "x": 128,
+        "y": 256,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "nmq_min_pln2": {
+        "x": 0,
+        "y": 288,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "jns_rail_str": {
+        "x": 128,
+        "y": 288,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gal_oil_gst": {
+        "x": 320,
+        "y": 0,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "nls_rd_wrk": {
+        "x": 320,
+        "y": 32,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is49": {
+        "x": 320,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "hf_wd_pln": {
+        "x": 320,
+        "y": 128,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gld_frm_grg": {
+        "x": 320,
+        "y": 160,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "nls_rd_svc": {
+        "x": 320,
+        "y": 192,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "st_met_whs": {
+        "x": 320,
+        "y": 224,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "nmq_min_str": {
+        "x": 320,
+        "y": 256,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "tay_con_sit2": {
+        "x": 320,
+        "y": 288,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "42p_pck_pln": {
+        "x": 0,
+        "y": 320,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is44": {
+        "x": 384,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "pt_trk_dlr": {
+        "x": 128,
+        "y": 320,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "frd_epw_sit": {
+        "x": 256,
+        "y": 320,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ok259a": {
+        "x": 256,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "tay_con_sit": {
+        "x": 0,
+        "y": 352,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ok3": {
+        "x": 0,
+        "y": 384,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "nmq_min_qry": {
+        "x": 128,
+        "y": 352,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "pnp_wd_pln": {
+        "x": 256,
+        "y": 352,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ch_wd_saw": {
+        "x": 64,
+        "y": 384,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is30": {
+        "x": 448,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "cal_car_pln": {
+        "x": 192,
+        "y": 384,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "cal_car_exp": {
+        "x": 320,
+        "y": 384,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ent_whs": {
+        "x": 64,
+        "y": 416,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gld_frm": {
+        "x": 192,
+        "y": 416,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "vp_epw_sit": {
+        "x": 320,
+        "y": 416,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ws_trk_dlr": {
+        "x": 0,
+        "y": 448,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "drh_mkt": {
+        "x": 128,
+        "y": 448,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "pic_mkt": {
+        "x": 256,
+        "y": 448,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gp_live_auc": {
+        "x": 384,
+        "y": 448,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "myr_wd_mkt": {
+        "x": 0,
+        "y": 480,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "az_gls_pln": {
+        "x": 128,
+        "y": 480,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is220": {
+        "x": 448,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "vor_oil_sit": {
+        "x": 256,
+        "y": 480,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "xtm_con_svc": {
+        "x": 384,
+        "y": 480,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ch_wd_hrv": {
+        "x": 512,
+        "y": 0,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "vor_oil_ref": {
+        "x": 512,
+        "y": 32,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is10": {
+        "x": 512,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "ccw_rd_grg": {
+        "x": 512,
+        "y": 128,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gm_food_str": {
+        "x": 512,
+        "y": 160,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is635": {
+        "x": 576,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "port_bea": {
+        "x": 512,
+        "y": 192,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ai_car_whs": {
+        "x": 512,
+        "y": 224,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "avs_met_sml": {
+        "x": 512,
+        "y": 256,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ali_car_dlr": {
+        "x": 512,
+        "y": 288,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is20": {
+        "x": 512,
+        "y": 320,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "usb_food_pln": {
+        "x": 512,
+        "y": 384,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ven_whs": {
+        "x": 512,
+        "y": 416,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "wal_mkt": {
+        "x": 512,
+        "y": 448,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "sht_mkt": {
+        "x": 512,
+        "y": 480,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "mr_cot_pln": {
+        "x": 0,
+        "y": 512,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "apx_met_wrk": {
+        "x": 128,
+        "y": 512,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "vp_epw_pln": {
+        "x": 256,
+        "y": 512,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is74": {
+        "x": 576,
+        "y": 320,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "stc_car_pln": {
+        "x": 384,
+        "y": 512,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "apx_met_whs": {
+        "x": 512,
+        "y": 512,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "rp_port": {
+        "x": 0,
+        "y": 544,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "vor_oil_str": {
+        "x": 128,
+        "y": 544,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "sil_met_pln": {
+        "x": 256,
+        "y": 544,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is72": {
+        "x": 448,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "sh_shp_mar": {
+        "x": 384,
+        "y": 544,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is55": {
+        "x": 448,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "is180": {
+        "x": 448,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "is280": {
+        "x": 448,
+        "y": 320,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "st_met_wrk": {
+        "x": 512,
+        "y": 544,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "mcc_frm_pln": {
+        "x": 0,
+        "y": 576,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "syn_che_plne": {
+        "x": 128,
+        "y": 576,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gre_con_dlr": {
+        "x": 256,
+        "y": 576,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is57": {
+        "x": 448,
+        "y": 384,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "bm_con_pln": {
+        "x": 384,
+        "y": 576,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "nls_rd_grg": {
+        "x": 512,
+        "y": 576,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "sh_shp_plnt": {
+        "x": 0,
+        "y": 608,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "apx_met_scr": {
+        "x": 128,
+        "y": 608,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "syn_che_str": {
+        "x": 256,
+        "y": 608,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "tay_con_sit1": {
+        "x": 384,
+        "y": 608,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ath_trk_dlr": {
+        "x": 512,
+        "y": 608,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is64": {
+        "x": 640,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "gm_food_plnt": {
+        "x": 0,
+        "y": 640,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "bn_farm": {
+        "x": 128,
+        "y": 640,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is40": {
+        "x": 640,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "ok7": {
+        "x": 640,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "sc_frm": {
+        "x": 256,
+        "y": 640,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gp_farm": {
+        "x": 384,
+        "y": 640,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "dc_car_dlr": {
+        "x": 512,
+        "y": 640,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "sc_frm_grg": {
+        "x": 0,
+        "y": 672,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "wp_oil_gst": {
+        "x": 128,
+        "y": 672,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is76": {
+        "x": 640,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "gpw_rd_grg": {
+        "x": 256,
+        "y": 672,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "bus40": {
+        "x": 640,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "ed_mkt": {
+        "x": 384,
+        "y": 672,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "aml_rail_wrk": {
+        "x": 512,
+        "y": 672,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "pns_con_whs": {
+        "x": 704,
+        "y": 0,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "pns_con_sit1": {
+        "x": 704,
+        "y": 32,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gm_chs_plnt": {
+        "x": 704,
+        "y": 64,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "re_train": {
+        "x": 704,
+        "y": 96,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "kw_trk_dlr": {
+        "x": 704,
+        "y": 128,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "cha_el_mkt": {
+        "x": 704,
+        "y": 160,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "wy212": {
+        "x": 704,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "aml_rail_str": {
+        "x": 704,
+        "y": 256,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is90": {
+        "x": 768,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "bus80": {
+        "x": 704,
+        "y": 288,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "nmq_min_svc": {
+        "x": 704,
+        "y": 352,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "tid_mkt": {
+        "x": 704,
+        "y": 384,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "apa_car_whs": {
+        "x": 704,
+        "y": 416,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "wy222": {
+        "x": 768,
+        "y": 288,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "gal_oil_str": {
+        "x": 704,
+        "y": 448,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "lum_car_dlr": {
+        "x": 704,
+        "y": 480,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is25": {
+        "x": 704,
+        "y": 512,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "bn_live_auc": {
+        "x": 704,
+        "y": 576,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "sg_whs": {
+        "x": 704,
+        "y": 608,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "avs_met_scr": {
+        "x": 704,
+        "y": 640,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "wy789": {
+        "x": 768,
+        "y": 512,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "gal_oil_sit": {
+        "x": 704,
+        "y": 672,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "wy89": {
+        "x": 640,
+        "y": 320,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "gal_oil_str1": {
+        "x": 0,
+        "y": 704,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "chm_che_plnt": {
+        "x": 128,
+        "y": 704,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "cm_min_qry": {
+        "x": 256,
+        "y": 704,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "hms_con_svc": {
+        "x": 384,
+        "y": 704,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "dg_wd_saw1": {
+        "x": 512,
+        "y": 704,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ut26": {
+        "x": 640,
+        "y": 384,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "is84": {
+        "x": 640,
+        "y": 448,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "ut172": {
+        "x": 640,
+        "y": 512,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "pns_con_grg": {
+        "x": 640,
+        "y": 704,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ut30": {
+        "x": 640,
+        "y": 576,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "cm_min_str": {
+        "x": 0,
+        "y": 736,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "cm_min_plnt": {
+        "x": 128,
+        "y": 736,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "chm_che_plns": {
+        "x": 256,
+        "y": 736,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is15": {
+        "x": 0,
+        "y": 768,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "pns_con_sit3": {
+        "x": 384,
+        "y": 736,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "dg_wd_hrv": {
+        "x": 512,
+        "y": 736,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "id55": {
+        "x": 64,
+        "y": 768,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "oh_con_hom": {
+        "x": 640,
+        "y": 736,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "pns_con_sit": {
+        "x": 128,
+        "y": 768,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "pns_con_sit2": {
+        "x": 256,
+        "y": 768,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "mon_farm": {
+        "x": 384,
+        "y": 768,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is8": {
+        "x": 832,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "ele_epw_svc": {
+        "x": 512,
+        "y": 768,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ele_epw_sit": {
+        "x": 640,
+        "y": 768,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "mon_food_pln": {
+        "x": 128,
+        "y": 800,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "cm_brx_pln": {
+        "x": 256,
+        "y": 800,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "chm_che_str": {
+        "x": 384,
+        "y": 800,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is5": {
+        "x": 832,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "lsf_crg_fwd": {
+        "x": 512,
+        "y": 800,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gal_oil_svc": {
+        "x": 640,
+        "y": 800,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is405": {
+        "x": 832,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "port_la": {
+        "x": 0,
+        "y": 832,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gal_oil_well": {
+        "x": 128,
+        "y": 832,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is82": {
+        "x": 832,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "is710": {
+        "x": 832,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "aport_pcc": {
+        "x": 256,
+        "y": 832,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "aro_oil_gst": {
+        "x": 384,
+        "y": 832,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "cal_farm_alm": {
+        "x": 512,
+        "y": 832,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "gal_oil_ref": {
+        "x": 640,
+        "y": 832,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is110": {
+        "x": 832,
+        "y": 320,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "wds_wst_whs": {
+        "x": 768,
+        "y": 832,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ai_car_pln": {
+        "x": 0,
+        "y": 864,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "dw_air_pln": {
+        "x": 128,
+        "y": 864,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "aport_lax": {
+        "x": 256,
+        "y": 864,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "aport_ult": {
+        "x": 384,
+        "y": 864,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ftf_food_pln": {
+        "x": 512,
+        "y": 864,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "hds_met_shp": {
+        "x": 640,
+        "y": 864,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "ws_trk_pln": {
+        "x": 768,
+        "y": 864,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "vor_oil_gst": {
+        "x": 896,
+        "y": 0,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is580": {
+        "x": 896,
+        "y": 32,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "is205": {
+        "x": 960,
+        "y": 32,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "vm_car_pln": {
+        "x": 896,
+        "y": 96,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "dg_wd_saw": {
+        "x": 896,
+        "y": 128,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is880": {
+        "x": 896,
+        "y": 160,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "vm_car_exp": {
+        "x": 896,
+        "y": 224,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "sf_port": {
+        "x": 896,
+        "y": 256,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "oak_port": {
+        "x": 896,
+        "y": 288,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is19": {
+        "x": 960,
+        "y": 160,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "pio_car_dlr": {
+        "x": 896,
+        "y": 320,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "wac_air_svc": {
+        "x": 896,
+        "y": 352,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "aport_phx": {
+        "x": 896,
+        "y": 384,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is17": {
+        "x": 896,
+        "y": 416,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "42p_print": {
+        "x": 896,
+        "y": 480,
+        "width": 128,
+        "height": 32,
+        "pixelRatio": 2
+      },
+      "is515": {
+        "x": 960,
+        "y": 416,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "nv225": {
+        "x": 896,
+        "y": 512,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us400": {
+        "x": 960,
+        "y": 512,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us75": {
+        "x": 896,
+        "y": 576,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us82": {
+        "x": 960,
+        "y": 576,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us34": {
+        "x": 896,
+        "y": 640,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us36": {
+        "x": 960,
+        "y": 640,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us275": {
+        "x": 896,
+        "y": 704,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us69": {
+        "x": 960,
+        "y": 704,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us54": {
+        "x": 896,
+        "y": 768,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us412": {
+        "x": 960,
+        "y": 768,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us64": {
+        "x": 896,
+        "y": 832,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us136": {
+        "x": 960,
+        "y": 832,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us70": {
+        "x": 832,
+        "y": 384,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us259": {
+        "x": 832,
+        "y": 448,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us71": {
+        "x": 832,
+        "y": 512,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us20": {
+        "x": 832,
+        "y": 576,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us59": {
+        "x": 832,
+        "y": 640,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us171": {
+        "x": 832,
+        "y": 704,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us84": {
+        "x": 832,
+        "y": 768,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us96": {
+        "x": 0,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us167": {
+        "x": 64,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us63": {
+        "x": 128,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us165": {
+        "x": 192,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us425": {
+        "x": 256,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us80": {
+        "x": 320,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us61": {
+        "x": 384,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us77": {
+        "x": 448,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us18": {
+        "x": 512,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us81": {
+        "x": 576,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "sd50": {
+        "x": 640,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us281": {
+        "x": 704,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us65": {
+        "x": 768,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us287": {
+        "x": 832,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us183": {
+        "x": 896,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us62": {
+        "x": 960,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us67": {
+        "x": 0,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us50": {
+        "x": 64,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us56": {
+        "x": 128,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us83": {
+        "x": 192,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us385": {
+        "x": 256,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us87": {
+        "x": 320,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us180": {
+        "x": 384,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us24": {
+        "x": 448,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "nm209": {
+        "x": 512,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "nm104": {
+        "x": 576,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us85": {
+        "x": 640,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "mo74": {
+        "x": 704,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us14": {
+        "x": 768,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "nm237": {
+        "x": 832,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "ne92": {
+        "x": 896,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us212": {
+        "x": 960,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us30": {
+        "x": 1024,
+        "y": 0,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us285": {
+        "x": 1024,
+        "y": 64,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us310": {
+        "x": 1024,
+        "y": 128,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us550": {
+        "x": 1024,
+        "y": 192,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "co13": {
+        "x": 1024,
+        "y": 256,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "co64": {
+        "x": 1024,
+        "y": 320,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us160": {
+        "x": 1024,
+        "y": 384,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us491": {
+        "x": 1024,
+        "y": 448,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us40": {
+        "x": 1024,
+        "y": 512,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "nm529": {
+        "x": 1024,
+        "y": 576,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us191": {
+        "x": 1024,
+        "y": 640,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us89": {
+        "x": 1024,
+        "y": 704,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us91": {
+        "x": 1024,
+        "y": 768,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us189": {
+        "x": 1024,
+        "y": 832,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us12": {
+        "x": 1024,
+        "y": 896,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us26": {
+        "x": 1024,
+        "y": 960,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us95": {
+        "x": 0,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us89a": {
+        "x": 64,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us2": {
+        "x": 128,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us101": {
+        "x": 192,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us6": {
+        "x": 256,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us395": {
+        "x": 320,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us93": {
+        "x": 384,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us163": {
+        "x": 448,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us60": {
+        "x": 512,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "us93alt": {
+        "x": 576,
+        "y": 1024,
+        "width": 64,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "il3": {
+        "x": 640,
+        "y": 1024,
+        "width": 62,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "il146": {
+        "x": 702,
+        "y": 1024,
+        "width": 62,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "il127": {
+        "x": 764,
+        "y": 1024,
+        "width": 62,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "il13": {
+        "x": 826,
+        "y": 1024,
+        "width": 62,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "nv376": {
+        "x": 888,
+        "y": 1024,
+        "width": 62,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "nv140": {
+        "x": 950,
+        "y": 1024,
+        "width": 62,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "nv305": {
+        "x": 1012,
+        "y": 1024,
+        "width": 62,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "nv319": {
+        "x": 1088,
+        "y": 0,
+        "width": 62,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "nv375": {
+        "x": 1088,
+        "y": 62,
+        "width": 62,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r58": {
+        "x": 1088,
+        "y": 124,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r190": {
+        "x": 1088,
+        "y": 186,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r15": {
+        "x": 1088,
+        "y": 248,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r120": {
+        "x": 1088,
+        "y": 310,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r86": {
+        "x": 1088,
+        "y": 372,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r14": {
+        "x": 1088,
+        "y": 434,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r126": {
+        "x": 1088,
+        "y": 496,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r1": {
+        "x": 1088,
+        "y": 558,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r78": {
+        "x": 1088,
+        "y": 620,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r299": {
+        "x": 1088,
+        "y": 682,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r180": {
+        "x": 1088,
+        "y": 744,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r44": {
+        "x": 1088,
+        "y": 806,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r145": {
+        "x": 1088,
+        "y": 868,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r99": {
+        "x": 1088,
+        "y": 930,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r132": {
+        "x": 1088,
+        "y": 992,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r36": {
+        "x": 0,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r108": {
+        "x": 59,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r152": {
+        "x": 118,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r198": {
+        "x": 177,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r4": {
+        "x": 236,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r273": {
+        "x": 295,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r121": {
+        "x": 354,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r269": {
+        "x": 413,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r37": {
+        "x": 472,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "ca_r17": {
+        "x": 531,
+        "y": 1088,
+        "width": 59,
+        "height": 62,
+        "pixelRatio": 2
+      },
+      "railcrossing": {
+        "x": 590,
+        "y": 1088,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "roadwork": {
+        "x": 650,
+        "y": 1088,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az389": {
+        "x": 710,
+        "y": 1088,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az99": {
+        "x": 770,
+        "y": 1088,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az77": {
+        "x": 830,
+        "y": 1088,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az98": {
+        "x": 890,
+        "y": 1088,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az87": {
+        "x": 950,
+        "y": 1088,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az90": {
+        "x": 1010,
+        "y": 1088,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az260": {
+        "x": 1070,
+        "y": 1088,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az64": {
+        "x": 1150,
+        "y": 0,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az95": {
+        "x": 1150,
+        "y": 60,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az303": {
+        "x": 1150,
+        "y": 120,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az97": {
+        "x": 1150,
+        "y": 180,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az66": {
+        "x": 1150,
+        "y": 240,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "az96": {
+        "x": 1150,
+        "y": 300,
+        "width": 60,
+        "height": 60,
+        "pixelRatio": 2
+      },
+      "trafficlight": {
+        "x": 1150,
+        "y": 360,
+        "width": 48,
+        "height": 64,
+        "pixelRatio": 2
+      },
+      "aqv_shp_mar": {
+        "x": 0,
+        "y": 1150,
+        "width": 100,
+        "height": 30,
+        "pixelRatio": 2
+      },
+      "18w_trl_svc": {
+        "x": 100,
+        "y": 1150,
+        "width": 97,
+        "height": 30,
+        "pixelRatio": 2
+      },
+      "eg_che_str": {
+        "x": 197,
+        "y": 1150,
+        "width": 98,
+        "height": 29,
+        "pixelRatio": 2
+      },
+      "dri_oil_gst": {
+        "x": 0,
+        "y": 1180,
+        "width": 94,
+        "height": 30,
+        "pixelRatio": 2
+      },
+      "fb_farm_pln": {
+        "x": 94,
+        "y": 1180,
+        "width": 94,
+        "height": 30,
+        "pixelRatio": 2
+      },
+      "fb_farm_mkt": {
+        "x": 188,
+        "y": 1180,
+        "width": 94,
+        "height": 30,
+        "pixelRatio": 2
+      },
+      "bit_rd_grg": {
+        "x": 295,
+        "y": 1150,
+        "width": 98,
+        "height": 28,
+        "pixelRatio": 2
+      },
+      "bit_rd_svc": {
+        "x": 393,
+        "y": 1150,
+        "width": 98,
+        "height": 28,
+        "pixelRatio": 2
+      },
+      "bit_rd_wrk": {
+        "x": 491,
+        "y": 1150,
+        "width": 98,
+        "height": 28,
+        "pixelRatio": 2
+      },
+      "pho_oil_gst": {
+        "x": 282,
+        "y": 1180,
+        "width": 89,
+        "height": 30,
+        "pixelRatio": 2
+      },
+      "ant_con_pln": {
+        "x": 589,
+        "y": 1150,
+        "width": 95,
+        "height": 28,
+        "pixelRatio": 2
+      },
+      "grp_oil_gst": {
+        "x": 684,
+        "y": 1150,
+        "width": 95,
+        "height": 28,
+        "pixelRatio": 2
+      },
+      "hau_oil_gst": {
+        "x": 779,
+        "y": 1150,
+        "width": 94,
+        "height": 28,
+        "pixelRatio": 2
+      },
+      "blo_frm_str": {
+        "x": 873,
+        "y": 1150,
+        "width": 94,
+        "height": 28,
+        "pixelRatio": 2
+      },
+      "tch_el_pln": {
+        "x": 967,
+        "y": 1150,
+        "width": 98,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "wan_car_dlr": {
+        "x": 371,
+        "y": 1180,
+        "width": 84,
+        "height": 30,
+        "pixelRatio": 2
+      },
+      "pcp_car_whs": {
+        "x": 1065,
+        "y": 1150,
+        "width": 95,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "mwm_wst_whs": {
+        "x": 455,
+        "y": 1180,
+        "width": 84,
+        "height": 28,
+        "pixelRatio": 2
+      },
+      "elm_whs": {
+        "x": 539,
+        "y": 1180,
+        "width": 95,
+        "height": 24,
+        "pixelRatio": 2
+      },
+      "sb_whs": {
+        "x": 634,
+        "y": 1180,
+        "width": 96,
+        "height": 23,
+        "pixelRatio": 2
+      },
+      "naf_oil_gst": {
+        "x": 1210,
+        "y": 0,
+        "width": 83,
+        "height": 24,
+        "pixelRatio": 2
+      },
+      "trs_whs": {
+        "x": 730,
+        "y": 1180,
+        "width": 97,
+        "height": 20,
+        "pixelRatio": 2
+      },
+      "gas_che_str": {
+        "x": 827,
+        "y": 1180,
+        "width": 94,
+        "height": 19,
+        "pixelRatio": 2
+      },
+      "dyn_car_pln": {
+        "x": 921,
+        "y": 1180,
+        "width": 99,
+        "height": 14,
+        "pixelRatio": 2
+      },
+      "gas_ico": {
+        "x": 1210,
+        "y": 24,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "parking_ico": {
+        "x": 1236,
+        "y": 24,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "weigh_station_ico": {
+        "x": 1262,
+        "y": 24,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "viewpoint": {
+        "x": 1210,
+        "y": 50,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "photo_sight_captured": {
+        "x": 1236,
+        "y": 50,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "toll_ico": {
+        "x": 1262,
+        "y": 50,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "garage_large_ico": {
+        "x": 1210,
+        "y": 76,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "service_ico": {
+        "x": 1236,
+        "y": 76,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "dealer_ico": {
+        "x": 1262,
+        "y": 76,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "recruitment_ico": {
+        "x": 1210,
+        "y": 102,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "agri_check": {
+        "x": 1236,
+        "y": 102,
+        "width": 26,
+        "height": 26,
+        "pixelRatio": 2
+      },
+      "dot": {
+        "x": 1262,
+        "y": 102,
+        "width": 20,
+        "height": 20,
+        "pixelRatio": 2
+      },
+      "dotdot": {
+        "x": 1210,
+        "y": 128,
+        "width": 20,
+        "height": 20,
+        "pixelRatio": 2
+      }
+    }
+  },
+  {
+    "id": "GET /api/settings (demo)",
+    "method": "GET",
+    "path": "/api/settings",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "units": "imperial",
+      "theme": "night",
+      "routeMode": "fastest",
+      "autoRouteJob": true,
+      "suggestions": "ask",
+      "fuel": {
+        "enabled": true,
+        "thresholdPct": 25,
+        "prefer": "nearest"
+      },
+      "rest": {
+        "enabled": true,
+        "thresholdMin": 60,
+        "prefer": "any",
+        "planOnRoute": true,
+        "useSpareTime": true,
+        "durationMin": 600
+      },
+      "speeding": {
+        "enabled": true,
+        "toleranceMph": 5
+      },
+      "damage": {
+        "enabled": true,
+        "thresholdPct": 10
+      },
+      "actionPrompt": {
+        "enabled": true
+      },
+      "keepAwake": true,
+      "delivery": {
+        "windowHours": 5
+      },
+      "voice": {
+        "output": "pc",
+        "guidance": true,
+        "stops": true,
+        "suggestions": true,
+        "rate": 1,
+        "volume": 90,
+        "pcVoice": "",
+        "earlyM": 2000
+      },
+      "mapDlc": "owned",
+      "eta": {
+        "fuelStopMin": 15,
+        "serviceStopMin": 25,
+        "pointStopMin": 0,
+        "lightWaitSec": 15,
+        "stopSignWaitSec": 4
+      },
+      "junction": {
+        "autoZoom": true,
+        "leadSec": 15,
+        "lanes": true,
+        "vibrate": true
+      },
+      "camera": {
+        "enabled": true,
+        "autoOnReverse": true
+      },
+      "layouts": {},
+      "telltales": null,
+      "telltalesHideOff": false,
+      "buttons": [
+        "engine",
+        "light",
+        "hblight",
+        "flasher4way",
+        "lblinker",
+        "rblinker",
+        "wipers",
+        "parkingbrake",
+        "cruiectrl",
+        "horn",
+        "parking_cams",
+        "beacon"
+      ]
+    }
+  },
+  {
+    "id": "GET /api/connect",
+    "method": "GET",
+    "path": "/api/connect",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "urls": [
+        "http://192.168.3.3:18082"
+      ],
+      "plugin": true
+    }
+  },
+  {
+    "id": "GET /api/meta",
+    "method": "GET",
+    "path": "/api/meta",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "bounds": [
+        -124.24982285020772,
+        31.398835111237997,
+        -109.17129061537193,
+        41.997786426640666
+      ],
+      "mapMPerGameM": 19.75531804889954,
+      "laneM": 4.5
+    }
+  },
+  {
+    "id": "POST /api/suggest",
+    "method": "POST",
+    "path": "/api/suggest",
+    "request": {
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "kind": "fuel"
+      }
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "name": "Fuel station",
+      "lngLat": [
+        -120.3029347086802,
+        34.74293984769424
+      ],
+      "facilities": [
+        "gas_ico"
+      ],
+      "distance": 2268.2,
+      "duration": 92.24979850161648,
+      "detour": 187.27962087515152
+    }
+  }
+]

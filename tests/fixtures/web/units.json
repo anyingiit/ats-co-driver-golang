@@ -1,0 +1,6 @@
+{
+  "route.distance": "display",
+  "routeStep.distance": "physical",
+  "game.time": "game-minute",
+  "suggestion.detour": "game-second"
+}

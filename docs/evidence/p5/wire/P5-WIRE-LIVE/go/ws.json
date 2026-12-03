@@ -1,0 +1,5373 @@
+[
+  {
+    "type": "hello",
+    "body": {
+      "route": null,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "suggestion": null,
+      "type": "hello"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  },
+  {
+    "type": "state",
+    "body": {
+      "ch": {
+        "game.time": 22884,
+        "job.cargo.damage": 0.0001454,
+        "local.scale": 20,
+        "rest.stop": 822,
+        "truck.battery.voltage": 13.72,
+        "truck.brake.parking": false,
+        "truck.cruise_control": 0,
+        "truck.dashboard.backlight": 0.7519,
+        "truck.displayed.gear": 11,
+        "truck.effective.brake": 0,
+        "truck.effective.steering": 0.0001653,
+        "truck.effective.throttle": 1.401e-45,
+        "truck.electric.enabled": true,
+        "truck.engine.enabled": true,
+        "truck.engine.gear": 11,
+        "truck.engine.rpm": 1198,
+        "truck.fuel.amount": 755.1,
+        "truck.fuel.consumption.average": 0.4032,
+        "truck.fuel.range": 1534,
+        "truck.fuel.warning": false,
+        "truck.hazard.warning": false,
+        "truck.lblinker": false,
+        "truck.light.beacon": false,
+        "truck.light.beam.high": false,
+        "truck.light.beam.low": false,
+        "truck.light.brake": false,
+        "truck.light.parking": false,
+        "truck.light.reverse": false,
+        "truck.navigation.distance": 832200,
+        "truck.navigation.speed.limit": 20.12,
+        "truck.navigation.time": 36410,
+        "truck.odometer": 104100,
+        "truck.oil.temperature": 83.62,
+        "truck.rblinker": false,
+        "truck.speed": 22,
+        "truck.water.temperature": 57.66,
+        "truck.wear.cabin": 0.05278,
+        "truck.wear.chassis": 0.06597,
+        "truck.wear.engine": 0.002913,
+        "truck.wear.transmission": 0.001959,
+        "truck.wear.wheels": 0.2751,
+        "truck.wipers": false,
+        "truck.world.placement": {
+          "pos": [
+            -111504.519,
+            10.003,
+            8978.249
+          ],
+          "rot": [
+            0.159,
+            -0.00065,
+            -0.00001
+          ]
+        }
+      },
+      "clock": {
+        "gameMinute": 22884
+      },
+      "damage": {
+        "cabin": 0.05278,
+        "cargo": 0.0001454,
+        "chassis": 0.06597,
+        "engine": 0.002913,
+        "transmission": 0.001959,
+        "wheels": 0.2751
+      },
+      "fuel": {
+        "amount": 755.1,
+        "pct": 83.9,
+        "rangeM": 1534
+      },
+      "game": "ats 1.8",
+      "job": {
+        "cargoDamage": 0.0001454
+      },
+      "paused": false,
+      "posBearing": -72.58,
+      "settings": {
+        "controls": {
+          "engine": true,
+          "refuel": true
+        },
+        "mapDlc": [],
+        "routeMode": "fastest",
+        "suggestions": {
+          "actionPrompt": {
+            "enabled": true
+          },
+          "damage": {
+            "enabled": true,
+            "threshold": 0.05
+          },
+          "fuel": {
+            "enabled": true,
+            "prefer": "cheapest",
+            "threshold": 0.25
+          },
+          "mode": "ask",
+          "rest": {
+            "enabled": true,
+            "prefer": "any",
+            "threshold": 0.25
+          }
+        },
+        "theme": "night",
+        "units": {
+          "distance": "metric",
+          "temperature": "celsius"
+        },
+        "voice": {
+          "events": {
+            "arrived": true,
+            "guidance": true,
+            "suggestions": true
+          },
+          "output": "device",
+          "rate": 1,
+          "volume": 1
+        }
+      },
+      "truck": {
+        "electricOn": false,
+        "engineOn": false,
+        "odometer": 104100,
+        "speedMps": 22
+      },
+      "type": "state"
+    }
+  }
+]

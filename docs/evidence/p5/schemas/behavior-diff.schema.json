@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ats-co-driver.local/p5/behavior-diff.schema.json",
+  "title": "P5 behavior-diff result",
+  "type": "object",
+  "required": [
+    "$schema",
+    "rulesVersion",
+    "tolerancesVersion",
+    "legacy",
+    "candidate",
+    "windowMs",
+    "status",
+    "checks",
+    "summary",
+    "differences"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "p5/behavior-diff/v1"
+    },
+    "rulesVersion": {
+      "type": "string"
+    },
+    "tolerancesVersion": {
+      "type": "string"
+    },
+    "generatedBy": {
+      "type": "string"
+    },
+    "legacy": {
+      "type": "string"
+    },
+    "candidate": {
+      "type": "string"
+    },
+    "windowMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "total",
+          "diffs"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "states",
+              "routes",
+              "events"
+            ]
+          },
+          "total": {
+            "type": "integer"
+          },
+          "diffs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/diff"
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total",
+        "differences",
+        "states",
+        "routes",
+        "events"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer"
+        },
+        "differences": {
+          "type": "integer"
+        },
+        "states": {
+          "type": "integer"
+        },
+        "routes": {
+          "type": "integer"
+        },
+        "events": {
+          "type": "integer"
+        }
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diff"
+      }
+    }
+  },
+  "$defs": {
+    "diff": {
+      "type": "object",
+      "required": [
+        "path",
+        "reason"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "legacy": {},
+        "candidate": {},
+        "windowMs": {
+          "type": "integer"
+        },
+        "deltaMs": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

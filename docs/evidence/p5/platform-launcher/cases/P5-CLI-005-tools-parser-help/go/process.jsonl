@@ -1,0 +1,4 @@
+{"schema":"p5-process-trace/v1","elapsedMs":0,"event":"spawn","detail":{"impl":"go","cmd":"ats-co-driver","args":["tools","parser","--help"],"cwd":"/Users/user_laptop/Workspace/ats-co-driver"}}
+{"schema":"p5-process-trace/v1","elapsedMs":14,"event":"stdout","detail":"ATS Co-Driver parser"}
+{"schema":"p5-process-trace/v1","elapsedMs":14,"event":"stdout","detail":"Usage: ats-co-driver tools parser -i <game-dir> -o <out-dir> [-m defs|icons|all] [--no-includeDlc] [--dryRun]"}
+{"schema":"p5-process-trace/v1","elapsedMs":15,"event":"exit","detail":{"code":0,"signal":null}}

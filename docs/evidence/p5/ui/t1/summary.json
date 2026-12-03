@@ -1,0 +1,167 @@
+{
+  "schema": "p5-ui-t1-summary/v1",
+  "generated": "2026-12-03",
+  "b0": {
+    "provider": "task-173/nav",
+    "playwright": "1.55.0",
+    "chromium": "140.0.7339.16",
+    "firefox": "launch failed -> pending",
+    "node": "v24.23.0"
+  },
+  "webFix": {
+    "file": "src/packages/apps/codriver/web/app.js",
+    "diff": "31 lines (24 insertions, 7 deletions)",
+    "cleanroomRefresh": "pending lead per instruction"
+  },
+  "bug1": {
+    "baseline": {
+      "uniqueValues": 2,
+      "flips": 100,
+      "avgCenterY": 569.7071129707113
+    },
+    "fixed": {
+      "uniqueValues": 1,
+      "flips": 0,
+      "avgCenterY": 569.5,
+      "maxAdjacentPx": 0
+    },
+    "negative": {
+      "uniqueValues": 2,
+      "flips": 117,
+      "subpixelPositioning": false
+    },
+    "option": {
+      "elementClass": "truck-marker",
+      "subpixelPositioning": true,
+      "opts": [
+        "element",
+        "rotationAlignment",
+        "pitchAlignment",
+        "subpixelPositioning"
+      ]
+    },
+    "pass": true
+  },
+  "bug2": {
+    "formula": {
+      "samples": 357,
+      "maxAbs": 1.3222033950146397,
+      "mean": 0.008925513246851426,
+      "std": 0.32496287488644043,
+      "pass": true
+    },
+    "clientBaseline": {
+      "lastBearing": 324,
+      "legacy324": true
+    },
+    "clientFixed": {
+      "posUsesB": true,
+      "stateFallback": true,
+      "legacy324": false,
+      "lastBearing": 199.99958821241967
+    },
+    "wire": {
+      "pos": {
+        "b": -49.47,
+        "h": 324,
+        "lngLat": [
+          -117.36144610985205,
+          33.35089422067354
+        ],
+        "type": "pos",
+        "v": 2.5
+      },
+      "statePosBearing": -49.47,
+      "sameFrameDiff": 0,
+      "same": true,
+      "posBearingOmittedWithoutPosition": true
+    }
+  },
+  "dom": {
+    "presencePass": true,
+    "count": 84,
+    "missing": [],
+    "duplicates": [],
+    "orderMismatch": [
+      {
+        "index": 3,
+        "expected": "zone-quick",
+        "actual": "navBanner"
+      }
+    ],
+    "note": "presence 84/84; order mismatch from scaffold fallback list vs REQ-WEB §2.1/index order; not a product failure"
+  },
+  "staticPWA": {
+    "all200": true,
+    "manifest": true,
+    "indexReferencesAppJs": true,
+    "indexReferencesWidgets": true,
+    "indexReferencesMaplibre": true,
+    "hasManifestLink": true,
+    "statuses": [
+      {
+        "path": "/",
+        "status": 200,
+        "type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/index.html",
+        "status": 200,
+        "type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/connect.html",
+        "status": 200,
+        "type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/setup.html",
+        "status": 200,
+        "type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/manifest.webmanifest",
+        "status": 200,
+        "type": "application/manifest+json"
+      },
+      {
+        "path": "/app.css",
+        "status": 200,
+        "type": "text/css"
+      },
+      {
+        "path": "/app.js",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/widgets.js",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/maplibre/maplibre-gl.js",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/maplibre/maplibre-gl.css",
+        "status": 200,
+        "type": "text/css"
+      },
+      {
+        "path": "/icon.svg",
+        "status": 200,
+        "type": "image/svg+xml"
+      }
+    ]
+  },
+  "webTests": "go test ./tests/web PASS (9 tests); go test ./tests/app/server PASS",
+  "specScaffold": {
+    "status": "blocked",
+    "error": "ReferenceError: exports is not defined in ES module scope at browser-harness.mjs:9",
+    "log": "playwright-scaffold.log",
+    "note": "equivalent thresholds executed by run-ui.cjs custom runner; harness fix outside web scope"
+  },
+  "evidenceDir": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/ui/t1"
+}

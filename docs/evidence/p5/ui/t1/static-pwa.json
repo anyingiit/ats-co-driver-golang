@@ -1,0 +1,176 @@
+{
+  "scenario": "static-pwa",
+  "server": "http://127.0.0.1:58552",
+  "results": [
+    {
+      "path": "/",
+      "finalUrl": "http://127.0.0.1:58552/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 7595,
+      "sha256": "d657bebf118fb51474c2f447074a378b69d5efdc2bee828d9eb21bec53e247e9"
+    },
+    {
+      "path": "/index.html",
+      "finalUrl": "http://127.0.0.1:58552/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 7595,
+      "sha256": "d657bebf118fb51474c2f447074a378b69d5efdc2bee828d9eb21bec53e247e9"
+    },
+    {
+      "path": "/connect.html",
+      "finalUrl": "http://127.0.0.1:58552/connect.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 5707,
+      "sha256": "a6f0edc4ae6bdf609173c60dfeddd206ba9fe263838b66bd8c3eb5eba5317db3"
+    },
+    {
+      "path": "/setup.html",
+      "finalUrl": "http://127.0.0.1:58552/setup.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 5806,
+      "sha256": "65b0716c77bc62fe2d816beb7bb77480c5d5abb08428d51277ea072cd8a9629c"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "finalUrl": "http://127.0.0.1:58552/manifest.webmanifest",
+      "status": 200,
+      "contentType": "application/manifest+json",
+      "bytes": 303,
+      "sha256": "64993e999c4c1e0760bae1584503b788229991e774942e366cea9dbc4f3c6ef0"
+    },
+    {
+      "path": "/app.css",
+      "finalUrl": "http://127.0.0.1:58552/app.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 44594,
+      "sha256": "156629ff946ca63e9117ecd07c0487592fe1b06e7d18525ca8eca4bfa54ecd30"
+    },
+    {
+      "path": "/app.js",
+      "finalUrl": "http://127.0.0.1:58552/app.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 74268,
+      "sha256": "e9eee46ed4bae21bbb6641fd6ad9227e96640a6bbc5be93eacb14def792c816a"
+    },
+    {
+      "path": "/widgets.js",
+      "finalUrl": "http://127.0.0.1:58552/widgets.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 48941,
+      "sha256": "27d4637c988de48c8203e13707f87141e9cefcb7f861f6e91582d6635524b72b"
+    },
+    {
+      "path": "/maplibre/maplibre-gl.js",
+      "finalUrl": "http://127.0.0.1:58552/maplibre/maplibre-gl.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 1022148,
+      "sha256": "bc7101606a893f9018ac4a0d27f7de07d00fb3852231951fcf3dd900796ddfd7"
+    },
+    {
+      "path": "/maplibre/maplibre-gl.css",
+      "finalUrl": "http://127.0.0.1:58552/maplibre/maplibre-gl.css",
+      "status": 200,
+      "contentType": "text/css",
+      "bytes": 69541,
+      "sha256": "e4711ce4f6225070a859c7a40dc4d2e4e1ab76a5c71a12b4a65227ed2bf362fd"
+    },
+    {
+      "path": "/icon.svg",
+      "finalUrl": "http://127.0.0.1:58552/icon.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "bytes": 295,
+      "sha256": "59337f3de092a1b5148e74c867b769b800d06b64dd3c183c4290a3705bec049e"
+    }
+  ],
+  "manifest": {
+    "name": "ATS Co-Driver",
+    "short_name": "Co-Driver",
+    "start_url": "/",
+    "display": "fullscreen",
+    "orientation": "any",
+    "background_color": "#0b0f14",
+    "theme_color": "#0b0f14",
+    "icons": [
+      {
+        "src": "icon.svg",
+        "sizes": "any",
+        "type": "image/svg+xml",
+        "purpose": "any maskable"
+      }
+    ]
+  },
+  "checks": {
+    "all200": true,
+    "manifest": true,
+    "indexReferencesAppJs": true,
+    "indexReferencesWidgets": true,
+    "indexReferencesMaplibre": true,
+    "hasManifestLink": true,
+    "statuses": [
+      {
+        "path": "/",
+        "status": 200,
+        "type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/index.html",
+        "status": 200,
+        "type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/connect.html",
+        "status": 200,
+        "type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/setup.html",
+        "status": 200,
+        "type": "text/html; charset=utf-8"
+      },
+      {
+        "path": "/manifest.webmanifest",
+        "status": 200,
+        "type": "application/manifest+json"
+      },
+      {
+        "path": "/app.css",
+        "status": 200,
+        "type": "text/css"
+      },
+      {
+        "path": "/app.js",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/widgets.js",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/maplibre/maplibre-gl.js",
+        "status": 200,
+        "type": "text/javascript; charset=utf-8"
+      },
+      {
+        "path": "/maplibre/maplibre-gl.css",
+        "status": 200,
+        "type": "text/css"
+      },
+      {
+        "path": "/icon.svg",
+        "status": 200,
+        "type": "image/svg+xml"
+      }
+    ]
+  }
+}

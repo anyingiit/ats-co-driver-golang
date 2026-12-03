@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:29101) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29101) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium-desktop] › src/scripts/p5/ui/specs/bug2-bearing.spec.ts:24:3 › BUG-2 bearing convergence (scaffold) › TBD-BUG-2a gamma formula constants (ATS/ETS2) (3ms)
+  ✓  2 [chromium-desktop] › src/scripts/p5/ui/specs/bug2-bearing.spec.ts:33:3 › BUG-2 bearing convergence (scaffold) › TBD-BUG-2b 357 straight samples residual (<1.5deg, mean<=0.10, std<=0.60) (2ms)
+
+  2 passed (276ms)

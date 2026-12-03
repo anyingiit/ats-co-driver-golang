@@ -1,0 +1,15 @@
+{
+  "$comment": "Clean-room interface compile baseline (ADR-016). Language-neutral TS declarations only; no product source.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "exactOptionalPropertyTypes": false
+  },
+  "include": [
+    "*.ts"
+  ]
+}

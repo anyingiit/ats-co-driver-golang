@@ -1,0 +1,17 @@
+{
+  "schema": "telemetry-straight/v1",
+  "description": "Real telemetry samples extracted from the user plugin.log (sanitized to position/heading/speed only; no game assets). straightPairs = consecutive 1 Hz straight-driving pairs (heading change < 1.5 deg); fastFrames = frames with truck speed >= 15 m/s. ADR-020 D2: <=5MB seal.",
+  "source": "~/Library/Application Support/ATS Co-Driver/logs/plugin.log (user gameplay telemetry only)",
+  "filters": {
+    "straightHeadingChangeDeg": 1.5,
+    "fastSpeedMps": 15,
+    "snapRateHz": 1
+  },
+  "counts": {
+    "snapFrames": 0,
+    "straightPairs": 0,
+    "fastFrames": 0
+  },
+  "straightPairs": [],
+  "fastFrames": []
+}

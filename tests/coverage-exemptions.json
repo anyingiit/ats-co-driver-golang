@@ -1,0 +1,8 @@
+{
+  "$schema": "p4-coverage-exemptions/v1",
+  "generated": "2026-12-03",
+  "adr": "ADR-022 D-P4-05",
+  "policy": "statement/line/function 100%; branch(block) >=95% + explicit exemptions. P4-W5b reached 100% block coverage with injected Runtime.Exec/Kind seams; no exemption needed.",
+  "instrumentation": "go test <each of internal/platform, internal/launcher, internal/cli, tests/app/platform, tests/app/launcher> -coverpkg=./internal/platform/...,./internal/launcher/...,./internal/cli/... -coverprofile=...; profiles merged by union (max count) then go tool cover -func => 100.0% (1071/1071 statements, 780/780 blocks)",
+  "exemptions": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "P5-CLI-003-unknown-subcommand",
+  "kind": "cli",
+  "args": [
+    "bogus"
+  ],
+  "legacyArgs": [
+    "bogus"
+  ],
+  "goArgs": [
+    "bogus"
+  ],
+  "readyRegex": "ready: open",
+  "timeoutMs": 4000,
+  "http": [],
+  "env": {
+    "CODRIVER_TEST_MODE": "1",
+    "CODRIVER_NO_BROWSER": "1",
+    "CODRIVER_PORT": "60097"
+  },
+  "port": 60097,
+  "homeLinks": {},
+  "homeDirs": [],
+  "homeFiles": {}
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "p3-golden/v1",
+  "status": "filled",
+  "source": "official SDK event ABI: configuration ids truck/job; gameplay job.delivered/player.fined (P7-E2 host_run)",
+  "events": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "config_ids": [
+    "truck",
+    "job"
+  ],
+  "gameplay_ids": [
+    "job.delivered",
+    "player.fined"
+  ],
+  "entries": [
+    {
+      "id": "truck",
+      "attrs": [
+        "brand",
+        "name",
+        "fuel.capacity",
+        "gears.forward"
+      ]
+    },
+    {
+      "id": "job",
+      "attrs": [
+        "cargo.accessory.id"
+      ]
+    },
+    {
+      "id": "job.delivered",
+      "kind": "gameplay"
+    },
+    {
+      "id": "player.fined",
+      "kind": "gameplay"
+    }
+  ]
+}

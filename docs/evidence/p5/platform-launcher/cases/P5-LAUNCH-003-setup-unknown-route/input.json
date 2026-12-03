@@ -1,0 +1,25 @@
+{
+  "id": "P5-LAUNCH-003-setup-unknown-route",
+  "kind": "setup",
+  "args": [],
+  "legacyArgs": [],
+  "goArgs": [],
+  "readyRegex": "setup: open",
+  "timeoutMs": 12000,
+  "http": [
+    {
+      "method": "GET",
+      "path": "/nope",
+      "expect": 200
+    }
+  ],
+  "env": {
+    "CODRIVER_TEST_MODE": "1",
+    "CODRIVER_NO_BROWSER": "1",
+    "CODRIVER_PORT": "60931"
+  },
+  "port": 60931,
+  "homeLinks": {},
+  "homeDirs": [],
+  "homeFiles": {}
+}

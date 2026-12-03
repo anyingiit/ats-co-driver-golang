@@ -1,0 +1,58 @@
+{
+  "schema": "p5-tape/v1",
+  "case": "P5-CLI-001-version",
+  "impl": "go",
+  "kind": "cli",
+  "durationMs": 10,
+  "command": {
+    "cmd": "ats-co-driver",
+    "args": [
+      "--version"
+    ]
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "ready": {
+    "ok": false,
+    "line": null
+  },
+  "http": [],
+  "stdoutFile": "stdout.txt",
+  "stderrFile": "stderr.txt",
+  "events": [
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 0,
+      "event": "spawn",
+      "detail": {
+        "impl": "go",
+        "cmd": "ats-co-driver",
+        "args": [
+          "--version"
+        ],
+        "cwd": "/Users/user_laptop/Workspace/ats-co-driver"
+      }
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 8,
+      "event": "stdout",
+      "detail": "ATS Co-Driver 1.0.4-dev"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 9,
+      "event": "exit",
+      "detail": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "fs": {
+    "before": "fs-before.jsonl",
+    "after": "fs-after.jsonl"
+  }
+}

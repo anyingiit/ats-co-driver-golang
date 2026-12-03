@@ -1,0 +1,20 @@
+{
+  "schema": "p5/container/v2",
+  "platform": "macOS",
+  "p1": {
+    "zip": "/tmp/p5-t3/pristine-legacy/ATS-Co-Driver-1.0.4-macOS.zip",
+    "sha256": "c83c891e06046db85c69a5c5d12ef8571534cbb688550d4258cd2265c1ed405f",
+    "unpackRoot": "ATS Co-Driver 1.0.4",
+    "entries": 865,
+    "__MACOSX": true
+  },
+  "go": {
+    "zip": "/tmp/p5-t3/go1/ATS-Co-Driver-1.0.4-macOS.zip",
+    "sha256": "41985c9993b9b0d8311d1e73a90a1ba3032f6d5bdec768d9960c4ca956e53905",
+    "unpackRoot": "ATS Co-Driver 1.0.4",
+    "entries": 372,
+    "__MACOSX": false
+  },
+  "normalization": "DB-17: container bytes/timestamps not compared; unpack tree compare; __MACOSX excluded; staging root name must match",
+  "status": "PASS"
+}

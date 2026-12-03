@@ -1,0 +1,72 @@
+{
+  "triangle": {
+    "x": 0,
+    "y": 0,
+    "width": 64,
+    "height": 64,
+    "pixelRatio": 2
+  },
+  "stopsign": {
+    "x": 64,
+    "y": 0,
+    "width": 64,
+    "height": 64,
+    "pixelRatio": 2
+  },
+  "railcrossing": {
+    "x": 0,
+    "y": 64,
+    "width": 60,
+    "height": 60,
+    "pixelRatio": 2
+  },
+  "roadwork": {
+    "x": 60,
+    "y": 64,
+    "width": 60,
+    "height": 60,
+    "pixelRatio": 2
+  },
+  "parking_ico": {
+    "x": 128,
+    "y": 0,
+    "width": 60,
+    "height": 60,
+    "pixelRatio": 2
+  },
+  "service_ico": {
+    "x": 128,
+    "y": 60,
+    "width": 60,
+    "height": 60,
+    "pixelRatio": 2
+  },
+  "trafficlight": {
+    "x": 0,
+    "y": 124,
+    "width": 48,
+    "height": 64,
+    "pixelRatio": 2
+  },
+  "dot": {
+    "x": 48,
+    "y": 124,
+    "width": 20,
+    "height": 20,
+    "pixelRatio": 2
+  },
+  "dotdot": {
+    "x": 68,
+    "y": 124,
+    "width": 20,
+    "height": 20,
+    "pixelRatio": 2
+  },
+  "gas_ico": {
+    "x": 88,
+    "y": 124,
+    "width": 20,
+    "height": 20,
+    "pixelRatio": 2
+  }
+}

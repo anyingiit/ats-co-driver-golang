@@ -1,0 +1,127 @@
+{
+  "$schema": "golden/uid-vectors/v1",
+  "description": "bigint UID text codec vectors: canonical lowercase hex + decimal roundtrip (ADR-008 Q-LIBS-03).",
+  "vectors": [
+    {
+      "label": "0",
+      "hex": "0x0",
+      "dec": "0",
+      "jsonNumber": 0,
+      "roundtrip": "0"
+    },
+    {
+      "label": "1",
+      "hex": "0x1",
+      "dec": "1",
+      "jsonNumber": 1,
+      "roundtrip": "1"
+    },
+    {
+      "label": "255",
+      "hex": "0xff",
+      "dec": "255",
+      "jsonNumber": 255,
+      "roundtrip": "255"
+    },
+    {
+      "label": "65535",
+      "hex": "0xffff",
+      "dec": "65535",
+      "jsonNumber": 65535,
+      "roundtrip": "65535"
+    },
+    {
+      "label": "2^32-1",
+      "hex": "0xffffffff",
+      "dec": "4294967295",
+      "jsonNumber": 4294967295,
+      "roundtrip": "4294967295"
+    },
+    {
+      "label": "2^48-1",
+      "hex": "0xffffffffffff",
+      "dec": "281474976710655",
+      "jsonNumber": 281474976710655,
+      "roundtrip": "281474976710655"
+    },
+    {
+      "label": "2^53-1",
+      "hex": "0x1fffffffffffff",
+      "dec": "9007199254740991",
+      "jsonNumber": 9007199254740991,
+      "roundtrip": "9007199254740991"
+    },
+    {
+      "label": "2^63-1",
+      "hex": "0x7fffffffffffffff",
+      "dec": "9223372036854775807",
+      "jsonNumber": null,
+      "roundtrip": "9223372036854775807"
+    },
+    {
+      "label": "2^64-1",
+      "hex": "0xffffffffffffffff",
+      "dec": "18446744073709551615",
+      "jsonNumber": null,
+      "roundtrip": "18446744073709551615"
+    },
+    {
+      "label": "0x00ff",
+      "hex": "0xff",
+      "dec": "255",
+      "jsonNumber": 255,
+      "roundtrip": "255"
+    },
+    {
+      "label": "0xabcdef",
+      "hex": "0xabcdef",
+      "dec": "11259375",
+      "jsonNumber": 11259375,
+      "roundtrip": "11259375"
+    },
+    {
+      "label": "0x00000000000000ff",
+      "hex": "0xff",
+      "dec": "255",
+      "jsonNumber": 255,
+      "roundtrip": "255"
+    },
+    {
+      "label": "uid 4fe93889e082001b",
+      "hex": "0x4fe93889e082001b",
+      "dec": "5758195763398180891",
+      "jsonNumber": null,
+      "roundtrip": "5758195763398180891"
+    }
+  ],
+  "invalid": [
+    {
+      "input": "",
+      "valid": false
+    },
+    {
+      "input": "0x",
+      "valid": false
+    },
+    {
+      "input": "zz",
+      "valid": false
+    },
+    {
+      "input": "-1",
+      "valid": false
+    },
+    {
+      "input": " 1",
+      "valid": false
+    },
+    {
+      "input": "1 ",
+      "valid": false
+    },
+    {
+      "input": "0X10",
+      "valid": true
+    }
+  ]
+}

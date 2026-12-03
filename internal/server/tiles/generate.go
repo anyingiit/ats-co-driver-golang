@@ -1,0 +1,344 @@
+package tiles
+
+import (
+	"encoding/binary"
+	"encoding/json"
+	"fmt"
+	"math"
+	"os"
+	"sort"
+	"sync"
+)
+
+// GeoJSON feature (subset used by the mini map fixture).
+type featureCollection struct {
+	Type     string    `json:"type"`
+	Features []feature `json:"features"`
+}
+type feature struct {
+	Type       string         `json:"type"`
+	Properties map[string]any `json:"properties"`
+	Geometry   geometry       `json:"geometry"`
+}
+type geometry struct {
+	Type        string `json:"type"`
+	Coordinates any    `json:"coordinates"`
+}
+
+// Plan describes the geojson-vt tile plan (06-go-design/server.md).
+type Plan struct {
+	MaxZoom      int
+	IndexMaxZoom int
+	Tolerance    float64
+	Buffer       int
+	Extent       int
+}
+
+// DefaultPlan mirrors the G-05 mini-map generation plan.
+func DefaultPlan() Plan {
+	return Plan{MaxZoom: 15, IndexMaxZoom: 4, Tolerance: 3, Buffer: 64, Extent: 4096}
+}
+
+// Generator turns a GeoJSON file into MVT tiles. P4-W6c implements a
+// deterministic single-layer ("roads") encoder sufficient for the G-05
+// semantic comparison; full geojson-vt clipping/simplification is W6d+.
+type Generator struct {
+	mu       sync.Mutex
+	path     string
+	plan     Plan
+	epoch    int
+	rebuilds int
+}
+
+// NewGenerator returns a generator for a GeoJSON path.
+func NewGenerator(path string, plan Plan) *Generator {
+	if plan.Extent == 0 {
+		plan = DefaultPlan()
+	}
+	return &Generator{path: path, plan: plan}
+}
+
+// Rebuild clears derived state (DLC/map rebuild) and bumps the epoch.
+func (g *Generator) Rebuild() {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	g.epoch++
+	g.rebuilds++
+}
+
+// Stats returns (epoch, rebuilds) for tests/DLC rebuild.
+func (g *Generator) Stats() (int, int) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	return g.epoch, g.rebuilds
+}
+
+// Generate returns the MVT bytes for tile z/x/y.
+func (g *Generator) Generate(z, x, y int) ([]byte, error) {
+	b, err := os.ReadFile(g.path)
+	if err != nil {
+		return nil, err
+	}
+	var fc featureCollection
+	if err := json.Unmarshal(b, &fc); err != nil {
+		return nil, err
+	}
+	return EncodeTile(fc, z, x, y, g.plan)
+}
+
+// EncodeTile encodes a FeatureCollection into a single-layer MVT tile.
+func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
+	if plan.Extent == 0 {
+		plan = DefaultPlan()
+	}
+	ext := float64(plan.Extent)
+	type valueTable struct {
+		vals []any
+		idx  map[string]int
+	}
+	keys := []string{}
+	keyIdx := map[string]int{}
+	values := []any{}
+	valueIdx := map[string]int{}
+	getKey := func(k string) int {
+		if i, ok := keyIdx[k]; ok {
+			return i
+		}
+		keyIdx[k] = len(keys)
+		keys = append(keys, k)
+		return keyIdx[k]
+	}
+	getVal := func(v any) int {
+		key := fmt.Sprintf("%T:%v", v, v)
+		if i, ok := valueIdx[key]; ok {
+			return i
+		}
+		valueIdx[key] = len(values)
+		values = append(values, v)
+		return valueIdx[key]
+	}
+	type encFeature struct {
+		tags     []int
+		geomType int
+		geom     []int
+	}
+	feats := []encFeature{}
+	for _, f := range fc.Features {
+		ef := encFeature{geomType: geomTypeCode(f.Geometry.Type)}
+		tags := []int{}
+		propKeys := make([]string, 0, len(f.Properties))
+		for k := range f.Properties {
+			propKeys = append(propKeys, k)
+		}
+		sort.Strings(propKeys)
+		for _, k := range propKeys {
+			tags = append(tags, getKey(k), getVal(f.Properties[k]))
+		}
+		ef.tags = tags
+		geom, err := encodeGeometry(f.Geometry, z, x, y, ext)
+		if err != nil {
+			return nil, err
+		}
+		ef.geom = geom
+		feats = append(feats, ef)
+	}
+	layer := []byte{}
+	layer = appendString(layer, 1, "roads")
+	for _, f := range feats {
+		body := []byte{}
+		if len(f.tags) > 0 {
+			body = appendPacked(body, 2, f.tags)
+		}
+		body = appendVarintField(body, 3, uint64(f.geomType))
+		body = appendPacked(body, 4, f.geom)
+		layer = appendMessage(layer, 2, body)
+	}
+	for _, k := range keys {
+		layer = appendString(layer, 3, k)
+	}
+	for _, v := range values {
+		layer = appendValue(layer, 4, v)
+	}
+	layer = appendVarintField(layer, 5, uint64(plan.Extent))
+	layer = appendVarintField(layer, 15, 2)
+	tile := appendMessage(nil, 3, layer)
+	return tile, nil
+}
+
+func geomTypeCode(t string) int {
+	switch t {
+	case "Point", "MultiPoint":
+		return 1
+	case "LineString", "MultiLineString":
+		return 2
+	case "Polygon", "MultiPolygon":
+		return 3
+	}
+	return 0
+}
+
+func encodeGeometry(g geometry, z, x, y int, extent float64) ([]int, error) {
+	switch g.Type {
+	case "Point":
+		pt := toPoint(g.Coordinates)
+		px, py := project(pt[0], pt[1], z, x, y, extent)
+		return []int{cmd(1, 1), zigzag(int(px)), zigzag(int(py))}, nil
+	case "LineString":
+		return encodeLine(toLine(g.Coordinates), cmd(2, 0), z, x, y, extent), nil
+	case "Polygon":
+		lines := toRings(g.Coordinates)
+		out := []int{}
+		for _, ring := range lines {
+			if len(ring) < 3 {
+				continue
+			}
+			out = append(out, encodeLine(ring, 0, z, x, y, extent)...)
+			out = append(out, cmd(7, 1))
+		}
+		return out, nil
+	}
+	return nil, fmt.Errorf("unsupported geometry %q", g.Type)
+}
+
+func encodeLine(points [][]float64, lineToCmd int, z, x, y int, extent float64) []int {
+	out := []int{}
+	prevX, prevY := 0.0, 0.0
+	for i, pt := range points {
+		px, py := project(pt[0], pt[1], z, x, y, extent)
+		if i == 0 {
+			prevX, prevY = px, py
+			out = append(out, cmd(1, 1), zigzag(int(px)), zigzag(int(py)))
+			if len(points) > 1 {
+				out = append(out, cmd(2, len(points)-1))
+			}
+			continue
+		}
+		out = append(out, zigzag(int(px-prevX)), zigzag(int(py-prevY)))
+		prevX, prevY = px, py
+	}
+	return out
+}
+
+func project(lng, lat float64, z, x, y int, extent float64) (float64, float64) {
+	fx := (lng + 180) / 360 * math.Pow(2, float64(z))
+	rad := lat * math.Pi / 180
+	fy := (1 - math.Log(math.Tan(rad)+1/math.Cos(rad))/math.Pi) / 2 * math.Pow(2, float64(z))
+	return clamp((fx-float64(x))*extent, 0, extent), clamp((fy-float64(y))*extent, 0, extent)
+}
+
+func clamp(v, lo, hi float64) float64 { return math.Min(math.Max(v, lo), hi) }
+
+func toPoint(v any) []float64 {
+	arr := v.([]any)
+	return []float64{arr[0].(float64), arr[1].(float64)}
+}
+func toLine(v any) [][]float64 {
+	arr := v.([]any)
+	out := make([][]float64, len(arr))
+	for i, p := range arr {
+		pp := p.([]any)
+		out[i] = []float64{pp[0].(float64), pp[1].(float64)}
+	}
+	return out
+}
+func toRings(v any) [][][]float64 {
+	arr := v.([]any)
+	out := make([][][]float64, len(arr))
+	for i, ring := range arr {
+		out[i] = toLine(ring)
+	}
+	return out
+}
+
+// mergeRoadPieces merges road segments that share endpoints into continuous
+// chains (REQ-MAP mergeRoadPieces equivalent minimum implementation).
+func MergeRoadPieces(roads [][2]uint64) [][]uint64 {
+	remaining := append([][2]uint64{}, roads...)
+	chains := [][]uint64{}
+	for len(remaining) > 0 {
+		chain := []uint64{remaining[0][0], remaining[0][1]}
+		remaining = remaining[1:]
+		changed := true
+		for changed {
+			changed = false
+			for i := 0; i < len(remaining); i++ {
+				a, b := remaining[i][0], remaining[i][1]
+				if a == chain[len(chain)-1] {
+					chain = append(chain, b)
+					remaining = append(remaining[:i], remaining[i+1:]...)
+					changed = true
+					break
+				}
+				if b == chain[len(chain)-1] {
+					chain = append(chain, a)
+					remaining = append(remaining[:i], remaining[i+1:]...)
+					changed = true
+					break
+				}
+				if b == chain[0] {
+					chain = append([]uint64{a}, chain...)
+					remaining = append(remaining[:i], remaining[i+1:]...)
+					changed = true
+					break
+				}
+			}
+		}
+		chains = append(chains, chain)
+	}
+	return chains
+}
+
+func cmd(id, count int) int { return id&0x7 | count<<3 }
+func zigzag(v int) int      { return (v << 1) ^ (v >> 31) }
+
+func appendVarint(b []byte, v uint64) []byte {
+	for v >= 0x80 {
+		b = append(b, byte(v)|0x80)
+		v >>= 7
+	}
+	return append(b, byte(v))
+}
+func appendVarintField(b []byte, field int, v uint64) []byte {
+	b = appendVarint(b, uint64(field<<3))
+	return appendVarint(b, v)
+}
+func appendString(b []byte, field int, s string) []byte {
+	b = appendVarint(b, uint64(field<<3|2))
+	b = appendVarint(b, uint64(len(s)))
+	return append(b, s...)
+}
+func appendMessage(b []byte, field int, msg []byte) []byte {
+	b = appendVarint(b, uint64(field<<3|2))
+	b = appendVarint(b, uint64(len(msg)))
+	return append(b, msg...)
+}
+func appendPacked(b []byte, field int, vals []int) []byte {
+	body := []byte{}
+	for _, v := range vals {
+		body = appendVarint(body, uint64(zigzag(v)))
+	}
+	return appendMessage(b, field, body)
+}
+func appendValue(b []byte, field int, v any) []byte {
+	switch x := v.(type) {
+	case string:
+		return appendString(b, field, x)
+	case bool:
+		body := []byte{}
+		if x {
+			body = appendVarint(body, 1)
+		} else {
+			body = appendVarint(body, 0)
+		}
+		return appendMessage(b, field, body)
+	case float64:
+		body := make([]byte, 9)
+		body[0] = 0x19 // fixed64 field 3
+		binary.LittleEndian.PutUint64(body[1:], math.Float64bits(x))
+		return appendMessage(b, field, body)
+	default:
+		body := []byte{}
+		body = appendVarintField(body, 4, 0)
+		return appendMessage(b, field, body)
+	}
+}

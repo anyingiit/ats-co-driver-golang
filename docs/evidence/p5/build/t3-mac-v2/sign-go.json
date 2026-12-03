@@ -1,0 +1,20 @@
+{
+  "$schema": "p5/sign-normalize/v1",
+  "platform": "darwin",
+  "file": "/tmp/p5-t3/go1/ATS Co-Driver.app/Contents/MacOS/ATS Co-Driver",
+  "shaOriginal": "5551d79469dc2bdc1a843a8fbd13ef33cdb9771983b427939c3e36e8c927b9ec",
+  "verify": {
+    "ok": true,
+    "code": 0,
+    "stderr": null
+  },
+  "unsigned": {
+    "removalOk": true,
+    "code": 0,
+    "stderr": null,
+    "sha256": "467ac674c2babd714be044889a07581017c015de6e162adcf46c2849a8ae94c2",
+    "size": 8844960
+  },
+  "status": "ok",
+  "normalizedEqual": false
+}

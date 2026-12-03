@@ -1,0 +1,10 @@
+{
+  "schema": "p5-verdict/v1",
+  "case": "P5-LAUNCH-005-adr003-empty-body",
+  "verdict": "KNOWN-DIFF",
+  "classification": "ADR-003-CORRECTED-SEMANTICS",
+  "reasons": [
+    "legacy http[0]=undefined want 400"
+  ],
+  "diff": "diff.json"
+}

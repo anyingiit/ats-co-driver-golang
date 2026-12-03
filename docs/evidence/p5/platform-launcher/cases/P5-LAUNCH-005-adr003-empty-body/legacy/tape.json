@@ -1,0 +1,82 @@
+{
+  "schema": "p5-tape/v1",
+  "case": "P5-LAUNCH-005-adr003-empty-body",
+  "impl": "legacy",
+  "kind": "setup",
+  "durationMs": 12026,
+  "command": {
+    "cmd": "node",
+    "args": [
+      "launcher.mjs"
+    ]
+  },
+  "exit": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "ready": {
+    "ok": false,
+    "line": null
+  },
+  "http": [],
+  "stdoutFile": "stdout.txt",
+  "stderrFile": "stderr.txt",
+  "events": [
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 0,
+      "event": "spawn",
+      "detail": {
+        "impl": "legacy",
+        "cmd": "node",
+        "args": [
+          "launcher.mjs"
+        ],
+        "cwd": "/tmp/p5-t2/app/ATS Co-Driver 1.0.4/ATS Co-Driver.app/Contents/Resources/app"
+      }
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 42,
+      "event": "stdout",
+      "detail": "  ATS Co-Driver 1.0.4"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 42,
+      "event": "stdout",
+      "detail": "  Keep this window open while you play, closing it stops Co-Driver."
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 49,
+      "event": "stdout",
+      "detail": "00:22:29 steam lookup: Could not locate Steam installation on macOS"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 49,
+      "event": "stdout",
+      "detail": "00:22:29 [game] warn Not found automatically, enter the game folder on this page"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 12001,
+      "event": "sigterm-sent",
+      "detail": null
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 12010,
+      "event": "exit",
+      "detail": {
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    }
+  ],
+  "fs": {
+    "before": "fs-before.jsonl",
+    "after": "fs-after.jsonl"
+  }
+}

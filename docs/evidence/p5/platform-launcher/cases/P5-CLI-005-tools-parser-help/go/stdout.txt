@@ -1,0 +1,2 @@
+ATS Co-Driver parser
+Usage: ats-co-driver tools parser -i <game-dir> -o <out-dir> [-m defs|icons|all] [--no-includeDlc] [--dryRun]

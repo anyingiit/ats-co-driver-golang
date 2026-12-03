@@ -1,0 +1,10 @@
+{
+  "schema": "p5-verdict/v1",
+  "case": "P5-LAUNCH-002-setup-icon",
+  "verdict": "FAIL",
+  "classification": "UNRESOLVED",
+  "reasons": [
+    "legacy http[0]=undefined want 200"
+  ],
+  "diff": "diff.json"
+}

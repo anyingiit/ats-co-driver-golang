@@ -1,0 +1,156 @@
+ReferenceError: exports is not defined in ES module scope
+
+   at ../browser-harness.mjs:9
+
+   7 | import fs from 'node:fs';
+   8 | import os from 'node:os';
+>  9 | import path from 'node:path';
+     |                       ^
+  10 | import http from 'node:http';
+  11 | import net from 'node:net';
+  12 | import crypto from 'node:crypto';
+    at /Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/browser-harness.mjs:9:23
+    at Object.<anonymous> (/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/specs/bug1-jitter.spec.ts:8:1)
+ReferenceError: exports is not defined in ES module scope
+
+   at ../browser-harness.mjs:9
+
+   7 | import fs from 'node:fs';
+   8 | import os from 'node:os';
+>  9 | import path from 'node:path';
+     |                       ^
+  10 | import http from 'node:http';
+  11 | import net from 'node:net';
+  12 | import crypto from 'node:crypto';
+    at /Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/browser-harness.mjs:9:23
+    at Object.<anonymous> (/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/specs/bug1-jitter.spec.ts:8:1)
+Error: No tests found
+
+{
+  "config": {
+    "configFile": "/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/playwright.config.ts",
+    "rootDir": "/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/specs",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/ui/runs",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/ui/runs",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/ui/runs",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium-tablet",
+        "name": "chromium-tablet",
+        "testDir": "/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/ui/runs",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "firefox-desktop",
+        "name": "firefox-desktop",
+        "testDir": "/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "ReferenceError: exports is not defined in ES module scope",
+      "stack": "ReferenceError: exports is not defined in ES module scope\n    at /Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/browser-harness.mjs:9:23\n    at Object.<anonymous> (/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/specs/bug1-jitter.spec.ts:8:1)",
+      "location": {
+        "file": "/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/browser-harness.mjs",
+        "column": 23,
+        "line": 9
+      },
+      "snippet": "   at ../browser-harness.mjs:9\n\n   7 | import fs from 'node:fs';\n   8 | import os from 'node:os';\n>  9 | import path from 'node:path';\n     |                       ^\n  10 | import http from 'node:http';\n  11 | import net from 'node:net';\n  12 | import crypto from 'node:crypto';"
+    },
+    {
+      "message": "ReferenceError: exports is not defined in ES module scope",
+      "stack": "ReferenceError: exports is not defined in ES module scope\n    at /Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/browser-harness.mjs:9:23\n    at Object.<anonymous> (/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/specs/bug1-jitter.spec.ts:8:1)",
+      "location": {
+        "file": "/Users/user_laptop/Workspace/ats-co-driver/src/scripts/p5/ui/browser-harness.mjs",
+        "column": 23,
+        "line": 9
+      },
+      "snippet": "   at ../browser-harness.mjs:9\n\n   7 | import fs from 'node:fs';\n   8 | import os from 'node:os';\n>  9 | import path from 'node:path';\n     |                       ^\n  10 | import http from 'node:http';\n  11 | import net from 'node:net';\n  12 | import crypto from 'node:crypto';"
+    },
+    {
+      "message": "Error: No tests found",
+      "stack": "Error: No tests found"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-03T00:22:22.856Z",
+    "duration": 11.432999999999993,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

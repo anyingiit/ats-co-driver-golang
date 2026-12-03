@@ -1,0 +1,43 @@
+{
+  "controls": {
+    "engine": true,
+    "refuel": true
+  },
+  "mapDlc": [],
+  "routeMode": "fastest",
+  "suggestions": {
+    "actionPrompt": {
+      "enabled": true
+    },
+    "damage": {
+      "enabled": true,
+      "threshold": 0.05
+    },
+    "fuel": {
+      "enabled": true,
+      "prefer": "cheapest",
+      "threshold": 0.25
+    },
+    "mode": "ask",
+    "rest": {
+      "enabled": true,
+      "prefer": "any",
+      "threshold": 0.25
+    }
+  },
+  "theme": "night",
+  "units": {
+    "distance": "metric",
+    "temperature": "celsius"
+  },
+  "voice": {
+    "events": {
+      "arrived": true,
+      "guidance": true,
+      "suggestions": true
+    },
+    "output": "device",
+    "rate": 1,
+    "volume": 1
+  }
+}

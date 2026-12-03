@@ -1,0 +1,54 @@
+=== RUN   TestGoTestWEBPage_ConnectStructure
+--- PASS: TestGoTestWEBPage_ConnectStructure (0.00s)
+=== RUN   TestGoTestWEBPage_IndexHead
+--- PASS: TestGoTestWEBPage_IndexHead (0.00s)
+=== RUN   TestGoTestWEBPage_IndexStructure
+--- PASS: TestGoTestWEBPage_IndexStructure (0.00s)
+=== RUN   TestGoTestWEBPage_ScriptOrder
+--- PASS: TestGoTestWEBPage_ScriptOrder (0.00s)
+=== RUN   TestGoTestWEBPage_DemoHook
+--- PASS: TestGoTestWEBPage_DemoHook (0.00s)
+=== RUN   TestGoTestWEBPage_Language
+--- PASS: TestGoTestWEBPage_Language (0.00s)
+=== RUN   TestGoTestWEBPage_SetupStructure
+--- PASS: TestGoTestWEBPage_SetupStructure (0.00s)
+=== RUN   TestGoTestWEBPWA_Manifest
+--- PASS: TestGoTestWEBPWA_Manifest (0.00s)
+=== RUN   TestGoTestWEBPWA_Icon
+--- PASS: TestGoTestWEBPWA_Icon (0.00s)
+=== RUN   TestGoTestWEBStatic_Assets
+=== RUN   TestGoTestWEBStatic_Assets/app.js
+=== RUN   TestGoTestWEBStatic_Assets/widgets.js
+=== RUN   TestGoTestWEBStatic_Assets/demo.js
+=== RUN   TestGoTestWEBStatic_Assets/app.css
+=== RUN   TestGoTestWEBStatic_Assets/icon.svg
+=== RUN   TestGoTestWEBStatic_Assets/manifest.webmanifest
+--- PASS: TestGoTestWEBStatic_Assets (0.00s)
+    --- PASS: TestGoTestWEBStatic_Assets/app.js (0.00s)
+    --- PASS: TestGoTestWEBStatic_Assets/widgets.js (0.00s)
+    --- PASS: TestGoTestWEBStatic_Assets/demo.js (0.00s)
+    --- PASS: TestGoTestWEBStatic_Assets/app.css (0.00s)
+    --- PASS: TestGoTestWEBStatic_Assets/icon.svg (0.00s)
+    --- PASS: TestGoTestWEBStatic_Assets/manifest.webmanifest (0.00s)
+=== RUN   TestGoTestWEBStatic_Maplibre
+--- PASS: TestGoTestWEBStatic_Maplibre (0.00s)
+=== RUN   TestGoTestWEBStatic_Sprites
+--- PASS: TestGoTestWEBStatic_Sprites (0.00s)
+=== RUN   TestGoTestWEBStatic_Unknown404
+--- PASS: TestGoTestWEBStatic_Unknown404 (0.00s)
+=== RUN   TestGoTestWEBStatic_Traversal403
+--- PASS: TestGoTestWEBStatic_Traversal403 (0.00s)
+=== RUN   TestGoTestWEBStatic_CacheHeaders
+--- PASS: TestGoTestWEBStatic_CacheHeaders (0.00s)
+=== RUN   TestGoTestWEBStatic_Methods
+--- PASS: TestGoTestWEBStatic_Methods (0.00s)
+=== RUN   TestGoTestWEBStatic_MIME
+--- PASS: TestGoTestWEBStatic_MIME (0.00s)
+=== RUN   TestGoTestWEBStatic_Connect
+--- PASS: TestGoTestWEBStatic_Connect (0.00s)
+=== RUN   TestGoTestWEBStatic_Setup
+--- PASS: TestGoTestWEBStatic_Setup (0.00s)
+=== RUN   TestGoTestWEBStatic_Root
+--- PASS: TestGoTestWEBStatic_Root (0.00s)
+PASS
+ok  	ats-co-driver/tests/web	0.344s

@@ -1,0 +1,13 @@
+{
+"type": "FeatureCollection",
+"features":[
+{"type":"Feature","properties":{"type":"city","name":"Alpha","scaleRank":3,"capital":0},"geometry":{"type":"Point","coordinates":[-95.9771447030465,38.9821939461362]}},
+{"type":"Feature","properties":{"type":"road","roadType":"local","secret":false,"w":2},"geometry":{"type":"LineString","coordinates":[[-95.9771447030465,38.9821939461362],[-95.95429516842576,38.97328533870822]]}},
+{"type":"Feature","properties":{"type":"road","roadType":"freeway","secret":false},"geometry":{"type":"LineString","coordinates":[[-95.9771447030465,38.9821939461362],[-95.98857292733038,38.97863485892676]]}},
+{"type":"Feature","properties":{"type":"prefab"},"geometry":{"type":"Polygon","coordinates":[[[-95.97828719423809,38.983084354701525],[-95.97600163583803,38.98308390787581],[-95.9760022406557,38.98130352643092],[-95.9782877414541,38.98130397324534],[-95.97828719423809,38.983084354701525]]]}},
+{"type":"Feature","properties":{"type":"mapArea","color":"green"},"geometry":{"type":"Polygon","coordinates":[[[-95.97942971423122,38.983974752126244],[-95.97485853982798,38.98397385846353],[-95.97485980706502,38.98041309558628],[-95.97943075106154,38.98041398920386],[-95.97942971423122,38.983974752126244]]]}},
+{"type":"Feature","properties":{"type":"poi","poiType":"gas","icon":"gas_ico"},"geometry":{"type":"Point","coordinates":[-95.9769162082643,38.98201586308632]}},
+{"type":"Feature","properties":{"type":"ferry"},"geometry":{"type":"LineString","coordinates":[[-96.00000000000001,38.99999999999999],[-95.98857119919266,38.98931714846192]]}},
+{"type":"Feature","properties":{"type":"traffic"},"geometry":{"type":"Point","coordinates":[-95.97668771463412,38.981837779590855]}}
+]
+}

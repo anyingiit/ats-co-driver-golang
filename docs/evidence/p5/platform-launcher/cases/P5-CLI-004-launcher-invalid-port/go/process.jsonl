@@ -1,0 +1,3 @@
+{"schema":"p5-process-trace/v1","elapsedMs":0,"event":"spawn","detail":{"impl":"go","cmd":"ats-co-driver","args":["launcher","--port","bad"],"cwd":"/Users/user_laptop/Workspace/ats-co-driver"}}
+{"schema":"p5-process-trace/v1","elapsedMs":6,"event":"stderr","detail":"listen tcp 127.0.0.1:60170: bind: address already in use"}
+{"schema":"p5-process-trace/v1","elapsedMs":8,"event":"exit","detail":{"code":1,"signal":null}}

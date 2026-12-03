@@ -1,0 +1,31 @@
+{
+  "$schema": "p5/tree-digest/v1",
+  "root": "<root>",
+  "excludes": [
+    ".DS_Store",
+    "__MACOSX",
+    ".git",
+    "node_modules",
+    "*.log",
+    "*.tmp",
+    "Thumbs.db"
+  ],
+  "digestAlgorithm": "sha256(stable-json(entries))",
+  "entries": [
+    {
+      "path": "ats-co-driver",
+      "type": "file",
+      "mode": "0755",
+      "size": 8913250,
+      "sha256": "268e9792bca79defb85bfd2ae8d7b3fd23a5d7bd14e823ba50bf202a69c6b7af"
+    },
+    {
+      "path": "build-manifest.json",
+      "type": "file",
+      "mode": "0644",
+      "size": 644,
+      "sha256": "73164816911aacc57693dd0f045af95afac867cf16a0d6ab8140c2d8151afb27"
+    }
+  ],
+  "digest": "c0c94674b071004b351a08a06076a23809fca58691141a6bdcdf3cc482ce151c"
+}

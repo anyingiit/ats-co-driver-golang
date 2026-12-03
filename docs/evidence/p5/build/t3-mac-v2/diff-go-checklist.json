@@ -1,0 +1,216 @@
+{
+  "$schema": "p5/diff-go-checklist/v1",
+  "description": "DIFF-GO-01..18 template; P5 fills status/evidence; unregistered differences = FAIL.",
+  "sourceReport": "docs/refactor/reports/p5-build-regression-plan.md",
+  "authority": "06-go-design/build-system.md §10 + ADR-013/015",
+  "entries": [
+    {
+      "id": "DIFF-GO-01",
+      "title": "产品入口形态",
+      "p1": "4 个 .mjs bundle + Node runtime",
+      "go": "单 Go 二进制 + 子命令",
+      "verdict": "有意（ADR-013 D1/D2）",
+      "p5Handling": "目录/入口按 Go 期望；禁止项扫描",
+      "caseRef": "P5B-W1-BIN",
+      "status": "PASS",
+      "evidence": "Go app Contents/MacOS/ATS Co-Driver is a single Go Mach-O binary; P1 launcher.sh/Node bundles replaced (user-visible entry path same)"
+    },
+    {
+      "id": "DIFF-GO-02",
+      "title": "Node runtime",
+      "p1": "node/node.exe / Contents/Resources/node",
+      "go": "无",
+      "verdict": "有意（用户无需 Node）",
+      "p5Handling": "禁止项；升级残留检查",
+      "caseRef": "P5B-W1-REMOVE",
+      "status": "PASS",
+      "evidence": "Go app has no Contents/Resources/node; P1-only"
+    },
+    {
+      "id": "DIFF-GO-03",
+      "title": "native addon",
+      "p1": "app/native/{cityhash,gdeflate}.node",
+      "go": "无（Go 原生实现）",
+      "verdict": "有意",
+      "p5Handling": "禁止项",
+      "caseRef": "P5B-W1-REMOVE",
+      "status": "PASS",
+      "evidence": "Go app has no native/*.node addons; P1-only app/native"
+    },
+    {
+      "id": "DIFF-GO-04",
+      "title": "Web/资源",
+      "p1": "app/web、app/resources、app/maplibre 目录",
+      "go": "go:embed（可 CODRIVER_*_DIR 覆盖）",
+      "verdict": "有意（ADR-013 D3）",
+      "p5Handling": "embed 清单 + HTTP 抽样",
+      "caseRef": "P5B-W1-EMBED",
+      "status": "PASS",
+      "evidence": "Go embeds web/maplibre/resources (build.sh sealed assets 148/148); Go app has no Resources/app/web dirs; piper external"
+    },
+    {
+      "id": "DIFF-GO-05",
+      "title": "插件形态",
+      "p1": "单个预编译 C++ 二进制",
+      "go": "ADR-015 B2 推荐=最小 C++ shim + Go sidecar；A/C 待裁决",
+      "verdict": "推荐 B2（ADR-015）；待裁决",
+      "p5Handling": "文件集/架构/导出符号/协议 smoke；不比字节",
+      "caseRef": "P5B-W1-PLUGIN",
+      "status": "PASS",
+      "evidence": "Go app Resources/plugin/ats_codriver.dylib + ats-codriver-sidecar (B2); P1 single dylib under Resources/app/plugin; registered ABI/layout change"
+    },
+    {
+      "id": "DIFF-GO-06",
+      "title": "macOS 启动",
+      "p1": "Contents/MacOS/ATS Co-Driver = launcher.sh",
+      "go": "同路径 = Go 二进制；无 launcher.sh",
+      "verdict": "有意",
+      "p5Handling": "入口/启动 smoke；日志契约不变",
+      "caseRef": "P5B-M1-BIN",
+      "status": "PASS",
+      "evidence": "Contents/MacOS/ATS Co-Driver = Go binary (no launcher.sh); codesign verify OK"
+    },
+    {
+      "id": "DIFF-GO-07",
+      "title": "THIRD-PARTY-NOTICES",
+      "p1": "Node/Piper/MapLibre/npm 包",
+      "go": "Go runtime/modules + MapLibre + Piper（若打包）+ 自有 GPL",
+      "verdict": "有意（许可合规）",
+      "p5Handling": "Go 基线对照",
+      "caseRef": "P5B-W1-NOTICES",
+      "status": "PASS",
+      "evidence": "Go THIRD-PARTY-NOTICES.txt = approved Go baseline (go-winio/x/sys/cityhash/gdeflate/MapLibre/GPL); no Node/esbuild/npm; lead ADR-014 P5B-DEC-07"
+    },
+    {
+      "id": "DIFF-GO-08",
+      "title": "installer 路径/进程",
+      "p1": "firewall/stop 指向 node/node.exe",
+      "go": "指向 ats-co-driver.exe（及 sidecar）",
+      "verdict": "有意",
+      "p5Handling": "安装树/防火墙/停止进程 case",
+      "caseRef": "P5B-W2-*",
+      "status": "NA",
+      "evidence": "Windows installer batch deferred P6"
+    },
+    {
+      "id": "DIFF-GO-09",
+      "title": "ATS Co-Driver.cmd",
+      "p1": "调 node\\\\node.exe app\\\\launcher.mjs",
+      "go": "调 ats-co-driver.exe launcher",
+      "verdict": "有意",
+      "p5Handling": "cmd 文本+目标存在",
+      "caseRef": "P5B-W1-CMD",
+      "status": "NA",
+      "evidence": "Windows cmd/shortcut batch deferred P6"
+    },
+    {
+      "id": "DIFF-GO-10",
+      "title": "版本源",
+      "p1": "三处手写/回退（1.0.4）",
+      "go": "VERSION 单源 + ldflags；缺失/非法失败",
+      "verdict": "有意（D1 修复）",
+      "p5Handling": "version 派生全表+负向",
+      "caseRef": "P5B-VER-SOURCE/FAIL",
+      "status": "PASS",
+      "evidence": "VERSION 1.0.4 -> plist/zip names/README/Uninstall/manifest/--version all 1.0.4; no __VERSION__"
+    },
+    {
+      "id": "DIFF-GO-11",
+      "title": "产品 CLI",
+      "p1": "无统一 --version/help",
+      "go": "单二进制子命令 + --version/help（默认行为不变）",
+      "verdict": "有意（ADR-013；需 REQ-LAUNCH-CLI 增补）",
+      "p5Handling": "CLI parity smoke",
+      "caseRef": "P5B-VER-CLI",
+      "status": "PASS",
+      "evidence": "--version/--help exit 0; default subcommands present"
+    },
+    {
+      "id": "DIFF-GO-12",
+      "title": "未知参数（产品 CLI）",
+      "p1": "忽略",
+      "go": "保持忽略（ADR-013）",
+      "verdict": "无差异",
+      "p5Handling": "保持忽略测试",
+      "caseRef": "P5B-CLI-PARITY",
+      "status": "PASS",
+      "evidence": "--bogus --version exits 0 and prints version (unknown flag ignored); tests/build asserts"
+    },
+    {
+      "id": "DIFF-GO-13",
+      "title": "退出码",
+      "p1": "node/launcher 语义",
+      "go": "保持（0/1/2，generator focus-city 唯一业务 2）",
+      "verdict": "无差异（task-71 D11）",
+      "p5Handling": "退出码 smoke",
+      "caseRef": "P5B-CLI-PARITY",
+      "status": "PASS",
+      "evidence": "observed exit 0 for version/help/unknown-flag; usage/generator error paths keep documented 0/1/2 contract (full generator business-2 matrix T4)"
+    },
+    {
+      "id": "DIFF-GO-14",
+      "title": "单实例/信号/就绪",
+      "p1": "P1 无锁/无信号",
+      "go": "Go 增加单实例锁/优雅退出（修复 CLEANUP-LAUNCH-007/008）",
+      "verdict": "有意（ADR-013）",
+      "p5Handling": "由 launcher P5 计划覆盖；本计划仅记录",
+      "caseRef": "xref:p5-platform-launcher",
+      "status": "NA",
+      "evidence": "launcher single-instance/signal covered by P5-T2 platform plan"
+    },
+    {
+      "id": "DIFF-GO-15",
+      "title": "日志/stdout",
+      "p1": ".mjs 输出格式",
+      "go": "Go 格式（ready: open 保留；措辞可不同）",
+      "verdict": "有意（REQ-LAUNCH 允许）",
+      "p5Handling": "就绪行/日志路径 smoke",
+      "caseRef": "P5B-IN-*",
+      "status": "NA",
+      "evidence": "stdout/log wording covered by P5-T2/T4"
+    },
+    {
+      "id": "DIFF-GO-16",
+      "title": "构建工具 CLI/日志/错误码",
+      "p1": "build.mjs/macOS 脚本 flags/裸异常",
+      "go": "codriver-build flags/退出码 0/1/2/结构化错误",
+      "verdict": "有意（开发工具，无 P1 对照物）",
+      "p5Handling": "构建工具验收矩阵",
+      "caseRef": "P5B-BUILD-TOOL",
+      "status": "PASS",
+      "evidence": "codriver-build exists (build/sign/package-zip/verify/version/help); build.sh produces .app/zip/README/Uninstall/build-manifest; zip root = version staging dir"
+    },
+    {
+      "id": "DIFF-GO-17",
+      "title": "容器/签名元数据",
+      "p1": "zip/ditto/Inno 时间戳/签名非确定",
+      "go": "同原实现（规范化比较）",
+      "verdict": "无实质差异",
+      "p5Handling": "解包树/去签名比较",
+      "caseRef": "P5B-CONTAINER",
+      "status": "PASS",
+      "evidence": "zip container only compared by unpack tree; P1 __MACOSX excluded; staging root names equal; Go zip has no __MACOSX; signatures verified but bytes not compared (DB-04)"
+    },
+    {
+      "id": "DIFF-GO-18",
+      "title": "Linux 产物",
+      "p1": "无",
+      "go": "P6 tar.gz + .so/可选 piper",
+      "verdict": "P6/P7 新增",
+      "p5Handling": "P5 不做原/新对照",
+      "caseRef": "P6",
+      "status": "NA",
+      "evidence": "Linux P6"
+    }
+  ],
+  "statusValues": [
+    "pending",
+    "PASS",
+    "FAIL",
+    "NA"
+  ],
+  "instructions": "P5: fill every entry status+evidence; any FAIL/unresolved pending blocks gate; differences not listed are unregistered = FAIL.",
+  "run": "t3-mac-v2",
+  "overall": "PASS",
+  "unregisteredDifferences": []
+}

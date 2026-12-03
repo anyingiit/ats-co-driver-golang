@@ -1,0 +1,1854 @@
+{
+ "schema": "p3-test-id-map/v1",
+ "domain": "server",
+ "generatedBy": "task-115",
+ "entries": [
+  {
+   "req": "REQ-TEL-080",
+   "test": "TestGoTestServer_TEL_080",
+   "tbd": [
+    "TBD-TEL-080a",
+    "TBD-IF-TEL-080"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/mini-map"
+   ],
+   "file": "tel_boundaries_test.go"
+  },
+  {
+   "req": "REQ-TEL-081",
+   "test": "TestGoTestServer_TEL_081",
+   "tbd": [
+    "TBD-TEL-081a",
+    "TBD-IF-TEL-081"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/mini-map"
+   ],
+   "file": "tel_boundaries_test.go"
+  },
+  {
+   "req": "REQ-TEL-082",
+   "test": "TestGoTestServer_TEL_082",
+   "tbd": [
+    "TBD-TEL-082a",
+    "TBD-IF-TEL-082"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/mini-map"
+   ],
+   "file": "tel_boundaries_test.go"
+  },
+  {
+   "req": "REQ-TEL-083",
+   "test": "TestGoTestServer_TEL_083",
+   "tbd": [
+    "TBD-TEL-083a",
+    "TBD-IF-TEL-083"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/mini-map"
+   ],
+   "file": "tel_boundaries_test.go"
+  },
+  {
+   "req": "REQ-TEL-084",
+   "test": "TestGoTestServer_TEL_084",
+   "tbd": [
+    "TBD-TEL-084a",
+    "TBD-IF-TEL-084"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/mini-map"
+   ],
+   "file": "tel_boundaries_test.go"
+  },
+  {
+   "req": "REQ-TEL-085",
+   "test": "TestGoTestServer_TEL_085",
+   "tbd": [
+    "TBD-TEL-085a",
+    "TBD-IF-TEL-085"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/mini-map"
+   ],
+   "file": "tel_boundaries_test.go"
+  },
+  {
+   "req": "REQ-TEL-010",
+   "test": "TestGoTestServer_TEL_010",
+   "tbd": [
+    "TBD-TEL-010a",
+    "TBD-IF-TEL-010"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-011",
+   "test": "TestGoTestServer_TEL_011",
+   "tbd": [
+    "TBD-TEL-011a",
+    "TBD-IF-TEL-011"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-012",
+   "test": "TestGoTestServer_TEL_012",
+   "tbd": [
+    "TBD-TEL-012a",
+    "TBD-IF-TEL-012"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-013",
+   "test": "TestGoTestServer_TEL_013",
+   "tbd": [
+    "TBD-TEL-013a",
+    "TBD-IF-TEL-013"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-014",
+   "test": "TestGoTestServer_TEL_014",
+   "tbd": [
+    "TBD-TEL-014a",
+    "TBD-IF-TEL-014"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-015",
+   "test": "TestGoTestServer_TEL_015",
+   "tbd": [
+    "TBD-TEL-015a",
+    "TBD-IF-TEL-015"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-016",
+   "test": "TestGoTestServer_TEL_016",
+   "tbd": [
+    "TBD-TEL-016a",
+    "TBD-IF-TEL-016"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-017",
+   "test": "TestGoTestServer_TEL_017",
+   "tbd": [
+    "TBD-TEL-017a",
+    "TBD-IF-TEL-017"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-018",
+   "test": "TestGoTestServer_TEL_018",
+   "tbd": [
+    "TBD-TEL-018a",
+    "TBD-IF-TEL-018"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-019",
+   "test": "TestGoTestServer_TEL_019",
+   "tbd": [
+    "TBD-TEL-019a",
+    "TBD-IF-TEL-019"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-020",
+   "test": "TestGoTestServer_TEL_020",
+   "tbd": [
+    "TBD-TEL-020a",
+    "TBD-IF-TEL-020"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-021",
+   "test": "TestGoTestServer_TEL_021",
+   "tbd": [
+    "TBD-TEL-021a",
+    "TBD-IF-TEL-021"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-022",
+   "test": "TestGoTestServer_TEL_022",
+   "tbd": [
+    "TBD-TEL-022a",
+    "TBD-IF-TEL-022"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_channels_test.go"
+  },
+  {
+   "req": "REQ-TEL-CLEANUP-01",
+   "test": "TestGoTestServer_TEL_CLEANUP_01",
+   "tbd": [
+    "TBD-TEL-CLEANUP-01a",
+    "TBD-IF-TEL-CLEANUP-01"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_cleanup_test.go"
+  },
+  {
+   "req": "REQ-TEL-CLEANUP-02",
+   "test": "TestGoTestServer_TEL_CLEANUP_02",
+   "tbd": [
+    "TBD-TEL-CLEANUP-02a",
+    "TBD-IF-TEL-CLEANUP-02"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_cleanup_test.go"
+  },
+  {
+   "req": "REQ-TEL-CLEANUP-03",
+   "test": "TestGoTestServer_TEL_CLEANUP_03",
+   "tbd": [
+    "TBD-TEL-CLEANUP-03a",
+    "TBD-IF-TEL-CLEANUP-03"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_cleanup_test.go"
+  },
+  {
+   "req": "REQ-TEL-CLEANUP-04",
+   "test": "TestGoTestServer_TEL_CLEANUP_04",
+   "tbd": [
+    "TBD-TEL-CLEANUP-04a",
+    "TBD-IF-TEL-CLEANUP-04"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_cleanup_test.go"
+  },
+  {
+   "req": "REQ-TEL-CLEANUP-05",
+   "test": "TestGoTestServer_TEL_CLEANUP_05",
+   "tbd": [
+    "TBD-TEL-CLEANUP-05a",
+    "TBD-IF-TEL-CLEANUP-05"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_cleanup_test.go"
+  },
+  {
+   "req": "REQ-TEL-CLEANUP-06",
+   "test": "TestGoTestServer_TEL_CLEANUP_06",
+   "tbd": [
+    "TBD-TEL-CLEANUP-06a",
+    "TBD-IF-TEL-CLEANUP-06"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_cleanup_test.go"
+  },
+  {
+   "req": "REQ-TEL-CLEANUP-07",
+   "test": "TestGoTestServer_TEL_CLEANUP_07",
+   "tbd": [
+    "TBD-TEL-CLEANUP-07a",
+    "TBD-IF-TEL-CLEANUP-07"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_cleanup_test.go"
+  },
+  {
+   "req": "REQ-TEL-CLEANUP-08",
+   "test": "TestGoTestServer_TEL_CLEANUP_08",
+   "tbd": [
+    "TBD-TEL-CLEANUP-08a",
+    "TBD-IF-TEL-CLEANUP-08"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_cleanup_test.go"
+  },
+  {
+   "req": "REQ-TEL-030",
+   "test": "TestGoTestServer_TEL_030",
+   "tbd": [
+    "TBD-TEL-030a",
+    "TBD-IF-TEL-030"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-031",
+   "test": "TestGoTestServer_TEL_031",
+   "tbd": [
+    "TBD-TEL-031a",
+    "TBD-IF-TEL-031"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-032",
+   "test": "TestGoTestServer_TEL_032",
+   "tbd": [
+    "TBD-TEL-032a",
+    "TBD-IF-TEL-032"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-033",
+   "test": "TestGoTestServer_TEL_033",
+   "tbd": [
+    "TBD-TEL-033a",
+    "TBD-IF-TEL-033"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-034",
+   "test": "TestGoTestServer_TEL_034",
+   "tbd": [
+    "TBD-TEL-034a",
+    "TBD-IF-TEL-034"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-035",
+   "test": "TestGoTestServer_TEL_035",
+   "tbd": [
+    "TBD-TEL-035a",
+    "TBD-IF-TEL-035"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-036",
+   "test": "TestGoTestServer_TEL_036",
+   "tbd": [
+    "TBD-TEL-036a",
+    "TBD-IF-TEL-036"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-037",
+   "test": "TestGoTestServer_TEL_037",
+   "tbd": [
+    "TBD-TEL-037a",
+    "TBD-IF-TEL-037"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-038",
+   "test": "TestGoTestServer_TEL_038",
+   "tbd": [
+    "TBD-TEL-038a",
+    "TBD-IF-TEL-038"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-039",
+   "test": "TestGoTestServer_TEL_039",
+   "tbd": [
+    "TBD-TEL-039a",
+    "TBD-IF-TEL-039"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-01",
+    "G-02",
+    "fixtures/telemetry"
+   ],
+   "file": "tel_derive_test.go"
+  },
+  {
+   "req": "REQ-TEL-070",
+   "test": "TestGoTestServer_TEL_070",
+   "tbd": [
+    "TBD-TEL-070a",
+    "TBD-IF-TEL-070"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_errors_test.go"
+  },
+  {
+   "req": "REQ-TEL-071",
+   "test": "TestGoTestServer_TEL_071",
+   "tbd": [
+    "TBD-TEL-071a",
+    "TBD-IF-TEL-071"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_errors_test.go"
+  },
+  {
+   "req": "REQ-TEL-072",
+   "test": "TestGoTestServer_TEL_072",
+   "tbd": [
+    "TBD-TEL-072a",
+    "TBD-IF-TEL-072"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_errors_test.go"
+  },
+  {
+   "req": "REQ-TEL-073",
+   "test": "TestGoTestServer_TEL_073",
+   "tbd": [
+    "TBD-TEL-073a",
+    "TBD-IF-TEL-073"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_errors_test.go"
+  },
+  {
+   "req": "REQ-TEL-074",
+   "test": "TestGoTestServer_TEL_074",
+   "tbd": [
+    "TBD-TEL-074a",
+    "TBD-IF-TEL-074"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_errors_test.go"
+  },
+  {
+   "req": "REQ-TEL-075",
+   "test": "TestGoTestServer_TEL_075",
+   "tbd": [
+    "TBD-TEL-075a",
+    "TBD-IF-TEL-075"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_errors_test.go"
+  },
+  {
+   "req": "REQ-TEL-076",
+   "test": "TestGoTestServer_TEL_076",
+   "tbd": [
+    "TBD-TEL-076a",
+    "TBD-IF-TEL-076"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_errors_test.go"
+  },
+  {
+   "req": "REQ-TEL-077",
+   "test": "TestGoTestServer_TEL_077",
+   "tbd": [
+    "TBD-TEL-077a",
+    "TBD-IF-TEL-077"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_errors_test.go"
+  },
+  {
+   "req": "REQ-TEL-001",
+   "test": "TestGoTestServer_TEL_001",
+   "tbd": [
+    "TBD-TEL-001a",
+    "TBD-IF-TEL-001"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_ingest_test.go"
+  },
+  {
+   "req": "REQ-TEL-002",
+   "test": "TestGoTestServer_TEL_002",
+   "tbd": [
+    "TBD-TEL-002a",
+    "TBD-IF-TEL-002"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_ingest_test.go"
+  },
+  {
+   "req": "REQ-TEL-003",
+   "test": "TestGoTestServer_TEL_003",
+   "tbd": [
+    "TBD-TEL-003a",
+    "TBD-IF-TEL-003"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_ingest_test.go"
+  },
+  {
+   "req": "REQ-TEL-004",
+   "test": "TestGoTestServer_TEL_004",
+   "tbd": [
+    "TBD-TEL-004a",
+    "TBD-IF-TEL-004"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_ingest_test.go"
+  },
+  {
+   "req": "REQ-TEL-005",
+   "test": "TestGoTestServer_TEL_005",
+   "tbd": [
+    "TBD-TEL-005a",
+    "TBD-IF-TEL-005"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_ingest_test.go"
+  },
+  {
+   "req": "REQ-TEL-006",
+   "test": "TestGoTestServer_TEL_006",
+   "tbd": [
+    "TBD-TEL-006a",
+    "TBD-IF-TEL-006"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_ingest_test.go"
+  },
+  {
+   "req": "REQ-TEL-007",
+   "test": "TestGoTestServer_TEL_007",
+   "tbd": [
+    "TBD-TEL-007a",
+    "TBD-IF-TEL-007"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_ingest_test.go"
+  },
+  {
+   "req": "REQ-TEL-008",
+   "test": "TestGoTestServer_TEL_008",
+   "tbd": [
+    "TBD-TEL-008a",
+    "TBD-IF-TEL-008"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_ingest_test.go"
+  },
+  {
+   "req": "REQ-TEL-009",
+   "test": "TestGoTestServer_TEL_009",
+   "tbd": [
+    "TBD-TEL-009a",
+    "TBD-IF-TEL-009"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_ingest_test.go"
+  },
+  {
+   "req": "REQ-TEL-060",
+   "test": "TestGoTestServer_TEL_060",
+   "tbd": [
+    "TBD-TEL-060a",
+    "TBD-IF-TEL-060"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_input_test.go"
+  },
+  {
+   "req": "REQ-TEL-061",
+   "test": "TestGoTestServer_TEL_061",
+   "tbd": [
+    "TBD-TEL-061a",
+    "TBD-IF-TEL-061"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_input_test.go"
+  },
+  {
+   "req": "REQ-TEL-062",
+   "test": "TestGoTestServer_TEL_062",
+   "tbd": [
+    "TBD-TEL-062a",
+    "TBD-IF-TEL-062"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_input_test.go"
+  },
+  {
+   "req": "REQ-TEL-063",
+   "test": "TestGoTestServer_TEL_063",
+   "tbd": [
+    "TBD-TEL-063a",
+    "TBD-IF-TEL-063"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_input_test.go"
+  },
+  {
+   "req": "REQ-TEL-064",
+   "test": "TestGoTestServer_TEL_064",
+   "tbd": [
+    "TBD-TEL-064a",
+    "TBD-IF-TEL-064"
+   ],
+   "layer": "L0",
+   "golden": [
+    "G-09"
+   ],
+   "file": "tel_input_test.go"
+  },
+  {
+   "req": "REQ-TEL-055",
+   "test": "TestGoTestServer_TEL_055",
+   "tbd": [
+    "TBD-TEL-055a",
+    "TBD-IF-TEL-055"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry",
+    "G-02"
+   ],
+   "file": "tel_snapshot_test.go"
+  },
+  {
+   "req": "REQ-TEL-056",
+   "test": "TestGoTestServer_TEL_056",
+   "tbd": [
+    "TBD-TEL-056a",
+    "TBD-IF-TEL-056"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry",
+    "G-02"
+   ],
+   "file": "tel_snapshot_test.go"
+  },
+  {
+   "req": "REQ-TEL-057",
+   "test": "TestGoTestServer_TEL_057",
+   "tbd": [
+    "TBD-TEL-057a",
+    "TBD-IF-TEL-057"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry",
+    "G-02"
+   ],
+   "file": "tel_snapshot_test.go"
+  },
+  {
+   "req": "REQ-TEL-058",
+   "test": "TestGoTestServer_TEL_058",
+   "tbd": [
+    "TBD-TEL-058a",
+    "TBD-IF-TEL-058"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry",
+    "G-02"
+   ],
+   "file": "tel_snapshot_test.go"
+  },
+  {
+   "req": "REQ-TEL-059",
+   "test": "TestGoTestServer_TEL_059",
+   "tbd": [
+    "TBD-TEL-059a",
+    "TBD-IF-TEL-059"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry",
+    "G-02"
+   ],
+   "file": "tel_snapshot_test.go"
+  },
+  {
+   "req": "REQ-TEL-045",
+   "test": "TestGoTestServer_TEL_045",
+   "tbd": [
+    "TBD-TEL-045a",
+    "TBD-IF-TEL-045"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry"
+   ],
+   "file": "tel_timing_test.go"
+  },
+  {
+   "req": "REQ-TEL-046",
+   "test": "TestGoTestServer_TEL_046",
+   "tbd": [
+    "TBD-TEL-046a",
+    "TBD-IF-TEL-046"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry"
+   ],
+   "file": "tel_timing_test.go"
+  },
+  {
+   "req": "REQ-TEL-047",
+   "test": "TestGoTestServer_TEL_047",
+   "tbd": [
+    "TBD-TEL-047a",
+    "TBD-IF-TEL-047"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry"
+   ],
+   "file": "tel_timing_test.go"
+  },
+  {
+   "req": "REQ-TEL-048",
+   "test": "TestGoTestServer_TEL_048",
+   "tbd": [
+    "TBD-TEL-048a",
+    "TBD-IF-TEL-048"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry"
+   ],
+   "file": "tel_timing_test.go"
+  },
+  {
+   "req": "REQ-TEL-049",
+   "test": "TestGoTestServer_TEL_049",
+   "tbd": [
+    "TBD-TEL-049a",
+    "TBD-IF-TEL-049"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/telemetry"
+   ],
+   "file": "tel_timing_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-027",
+   "test": "TestGoTestServer_UIAPI_027",
+   "tbd": [
+    "TBD-UIAPI-027a",
+    "TBD-IF-UIAPI-027"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-01"
+   ],
+   "file": "http_errors_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-132",
+   "test": "TestGoTestServer_UIAPI_132",
+   "tbd": [
+    "TBD-UIAPI-132a",
+    "TBD-IF-UIAPI-132"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-01"
+   ],
+   "file": "http_errors_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-133",
+   "test": "TestGoTestServer_UIAPI_133",
+   "tbd": [
+    "TBD-UIAPI-133a",
+    "TBD-IF-UIAPI-133"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-01"
+   ],
+   "file": "http_errors_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-001",
+   "test": "TestGoTestServer_UIAPI_001",
+   "tbd": [
+    "TBD-UIAPI-001a",
+    "TBD-IF-UIAPI-001"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-002",
+   "test": "TestGoTestServer_UIAPI_002",
+   "tbd": [
+    "TBD-UIAPI-002a",
+    "TBD-IF-UIAPI-002"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-003",
+   "test": "TestGoTestServer_UIAPI_003",
+   "tbd": [
+    "TBD-UIAPI-003a",
+    "TBD-IF-UIAPI-003"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-004",
+   "test": "TestGoTestServer_UIAPI_004",
+   "tbd": [
+    "TBD-UIAPI-004a",
+    "TBD-IF-UIAPI-004"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-005",
+   "test": "TestGoTestServer_UIAPI_005",
+   "tbd": [
+    "TBD-UIAPI-005a",
+    "TBD-IF-UIAPI-005"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-006",
+   "test": "TestGoTestServer_UIAPI_006",
+   "tbd": [
+    "TBD-UIAPI-006a",
+    "TBD-IF-UIAPI-006"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-007",
+   "test": "TestGoTestServer_UIAPI_007",
+   "tbd": [
+    "TBD-UIAPI-007a",
+    "TBD-IF-UIAPI-007"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-008",
+   "test": "TestGoTestServer_UIAPI_008",
+   "tbd": [
+    "TBD-UIAPI-008a",
+    "TBD-IF-UIAPI-008"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-009",
+   "test": "TestGoTestServer_UIAPI_009",
+   "tbd": [
+    "TBD-UIAPI-009a",
+    "TBD-IF-UIAPI-009"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-010",
+   "test": "TestGoTestServer_UIAPI_010",
+   "tbd": [
+    "TBD-UIAPI-010a",
+    "TBD-IF-UIAPI-010"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-011",
+   "test": "TestGoTestServer_UIAPI_011",
+   "tbd": [
+    "TBD-UIAPI-011a",
+    "TBD-IF-UIAPI-011"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-012",
+   "test": "TestGoTestServer_UIAPI_012",
+   "tbd": [
+    "TBD-UIAPI-012a",
+    "TBD-IF-UIAPI-012"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-013",
+   "test": "TestGoTestServer_UIAPI_013",
+   "tbd": [
+    "TBD-UIAPI-013a",
+    "TBD-IF-UIAPI-013"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-014",
+   "test": "TestGoTestServer_UIAPI_014",
+   "tbd": [
+    "TBD-UIAPI-014a",
+    "TBD-IF-UIAPI-014"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map"
+   ],
+   "file": "http_meta_connect_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-015",
+   "test": "TestGoTestServer_UIAPI_015",
+   "tbd": [
+    "TBD-UIAPI-015a",
+    "TBD-IF-UIAPI-015"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-016",
+   "test": "TestGoTestServer_UIAPI_016",
+   "tbd": [
+    "TBD-UIAPI-016a",
+    "TBD-IF-UIAPI-016"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-017",
+   "test": "TestGoTestServer_UIAPI_017",
+   "tbd": [
+    "TBD-UIAPI-017a",
+    "TBD-IF-UIAPI-017"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-018",
+   "test": "TestGoTestServer_UIAPI_018",
+   "tbd": [
+    "TBD-UIAPI-018a",
+    "TBD-IF-UIAPI-018"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-019",
+   "test": "TestGoTestServer_UIAPI_019",
+   "tbd": [
+    "TBD-UIAPI-019a",
+    "TBD-IF-UIAPI-019"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-020",
+   "test": "TestGoTestServer_UIAPI_020",
+   "tbd": [
+    "TBD-UIAPI-020a",
+    "TBD-IF-UIAPI-020"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-021",
+   "test": "TestGoTestServer_UIAPI_021",
+   "tbd": [
+    "TBD-UIAPI-021a",
+    "TBD-IF-UIAPI-021"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-022",
+   "test": "TestGoTestServer_UIAPI_022",
+   "tbd": [
+    "TBD-UIAPI-022a",
+    "TBD-IF-UIAPI-022"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-028",
+   "test": "TestGoTestServer_UIAPI_028",
+   "tbd": [
+    "TBD-UIAPI-028a",
+    "TBD-IF-UIAPI-028"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-139",
+   "test": "TestGoTestServer_UIAPI_139",
+   "tbd": [
+    "TBD-UIAPI-139a",
+    "TBD-IF-UIAPI-139"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "fixtures/mini-map"
+   ],
+   "file": "http_route_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-023",
+   "test": "TestGoTestServer_UIAPI_023",
+   "tbd": [
+    "TBD-UIAPI-023a",
+    "TBD-IF-UIAPI-023"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-05",
+    "G-06"
+   ],
+   "file": "http_static_tiles_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-024",
+   "test": "TestGoTestServer_UIAPI_024",
+   "tbd": [
+    "TBD-UIAPI-024a",
+    "TBD-IF-UIAPI-024"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-05",
+    "G-06"
+   ],
+   "file": "http_static_tiles_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-025",
+   "test": "TestGoTestServer_UIAPI_025",
+   "tbd": [
+    "TBD-UIAPI-025a",
+    "TBD-IF-UIAPI-025"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-05",
+    "G-06"
+   ],
+   "file": "http_static_tiles_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-026",
+   "test": "TestGoTestServer_UIAPI_026",
+   "tbd": [
+    "TBD-UIAPI-026a",
+    "TBD-IF-UIAPI-026"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-05",
+    "G-06"
+   ],
+   "file": "http_static_tiles_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-140",
+   "test": "TestGoTestServer_UIAPI_140",
+   "tbd": [
+    "TBD-UIAPI-140a",
+    "TBD-IF-UIAPI-140"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-05",
+    "G-06"
+   ],
+   "file": "http_static_tiles_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-134",
+   "test": "TestGoTestServer_UIAPI_134",
+   "tbd": [
+    "TBD-UIAPI-134a",
+    "TBD-IF-UIAPI-134"
+   ],
+   "layer": "L1",
+   "golden": [
+    "fixtures/mini-map",
+    "G-05"
+   ],
+   "file": "map_runtime_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-121",
+   "test": "TestGoTestServer_UIAPI_121",
+   "tbd": [
+    "TBD-UIAPI-121a",
+    "TBD-IF-UIAPI-121"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-01"
+   ],
+   "file": "persistence_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-122",
+   "test": "TestGoTestServer_UIAPI_122",
+   "tbd": [
+    "TBD-UIAPI-122a",
+    "TBD-IF-UIAPI-122"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-01"
+   ],
+   "file": "persistence_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-123",
+   "test": "TestGoTestServer_UIAPI_123",
+   "tbd": [
+    "TBD-UIAPI-123a",
+    "TBD-IF-UIAPI-123"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-01"
+   ],
+   "file": "persistence_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-124",
+   "test": "TestGoTestServer_UIAPI_124",
+   "tbd": [
+    "TBD-UIAPI-124a",
+    "TBD-IF-UIAPI-124"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-01"
+   ],
+   "file": "persistence_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-125",
+   "test": "TestGoTestServer_UIAPI_125",
+   "tbd": [
+    "TBD-UIAPI-125a",
+    "TBD-IF-UIAPI-125"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-01"
+   ],
+   "file": "persistence_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-029",
+   "test": "TestGoTestServer_UIAPI_029",
+   "tbd": [
+    "TBD-UIAPI-029a",
+    "TBD-IF-UIAPI-029"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09"
+   ],
+   "file": "security_boundaries_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-030",
+   "test": "TestGoTestServer_UIAPI_030",
+   "tbd": [
+    "TBD-UIAPI-030a",
+    "TBD-IF-UIAPI-030"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09"
+   ],
+   "file": "security_boundaries_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-131",
+   "test": "TestGoTestServer_UIAPI_131",
+   "tbd": [
+    "TBD-UIAPI-131a",
+    "TBD-IF-UIAPI-131"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09"
+   ],
+   "file": "security_boundaries_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-141",
+   "test": "TestGoTestServer_UIAPI_141",
+   "tbd": [
+    "TBD-UIAPI-141a",
+    "TBD-IF-UIAPI-141"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09"
+   ],
+   "file": "security_boundaries_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-101",
+   "test": "TestGoTestServer_UIAPI_101",
+   "tbd": [
+    "TBD-UIAPI-101a",
+    "TBD-IF-UIAPI-101"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "ws_hello_state_pos_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-102",
+   "test": "TestGoTestServer_UIAPI_102",
+   "tbd": [
+    "TBD-UIAPI-102a",
+    "TBD-IF-UIAPI-102"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "ws_hello_state_pos_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-103",
+   "test": "TestGoTestServer_UIAPI_103",
+   "tbd": [
+    "TBD-UIAPI-103a",
+    "TBD-IF-UIAPI-103"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "ws_hello_state_pos_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-104",
+   "test": "TestGoTestServer_UIAPI_104",
+   "tbd": [
+    "TBD-UIAPI-104a",
+    "TBD-IF-UIAPI-104"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "ws_hello_state_pos_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-116",
+   "test": "TestGoTestServer_UIAPI_116",
+   "tbd": [
+    "TBD-UIAPI-116a",
+    "TBD-IF-UIAPI-116"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "ws_hello_state_pos_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-117",
+   "test": "TestGoTestServer_UIAPI_117",
+   "tbd": [
+    "TBD-UIAPI-117a",
+    "TBD-IF-UIAPI-117"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "ws_hello_state_pos_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-118",
+   "test": "TestGoTestServer_UIAPI_118",
+   "tbd": [
+    "TBD-UIAPI-118a",
+    "TBD-IF-UIAPI-118"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09",
+    "fixtures/telemetry"
+   ],
+   "file": "ws_hello_state_pos_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-113",
+   "test": "TestGoTestServer_UIAPI_113",
+   "tbd": [
+    "TBD-UIAPI-113a",
+    "TBD-IF-UIAPI-113"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09"
+   ],
+   "file": "ws_inbound_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-114",
+   "test": "TestGoTestServer_UIAPI_114",
+   "tbd": [
+    "TBD-UIAPI-114a",
+    "TBD-IF-UIAPI-114"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09"
+   ],
+   "file": "ws_inbound_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-115",
+   "test": "TestGoTestServer_UIAPI_115",
+   "tbd": [
+    "TBD-UIAPI-115a",
+    "TBD-IF-UIAPI-115"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09"
+   ],
+   "file": "ws_inbound_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-120",
+   "test": "TestGoTestServer_UIAPI_120",
+   "tbd": [
+    "TBD-UIAPI-120a",
+    "TBD-IF-UIAPI-120"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09"
+   ],
+   "file": "ws_inbound_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-105",
+   "test": "TestGoTestServer_UIAPI_105",
+   "tbd": [
+    "TBD-UIAPI-105a",
+    "TBD-IF-UIAPI-105"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-106",
+   "test": "TestGoTestServer_UIAPI_106",
+   "tbd": [
+    "TBD-UIAPI-106a",
+    "TBD-IF-UIAPI-106"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-107",
+   "test": "TestGoTestServer_UIAPI_107",
+   "tbd": [
+    "TBD-UIAPI-107a",
+    "TBD-IF-UIAPI-107"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-108",
+   "test": "TestGoTestServer_UIAPI_108",
+   "tbd": [
+    "TBD-UIAPI-108a",
+    "TBD-IF-UIAPI-108"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-109",
+   "test": "TestGoTestServer_UIAPI_109",
+   "tbd": [
+    "TBD-UIAPI-109a",
+    "TBD-IF-UIAPI-109"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-110",
+   "test": "TestGoTestServer_UIAPI_110",
+   "tbd": [
+    "TBD-UIAPI-110a",
+    "TBD-IF-UIAPI-110"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-111",
+   "test": "TestGoTestServer_UIAPI_111",
+   "tbd": [
+    "TBD-UIAPI-111a",
+    "TBD-IF-UIAPI-111"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-112",
+   "test": "TestGoTestServer_UIAPI_112",
+   "tbd": [
+    "TBD-UIAPI-112a",
+    "TBD-IF-UIAPI-112"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-119",
+   "test": "TestGoTestServer_UIAPI_119",
+   "tbd": [
+    "TBD-UIAPI-119a",
+    "TBD-IF-UIAPI-119"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-135",
+   "test": "TestGoTestServer_UIAPI_135",
+   "tbd": [
+    "TBD-UIAPI-135a",
+    "TBD-IF-UIAPI-135"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-136",
+   "test": "TestGoTestServer_UIAPI_136",
+   "tbd": [
+    "TBD-UIAPI-136a",
+    "TBD-IF-UIAPI-136"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-137",
+   "test": "TestGoTestServer_UIAPI_137",
+   "tbd": [
+    "TBD-UIAPI-137a",
+    "TBD-IF-UIAPI-137"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "REQ-UIAPI-138",
+   "test": "TestGoTestServer_UIAPI_138",
+   "tbd": [
+    "TBD-UIAPI-138a",
+    "TBD-IF-UIAPI-138"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-03",
+    "G-04"
+   ],
+   "file": "ws_route_suggest_test.go"
+  },
+  {
+   "req": "CONTRACT",
+   "test": "TestGoTestServer_Contract_Interfaces",
+   "tbd": [
+    "TBD-SERVER-CONTRACT-01"
+   ],
+   "layer": "L1",
+   "golden": [
+    "G-09"
+   ],
+   "file": "server_contract_test.go"
+  }
+ ]
+}

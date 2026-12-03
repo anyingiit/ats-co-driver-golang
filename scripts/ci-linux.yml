@@ -1,0 +1,22 @@
+# P6-Linux CI job (copy to .github/workflows/linux.yml; repo clean-room has no CI dir).
+name: linux
+on:
+  push:
+  pull_request:
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: toolchain
+        run: clang++ --version && go version
+      - name: build/vet/test/plugin/package
+        run: bash scripts/ci-linux.sh
+      - name: upload tar.gz
+        uses: actions/upload-artifact@v4
+        with:
+          name: ats-co-driver-linux-amd64
+          path: dist/*.tar.gz*

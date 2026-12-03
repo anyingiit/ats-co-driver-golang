@@ -1,0 +1,648 @@
+{
+  "$schema": "golden/routing/v1.1",
+  "description": "A* routing golden v1.1 over a synthetic graph. RawRoute.distance/duration are FULL-ROUTE totals over route[1..n-1] (ADR-023); units: distance=game unit, duration=real second, score=mode weighted sum. Per case records enabledDlcGuards and graph variant; display conversion is server-side only.",
+  "generator": "src/tools/golden/gen-g03-v11.mts",
+  "graph": {
+    "nodes": [
+      {
+        "uid": "1001",
+        "forward": [
+          {
+            "nodeUid": "1002",
+            "distance": 100,
+            "duration": 10,
+            "direction": "forward",
+            "dlcGuard": 0
+          },
+          {
+            "nodeUid": "1003",
+            "distance": 150,
+            "duration": 5,
+            "direction": "forward",
+            "dlcGuard": 0
+          }
+        ],
+        "backward": [
+          {
+            "nodeUid": "1005",
+            "distance": 42,
+            "duration": 1,
+            "direction": "backward",
+            "dlcGuard": 99
+          }
+        ]
+      },
+      {
+        "uid": "1002",
+        "forward": [
+          {
+            "nodeUid": "1004",
+            "distance": 100,
+            "duration": 10,
+            "direction": "forward",
+            "dlcGuard": 0,
+            "isOneLaneRoad": true
+          }
+        ],
+        "backward": []
+      },
+      {
+        "uid": "1003",
+        "forward": [
+          {
+            "nodeUid": "1004",
+            "distance": 150,
+            "duration": 5,
+            "direction": "forward",
+            "dlcGuard": 0
+          }
+        ],
+        "backward": []
+      },
+      {
+        "uid": "1004",
+        "forward": [],
+        "backward": [
+          {
+            "nodeUid": "1002",
+            "distance": 100,
+            "duration": 10,
+            "direction": "backward",
+            "dlcGuard": 0
+          },
+          {
+            "nodeUid": "1003",
+            "distance": 150,
+            "duration": 5,
+            "direction": "backward",
+            "dlcGuard": 0
+          }
+        ]
+      },
+      {
+        "uid": "1005",
+        "forward": [],
+        "backward": []
+      },
+      {
+        "uid": "1006",
+        "forward": [],
+        "backward": []
+      },
+      {
+        "uid": "1007",
+        "forward": [
+          {
+            "nodeUid": "1004",
+            "distance": 50,
+            "duration": 100,
+            "direction": "forward",
+            "dlcGuard": 0
+          }
+        ],
+        "backward": []
+      },
+      {
+        "uid": "1008",
+        "forward": [
+          {
+            "nodeUid": "1004",
+            "distance": 50,
+            "duration": 100,
+            "direction": "forward",
+            "dlcGuard": 0
+          }
+        ],
+        "backward": []
+      }
+    ],
+    "tieBreak": {
+      "A": "1001",
+      "G1": "1007",
+      "G2": "1008"
+    }
+  },
+  "graphVariants": {
+    "base": {
+      "nodes": [
+        {
+          "uid": "1001",
+          "forward": [
+            {
+              "nodeUid": "1002",
+              "distance": 100,
+              "duration": 10,
+              "direction": "forward",
+              "dlcGuard": 0
+            },
+            {
+              "nodeUid": "1003",
+              "distance": 150,
+              "duration": 5,
+              "direction": "forward",
+              "dlcGuard": 0
+            }
+          ],
+          "backward": [
+            {
+              "nodeUid": "1005",
+              "distance": 42,
+              "duration": 1,
+              "direction": "backward",
+              "dlcGuard": 99
+            }
+          ]
+        },
+        {
+          "uid": "1002",
+          "forward": [
+            {
+              "nodeUid": "1004",
+              "distance": 100,
+              "duration": 10,
+              "direction": "forward",
+              "dlcGuard": 0,
+              "isOneLaneRoad": true
+            }
+          ],
+          "backward": []
+        },
+        {
+          "uid": "1003",
+          "forward": [
+            {
+              "nodeUid": "1004",
+              "distance": 150,
+              "duration": 5,
+              "direction": "forward",
+              "dlcGuard": 0
+            }
+          ],
+          "backward": []
+        },
+        {
+          "uid": "1004",
+          "forward": [],
+          "backward": [
+            {
+              "nodeUid": "1002",
+              "distance": 100,
+              "duration": 10,
+              "direction": "backward",
+              "dlcGuard": 0
+            },
+            {
+              "nodeUid": "1003",
+              "distance": 150,
+              "duration": 5,
+              "direction": "backward",
+              "dlcGuard": 0
+            }
+          ]
+        },
+        {
+          "uid": "1005",
+          "forward": [],
+          "backward": []
+        },
+        {
+          "uid": "1006",
+          "forward": [],
+          "backward": []
+        },
+        {
+          "uid": "1007",
+          "forward": [
+            {
+              "nodeUid": "1004",
+              "distance": 50,
+              "duration": 100,
+              "direction": "forward",
+              "dlcGuard": 0
+            }
+          ],
+          "backward": []
+        },
+        {
+          "uid": "1008",
+          "forward": [
+            {
+              "nodeUid": "1004",
+              "distance": 50,
+              "duration": 100,
+              "direction": "forward",
+              "dlcGuard": 0
+            }
+          ],
+          "backward": []
+        }
+      ],
+      "tieBreak": {
+        "A": "1001",
+        "G1": "1007",
+        "G2": "1008"
+      }
+    },
+    "tie": {
+      "nodes": [
+        {
+          "uid": "1001",
+          "forward": [
+            {
+              "nodeUid": "1007",
+              "distance": 10,
+              "duration": 10,
+              "direction": "forward",
+              "dlcGuard": 0
+            },
+            {
+              "nodeUid": "1008",
+              "distance": 10,
+              "duration": 10,
+              "direction": "forward",
+              "dlcGuard": 0
+            }
+          ],
+          "backward": []
+        },
+        {
+          "uid": "1002",
+          "forward": [
+            {
+              "nodeUid": "1004",
+              "distance": 100,
+              "duration": 10,
+              "direction": "forward",
+              "dlcGuard": 0,
+              "isOneLaneRoad": true
+            }
+          ],
+          "backward": []
+        },
+        {
+          "uid": "1003",
+          "forward": [
+            {
+              "nodeUid": "1004",
+              "distance": 150,
+              "duration": 5,
+              "direction": "forward",
+              "dlcGuard": 0
+            }
+          ],
+          "backward": []
+        },
+        {
+          "uid": "1004",
+          "forward": [],
+          "backward": [
+            {
+              "nodeUid": "1002",
+              "distance": 100,
+              "duration": 10,
+              "direction": "backward",
+              "dlcGuard": 0
+            },
+            {
+              "nodeUid": "1003",
+              "distance": 150,
+              "duration": 5,
+              "direction": "backward",
+              "dlcGuard": 0
+            }
+          ]
+        },
+        {
+          "uid": "1005",
+          "forward": [],
+          "backward": []
+        },
+        {
+          "uid": "1006",
+          "forward": [],
+          "backward": []
+        },
+        {
+          "uid": "1007",
+          "forward": [
+            {
+              "nodeUid": "1004",
+              "distance": 10,
+              "duration": 0,
+              "direction": "forward",
+              "dlcGuard": 0
+            }
+          ],
+          "backward": []
+        },
+        {
+          "uid": "1008",
+          "forward": [
+            {
+              "nodeUid": "1004",
+              "distance": 10,
+              "duration": 0,
+              "direction": "forward",
+              "dlcGuard": 0
+            }
+          ],
+          "backward": []
+        }
+      ],
+      "tieBreak": {
+        "A": "1001",
+        "G1": "1007",
+        "G2": "1008"
+      }
+    }
+  },
+  "nodeLUT": [
+    {
+      "uid": "1001",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "uid": "1002",
+      "x": 100,
+      "y": 0
+    },
+    {
+      "uid": "1003",
+      "x": 100,
+      "y": 100
+    },
+    {
+      "uid": "1004",
+      "x": 200,
+      "y": 0
+    },
+    {
+      "uid": "1005",
+      "x": -100,
+      "y": 0
+    },
+    {
+      "uid": "1006",
+      "x": 1000,
+      "y": 1000
+    },
+    {
+      "uid": "1007",
+      "x": 50,
+      "y": 50
+    },
+    {
+      "uid": "1008",
+      "x": 50,
+      "y": -50
+    }
+  ],
+  "enabledDlcGuards": [
+    0,
+    99
+  ],
+  "cases": [
+    {
+      "label": "fastest via C (duration <= shortest)",
+      "key": "1001-1004-forward-fastest-usa",
+      "success": true,
+      "score": 10,
+      "distance": 300,
+      "duration": 10,
+      "distanceEdgesSum": 300,
+      "durationEdgesSum": 10,
+      "context": {
+        "enabledDlcGuards": [
+          0
+        ],
+        "graph": "base",
+        "map": "usa"
+      },
+      "route": [
+        {
+          "nodeUid": "1001",
+          "distance": 0,
+          "duration": 0,
+          "direction": "forward",
+          "dlcGuard": -1
+        },
+        {
+          "nodeUid": "1003",
+          "distance": 150,
+          "duration": 5,
+          "direction": "forward",
+          "dlcGuard": 0
+        },
+        {
+          "nodeUid": "1004",
+          "distance": 150,
+          "duration": 5,
+          "direction": "forward",
+          "dlcGuard": 0
+        }
+      ]
+    },
+    {
+      "label": "shortest via B",
+      "key": "1001-1004-forward-shortest-usa",
+      "success": true,
+      "score": 200,
+      "distance": 200,
+      "duration": 20,
+      "distanceEdgesSum": 200,
+      "durationEdgesSum": 20,
+      "context": {
+        "enabledDlcGuards": [
+          0
+        ],
+        "graph": "base",
+        "map": "usa"
+      },
+      "route": [
+        {
+          "nodeUid": "1001",
+          "distance": 0,
+          "duration": 0,
+          "direction": "forward",
+          "dlcGuard": -1
+        },
+        {
+          "nodeUid": "1002",
+          "distance": 100,
+          "duration": 10,
+          "direction": "forward",
+          "dlcGuard": 0
+        },
+        {
+          "nodeUid": "1004",
+          "distance": 100,
+          "duration": 10,
+          "direction": "forward",
+          "dlcGuard": 0,
+          "isOneLaneRoad": true
+        }
+      ]
+    },
+    {
+      "label": "smallRoads prefers one-lane B",
+      "key": "1001-1004-forward-smallRoads-usa",
+      "success": true,
+      "score": 1100,
+      "distance": 200,
+      "duration": 20,
+      "distanceEdgesSum": 200,
+      "durationEdgesSum": 20,
+      "context": {
+        "enabledDlcGuards": [
+          0
+        ],
+        "graph": "base",
+        "map": "usa"
+      },
+      "route": [
+        {
+          "nodeUid": "1001",
+          "distance": 0,
+          "duration": 0,
+          "direction": "forward",
+          "dlcGuard": -1
+        },
+        {
+          "nodeUid": "1002",
+          "distance": 100,
+          "duration": 10,
+          "direction": "forward",
+          "dlcGuard": 0
+        },
+        {
+          "nodeUid": "1004",
+          "distance": 100,
+          "duration": 10,
+          "direction": "forward",
+          "dlcGuard": 0,
+          "isOneLaneRoad": true
+        }
+      ]
+    },
+    {
+      "label": "unreachable isolated F",
+      "key": "1001-1006-forward-fastest-usa",
+      "success": false,
+      "numIters": 5,
+      "context": {
+        "enabledDlcGuards": [
+          0
+        ],
+        "graph": "base",
+        "map": "usa"
+      }
+    },
+    {
+      "label": "one-way: no backward route",
+      "key": "1001-1004-backward-fastest-usa",
+      "success": false,
+      "numIters": 1,
+      "context": {
+        "enabledDlcGuards": [
+          0
+        ],
+        "graph": "base",
+        "map": "usa"
+      }
+    },
+    {
+      "label": "guard-filtered edge blocked",
+      "key": "1001-1005-backward-fastest-usa",
+      "success": false,
+      "numIters": 1,
+      "context": {
+        "enabledDlcGuards": [
+          0
+        ],
+        "graph": "base",
+        "map": "usa"
+      }
+    },
+    {
+      "label": "guard allowed",
+      "key": "1001-1005-backward-fastest-usa",
+      "success": true,
+      "score": 1,
+      "distance": 42,
+      "duration": 1,
+      "distanceEdgesSum": 42,
+      "durationEdgesSum": 1,
+      "context": {
+        "enabledDlcGuards": [
+          0,
+          99
+        ],
+        "graph": "base",
+        "map": "usa"
+      },
+      "route": [
+        {
+          "nodeUid": "1001",
+          "distance": 0,
+          "duration": 0,
+          "direction": "backward",
+          "dlcGuard": -1
+        },
+        {
+          "nodeUid": "1005",
+          "distance": 42,
+          "duration": 1,
+          "direction": "backward",
+          "dlcGuard": 99
+        }
+      ]
+    },
+    {
+      "label": "tie-break equal score G1 vs G2 (full-edge totals)",
+      "key": "1001-1004-forward-fastest-usa",
+      "success": true,
+      "score": 10,
+      "distance": 20,
+      "duration": 10,
+      "distanceEdgesSum": 20,
+      "durationEdgesSum": 10,
+      "context": {
+        "enabledDlcGuards": [
+          0
+        ],
+        "graph": "tie",
+        "map": "usa"
+      },
+      "route": [
+        {
+          "nodeUid": "1001",
+          "distance": 0,
+          "duration": 0,
+          "direction": "forward",
+          "dlcGuard": -1
+        },
+        {
+          "nodeUid": "1007",
+          "distance": 10,
+          "duration": 10,
+          "direction": "forward",
+          "dlcGuard": 0
+        },
+        {
+          "nodeUid": "1004",
+          "distance": 10,
+          "duration": 0,
+          "direction": "forward",
+          "dlcGuard": 0
+        }
+      ]
+    }
+  ],
+  "tolerance": {
+    "distance": 1e-9,
+    "duration": 1e-9,
+    "score": 1e-9,
+    "route": "node sequence exact; tie-break sensitive"
+  }
+}

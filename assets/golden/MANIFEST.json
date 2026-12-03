@@ -1,0 +1,694 @@
+{
+  "$schema": "cleanroom-goldens/v1",
+  "goldenVersion": "v1.2",
+  "description": "Golden fixtures v1.2 for P3/P4 clean-room (v1.2 adds GG-01/02/04/07..10 real P1 generator outputs); G-03 is v1.1 per ADR-023 (full-route RawRoute totals; per-case context; fixed tie-break). Generated in the main repository (allowed to read src); language-neutral data only (no TS source). ADR-016/ADR-020/ADR-023.",
+  "sourceRepository": "ats-co-driver",
+  "sourceBranch": "golang-rebuild",
+  "sourceHead": "ca59ee26de5f1ec164f0b08453e10dff40ef3b5f",
+  "generatedAt": "2026-12-03",
+  "generatedBy": "app-server agent (P3-prep task-97); web agent (P4-prep task-134, G-03 v1.1); generator agent (P4-golden task-154, GG v1.2)",
+  "tolerances": "per-group (see groups[].tolerance); defaults: exact bytes for JSON/hash, 1e-9/1e-12 for numeric vectors",
+  "realDataPolicy": "No raw game archives are sealed. G-02/G-04/G-09/fixtures contain only tiny derived samples (city coords, 4 prefab descriptions, sanitized user telemetry) under ADR-020 D2 user-consent principle; do not redistribute beyond the clean-room/P5 usage. Real PPD/PMG parser-level goldens are deferred to local/P5 generation.",
+  "sealBudget": {
+    "limitBytes": 5242880,
+    "fixturesBytes": 288775,
+    "withinBudget": true
+  },
+  "groups": [
+    {
+      "id": "G-01",
+      "dir": "G-01",
+      "title": "UID / number / C-printf encoding vectors",
+      "realData": false,
+      "license": "project-generated (ATS Co-Driver); no third-party data",
+      "method": "uid: BigInt->lowercase hex + decimal roundtrip; jsnum: Number.toFixed/toString for boundary values; cprintf: compiled C program (clang) over 15 values x 6 formats.",
+      "generator": "tools/gen-g01-g02.mts (uid/jsnum), tools/gen-cprintf.mjs (cprintf)",
+      "tolerance": "exact strings",
+      "files": 3,
+      "bytes": 15532
+    },
+    {
+      "id": "G-02",
+      "dir": "G-02",
+      "title": "ATS/ETS2 LCC projection forward/inverse vectors",
+      "realData": true,
+      "license": "project code; city coordinates derived from the user installed ATS map (game-data derivative, small subset)",
+      "method": "import legacy projections.ts (main repo); 25 grid points + 12 real city coordinates for ATS, 9 grid points for ETS2; forward + inverse roundtrip.",
+      "generator": "tools/gen-g01-g02.mts",
+      "tolerance": "game units 1e-9; degrees 1e-12",
+      "files": 1,
+      "bytes": 30252
+    },
+    {
+      "id": "G-03",
+      "dir": "G-03",
+      "title": "A* routing vectors (synthetic graph)",
+      "realData": false,
+      "license": "project-generated synthetic graph",
+      "method": "v1.1 (ADR-023): legacy libs/map/routing.ts findRouteFromKey over a synthetic 8-node graph; RawRoute distance/duration are full-route totals over route[1..n-1] (legacy dropped the destination in-edge); per-case context records enabledDlcGuards + graph variant (base/tie); tie-break case fixed with explicit tie graph. Units: distance=game unit, duration=real second, score=mode weighted sum. fastest/shortest/smallRoads, unreachable, one-way, DLC-guard filtering.",
+      "generator": "tools/gen-g03-v11.mts",
+      "tolerance": "distance/duration/score 1e-9; route node sequence exact (tie-break sensitive); v1.1 distance/duration = full-route totals",
+      "files": 1,
+      "bytes": 14023
+    },
+    {
+      "id": "G-04",
+      "dir": "G-04",
+      "title": "prefab transforms + linestring cases",
+      "realData": true,
+      "license": "four prefab descriptions are a small derivative of the user installed ATS game data (internal test use; not redistributable); linestring maps are synthetic",
+      "method": "legacy prefabs.toRoadStringsAndPolygons/toMapPosition on the four smallest real prefab descriptions (+ synthetic nodes); getLineString on synthetic road/company/ferry maps.",
+      "generator": "tools/gen-g03-g04.mts",
+      "tolerance": "coordinates 0 (ULP review per libs-map §13.1)",
+      "files": 6,
+      "bytes": 14990
+    },
+    {
+      "id": "G-05",
+      "dir": "G-05",
+      "title": "graph/geojson byte-level outputs + vector-tile layers",
+      "realData": false,
+      "license": "project synthetic mini map; geojson-vt/vt-pbf outputs (MIT/ISC libraries, generated data)",
+      "method": "writeGraphFile/writeGeojsonFile from libs/io on the mini synthetic map; geojson-vt tile layers (maxZoom15/indexMaxZoom4/tolerance3/buffer64) + vt-pbf bytes for z0/z4.",
+      "generator": "tools/gen-g05-g06.mts",
+      "tolerance": "graph/geojson exact bytes; tile layers semantic + MVT bytes exact for the encoded layer",
+      "files": 6,
+      "bytes": 16224
+    },
+    {
+      "id": "G-06",
+      "dir": "G-06",
+      "title": "spritesheet coordinate table + PNG",
+      "realData": false,
+      "license": "project (generator resources used as icon inputs, GPL-3.0-or-later)",
+      "method": "generator spritesheet handler on 3 synthetic facility POIs (icons from sealed generator resources); output sprites.json coordinate table + PNG.",
+      "generator": "tools/gen-g05-g06.mts",
+      "tolerance": "coordinates JSON exact bytes; PNG pixel content exact",
+      "files": 4,
+      "bytes": 30233
+    },
+    {
+      "id": "G-07",
+      "dir": "G-07",
+      "title": "hashfs / cityhash / gdeflate vectors",
+      "realData": false,
+      "license": "project test builder (P1 T13 port in P3); CityHash64 public algorithm; gdeflate fixture payload synthetic",
+      "method": "scs-fixture buildScsArchive (plain/zlib/directory/pma/pmg/tobj78/91/88/gdeflate/bad-gdeflate/compressed tables) + legacy ScsArchive parse/read expectations; city64 addon vectors.",
+      "generator": "tools/gen-g07-09.mts",
+      "tolerance": "exact bytes/hashes",
+      "files": 4,
+      "bytes": 8069
+    },
+    {
+      "id": "G-08",
+      "dir": "G-08",
+      "title": "SII / DDS / PPD+PMG byte samples",
+      "realData": true,
+      "license": "SII text synthetic; DDS built from synthetic tobj entries; PPD/PMG opaque synthetic bytes. Real PPD/PMG parser-level goldens are NOT sealed (deferred to local/P5, data-encoding §6 policy)",
+      "method": "legacy sii-parser + jsonConverter on 3 SII snippets; DDS extracted from synthetic hashfs tobj entries and decoded via legacy dds-parser (PNG hash); opaque synthetic PMG/PMA archive-read bytes.",
+      "generator": "tools/gen-g07-09.mts",
+      "tolerance": "SII JSON exact; DDS/PNG pixel hash exact; PPD/PMG bytes exact (opaque)",
+      "files": 14,
+      "bytes": 4187
+    },
+    {
+      "id": "G-09",
+      "dir": "G-09",
+      "title": "plugin state / WS / log samples",
+      "realData": true,
+      "license": "plugin log/state derived from the user own gameplay telemetry (sanitized; no game assets); WS frames synthetic; cprintf vectors project-generated",
+      "method": "plugin.log: sanitized representative lines + one full snap-derived /state sample (43 channels); hand-built RFC6455 frames (text/close/ping/binary/unmasked/masked); C printf vectors.",
+      "generator": "tools/gen-g07-09.mts (+ tools/gen-cprintf.mjs)",
+      "tolerance": "state JSON exact field values; WS frame bytes exact; log text sanitized (paths redacted)",
+      "files": 9,
+      "bytes": 12581
+    },
+    {
+      "id": "GG-01",
+      "dir": "GG-01-graph",
+      "title": "generator graph JSON + debug/demo (P1 real output)",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "legacy generator generateGraph()/toDemoGraph() on a synthetic 3-node/2-road/1-prefab MappedData (helpers.ts); graph JSON + graph-debug.geojson + demo graph.",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact JSON bytes for graph/demo; debug geojson semantic-exact",
+      "files": 3,
+      "bytes": 9310
+    },
+    {
+      "id": "GG-02",
+      "dir": "GG-02-geojson",
+      "title": "generator map GeoJSON (P1 real output)",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "legacy generator convertToMapGeoJson() on the same synthetic MappedData (includeDebug=true, skipCoalescing=true); 8 features (city/country/road/POI/debug).",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact bytes (writeGeojsonFile)",
+      "files": 1,
+      "bytes": 1997
+    },
+    {
+      "id": "GG-04",
+      "dir": "GG-04-roundabouts",
+      "title": "generator roundabouts JSON (P1 real output)",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "legacy detectPrefabRoundabouts()+detectCompositeRoundabouts() over the synthetic graph; no roundabout/T-X prefabs in fixture, empty arrays are the real result.",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact JSON bytes",
+      "files": 1,
+      "bytes": 39
+    },
+    {
+      "id": "GG-07",
+      "dir": "GG-07-cli",
+      "title": "generator CLI contract: 12 subcommands --help + unknown command",
+      "realData": false,
+      "license": "project; P1 CLI output",
+      "method": "run the real P1 CLI (npx tsx packages/clis/generator/index.ts) for each of the 12 subcommands with --help; capture exit code/stdout/stderr, strip ANSI/absolute paths, trim trailing whitespace.",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "normalized stdout/stderr exact; exit codes exact",
+      "files": 1,
+      "bytes": 12007
+    },
+    {
+      "id": "GG-08",
+      "dir": "GG-08-commands",
+      "title": "generator command outputs (converters) + status manifest",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "legacy converter functions: footprints/contours/prefab-curves/achievements; prefab-curves/achievements are empty for the minimal fixture. command-status.json records sealed outputs and commands not applicable to this fixture (extra-labels/search/data-subset/ets2-villages -> GG-07 CLI contract).",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact bytes for geojson; status manifest exact",
+      "files": 5,
+      "bytes": 2296
+    },
+    {
+      "id": "GG-09",
+      "dir": "GG-09-conversions",
+      "title": "generator GeoJSON conversions (P1 real output)",
+      "realData": false,
+      "license": "project synthetic mini fixture; P1 generator output",
+      "method": "same converter outputs as GG-08 duplicated under the GG-09 registry path for converter consumers; achievements/prefab-curves empty are real results on the minimal fixture.",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "exact bytes",
+      "files": 4,
+      "bytes": 1447
+    },
+    {
+      "id": "GG-10",
+      "dir": "GG-10-determinism",
+      "title": "determinism/performance vectors",
+      "realData": false,
+      "license": "project synthetic mini fixture",
+      "method": "two independent generateGraph()/convertToMapGeoJson() runs on identical synthetic input; compare graph sha256, map feature count/stability; record informational timings (not golden).",
+      "generator": "tools/gen-gg-v12.mts",
+      "tolerance": "sha256 exact; timings informational",
+      "files": 1,
+      "bytes": 400
+    },
+    {
+      "id": "fixtures",
+      "dir": "fixtures",
+      "title": "ADR-020 D2 sealed fixtures (mini map + telemetry)",
+      "realData": true,
+      "license": "mini-map synthetic (built from P1 map-data test fixture); telemetry = user gameplay telemetry only (sanitized; no game assets)",
+      "method": "mini-map: writeUsaMapData from libs/io test fixture + consistent mini graph + synthetic geojson (projected); telemetry: extract-bug2-evidence.mts filter from plugin.log (692 samples / 357 straight).",
+      "generator": "tools/gen-g05-g06.mts (mini map), tools/gen-g07-09.mts (telemetry)",
+      "tolerance": "exact JSON",
+      "files": 29,
+      "bytes": 288775
+    }
+  ],
+  "totals": {
+    "files": 93,
+    "bytes": 462362
+  },
+  "files": [
+    {
+      "path": "fixtures/mini-map/gen/usa-graph.json",
+      "bytes": 2305,
+      "sha256": "60fccb60090f763ca0f6e82482e6287fe0cc089edae699fa65a145ea4fa288db"
+    },
+    {
+      "path": "fixtures/mini-map/gen/usa-map.geojson",
+      "bytes": 1705,
+      "sha256": "77bfa044dfe0834159796fc068845570c6a5c63a0c3598abd724f7fda6b4ab22"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-achievements.json",
+      "bytes": 27,
+      "sha256": "aa077aff14372fd5d2ceda873f81e8da3141f802c45ef2b6d403cbd864a06265"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-cargoes.json",
+      "bytes": 21,
+      "sha256": "ddd5e23c67156ec02af164256cb1f701d7f5ba30a1e90303b6e9bf1595599b46"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-cities.json",
+      "bytes": 159,
+      "sha256": "984d51804f495aea628683e32d59ced4a17f19073a5c7fb3c464f368ed1c5bc5"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-companies.json",
+      "bytes": 125,
+      "sha256": "936149ae6a2d63d5b94d4dc7ab66d0c1d57561cf15f4619c123c73f9c7c1532b"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-companyDefs.json",
+      "bytes": 153,
+      "sha256": "29699373e2e5f6f798a40fb9a36aaa8b0dbf9710c6517cc2c02d7930bdabb6ff"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-countries.json",
+      "bytes": 67,
+      "sha256": "a090b011cea8527e6ea98b99114d61f169e9854b7af721ec4816ead1e9938a2d"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-cutscenes.json",
+      "bytes": 29,
+      "sha256": "5c8678b805b5ef86db9169a71a69ef24dec87217e628c7acd1e2a873612adbcf"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-dividers.json",
+      "bytes": 137,
+      "sha256": "c60323c37fe6597498660bb10e95761eeb9cbcde29cc6379205341b8b74f3030"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-elevation.json",
+      "bytes": 27,
+      "sha256": "e49f6f6009b8f01f6465c57ea9fa59a3604a7ece6cd5548928697af3f3d8c7a2"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-ferries.json",
+      "bytes": 85,
+      "sha256": "39e9e241156e990cd28ab12e24033598c655d082423b32980a2e00cc0772aee1"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-mapAreas.json",
+      "bytes": 97,
+      "sha256": "6695584126008091dc7c2c999a22fceeceaf31524bf1e8b91af23a905d85eacb"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-mileageTargets.json",
+      "bytes": 60,
+      "sha256": "461b22f964c4bc74a5814b80a86d8a5ec6bad2d3ffe0e6e2aa5cb986cd68a4b6"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-modelDescriptions.json",
+      "bytes": 101,
+      "sha256": "2c59d30576f61dd1aa5cb08bf69a478c80e49c05e376206cc8e362522a7faa22"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-models.json",
+      "bytes": 91,
+      "sha256": "1605f1bc3fd44e82d5f57b55ec28ad4c8743a9c60b90d3564c523c82fd73a830"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-nodes.json",
+      "bytes": 373,
+      "sha256": "7d9ccadda42c195ac3cfeeccec76da1bf57ae7ae360e7546587d2f3be24e42ae"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-pois.json",
+      "bytes": 721,
+      "sha256": "e0a8b2d9c4efa73cb6bb7bbe0973012c229125723190ec6b835c538dd6401da7"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-prefabDescriptions.json",
+      "bytes": 45,
+      "sha256": "8f8ab849e57c87c9bff235c7fb9e9bb97766710c0cdcf6f63c1e33bef2b10728"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-prefabs.json",
+      "bytes": 192,
+      "sha256": "1e139791424669ceb84e876dcfbb650f759e7d90fd1f1702a95c2f784257862b"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-roadLooks.json",
+      "bytes": 24,
+      "sha256": "5d67dafb3fb6d80a3a3c41c5a50f38f04ea90c531ba4b6fca4eb31325224fd49"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-roads.json",
+      "bytes": 248,
+      "sha256": "15386c5f39b166e1a26f6c8163fd5d627bb7e600986587484e412fb91c3c2324"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-routes.json",
+      "bytes": 21,
+      "sha256": "52aff00b05972fd7c0030e82ea093238d46cd1a4ac90f9f28440dfa171baf530"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-signDescriptions.json",
+      "bytes": 24,
+      "sha256": "f955b4a9ab808d9757d83d726f61a5c8ce68e002deb11e8041900d88774de74c"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-signs.json",
+      "bytes": 91,
+      "sha256": "0a0a70097f8ce0306b0f9ef7eb78d8354582fea2000b84668dedb168d0e956ff"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-trajectories.json",
+      "bytes": 37,
+      "sha256": "eda501198ce39f4e45e856fa0c918a73a663d3123583258d00fc28501772b517"
+    },
+    {
+      "path": "fixtures/mini-map/parser/usa-triggers.json",
+      "bytes": 32,
+      "sha256": "6c3eece737f470d8479c40846e433c62abfdeffbd052b057c10aca7f59b77acf"
+    },
+    {
+      "path": "fixtures/telemetry/plugin-straight-samples.json",
+      "bytes": 281110,
+      "sha256": "ccd47b2b4ea4f3e29372a208f5bb343a09019a53e9f0d9d849c08773c57f5659"
+    },
+    {
+      "path": "fixtures/telemetry/plugin-telemetry-samples.json",
+      "bytes": 668,
+      "sha256": "8042d5dabf4706e5dd93ed3f6c7d2df65dfa69a6fca533f013584b4c8e24a96b"
+    },
+    {
+      "path": "G-01/cprintf-vectors.json",
+      "bytes": 3746,
+      "sha256": "5cf1623200559a7e84e6cefbdf6a0257cc4cf7f7afe2638581d7c3c921b5c49a"
+    },
+    {
+      "path": "G-01/jsnum-vectors.json",
+      "bytes": 9237,
+      "sha256": "39e8c1dc71d8a6660f559b3324b199bcfa13656a46cab6958704b08e889485d2"
+    },
+    {
+      "path": "G-01/uid-vectors.json",
+      "bytes": 2549,
+      "sha256": "4b79b8802f0346dd6d82114e1bdbaae79b0b0886dfbc4fb4458cecbd9d160019"
+    },
+    {
+      "path": "G-02/projection-vectors.json",
+      "bytes": 30252,
+      "sha256": "949cf10b6c23a8d39ead07c7f2ec5561135600929beef0b9e89fa63cd51f256d"
+    },
+    {
+      "path": "G-03/routing-vectors.json",
+      "bytes": 14023,
+      "sha256": "224c74cc2b8f62327abf04a472b01c04a566416770a599682f8d4231ab79b37e"
+    },
+    {
+      "path": "G-04/linestring-cases.json",
+      "bytes": 2350,
+      "sha256": "3422de5daeb5491fadc31e5aff3f79dc29f6fc6a80c4ce178b38cd194ac6e432"
+    },
+    {
+      "path": "G-04/prefab-transforms.json",
+      "bytes": 6159,
+      "sha256": "db15debd639f404077fd6180c269ce9072b92d836a122bef1eb6b45d47cd9fc0"
+    },
+    {
+      "path": "G-04/prefabs/03003.desc.json",
+      "bytes": 626,
+      "sha256": "dd20bf8c706c99f2a58a6da02e71a3131ceacbdccc3df80daee4100e63dbd711"
+    },
+    {
+      "path": "G-04/prefabs/2o0ba.desc.json",
+      "bytes": 1916,
+      "sha256": "c90e153cf8f9572e987f2e5d5ff04ccb7f528fbe1fb3eaa7336eb5387e5f5025"
+    },
+    {
+      "path": "G-04/prefabs/4j001.desc.json",
+      "bytes": 1994,
+      "sha256": "175ecc1183687c67851f62bf63773c21e3bf150bf0882d8a9b2f67d29844ebf8"
+    },
+    {
+      "path": "G-04/prefabs/mt_1g002.desc.json",
+      "bytes": 1945,
+      "sha256": "4694dc4f62815de35fae37ae21fbcc7645800befd168606a9495073350d62af4"
+    },
+    {
+      "path": "G-05/expected-sha256.json",
+      "bytes": 592,
+      "sha256": "b37baef71d7ec0a86fbe11b85cdc8f45fac1ec1d9aaa30dea7de84dcd5ed1a72"
+    },
+    {
+      "path": "G-05/geojson-small.geojson",
+      "bytes": 1719,
+      "sha256": "ff523275583ac29be81173a04e877b4eeab80d02923544621157b711ab14a90e"
+    },
+    {
+      "path": "G-05/graph-small.json",
+      "bytes": 2305,
+      "sha256": "60fccb60090f763ca0f6e82482e6287fe0cc089edae699fa65a145ea4fa288db"
+    },
+    {
+      "path": "G-05/tiles/0-0-0.pbf",
+      "bytes": 1467,
+      "sha256": "2b0b7479df7eb7f37f6d8ed1013df3c3a59a09de458982edd482a5b12cfcb970"
+    },
+    {
+      "path": "G-05/tiles/4-3-6.pbf",
+      "bytes": 2233,
+      "sha256": "90057c9144f34019a8f98fb3196126e5e022bea5b68c9c954cf0e52474ca2964"
+    },
+    {
+      "path": "G-05/vt-layers.json",
+      "bytes": 7908,
+      "sha256": "0104071e0bfec6d8a4e8aa31d3fd480c26f1ca68b86d5f5461a4abce510f5254"
+    },
+    {
+      "path": "G-06/expected-sha256.json",
+      "bytes": 686,
+      "sha256": "2ceaff4d1efc0288570c2e48457ea328beb8dc1bac397944c6c75e0db9264f27"
+    },
+    {
+      "path": "G-06/inputs.json",
+      "bytes": 489,
+      "sha256": "941af829e764aa7a6dd1d92578a5ee73cc163ca004768a1828537b20f2facb6e"
+    },
+    {
+      "path": "G-06/sprites-coordinates.json",
+      "bytes": 1028,
+      "sha256": "64a8042478471d355b63c8314a0903071d03e12afcb6cecf18eab558a7498abf"
+    },
+    {
+      "path": "G-06/sprites.png",
+      "bytes": 28030,
+      "sha256": "3a1f386af2eaf43fe2f4238c03042b11935f346ffc6c4929360ce9dfc99cfcb2"
+    },
+    {
+      "path": "G-07/cityhash-vectors.json",
+      "bytes": 706,
+      "sha256": "d9be7ee39d7521c0f357c36893ccc99aef89976b50b1341786617a19e19ecc50"
+    },
+    {
+      "path": "G-07/hashfs/basic.scs",
+      "bytes": 1616,
+      "sha256": "2f362d753d0081ed12602078068b8d90edf09933262584bd9bfb061cede96f27"
+    },
+    {
+      "path": "G-07/hashfs/compressed-tables.scs",
+      "bytes": 1411,
+      "sha256": "f68862b05105f07d91bf59cac981cc270c916b81696e4bf8fbe7f6974cd9374f"
+    },
+    {
+      "path": "G-07/hashfs-expected.json",
+      "bytes": 4336,
+      "sha256": "70b10097256a34465a37bb1c7c2aa0305850fb80398d8de6565a148424cc56da"
+    },
+    {
+      "path": "G-08/dds/bgra88.dds",
+      "bytes": 192,
+      "sha256": "dec309a81cb06960e1614bb91eebea112b5509f323466e38965b846831e67721"
+    },
+    {
+      "path": "G-08/dds/bgra88.png",
+      "bytes": 71,
+      "sha256": "ebcc3fc5930570e1578ec1f4a4d368638ece4685332f997541146dc433698451"
+    },
+    {
+      "path": "G-08/dds/bgra91.dds",
+      "bytes": 192,
+      "sha256": "f299c48e136fb8513795ca3956fa963575caf25afef5bf864898fc675178048b"
+    },
+    {
+      "path": "G-08/dds/bgra91.png",
+      "bytes": 82,
+      "sha256": "af0c8eeb74501917fb9b394ad680ca913b99321b40d8b8dfa13892101c4543ec"
+    },
+    {
+      "path": "G-08/dds/dxt5.dds",
+      "bytes": 144,
+      "sha256": "9aaa54226075a31158b4fce7cb7f4c0f8bafb3dbfbbaf8b922381d98dfce9945"
+    },
+    {
+      "path": "G-08/dds/dxt5.png",
+      "bytes": 83,
+      "sha256": "c94d4fd3d5484a76a8da0149c7ba6a40511f81997d9733e66e29b5af6eea44ae"
+    },
+    {
+      "path": "G-08/dds-expected.json",
+      "bytes": 1443,
+      "sha256": "dd3879c7a0059cc917cb89bc30c22264bd4efcbb781bbcc3f0413fb0f44493e2"
+    },
+    {
+      "path": "G-08/pmg/synthetic-pmg.bin",
+      "bytes": 8,
+      "sha256": "e4d2a81314b35375e7746a648389dc7e888e8c6350d59bf744ad42b7b7d6d7bd"
+    },
+    {
+      "path": "G-08/ppd/synthetic-pma.bin",
+      "bytes": 8,
+      "sha256": "d8a77332a2a67bb1f1514e775dd9b7001711b1bf88e619082f9ba2f00bdac92d"
+    },
+    {
+      "path": "G-08/ppd-pmg-note.json",
+      "bytes": 614,
+      "sha256": "d79bfddf70032d0023fc40d86fa14ce00626165deb51aeb3a109c2c81d9b30b6"
+    },
+    {
+      "path": "G-08/sii/comments-and-includes.sii",
+      "bytes": 77,
+      "sha256": "937d547640408c18c23780bc85bb62f648a73e481dd2a8590a91837f8bd9c650"
+    },
+    {
+      "path": "G-08/sii/simple.sii",
+      "bytes": 62,
+      "sha256": "affe3a40fa1014f43a58c5454e5e0dda2067a7af55b052a868bfe66010e16ecd"
+    },
+    {
+      "path": "G-08/sii/types.sii",
+      "bytes": 150,
+      "sha256": "bcd2260927db4a111ea740d4ec25a92f573725ecc2dd1d0ce8e6636a695a18d8"
+    },
+    {
+      "path": "G-08/sii-expected.json",
+      "bytes": 1061,
+      "sha256": "f2c9234e84ccadcd38ed845c6dc699f9a7c526f14a065fa47e914853e3e53b86"
+    },
+    {
+      "path": "G-09/plugin/plugin-log-samples.txt",
+      "bytes": 3653,
+      "sha256": "65a902e4d57c3a86ca438c1577819c3be2a54775499e2dda907e3a43eaa53c6f"
+    },
+    {
+      "path": "G-09/plugin/state-sample.json",
+      "bytes": 2087,
+      "sha256": "7cf6eb9a3197f442d9611b0c3c5afa05c2b00d7d7b8b64d163178315997d553c"
+    },
+    {
+      "path": "G-09/plugin/ws/binary-5000.bin",
+      "bytes": 5004,
+      "sha256": "cfe6f29304a3a0e0263cc937014dd1c5632ee18e67ea90b1199320ecf61fd4ec"
+    },
+    {
+      "path": "G-09/plugin/ws/close-1000.bin",
+      "bytes": 4,
+      "sha256": "65b3ad9d667d74c69019fc7f9f135460c01eb550f7690e301df3e0f9b2714399"
+    },
+    {
+      "path": "G-09/plugin/ws/masked-client-text.bin",
+      "bytes": 12,
+      "sha256": "209cb34baee4bbb9365c5a3c17169418a36e34620db008d96d7f265896198e0c"
+    },
+    {
+      "path": "G-09/plugin/ws/ping.bin",
+      "bytes": 6,
+      "sha256": "39958232118f6b266b24c3eadd59f395f20fde2b841672a4decbbb50ad475159"
+    },
+    {
+      "path": "G-09/plugin/ws/text-hello.bin",
+      "bytes": 7,
+      "sha256": "819d8bc199cfe49ab2620180d6061cda59467ee17f7b91084b2877eb09c25663"
+    },
+    {
+      "path": "G-09/plugin/ws/unmasked-client-text.bin",
+      "bytes": 8,
+      "sha256": "e69ee99f16338653c9b8fb721abf9aafbb0b7e3673d0beac4606b67355276024"
+    },
+    {
+      "path": "G-09/plugin/ws-frames.json",
+      "bytes": 1800,
+      "sha256": "4c7d94af7c1ec91d2096ca869cbd75f1f9d949c1705d842128ab7be5bdee1378"
+    },
+    {
+      "path": "GG-01-graph/graph-debug.geojson",
+      "bytes": 2893,
+      "sha256": "6feb9f647a5a471d650d03e7d53b60a002a147191639c42fdacb5cd409b0fe64"
+    },
+    {
+      "path": "GG-01-graph/usa-graph-demo.json",
+      "bytes": 1594,
+      "sha256": "ea18cf540e3145c0f3131857579d9cc8032fde9022656dbced9540b798f07616"
+    },
+    {
+      "path": "GG-01-graph/usa-graph.json",
+      "bytes": 4823,
+      "sha256": "e876a66cf2285c5918bb57523a3014f3279f63a888d61ddae4edc970ff8b7c42"
+    },
+    {
+      "path": "GG-02-geojson/usa-map.geojson",
+      "bytes": 1997,
+      "sha256": "a71f9ed5e0691f41d075c63fd0f2c121fbe989432f44002d0f3dc6d2e6ec281e"
+    },
+    {
+      "path": "GG-04-roundabouts/usa-roundabouts.json",
+      "bytes": 39,
+      "sha256": "2b37e2a8132adeab307722cff0f894e180760b9e170d1da0874d4fd613669386"
+    },
+    {
+      "path": "GG-07-cli/cli-contract.json",
+      "bytes": 12007,
+      "sha256": "949005c493388aeb0824a684cf80634afd943aaf15b4aefa884d96b81ca27c29"
+    },
+    {
+      "path": "GG-08-commands/achievements.geojson",
+      "bytes": 48,
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d"
+    },
+    {
+      "path": "GG-08-commands/command-status.json",
+      "bytes": 849,
+      "sha256": "144d9270d321e7baa23ee9698a64ffcf37d749e14da0a7dc26d7e81bb79c5dae"
+    },
+    {
+      "path": "GG-08-commands/contours.geojson",
+      "bytes": 997,
+      "sha256": "75ee18443bc540584c332889478ccc49b1f622a44abc0a6247e14abc4b4bd597"
+    },
+    {
+      "path": "GG-08-commands/footprints.geojson",
+      "bytes": 354,
+      "sha256": "feceb1832d18a3f464f826616abdd032baaaba05525944d3f775416098d6e534"
+    },
+    {
+      "path": "GG-08-commands/prefab-curves.geojson",
+      "bytes": 48,
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d"
+    },
+    {
+      "path": "GG-09-conversions/achievements.geojson",
+      "bytes": 48,
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d"
+    },
+    {
+      "path": "GG-09-conversions/contours.geojson",
+      "bytes": 997,
+      "sha256": "75ee18443bc540584c332889478ccc49b1f622a44abc0a6247e14abc4b4bd597"
+    },
+    {
+      "path": "GG-09-conversions/footprints.geojson",
+      "bytes": 354,
+      "sha256": "feceb1832d18a3f464f826616abdd032baaaba05525944d3f775416098d6e534"
+    },
+    {
+      "path": "GG-09-conversions/prefab-curves.geojson",
+      "bytes": 48,
+      "sha256": "492af917b2b9905da1f8fc9dfdaaf1a71e1dd22ce2969e9a6ceb6658d3ce4d4d"
+    },
+    {
+      "path": "GG-10-determinism/vectors.json",
+      "bytes": 400,
+      "sha256": "c5345f94825dd56153e99c99cb2aac42dca68ab9d657b4353b4b8fd3e0a74c70"
+    }
+  ]
+}

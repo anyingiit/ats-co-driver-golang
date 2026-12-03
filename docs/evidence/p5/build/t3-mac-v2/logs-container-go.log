@@ -1,0 +1,9 @@
+unexpected argument --zip
+P5 tree-digest (scaffold)
+
+Usage:
+  node tree-digest.mjs --root DIR [--out FILE] [--exclude PATTERN]...
+  node tree-digest.mjs --root DIR --compare DIR2 [--out FILE]
+  node tree-digest.mjs --self-test
+
+Excludes: .DS_Store, __MACOSX, .git, node_modules, *.log, *.tmp, Thumbs.db

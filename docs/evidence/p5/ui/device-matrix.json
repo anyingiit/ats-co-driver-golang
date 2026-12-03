@@ -1,0 +1,69 @@
+{
+  "schema": "p5-ui-device-matrix/v1",
+  "source": "p5-ui-regression-plan §4.1",
+  "devices": [
+    {
+      "name": "phone",
+      "viewport": {
+        "width": 402,
+        "height": 791
+      },
+      "dpr": 3,
+      "priority": "P0"
+    },
+    {
+      "name": "phone-landscape",
+      "viewport": {
+        "width": 791,
+        "height": 402
+      },
+      "dpr": 3,
+      "priority": "P0"
+    },
+    {
+      "name": "small-phone",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "dpr": 3,
+      "priority": "P1"
+    },
+    {
+      "name": "tablet-portrait",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "dpr": 2,
+      "priority": "P1"
+    },
+    {
+      "name": "tablet-landscape",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "dpr": 2,
+      "priority": "P1"
+    },
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "dpr": 1,
+      "priority": "P0"
+    },
+    {
+      "name": "desktop-large",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "priority": "P2"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Vendored CityHash64 Go port (CityHash 1.0.2 algorithm, MIT). Source: google/cityhash; Go port authored clean-room from the public algorithm/spec for ATS Co-Driver. See LICENSE.

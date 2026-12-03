@@ -1,0 +1,15 @@
+{
+  "schema": "p5/live-capture/v1",
+  "label": "legacy-dist",
+  "base": "http://127.0.0.1:18082",
+  "pluginUrl": "http://127.0.0.1:25555",
+  "out": "/tmp/p5t4/wire2/legacy",
+  "wsFrames": 41,
+  "behavior": {
+    "states": 40,
+    "routes": 0,
+    "events": 0
+  },
+  "httpEntries": 21,
+  "cliCmd": "/tmp/p5t4/legacy-dist-cli.sh"
+}

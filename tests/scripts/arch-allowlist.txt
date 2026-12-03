@@ -1,0 +1,8 @@
+# P6 gate-arch allowlist: <pkg>:<import>, one per line, lead-reviewed.
+# W1a baseline: empty — violations are reported as migration backlog until
+# W1b/W2/W3 move business packages onto internal/sys ports.
+# W1a-2 reviewed exceptions (lead can tighten in W1c): launcher setup HTTP
+# listener and the GAP2 tool-subprocess test seam still use net/exec directly;
+# migration to sys.Network/sys.CommandRunner follows with W1b/W1c.
+ats-co-driver/internal/launcher:net
+ats-co-driver/internal/launcher:os/exec

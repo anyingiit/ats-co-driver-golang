@@ -1,0 +1,17 @@
+{
+  "digest": "415d2b1f62b876fa3508ccb7d7c578c6ad2256878fdfbb1bbb91c3286e2ceb34",
+  "entries": 455,
+  "output": "docs/refactor/evidence/p5/build/t3-mac-v2/baseline-app-tree.json"
+}
+{
+  "digest": "aa19041417a7d1757fce200617f74973de9023b96365cf2267f5be4dac3024bd",
+  "entries": 412,
+  "output": "docs/refactor/evidence/p5/build/t3-mac-v2/go-app-tree.json"
+}
+{
+  "status": "FAIL",
+  "baselineDigest": "415d2b1f62b876fa3508ccb7d7c578c6ad2256878fdfbb1bbb91c3286e2ceb34",
+  "candidateDigest": "aa19041417a7d1757fce200617f74973de9023b96365cf2267f5be4dac3024bd",
+  "differences": 853,
+  "output": "docs/refactor/evidence/p5/build/t3-mac-v2/compare-app-raw.json"
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "p3-golden/v1",
+  "status": "filled",
+  "source": "real P1 plugin input device registration via P7-E2 official SDK host",
+  "entries": [
+    {
+      "index": 0,
+      "name": "engine",
+      "value_type": 1
+    },
+    {
+      "index": 1,
+      "name": "engineelect",
+      "value_type": 1
+    },
+    {
+      "index": 2,
+      "name": "ignitionon",
+      "value_type": 1
+    },
+    {
+      "index": 3,
+      "name": "ignitionoff",
+      "value_type": 1
+    },
+    {
+      "index": 4,
+      "name": "ignitionstrt",
+      "value_type": 1
+    },
+    {
+      "index": 5,
+      "name": "light",
+      "value_type": 1
+    },
+    {
+      "index": 6,
+      "name": "lighton",
+      "value_type": 1
+    },
+    {
+      "index": 7,
+      "name": "lightoff",
+      "value_type": 1
+    },
+    {
+      "index": 8,
+      "name": "lightpark",
+      "value_type": 1
+    },
+    {
+      "index": 9,
+      "name": "hblight",
+      "value_type": 1
+    },
+    {
+      "index": 10,
+      "name": "lblinker",
+      "value_type": 1
+    },
+    {
+      "index": 11,
+      "name": "rblinker",
+      "value_type": 1
+    },
+    {
+      "index": 12,
+      "name": "flasher4way",
+      "value_type": 1
+    },
+    {
+      "index": 13,
+      "name": "wipers",
+      "value_type": 1
+    },
+    {
+      "index": 14,
+      "name": "wipersback",
+      "value_type": 1
+    },
+    {
+      "index": 15,
+      "name": "wipers0",
+      "value_type": 1
+    },
+    {
+      "index": 16,
+      "name": "wipers1",
+      "value_type": 1
+    },
+    {
+      "index": 17,
+      "name": "wipers2",
+      "value_type": 1
+    },
+    {
+      "index": 18,
+      "name": "wipers3",
+      "value_type": 1
+    },
+    {
+      "index": 19,
+      "name": "wipers4",
+      "value_type": 1
+    },
+    {
+      "index": 20,
+      "name": "cruiectrl",
+      "value_type": 1
+    },
+    {
+      "index": 21,
+      "name": "cruiectrlinc",
+      "value_type": 1
+    },
+    {
+      "index": 22,
+      "name": "cruiectrldec",
+      "value_type": 1
+    },
+    {
+      "index": 23,
+      "name": "cruiectrlres",
+      "value_type": 1
+    },
+    {
+      "index": 24,
+      "name": "parkingbrake",
+      "value_type": 1
+    },
+    {
+      "index": 25,
+      "name": "handbrake",
+      "value_type": 1
+    },
+    {
+      "index": 26,
+      "name": "horn",
+      "value_type": 1
+    },
+    {
+      "index": 27,
+      "name": "airhorn",
+      "value_type": 1
+    },
+    {
+      "index": 28,
+      "name": "beacon",
+      "value_type": 1
+    },
+    {
+      "index": 29,
+      "name": "cabinlight",
+      "value_type": 1
+    },
+    {
+      "index": 30,
+      "name": "parking_cams",
+      "value_type": 1
+    },
+    {
+      "index": 31,
+      "name": "infotainment",
+      "value_type": 1
+    },
+    {
+      "index": 32,
+      "name": "navmap",
+      "value_type": 1
+    },
+    {
+      "index": 33,
+      "name": "cam1",
+      "value_type": 1
+    },
+    {
+      "index": 34,
+      "name": "cam2",
+      "value_type": 1
+    },
+    {
+      "index": 35,
+      "name": "cam3",
+      "value_type": 1
+    },
+    {
+      "index": 36,
+      "name": "cam4",
+      "value_type": 1
+    },
+    {
+      "index": 37,
+      "name": "cam5",
+      "value_type": 1
+    },
+    {
+      "index": 38,
+      "name": "cam6",
+      "value_type": 1
+    },
+    {
+      "index": 39,
+      "name": "camcycle",
+      "value_type": 1
+    },
+    {
+      "index": 40,
+      "name": "radiotoggle",
+      "value_type": 1
+    },
+    {
+      "index": 41,
+      "name": "radionext",
+      "value_type": 1
+    },
+    {
+      "index": 42,
+      "name": "radioprev",
+      "value_type": 1
+    },
+    {
+      "index": 43,
+      "name": "screenshot",
+      "value_type": 1
+    },
+    {
+      "index": 44,
+      "name": "lwinopen",
+      "value_type": 1
+    },
+    {
+      "index": 45,
+      "name": "lwinclose",
+      "value_type": 1
+    },
+    {
+      "index": 46,
+      "name": "rwinopen",
+      "value_type": 1
+    },
+    {
+      "index": 47,
+      "name": "rwinclose",
+      "value_type": 1
+    },
+    {
+      "index": 48,
+      "name": "quickpark",
+      "value_type": 1
+    },
+    {
+      "index": 49,
+      "name": "showmirrors",
+      "value_type": 1
+    },
+    {
+      "index": 50,
+      "name": "activate",
+      "value_type": 1
+    },
+    {
+      "index": 51,
+      "name": "radioup",
+      "value_type": 1
+    },
+    {
+      "index": 52,
+      "name": "radiodown",
+      "value_type": 1
+    }
+  ]
+}

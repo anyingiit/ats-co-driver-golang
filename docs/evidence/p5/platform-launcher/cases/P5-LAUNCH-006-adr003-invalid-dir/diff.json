@@ -1,0 +1,17 @@
+{
+  "schema": "p5-tape-diff/v1",
+  "case": "P5-LAUNCH-006-adr003-invalid-dir",
+  "verdict": "KNOWN-DIFF",
+  "classification": "ADR-003-CORRECTED-SEMANTICS",
+  "reasons": [
+    "legacy http[0]=undefined want 400"
+  ],
+  "fs": {
+    "onlyLegacy": [
+      "logs",
+      "map",
+      "voice"
+    ],
+    "onlyGo": []
+  }
+}

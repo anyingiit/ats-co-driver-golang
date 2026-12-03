@@ -1,0 +1,118 @@
+/* Generated from real P1 plugin registration via official SDK host. Do not hand-edit. */
+#ifndef PLUGIN_SHIM_REGISTRATION_TABLES_H
+#define PLUGIN_SHIM_REGISTRATION_TABLES_H
+#include <stdint.h>
+
+struct ShimChannel { const char *name; uint32_t type; uint32_t flags; };
+static const ShimChannel SHIM_CHANNELS[43] = {
+  {"game.time", 3, 2},
+  {"local.scale", 5, 2},
+  {"rest.stop", 2, 2},
+  {"truck.world.placement", 11, 2},
+  {"truck.speed", 5, 2},
+  {"truck.engine.rpm", 5, 2},
+  {"truck.engine.gear", 2, 2},
+  {"truck.displayed.gear", 2, 2},
+  {"truck.cruise_control", 5, 2},
+  {"truck.effective.throttle", 5, 2},
+  {"truck.effective.brake", 5, 2},
+  {"truck.effective.steering", 5, 2},
+  {"truck.brake.parking", 1, 2},
+  {"truck.fuel.amount", 5, 2},
+  {"truck.fuel.warning", 1, 2},
+  {"truck.fuel.consumption.average", 5, 2},
+  {"truck.fuel.range", 5, 2},
+  {"truck.oil.temperature", 5, 2},
+  {"truck.water.temperature", 5, 2},
+  {"truck.battery.voltage", 5, 2},
+  {"truck.electric.enabled", 1, 2},
+  {"truck.engine.enabled", 1, 2},
+  {"truck.lblinker", 1, 2},
+  {"truck.rblinker", 1, 2},
+  {"truck.hazard.warning", 1, 2},
+  {"truck.light.parking", 1, 2},
+  {"truck.light.beam.low", 1, 2},
+  {"truck.light.beam.high", 1, 2},
+  {"truck.light.beacon", 1, 2},
+  {"truck.light.brake", 1, 2},
+  {"truck.light.reverse", 1, 2},
+  {"truck.wipers", 1, 2},
+  {"truck.dashboard.backlight", 5, 2},
+  {"truck.wear.engine", 5, 2},
+  {"truck.wear.transmission", 5, 2},
+  {"truck.wear.cabin", 5, 2},
+  {"truck.wear.chassis", 5, 2},
+  {"truck.wear.wheels", 5, 2},
+  {"truck.odometer", 5, 2},
+  {"truck.navigation.distance", 5, 2},
+  {"truck.navigation.time", 5, 2},
+  {"truck.navigation.speed.limit", 5, 2},
+  {"job.cargo.damage", 5, 2},
+};
+
+struct ShimInput { const char *name; uint32_t value_type; };
+static const ShimInput SHIM_INPUTS[53] = {
+  {"engine", 1},
+  {"engineelect", 1},
+  {"ignitionon", 1},
+  {"ignitionoff", 1},
+  {"ignitionstrt", 1},
+  {"light", 1},
+  {"lighton", 1},
+  {"lightoff", 1},
+  {"lightpark", 1},
+  {"hblight", 1},
+  {"lblinker", 1},
+  {"rblinker", 1},
+  {"flasher4way", 1},
+  {"wipers", 1},
+  {"wipersback", 1},
+  {"wipers0", 1},
+  {"wipers1", 1},
+  {"wipers2", 1},
+  {"wipers3", 1},
+  {"wipers4", 1},
+  {"cruiectrl", 1},
+  {"cruiectrlinc", 1},
+  {"cruiectrldec", 1},
+  {"cruiectrlres", 1},
+  {"parkingbrake", 1},
+  {"handbrake", 1},
+  {"horn", 1},
+  {"airhorn", 1},
+  {"beacon", 1},
+  {"cabinlight", 1},
+  {"parking_cams", 1},
+  {"infotainment", 1},
+  {"navmap", 1},
+  {"cam1", 1},
+  {"cam2", 1},
+  {"cam3", 1},
+  {"cam4", 1},
+  {"cam5", 1},
+  {"cam6", 1},
+  {"camcycle", 1},
+  {"radiotoggle", 1},
+  {"radionext", 1},
+  {"radioprev", 1},
+  {"screenshot", 1},
+  {"lwinopen", 1},
+  {"lwinclose", 1},
+  {"rwinopen", 1},
+  {"rwinclose", 1},
+  {"quickpark", 1},
+  {"showmirrors", 1},
+  {"activate", 1},
+  {"radioup", 1},
+  {"radiodown", 1},
+};
+
+static const uint32_t SHIM_EVENTS[] = {3, 4, 5, 6};
+#define SHIM_CHANNEL_COUNT 43
+#define SHIM_INPUT_COUNT 53
+#define SHIM_EVENT_COUNT 4
+#define SHIM_EVENT_PAUSED 3
+#define SHIM_EVENT_STARTED 4
+#define SHIM_EVENT_CONFIGURATION 5
+#define SHIM_EVENT_GAMEPLAY 6
+#endif

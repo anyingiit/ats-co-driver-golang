@@ -1,0 +1,88 @@
+{
+  "schema": "p5/user-visible-compare/v1",
+  "app": {
+    "PkgInfo_exact": true,
+    "LICENSE_exact": true,
+    "icon_exact": true,
+    "InfoPlist_keys": 15,
+    "InfoPlist_15keys": true,
+    "InfoPlist_semantic_equal": true,
+    "version_plist": "1.0.4",
+    "go_no_legacy_dirs": true,
+    "go_has_plugin": true,
+    "go_has_piper": true,
+    "go_manifest_zip_root": true,
+    "p1_Resources": [
+      "LICENSE.txt",
+      "THIRD-PARTY-NOTICES.txt",
+      "app",
+      "icon.icns",
+      "node"
+    ],
+    "go_Resources": [
+      "LICENSE.txt",
+      "THIRD-PARTY-NOTICES.txt",
+      "icon.icns",
+      "piper",
+      "plugin"
+    ]
+  },
+  "zip": {
+    "roots": [
+      "ATS Co-Driver 1.0.4"
+    ],
+    "p1_has_macosx": true,
+    "go_has_macosx": false,
+    "staging_root_equal": true,
+    "p1_staging": [
+      "ATS Co-Driver.app",
+      "README-macOS.txt",
+      "Uninstall ATS Co-Driver.command"
+    ],
+    "go_staging": [
+      "ATS Co-Driver.app",
+      "README-macOS.txt",
+      "Uninstall ATS Co-Driver.command",
+      "build-manifest.json"
+    ],
+    "zip_name_equal": true
+  },
+  "allowed_differences": [
+    [
+      "Resources/app (P1 Node internal)",
+      "only-baseline",
+      "DIFF-GO-01/02/04"
+    ],
+    [
+      "Resources/node (P1 Node runtime)",
+      "only-baseline",
+      "DIFF-GO-02"
+    ],
+    [
+      "Resources/plugin + piper layout (Go B2)",
+      "only-candidate",
+      "DIFF-GO-04/05"
+    ],
+    [
+      "Contents/MacOS binary (launcher.sh vs Go)",
+      "changed",
+      "DIFF-GO-06"
+    ],
+    [
+      "Resources/THIRD-PARTY-NOTICES.txt",
+      "changed",
+      "DIFF-GO-07 + lead approved Go notices baseline (ADR-014 P5B-DEC-07)"
+    ],
+    [
+      "README/Uninstall text",
+      "changed",
+      "M3/M4 approved Go text (plan §3.3)"
+    ],
+    [
+      "build-manifest.json",
+      "only-candidate",
+      "DIFF-GO-16"
+    ]
+  ],
+  "unregistered": []
+}

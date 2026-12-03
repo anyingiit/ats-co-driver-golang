@@ -1,0 +1,46 @@
+{
+  "schema": "p5/build-inputs/v1",
+  "date": "2026-12-03",
+  "p1": {
+    "repo": "/Users/user_laptop/Workspace/ats-co-driver",
+    "commit": "5eac43adeab9fec1e99c8eeceacbf58001e8fb09",
+    "node": "v24 (bundled ~/.local/node24)",
+    "build": "build/build-macos.mjs --deps src --node ~/.local/node24 --piper build/tools/piper-mac --keep-app --no-zip"
+  },
+  "go": {
+    "repo": "/Users/user_laptop/Workspace/ats-co-driver-golang",
+    "commit": "c052964af9dac9c2936262f0db666a2f077180dc",
+    "toolchain": "go version go1.27.4 darwin/arm64",
+    "build": "scripts/build.sh --targets host --version 1.0.4"
+  },
+  "assets": {
+    "manifest": "/Users/user_laptop/Workspace/ats-co-driver-golang/assets/asset-manifest.json",
+    "sha256": "f126b902da3539a020850d51ac9af36670cc0ea8e69addc5a1892930593ee8fd"
+  },
+  "plugin": {
+    "dylib": "/Users/user_laptop/Workspace/ats-co-driver/build/out/ats_codriver.dylib",
+    "sha256": "c332d677769987f8128882367ad4d563c831c0c05f038fcc5d891edb4eb70612"
+  },
+  "piper": {
+    "dir": "/Users/user_laptop/Workspace/ats-co-driver/build/tools/piper-mac"
+  },
+  "artifacts": {
+    "baselineAppMacOS": "47d68f4da6429d32a4db3977628d9a3d639f54714a1e7b70c2afd482ee2f730e",
+    "baselineZip": null,
+    "goBinary": "268e9792bca79defb85bfd2ae8d7b3fd23a5d7bd14e823ba50bf202a69c6b7af",
+    "goManifest": "73164816911aacc57693dd0f045af95afac867cf16a0d6ab8140c2d8151afb27"
+  },
+  "flags": {
+    "baseline": [
+      "--keep-app",
+      "--no-zip"
+    ],
+    "go": [
+      "--targets",
+      "host",
+      "--version",
+      "1.0.4"
+    ]
+  },
+  "notes": "P5-T3 macOS rerun; old dist/ not used as baseline."
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "p5-tape/v1",
+  "case": "P5-LAUNCH-003-setup-unknown-route",
+  "impl": "go",
+  "kind": "setup",
+  "durationMs": 36,
+  "command": {
+    "cmd": "ats-co-driver",
+    "args": []
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "ready": {
+    "ok": true,
+    "line": "setup: open http://127.0.0.1:60931/"
+  },
+  "http": [
+    {
+      "method": "GET",
+      "path": "/nope",
+      "status": 200,
+      "headers": {
+        "etag": null,
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-cache"
+      },
+      "body": "<!doctype html><html><body>ATS Co-Driver</body></html>"
+    }
+  ],
+  "stdoutFile": "stdout.txt",
+  "stderrFile": "stderr.txt",
+  "events": [
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 0,
+      "event": "spawn",
+      "detail": {
+        "impl": "go",
+        "cmd": "ats-co-driver",
+        "args": [],
+        "cwd": "/Users/user_laptop/Workspace/ats-co-driver"
+      }
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 9,
+      "event": "stdout",
+      "detail": "setup: open http://127.0.0.1:60931/"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 9,
+      "event": "ready",
+      "detail": "setup: open http://127.0.0.1:60931/"
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 34,
+      "event": "sigterm-sent",
+      "detail": null
+    },
+    {
+      "schema": "p5-process-trace/v1",
+      "elapsedMs": 36,
+      "event": "exit",
+      "detail": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "fs": {
+    "before": "fs-before.jsonl",
+    "after": "fs-after.jsonl"
+  }
+}
