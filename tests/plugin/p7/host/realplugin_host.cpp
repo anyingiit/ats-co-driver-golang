@@ -44,7 +44,7 @@ static scs_result_t unregister_channel(const scs_string_t name, const scs_u32_t 
 static scs_result_t register_device(const scs_input_device_t *const dev) {
   g_devices++; g_device_inputs = dev ? dev->input_count : 0; g_device_name = dev && dev->name ? dev->name : "";
   printf("DEVICE name=%s inputs=%u type=%d", g_device_name.c_str(), (unsigned)g_device_inputs, dev ? (int)dev->type : -1); putchar(10);
-  if (dev) for (scs_u32_t i = 0; i < dev->input_count; i++) { printf("INPUT idx=%u name=%s", (unsigned)i, dev->inputs[i].name ? dev->inputs[i].name : ""); putchar(10); }
+  if (dev) for (scs_u32_t i = 0; i < dev->input_count; i++) { printf("INPUT idx=%u name=%s type=%d", (unsigned)i, dev->inputs[i].name ? dev->inputs[i].name : "", (int)dev->inputs[i].value_type); putchar(10); }
   return SCS_RESULT_ok;
 }
 static void sleep_ms(int ms) { usleep((useconds_t)ms * 1000u); }

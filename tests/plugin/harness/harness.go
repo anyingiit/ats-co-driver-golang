@@ -464,14 +464,13 @@ func AssertTBD(t *testing.T, id string) {
 		if pos, ok := pl["pos"].([]any); !ok || len(pos) != 3 || pos[0].(float64) != 1000.5 {
 			t.Fatalf("placement %v", pl)
 		}
-		cfg, _ := st["cfg"].([]any)
+		cfg, _ := st["cfg"].(map[string]any)
 		if len(cfg) == 0 {
 			t.Fatalf("cfg empty: %s", b)
 		}
-		cm, _ := cfg[0].(map[string]any)
-		attrs, _ := cm["attrs"].(map[string]any)
-		if attrs["brand"] != "Kenworth" {
-			t.Fatalf("cfg brand %v", attrs["brand"])
+		tr, _ := cfg["truck"].(map[string]any)
+		if tr["brand"] != "Kenworth" {
+			t.Fatalf("cfg brand %v", tr["brand"])
 		}
 		ev, _ := st["events"].([]any)
 		if len(ev) < 2 {
@@ -540,7 +539,7 @@ func AssertTBD(t *testing.T, id string) {
 		cmd, out := s.StartHostRun(5)
 		time.Sleep(500 * time.Millisecond)
 		s.SendPressWS("light", 200)
-		ok := waitContains(t, out, "PRESS 2", 3*time.Second)
+		ok := waitContains(t, out, "PRESS 5", 3*time.Second)
 		s.T.Helper()
 		_ = cmd
 		if !ok {

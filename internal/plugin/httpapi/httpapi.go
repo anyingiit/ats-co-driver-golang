@@ -259,7 +259,7 @@ func mime(p string) string {
 	}
 }
 
-var mixes = []string{"engine", "engineelect", "light", "hblight", "lblinker", "rblinker", "flasher4way", "wipers", "parkingbrake", "cruiectrl", "cruiectrlinc", "cruiectrldec", "horn", "beacon", "cabinlight", "parking_cams", "cam1", "cam2", "camcycle", "radiotoggle", "radioprev", "radionext", "radiodown", "radioup", "lwinopen", "rwinopen", "showmirrors", "screenshot", "mix28", "mix29", "mix30", "mix31", "mix32", "mix33", "mix34", "mix35", "mix36", "mix37", "mix38", "mix39", "mix40", "mix41", "mix42", "mix43", "mix44", "mix45", "mix46", "mix47", "mix48", "mix49", "mix50", "mix51", "mix52", "mix53"}
+var mixes = []string{"engine", "engineelect", "ignitionon", "ignitionoff", "ignitionstrt", "light", "lighton", "lightoff", "lightpark", "hblight", "lblinker", "rblinker", "flasher4way", "wipers", "wipersback", "wipers0", "wipers1", "wipers2", "wipers3", "wipers4", "cruiectrl", "cruiectrlinc", "cruiectrldec", "cruiectrlres", "parkingbrake", "handbrake", "horn", "airhorn", "beacon", "cabinlight", "parking_cams", "infotainment", "navmap", "cam1", "cam2", "cam3", "cam4", "cam5", "cam6", "camcycle", "radiotoggle", "radionext", "radioprev", "screenshot", "lwinopen", "lwinclose", "rwinopen", "rwinclose", "quickpark", "showmirrors", "activate", "radioup", "radiodown"}
 
 func mixIndex(name string) int {
 	for i, m := range mixes {

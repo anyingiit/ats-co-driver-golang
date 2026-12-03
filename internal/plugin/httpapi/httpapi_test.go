@@ -157,7 +157,7 @@ func TestWriteTextAndDecode(t *testing.T) {
 	if _, ok := decodeFrame([]byte{0x81, 0x80 | 5, 1, 2, 3, 4, 'a'}); ok {
 		t.Fatal("truncated masked")
 	}
-	if mixIndex("light") != 2 || mixIndex("nope") != -1 {
+	if mixIndex("light") != 5 || mixIndex("nope") != -1 {
 		t.Fatal("mixIndex")
 	}
 	if cacheControl("x.html") != "no-cache" || !strings.Contains(cacheControl("x.js"), "max-age") {

@@ -1,584 +1,492 @@
 {
   "channels": [
-    [
-      "game.time",
-      3,
-      2
-    ],
-    [
-      "local.scale",
-      5,
-      2
-    ],
-    [
-      "rest.stop",
-      2,
-      2
-    ],
-    [
-      "truck.world.placement",
-      11,
-      2
-    ],
-    [
-      "truck.speed",
-      5,
-      2
-    ],
-    [
-      "truck.engine.rpm",
-      5,
-      2
-    ],
-    [
-      "truck.engine.gear",
-      2,
-      2
-    ],
-    [
-      "truck.displayed.gear",
-      2,
-      2
-    ],
-    [
-      "truck.cruise_control",
-      5,
-      2
-    ],
-    [
-      "truck.effective.throttle",
-      5,
-      2
-    ],
-    [
-      "truck.effective.brake",
-      5,
-      2
-    ],
-    [
-      "truck.effective.steering",
-      5,
-      2
-    ],
-    [
-      "truck.brake.parking",
-      1,
-      2
-    ],
-    [
-      "truck.fuel.amount",
-      5,
-      2
-    ],
-    [
-      "truck.fuel.warning",
-      1,
-      2
-    ],
-    [
-      "truck.fuel.consumption.average",
-      5,
-      2
-    ],
-    [
-      "truck.fuel.range",
-      5,
-      2
-    ],
-    [
-      "truck.oil.temperature",
-      5,
-      2
-    ],
-    [
-      "truck.water.temperature",
-      5,
-      2
-    ],
-    [
-      "truck.battery.voltage",
-      5,
-      2
-    ],
-    [
-      "truck.electric.enabled",
-      1,
-      2
-    ],
-    [
-      "truck.engine.enabled",
-      1,
-      2
-    ],
-    [
-      "truck.lblinker",
-      1,
-      2
-    ],
-    [
-      "truck.rblinker",
-      1,
-      2
-    ],
-    [
-      "truck.hazard.warning",
-      1,
-      2
-    ],
-    [
-      "truck.light.parking",
-      1,
-      2
-    ],
-    [
-      "truck.light.beam.low",
-      1,
-      2
-    ],
-    [
-      "truck.light.beam.high",
-      1,
-      2
-    ],
-    [
-      "truck.light.beacon",
-      1,
-      2
-    ],
-    [
-      "truck.light.brake",
-      1,
-      2
-    ],
-    [
-      "truck.light.reverse",
-      1,
-      2
-    ],
-    [
-      "truck.wipers",
-      1,
-      2
-    ],
-    [
-      "truck.dashboard.backlight",
-      5,
-      2
-    ],
-    [
-      "truck.wear.engine",
-      5,
-      2
-    ],
-    [
-      "truck.wear.transmission",
-      5,
-      2
-    ],
-    [
-      "truck.wear.cabin",
-      5,
-      2
-    ],
-    [
-      "truck.wear.chassis",
-      5,
-      2
-    ],
-    [
-      "truck.wear.wheels",
-      5,
-      2
-    ],
-    [
-      "truck.odometer",
-      5,
-      2
-    ],
-    [
-      "truck.navigation.distance",
-      5,
-      2
-    ],
-    [
-      "truck.navigation.time",
-      5,
-      2
-    ],
-    [
-      "truck.navigation.speed.limit",
-      5,
-      2
-    ],
-    [
-      "job.cargo.damage",
-      5,
-      2
-    ]
+    {
+      "name": "game.time",
+      "type": 3,
+      "flags": 2
+    },
+    {
+      "name": "local.scale",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "rest.stop",
+      "type": 2,
+      "flags": 2
+    },
+    {
+      "name": "truck.world.placement",
+      "type": 11,
+      "flags": 2
+    },
+    {
+      "name": "truck.speed",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.engine.rpm",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.engine.gear",
+      "type": 2,
+      "flags": 2
+    },
+    {
+      "name": "truck.displayed.gear",
+      "type": 2,
+      "flags": 2
+    },
+    {
+      "name": "truck.cruise_control",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.effective.throttle",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.effective.brake",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.effective.steering",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.brake.parking",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.fuel.amount",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.fuel.warning",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.fuel.consumption.average",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.fuel.range",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.oil.temperature",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.water.temperature",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.battery.voltage",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.electric.enabled",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.engine.enabled",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.lblinker",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.rblinker",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.hazard.warning",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.parking",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.beam.low",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.beam.high",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.beacon",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.brake",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.light.reverse",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.wipers",
+      "type": 1,
+      "flags": 2
+    },
+    {
+      "name": "truck.dashboard.backlight",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.engine",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.transmission",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.cabin",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.chassis",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.wear.wheels",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.odometer",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.navigation.distance",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.navigation.time",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "truck.navigation.speed.limit",
+      "type": 5,
+      "flags": 2
+    },
+    {
+      "name": "job.cargo.damage",
+      "type": 5,
+      "flags": 2
+    }
   ],
   "inputs": [
-    "engine",
-    "engineelect",
-    "ignitionon",
-    "ignitionoff",
-    "ignitionstrt",
-    "light",
-    "lighton",
-    "lightoff",
-    "lightpark",
-    "hblight",
-    "lblinker",
-    "rblinker",
-    "flasher4way",
-    "wipers",
-    "wipersback",
-    "wipers0",
-    "wipers1",
-    "wipers2",
-    "wipers3",
-    "wipers4",
-    "cruiectrl",
-    "cruiectrlinc",
-    "cruiectrldec",
-    "cruiectrlres",
-    "parkingbrake",
-    "handbrake",
-    "horn",
-    "airhorn",
-    "beacon",
-    "cabinlight",
-    "parking_cams",
-    "infotainment",
-    "navmap",
-    "cam1",
-    "cam2",
-    "cam3",
-    "cam4",
-    "cam5",
-    "cam6",
-    "camcycle",
-    "radiotoggle",
-    "radionext",
-    "radioprev",
-    "screenshot",
-    "lwinopen",
-    "lwinclose",
-    "rwinopen",
-    "rwinclose",
-    "quickpark",
-    "showmirrors",
-    "activate",
-    "radioup",
-    "radiodown"
+    {
+      "index": 0,
+      "name": "engine",
+      "value_type": 1
+    },
+    {
+      "index": 1,
+      "name": "engineelect",
+      "value_type": 1
+    },
+    {
+      "index": 2,
+      "name": "ignitionon",
+      "value_type": 1
+    },
+    {
+      "index": 3,
+      "name": "ignitionoff",
+      "value_type": 1
+    },
+    {
+      "index": 4,
+      "name": "ignitionstrt",
+      "value_type": 1
+    },
+    {
+      "index": 5,
+      "name": "light",
+      "value_type": 1
+    },
+    {
+      "index": 6,
+      "name": "lighton",
+      "value_type": 1
+    },
+    {
+      "index": 7,
+      "name": "lightoff",
+      "value_type": 1
+    },
+    {
+      "index": 8,
+      "name": "lightpark",
+      "value_type": 1
+    },
+    {
+      "index": 9,
+      "name": "hblight",
+      "value_type": 1
+    },
+    {
+      "index": 10,
+      "name": "lblinker",
+      "value_type": 1
+    },
+    {
+      "index": 11,
+      "name": "rblinker",
+      "value_type": 1
+    },
+    {
+      "index": 12,
+      "name": "flasher4way",
+      "value_type": 1
+    },
+    {
+      "index": 13,
+      "name": "wipers",
+      "value_type": 1
+    },
+    {
+      "index": 14,
+      "name": "wipersback",
+      "value_type": 1
+    },
+    {
+      "index": 15,
+      "name": "wipers0",
+      "value_type": 1
+    },
+    {
+      "index": 16,
+      "name": "wipers1",
+      "value_type": 1
+    },
+    {
+      "index": 17,
+      "name": "wipers2",
+      "value_type": 1
+    },
+    {
+      "index": 18,
+      "name": "wipers3",
+      "value_type": 1
+    },
+    {
+      "index": 19,
+      "name": "wipers4",
+      "value_type": 1
+    },
+    {
+      "index": 20,
+      "name": "cruiectrl",
+      "value_type": 1
+    },
+    {
+      "index": 21,
+      "name": "cruiectrlinc",
+      "value_type": 1
+    },
+    {
+      "index": 22,
+      "name": "cruiectrldec",
+      "value_type": 1
+    },
+    {
+      "index": 23,
+      "name": "cruiectrlres",
+      "value_type": 1
+    },
+    {
+      "index": 24,
+      "name": "parkingbrake",
+      "value_type": 1
+    },
+    {
+      "index": 25,
+      "name": "handbrake",
+      "value_type": 1
+    },
+    {
+      "index": 26,
+      "name": "horn",
+      "value_type": 1
+    },
+    {
+      "index": 27,
+      "name": "airhorn",
+      "value_type": 1
+    },
+    {
+      "index": 28,
+      "name": "beacon",
+      "value_type": 1
+    },
+    {
+      "index": 29,
+      "name": "cabinlight",
+      "value_type": 1
+    },
+    {
+      "index": 30,
+      "name": "parking_cams",
+      "value_type": 1
+    },
+    {
+      "index": 31,
+      "name": "infotainment",
+      "value_type": 1
+    },
+    {
+      "index": 32,
+      "name": "navmap",
+      "value_type": 1
+    },
+    {
+      "index": 33,
+      "name": "cam1",
+      "value_type": 1
+    },
+    {
+      "index": 34,
+      "name": "cam2",
+      "value_type": 1
+    },
+    {
+      "index": 35,
+      "name": "cam3",
+      "value_type": 1
+    },
+    {
+      "index": 36,
+      "name": "cam4",
+      "value_type": 1
+    },
+    {
+      "index": 37,
+      "name": "cam5",
+      "value_type": 1
+    },
+    {
+      "index": 38,
+      "name": "cam6",
+      "value_type": 1
+    },
+    {
+      "index": 39,
+      "name": "camcycle",
+      "value_type": 1
+    },
+    {
+      "index": 40,
+      "name": "radiotoggle",
+      "value_type": 1
+    },
+    {
+      "index": 41,
+      "name": "radionext",
+      "value_type": 1
+    },
+    {
+      "index": 42,
+      "name": "radioprev",
+      "value_type": 1
+    },
+    {
+      "index": 43,
+      "name": "screenshot",
+      "value_type": 1
+    },
+    {
+      "index": 44,
+      "name": "lwinopen",
+      "value_type": 1
+    },
+    {
+      "index": 45,
+      "name": "lwinclose",
+      "value_type": 1
+    },
+    {
+      "index": 46,
+      "name": "rwinopen",
+      "value_type": 1
+    },
+    {
+      "index": 47,
+      "name": "rwinclose",
+      "value_type": 1
+    },
+    {
+      "index": 48,
+      "name": "quickpark",
+      "value_type": 1
+    },
+    {
+      "index": 49,
+      "name": "showmirrors",
+      "value_type": 1
+    },
+    {
+      "index": 50,
+      "name": "activate",
+      "value_type": 1
+    },
+    {
+      "index": 51,
+      "name": "radioup",
+      "value_type": 1
+    },
+    {
+      "index": 52,
+      "name": "radiodown",
+      "value_type": 1
+    }
   ],
   "events": [
     3,
     4,
     5,
     6
-  ],
-  "shim_channels": [
-    [
-      "truck.speed",
-      "0"
-    ],
-    [
-      "truck.engine.rpm",
-      "0"
-    ],
-    [
-      "truck.displayed.gear",
-      "2"
-    ],
-    [
-      "truck.engine.enabled",
-      "1"
-    ],
-    [
-      "truck.electric.enabled",
-      "1"
-    ],
-    [
-      "truck.light.beam.low",
-      "1"
-    ],
-    [
-      "truck.light.beam.high",
-      "1"
-    ],
-    [
-      "truck.light.beacon",
-      "1"
-    ],
-    [
-      "truck.hazard.warning",
-      "1"
-    ],
-    [
-      "truck.lblinker",
-      "1"
-    ],
-    [
-      "truck.rblinker",
-      "1"
-    ],
-    [
-      "truck.brake.parking",
-      "1"
-    ],
-    [
-      "truck.cruise_control",
-      "1"
-    ],
-    [
-      "truck.wipers",
-      "1"
-    ],
-    [
-      "truck.fuel.warning",
-      "1"
-    ],
-    [
-      "truck.fuel.amount",
-      "0"
-    ],
-    [
-      "truck.fuel.range",
-      "0"
-    ],
-    [
-      "truck.navigation.distance",
-      "0"
-    ],
-    [
-      "truck.navigation.time",
-      "0"
-    ],
-    [
-      "truck.navigation.speed.limit",
-      "0"
-    ],
-    [
-      "truck.world.placement",
-      "6"
-    ],
-    [
-      "truck.odometer",
-      "0"
-    ],
-    [
-      "rest.stop",
-      "0"
-    ],
-    [
-      "game.time",
-      "0"
-    ],
-    [
-      "game.paused",
-      "1"
-    ],
-    [
-      "job.cargo.damage",
-      "0"
-    ],
-    [
-      "job.income",
-      "0"
-    ],
-    [
-      "truck.wear.engine",
-      "0"
-    ],
-    [
-      "truck.wear.transmission",
-      "0"
-    ],
-    [
-      "truck.wear.cabin",
-      "0"
-    ],
-    [
-      "truck.wear.chassis",
-      "0"
-    ],
-    [
-      "truck.wear.wheels",
-      "0"
-    ],
-    [
-      "truck.engine.gear",
-      "2"
-    ],
-    [
-      "truck.brake.air.pressure",
-      "0"
-    ],
-    [
-      "truck.adblue",
-      "0"
-    ],
-    [
-      "trailer.connected",
-      "1"
-    ],
-    [
-      "trailer.cargo.damage",
-      "0"
-    ],
-    [
-      "job.delivery.time",
-      "0"
-    ],
-    [
-      "job.remaining.time",
-      "0"
-    ],
-    [
-      "route.distance",
-      "0"
-    ],
-    [
-      "route.time",
-      "0"
-    ],
-    [
-      "local.scale",
-      "0"
-    ]
-  ],
-  "shim_mixes": [
-    "engine",
-    "engineelect",
-    "light",
-    "hblight",
-    "lblinker",
-    "rblinker",
-    "flasher4way",
-    "wipers",
-    "parkingbrake",
-    "cruiectrl",
-    "cruiectrlinc",
-    "cruiectrldec",
-    "horn",
-    "beacon",
-    "cabinlight",
-    "parking_cams",
-    "cam1",
-    "cam2",
-    "camcycle",
-    "radiotoggle",
-    "radioprev",
-    "radionext",
-    "radiodown",
-    "radioup",
-    "lwinopen",
-    "rwinopen",
-    "showmirrors",
-    "screenshot",
-    "mix28",
-    "mix29",
-    "mix30",
-    "mix31",
-    "mix32",
-    "mix33",
-    "mix34",
-    "mix35",
-    "mix36",
-    "mix37",
-    "mix38",
-    "mix39",
-    "mix40",
-    "mix41",
-    "mix42",
-    "mix43",
-    "mix44",
-    "mix45",
-    "mix46",
-    "mix47",
-    "mix48",
-    "mix49",
-    "mix50",
-    "mix51",
-    "mix52"
-  ],
-  "real_not_shim_channels": [
-    "truck.effective.throttle",
-    "truck.effective.brake",
-    "truck.effective.steering",
-    "truck.fuel.consumption.average",
-    "truck.oil.temperature",
-    "truck.water.temperature",
-    "truck.battery.voltage",
-    "truck.light.parking",
-    "truck.light.brake",
-    "truck.light.reverse",
-    "truck.dashboard.backlight"
-  ],
-  "shim_not_real_channels": [
-    "game.paused",
-    "job.income",
-    "truck.brake.air.pressure",
-    "truck.adblue",
-    "trailer.connected",
-    "trailer.cargo.damage",
-    "job.delivery.time",
-    "job.remaining.time",
-    "route.distance",
-    "route.time"
-  ],
-  "real_not_shim_mixes": [
-    "ignitionon",
-    "ignitionoff",
-    "ignitionstrt",
-    "lighton",
-    "lightoff",
-    "lightpark",
-    "wipersback",
-    "wipers0",
-    "wipers1",
-    "wipers2",
-    "wipers3",
-    "wipers4",
-    "cruiectrlres",
-    "handbrake",
-    "airhorn",
-    "infotainment",
-    "navmap",
-    "cam3",
-    "cam4",
-    "cam5",
-    "cam6",
-    "lwinclose",
-    "rwinclose",
-    "quickpark",
-    "activate"
-  ],
-  "shim_not_real_mixes": [
-    "mix28",
-    "mix29",
-    "mix30",
-    "mix31",
-    "mix32",
-    "mix33",
-    "mix34",
-    "mix35",
-    "mix36",
-    "mix37",
-    "mix38",
-    "mix39",
-    "mix40",
-    "mix41",
-    "mix42",
-    "mix43",
-    "mix44",
-    "mix45",
-    "mix46",
-    "mix47",
-    "mix48",
-    "mix49",
-    "mix50",
-    "mix51",
-    "mix52"
   ]
 }

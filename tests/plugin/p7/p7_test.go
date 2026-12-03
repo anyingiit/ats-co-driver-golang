@@ -150,7 +150,7 @@ func TestShimHostLoadReplay(t *testing.T) {
 		t.Fatalf("host shim: %v: %s", err, b)
 	}
 	out := string(b)
-	for _, want := range []string{"SYMBOLS telemetry_init=1", "INIT telemetry=0 channels=43 events=6", "INPUT result=0 devices=1 inputs=53", "REPLAY frames=41 called="} {
+	for _, want := range []string{"SYMBOLS telemetry_init=1", "INIT telemetry=0 channels=43 events=4", "INPUT result=0 devices=1 inputs=53", "REPLAY frames=41 called=1763 skipped=0"} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("missing %q in shim host output:%s", want, out)
 		}
@@ -265,33 +265,75 @@ func TestTraceReplayIPC(t *testing.T) {
 	}
 }
 
-func TestRegistrationMismatchDocumented(t *testing.T) {
+func TestB2RegistrationParity(t *testing.T) {
 	raw, err := os.ReadFile(filepath.Join(repoRoot(t), "tests", "plugin", "p7", "testdata", "real-plugin-registration.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	var d map[string]any
-	if err := json.Unmarshal(raw, &d); err != nil {
+	var reg map[string]any
+	if err := json.Unmarshal(raw, &reg); err != nil {
 		t.Fatal(err)
 	}
-	toStrs := func(key string) []string {
-		v, _ := d[key].([]any)
-		var out []string
-		for _, x := range v {
-			if s, ok := x.(string); ok {
-				out = append(out, s)
-			}
+	wantCh := map[string][2]int{}
+	for _, c := range reg["channels"].([]any) {
+		m := c.(map[string]any)
+		wantCh[m["name"].(string)] = [2]int{int(m["type"].(float64)), int(m["flags"].(float64))}
+	}
+	wantInputs := []string{}
+	for _, c := range reg["inputs"].([]any) {
+		m := c.(map[string]any)
+		wantInputs = append(wantInputs, m["name"].(string))
+	}
+	if _, err := os.Stat(shimPath(t)); err != nil {
+		t.Skipf("shim missing: %v", err)
+	}
+	out := runHost(t, shimPath(t), 25799, "--no-http")
+	gotCh := map[string][2]int{}
+	var gotInputs []string
+	var gotEvents []int
+	for _, ln := range strings.Split(out, string([]byte{10})) {
+		if strings.HasPrefix(ln, "CH name=") {
+			var name string
+			var typ, flags int
+			fmt.Sscanf(ln, "CH name=%s type=%d flags=%d", &name, &typ, &flags)
+			gotCh[name] = [2]int{typ, flags}
+		} else if strings.HasPrefix(ln, "INPUT idx=") {
+			var idx, typ int
+			var name string
+			fmt.Sscanf(ln, "INPUT idx=%d name=%s type=%d", &idx, &name, &typ)
+			gotInputs = append(gotInputs, name)
+		} else if strings.HasPrefix(ln, "EVENT id=") {
+			var e int
+			fmt.Sscanf(ln, "EVENT id=%d", &e)
+			gotEvents = append(gotEvents, e)
 		}
-		return out
 	}
-	realNot := toStrs("real_not_shim_channels")
-	shimNot := toStrs("shim_not_real_channels")
-	realMix := toStrs("real_not_shim_mixes")
-	shimMix := toStrs("shim_not_real_mixes")
-	if len(realNot) != 11 || len(shimNot) != 10 {
-		t.Fatalf("B2 channel table differs from real plugin: real-not-shim=%v shim-not-real=%v", realNot, shimNot)
+	if len(gotCh) != 43 || len(wantCh) != 43 {
+		t.Fatalf("channels got=%d want=%d", len(gotCh), len(wantCh))
 	}
-	if len(realMix) < 15 || len(shimMix) < 15 {
-		t.Fatalf("B2 mix table differs from real plugin: real-not-shim=%d shim-not-real=%d", len(realMix), len(shimMix))
+	for name, wt := range wantCh {
+		if gotCh[name] != wt {
+			t.Fatalf("channel %s got=%v want=%v", name, gotCh[name], wt)
+		}
+	}
+	if len(gotInputs) != 53 || len(wantInputs) != 53 {
+		t.Fatalf("inputs got=%d want=%d", len(gotInputs), len(wantInputs))
+	}
+	for i := range wantInputs {
+		if gotInputs[i] != wantInputs[i] {
+			t.Fatalf("input %d got=%s want=%s", i, gotInputs[i], wantInputs[i])
+		}
+	}
+	wantEvents := []int{}
+	for _, e := range reg["events"].([]any) {
+		wantEvents = append(wantEvents, int(e.(float64)))
+	}
+	if len(gotEvents) != len(wantEvents) {
+		t.Fatalf("events got=%v want=%v", gotEvents, wantEvents)
+	}
+	for i := range wantEvents {
+		if gotEvents[i] != wantEvents[i] {
+			t.Fatalf("events got=%v want=%v", gotEvents, wantEvents)
+		}
 	}
 }
