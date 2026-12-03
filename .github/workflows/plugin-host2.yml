@@ -26,7 +26,7 @@ jobs:
           bash plugin-shim/build.sh
           bash tests/plugin/p7/host/build.sh
           ls -l plugin-shim/out tests/plugin/p7/host/out
-      - name: plugin host / replay / B2 ABI tests (Linux lane: host/replay/ABI; full plugin integration suite is macOS lane)
+      - name: plugin host / replay / B2 ABI tests (Linux lane runs host+replay+ABI; full plugin integration suite stays macOS lane)
         run: go test -v ./tests/plugin/p7/... ./tests/plugin/contracts/...
   windows:
     runs-on: windows-latest
