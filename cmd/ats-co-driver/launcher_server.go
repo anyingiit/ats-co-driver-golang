@@ -21,6 +21,14 @@ import (
 var (
 	osPipe         = os.Pipe
 	serverStopWait = 5 * time.Second
+	// signalProcess/killProcess are test seams over *os.Process termination.
+	// Why: Windows process-termination semantics differ (os.Process.Signal sends
+	// a console interrupt instead of SIGTERM, shell children cannot be reaped
+	// the unix way), so the supervision *logic* (graceful signal -> 5 s wait ->
+	// force kill -> reap) must be provable without a Windows VM. Production
+	// behaviour is unchanged: the defaults are the os/exec calls themselves.
+	signalProcess = func(p *os.Process, sig os.Signal) error { return p.Signal(sig) }
+	killProcess   = func(p *os.Process) error { return p.Kill() }
 )
 
 // launcherServer spawns the coarse server subcommand for the launcher handoff
@@ -119,11 +127,11 @@ func (s *launcherServer) stop() {
 		default:
 		}
 	}
-	_ = cmd.Process.Signal(syscall.SIGTERM)
+	_ = signalProcess(cmd.Process, syscall.SIGTERM)
 	select {
 	case <-done:
 	case <-time.After(serverStopWait):
-		_ = cmd.Process.Kill()
+		_ = killProcess(cmd.Process)
 		if done != nil {
 			<-done
 		}

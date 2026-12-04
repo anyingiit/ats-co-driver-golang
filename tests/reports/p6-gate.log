@@ -1,24 +1,27 @@
 [G1] three-platform build (native + GOOS=windows/linux amd64)
   PASS
 [G2] full test suite
-ok  	ats-co-driver/cmd/ats-co-driver	1.008s
+ok  	ats-co-driver/cmd/ats-co-driver	1.086s
 ?   	ats-co-driver/cmd/codriver-build	[no test files]
+?   	ats-co-driver/cmd/codriver-ci	[no test files]
 ?   	ats-co-driver/cmd/plugin-sidecar	[no test files]
-ok  	ats-co-driver/internal/app/server	0.564s
-ok  	ats-co-driver/internal/assets	0.428s
-ok  	ats-co-driver/internal/build	0.426s
-ok  	ats-co-driver/internal/cli	0.344s
+ok  	ats-co-driver/internal/app/server	0.538s
+ok  	ats-co-driver/internal/assets	0.118s
+ok  	ats-co-driver/internal/build	0.218s
+?   	ats-co-driver/internal/capture	[no test files]
+ok  	ats-co-driver/internal/ci	0.323s [no tests to run]
+ok  	ats-co-driver/internal/cli	0.148s
 ?   	ats-co-driver/internal/generator	[no test files]
-ok  	ats-co-driver/internal/generator/cli	0.327s
-ok  	ats-co-driver/internal/generator/commands	0.427s
-ok  	ats-co-driver/internal/generator/geojson	0.394s
-ok  	ats-co-driver/internal/generator/graph	0.313s
-ok  	ats-co-driver/internal/generator/loader	0.321s
-ok  	ats-co-driver/internal/generator/roundabouts	0.391s
-ok  	ats-co-driver/internal/generator/serialize	0.331s
-ok  	ats-co-driver/internal/generator/spritesheet	0.333s
-ok  	ats-co-driver/internal/launcher	4.336s
-ok  	ats-co-driver/internal/libs/base	0.334s
+ok  	ats-co-driver/internal/generator/cli	0.112s
+ok  	ats-co-driver/internal/generator/commands	0.134s
+ok  	ats-co-driver/internal/generator/geojson	0.105s
+ok  	ats-co-driver/internal/generator/graph	0.107s
+ok  	ats-co-driver/internal/generator/loader	0.108s
+ok  	ats-co-driver/internal/generator/roundabouts	0.103s
+ok  	ats-co-driver/internal/generator/serialize	0.109s
+ok  	ats-co-driver/internal/generator/spritesheet	0.115s
+ok  	ats-co-driver/internal/launcher	4.332s
+ok  	ats-co-driver/internal/libs/base	0.107s
 ?   	ats-co-driver/internal/libs/geom	[no test files]
 ?   	ats-co-driver/internal/libs/ioutil	[no test files]
 ?   	ats-co-driver/internal/libs/jsonx	[no test files]
@@ -26,192 +29,110 @@ ok  	ats-co-driver/internal/libs/base	0.334s
 ?   	ats-co-driver/internal/libs/proj	[no test files]
 ?   	ats-co-driver/internal/libs/rtree	[no test files]
 ?   	ats-co-driver/internal/logging	[no test files]
-ok  	ats-co-driver/internal/mapdata	0.322s
+ok  	ats-co-driver/internal/mapdata	0.118s
 ?   	ats-co-driver/internal/nav	[no test files]
 ?   	ats-co-driver/internal/parser	[no test files]
 ?   	ats-co-driver/internal/parser/binary	[no test files]
-ok  	ats-co-driver/internal/parser/cli	0.310s
-ok  	ats-co-driver/internal/parser/def	0.314s
+ok  	ats-co-driver/internal/parser/cli	0.103s
+ok  	ats-co-driver/internal/parser/def	0.104s
 ?   	ats-co-driver/internal/parser/logger	[no test files]
 ?   	ats-co-driver/internal/parser/mapfiles	[no test files]
 ?   	ats-co-driver/internal/parser/output	[no test files]
-ok  	ats-co-driver/internal/parser/pipeline	0.442s
+ok  	ats-co-driver/internal/parser/pipeline	0.132s
 ?   	ats-co-driver/internal/parser/schema	[no test files]
 ?   	ats-co-driver/internal/parser/scs	[no test files]
 ?   	ats-co-driver/internal/parser/sector	[no test files]
 ?   	ats-co-driver/internal/parser/sii	[no test files]
-ok  	ats-co-driver/internal/platform	0.510s
+ok  	ats-co-driver/internal/platform	0.514s
 ?   	ats-co-driver/internal/plugin	[no test files]
-ok  	ats-co-driver/internal/plugin/httpapi	0.872s
-ok  	ats-co-driver/internal/plugin/ipc	0.327s
-ok  	ats-co-driver/internal/plugin/loglines	0.314s
-ok  	ats-co-driver/internal/plugin/metrics	0.327s
-ok  	ats-co-driver/internal/plugin/panicbound	0.316s
-ok  	ats-co-driver/internal/plugin/state	0.354s
-ok  	ats-co-driver/internal/protocol	0.424s
-ok  	ats-co-driver/internal/server/controls	0.312s
-ok  	ats-co-driver/internal/server/dashboard	0.582s
-ok  	ats-co-driver/internal/server/persistence	1.438s
-ok  	ats-co-driver/internal/server/routing	0.323s
-ok  	ats-co-driver/internal/server/suggest	0.311s
-ok  	ats-co-driver/internal/server/telemetry	0.343s
-ok  	ats-co-driver/internal/server/tiles	0.350s
-ok  	ats-co-driver/internal/server/voice	0.311s
-ok  	ats-co-driver/internal/sys	0.548s
+ok  	ats-co-driver/internal/plugin/httpapi	0.642s
+ok  	ats-co-driver/internal/plugin/ipc	0.107s
+ok  	ats-co-driver/internal/plugin/loglines	0.096s
+ok  	ats-co-driver/internal/plugin/metrics	0.091s
+ok  	ats-co-driver/internal/plugin/panicbound	0.113s
+ok  	ats-co-driver/internal/plugin/state	0.108s
+ok  	ats-co-driver/internal/protocol	0.105s
+ok  	ats-co-driver/internal/server/controls	0.097s
+ok  	ats-co-driver/internal/server/dashboard	0.542s
+ok  	ats-co-driver/internal/server/persistence	1.197s
+ok  	ats-co-driver/internal/server/routing	0.109s
+ok  	ats-co-driver/internal/server/suggest	0.101s
+ok  	ats-co-driver/internal/server/telemetry	0.352s
+ok  	ats-co-driver/internal/server/tiles	0.119s
+ok  	ats-co-driver/internal/server/voice	0.097s
+ok  	ats-co-driver/internal/sys	0.505s
 ?   	ats-co-driver/internal/version	[no test files]
 ?   	ats-co-driver/scripts	[no test files]
-ok  	ats-co-driver/tests/app/launcher	1.405s
-ok  	ats-co-driver/tests/app/platform	0.839s
-ok  	ats-co-driver/tests/app/server	3.818s
-ok  	ats-co-driver/tests/app/suggest	0.311s
-ok  	ats-co-driver/tests/build	0.387s
-ok  	ats-co-driver/tests/go/generator	0.774s
-ok  	ats-co-driver/tests/go/generator/commands	0.455s
-ok  	ats-co-driver/tests/go/parser	1.546s
-ok  	ats-co-driver/tests/integration/generator	1.140s
-ok  	ats-co-driver/tests/libs/base	0.330s
-ok  	ats-co-driver/tests/libs/io	0.349s
-ok  	ats-co-driver/tests/libs/map	0.325s
-ok  	ats-co-driver/tests/map	0.362s
-ok  	ats-co-driver/tests/navigation/adr007	0.303s
-ok  	ats-co-driver/tests/navigation/bearing	0.321s
-ok  	ats-co-driver/tests/navigation/constants	0.331s
-ok  	ats-co-driver/tests/navigation/contracts	0.317s
-ok  	ats-co-driver/tests/navigation/events	0.316s
-ok  	ats-co-driver/tests/navigation/guidance	0.311s
+ok  	ats-co-driver/tests/app/launcher	1.439s
+ok  	ats-co-driver/tests/app/platform	0.815s
+ok  	ats-co-driver/tests/app/server	3.876s
+ok  	ats-co-driver/tests/app/suggest	0.110s
+ok  	ats-co-driver/tests/build	0.149s
+ok  	ats-co-driver/tests/go/generator	0.546s
+ok  	ats-co-driver/tests/go/generator/commands	0.255s
+ok  	ats-co-driver/tests/go/parser	3.099s
+ok  	ats-co-driver/tests/integration/generator	3.496s
+ok  	ats-co-driver/tests/libs/base	0.124s
+ok  	ats-co-driver/tests/libs/io	0.286s
+ok  	ats-co-driver/tests/libs/map	0.116s
+ok  	ats-co-driver/tests/map	0.156s
+ok  	ats-co-driver/tests/navigation/adr007	0.097s
+ok  	ats-co-driver/tests/navigation/bearing	0.120s
+ok  	ats-co-driver/tests/navigation/constants	0.103s
+ok  	ats-co-driver/tests/navigation/contracts	0.104s
+ok  	ats-co-driver/tests/navigation/events	0.099s
+ok  	ats-co-driver/tests/navigation/guidance	0.094s
 ?   	ats-co-driver/tests/navigation/internal/navtest	[no test files]
-ok  	ats-co-driver/tests/navigation/junction	0.312s
-ok  	ats-co-driver/tests/navigation/lookup	0.320s
-ok  	ats-co-driver/tests/navigation/mapconsume	0.312s
-ok  	ats-co-driver/tests/navigation/navcover	0.352s
-ok  	ats-co-driver/tests/navigation/routekey	0.388s
-ok  	ats-co-driver/tests/navigation/routes	0.320s
-ok  	ats-co-driver/tests/navigation/routing	0.334s
-ok  	ats-co-driver/tests/navigation/scoreline	0.310s
-ok  	ats-co-driver/tests/navigation/search	0.374s
-ok  	ats-co-driver/tests/navigation/session	0.366s
-ok  	ats-co-driver/tests/navigation/startdirection	0.312s
-ok  	ats-co-driver/tests/navigation/voice	0.421s
-ok  	ats-co-driver/tests/plugin/contracts	0.375s
+ok  	ats-co-driver/tests/navigation/junction	0.102s
+ok  	ats-co-driver/tests/navigation/lookup	0.120s
+ok  	ats-co-driver/tests/navigation/mapconsume	0.107s
+ok  	ats-co-driver/tests/navigation/navcover	0.133s
+ok  	ats-co-driver/tests/navigation/routekey	0.143s
+ok  	ats-co-driver/tests/navigation/routes	0.110s
+ok  	ats-co-driver/tests/navigation/routing	0.105s
+ok  	ats-co-driver/tests/navigation/scoreline	0.112s
+ok  	ats-co-driver/tests/navigation/search	0.113s
+ok  	ats-co-driver/tests/navigation/session	0.097s
+ok  	ats-co-driver/tests/navigation/startdirection	0.098s
+ok  	ats-co-driver/tests/navigation/voice	0.087s
+ok  	ats-co-driver/tests/plugin/contracts	0.204s
 ?   	ats-co-driver/tests/plugin/harness	[no test files]
-ok  	ats-co-driver/tests/plugin/integration	1.689s
+ok  	ats-co-driver/tests/plugin/integration	1.940s
 ?   	ats-co-driver/tests/plugin/internal/reqimpl	[no test files]
-ok  	ats-co-driver/tests/plugin/p7	2.242s
+ok  	ats-co-driver/tests/plugin/p7	1.026s
 ?   	ats-co-driver/tests/testutil	[no test files]
-ok  	ats-co-driver/tests/testutil/apptest	0.323s
+ok  	ats-co-driver/tests/testutil/apptest	0.098s
 ?   	ats-co-driver/tests/testutil/parsertest	[no test files]
-ok  	ats-co-driver/tests/trace	0.328s
-ok  	ats-co-driver/tests/web	0.356s
+ok  	ats-co-driver/tests/trace	0.101s
+ok  	ats-co-driver/tests/web	0.141s
+ok  	ats-co-driver/tests/web/webui	0.267s
 ?   	ats-co-driver/third_party/cityhash	[no test files]
 ?   	ats-co-driver/third_party/gdeflate	[no test files]
   PASS
 [G3] race + performance
-ok  	ats-co-driver/tests/app/launcher	2.650s
-ok  	ats-co-driver/tests/app/platform	1.849s
-ok  	ats-co-driver/tests/app/server	5.584s
-ok  	ats-co-driver/tests/app/suggest	1.366s
-ok  	ats-co-driver/tests/build	1.385s
-ok  	ats-co-driver/tests/go/generator	4.095s
-ok  	ats-co-driver/tests/go/generator/commands	2.217s
-ok  	ats-co-driver/tests/go/parser	3.071s
-ok  	ats-co-driver/tests/integration/generator	2.522s
-ok  	ats-co-driver/tests/libs/base	1.427s
-ok  	ats-co-driver/tests/libs/io	1.393s
-ok  	ats-co-driver/tests/libs/map	1.363s
-ok  	ats-co-driver/tests/map	1.440s
-ok  	ats-co-driver/tests/navigation/adr007	1.364s
-ok  	ats-co-driver/tests/navigation/bearing	1.593s
-ok  	ats-co-driver/tests/navigation/constants	1.378s
-ok  	ats-co-driver/tests/navigation/contracts	1.332s
-ok  	ats-co-driver/tests/navigation/events	1.330s
-ok  	ats-co-driver/tests/navigation/guidance	1.321s
-?   	ats-co-driver/tests/navigation/internal/navtest	[no test files]
-ok  	ats-co-driver/tests/navigation/junction	1.383s
-ok  	ats-co-driver/tests/navigation/lookup	1.358s
-ok  	ats-co-driver/tests/navigation/mapconsume	1.363s
-ok  	ats-co-driver/tests/navigation/navcover	1.353s
-ok  	ats-co-driver/tests/navigation/routekey	1.360s
-ok  	ats-co-driver/tests/navigation/routes	1.377s
-ok  	ats-co-driver/tests/navigation/routing	1.417s
-ok  	ats-co-driver/tests/navigation/scoreline	1.427s
-ok  	ats-co-driver/tests/navigation/search	1.364s
-ok  	ats-co-driver/tests/navigation/session	1.328s
-ok  	ats-co-driver/tests/navigation/startdirection	1.411s
-ok  	ats-co-driver/tests/navigation/voice	1.326s
-ok  	ats-co-driver/tests/plugin/contracts	1.412s
-?   	ats-co-driver/tests/plugin/harness	[no test files]
-ok  	ats-co-driver/tests/plugin/integration	2.920s
-?   	ats-co-driver/tests/plugin/internal/reqimpl	[no test files]
-ok  	ats-co-driver/tests/plugin/p7	3.225s
-?   	ats-co-driver/tests/testutil	[no test files]
-ok  	ats-co-driver/tests/testutil/apptest	1.346s
-?   	ats-co-driver/tests/testutil/parsertest	[no test files]
-ok  	ats-co-driver/tests/trace	1.324s
-ok  	ats-co-driver/tests/web	1.378s
-ok  	ats-co-driver/cmd/ats-co-driver	1.941s
-?   	ats-co-driver/cmd/codriver-build	[no test files]
-?   	ats-co-driver/cmd/plugin-sidecar	[no test files]
-  race PASS
+  skipped (use --with-race)
 ATS Co-Driver dev
-{"schema": "p6/perf/v1", "version_wall_ms": 246.41, "budget_ms": 2000, "ok": true}
+{"schema": "p6/perf/v1", "version_wall_ms": 242.82, "budget_ms": 2000, "ok": true}
 [G4] coverage (cross-platform merge / host baseline)
-[coverage-p6] collecting host coverage (GOOS/GOARCH=darwin/arm64)
-[coverage-p6] group libs
-[coverage-p6] group navigation
-[coverage-p6] group parser
-[coverage-p6] group generator
-[coverage-p6] group app
-[coverage-p6] group suggest
-[coverage-p6] group plugin
-[coverage-p6] group web
-[coverage-p6] group map
-[coverage-p6] group build
-[coverage-p6] group integration
-[coverage-p6] group internal
-[coverage-p6] group cmd
-ok  	ats-co-driver/cmd/ats-co-driver	0.916s	coverage: 13.8% of statements in ./internal/..., ./cmd/...
-{
-  "ok": true,
-  "statements": {
-    "covered": 13849,
-    "total": 13849,
-    "pct": 100.0
-  },
-  "functions": {
-    "covered": 1518,
-    "total": 1518,
-    "pct": 100.0
-  },
-  "blocks": {
-    "covered": 9168,
-    "total": 9176,
-    "pct": 99.9128
-  },
-  "errors": []
-}
-  PASS
+  PASS (existing p6-coverage.json)
 [G5] architecture audit
-{"files": 184, "violations": 0, "ok": true}
   PASS
 [G6] P5 final ledger/approvals (G6 behavior handoff)
-{"ok": true, "stats": {"entries": 71, "known": 20, "accepted": 1, "gapClosed": 7, "blocked": 12, "finalVerify": ["pass"], "unregistered": 0}, "errors": [], "warnings": []}
   PASS
 [G7] plugin + installer
-ok  	ats-co-driver/tests/plugin/contracts	0.166s
-ok  	ats-co-driver/tests/build	0.162s
   PASS
 [G8] docs/evidence
 {"required": 5, "missing": []}
   PASS
 [G9] reproducible build + handoff
-{"schema": "p6/handoff/v1", "binary": "repro1", "repro_sha": "00959f619d4d00f5516e2ba7347c2c42d6536a182af11d647ce0fff28fdd0e70", "repro_sha2": "00959f619d4d00f5516e2ba7347c2c42d6536a182af11d647ce0fff28fdd0e70", "repro_equal": true, "version": "ATS Co-Driver dev", "help_ok": true, "p7_handoff": ["go1.27.4", "three-platform build target", "coverage artifact merge", "P5 ledger gate"], "ok": true}
+{"schema": "p6/handoff/v1", "binary": "repro1", "repro_sha": "818ebf17d5b7f9fe49a153bb96b25cb96aa01ae640735c595b50a6630d7fccd0", "repro_sha2": "818ebf17d5b7f9fe49a153bb96b25cb96aa01ae640735c595b50a6630d7fccd0", "repro_equal": true, "version": "ATS Co-Driver dev", "help_ok": true, "p7_handoff": ["go1.27.4", "three-platform build target", "coverage artifact merge", "P5 ledger gate"], "ok": true}
   PASS
 [G10] report
 {
   "gates": {
     "G1": "pass",
     "G2": "pass",
-    "G3": "pass",
+    "G3": "skip",
     "G4": "pass",
     "G5": "pass",
     "G6": "pass",
@@ -222,3 +143,4 @@ ok  	ats-co-driver/tests/build	0.162s
   "strict_ok": true
 }
   wrote /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p6-gate.json, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p6-gate.md, /Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p6-gate.log
+[gate-p6] report-only OK

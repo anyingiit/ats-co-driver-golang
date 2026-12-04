@@ -1,0 +1,32 @@
+{
+  "harness": "tests/capture.TestRealMacCaptureEvidence",
+  "host": "Users-MacBook-Pro.local",
+  "os": "darwin",
+  "arch": "arm64",
+  "measuredAt": "2026-12-04T00:24:07.455032Z",
+  "live": {
+    "platform": "screencapturekit",
+    "targetKind": "window",
+    "target": "American Truck Simulator / \"American Truck Simulator\" (1512x982)",
+    "frames": 293,
+    "seconds": 10.008508875,
+    "fps": 29.275090191694513,
+    "avgFrameBytes": 16211,
+    "minFrameBytes": 14536,
+    "maxFrameBytes": 17720,
+    "width": 640,
+    "height": 415,
+    "jpegQuality": 60,
+    "dropped": 292
+  },
+  "encoder": {
+    "frames": 300,
+    "seconds": 8.372279375,
+    "fps": 35.83253574836662,
+    "avgEncodeMs": 27.907597916666667,
+    "avgFrameBytes": 14661,
+    "width": 640,
+    "height": 415
+  },
+  "acceptanceOk": true
+}

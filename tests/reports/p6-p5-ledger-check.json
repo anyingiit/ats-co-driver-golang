@@ -1,9 +1,10 @@
 {
   "schema": "p6/p5-ledger-check/v1",
   "ledger": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/diff-ledger-final.json",
-  "ok": true,
+  "ok": false,
   "errors": [],
   "warnings": [],
+  "stats": {},
   "stats": {
     "entries": 71,
     "known": 20,
@@ -14,5 +15,8 @@
       "pass"
     ],
     "unregistered": 0
-  }
+  },
+  "errors": [],
+  "warnings": [],
+  "ok": true
 }

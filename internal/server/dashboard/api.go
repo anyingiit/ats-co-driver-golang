@@ -51,6 +51,11 @@ type Config struct {
 	// legacy dashboard endpoints (cities/search/suggest/plan).
 	MapData  *mapdata.MappedData
 	NavGraph *routing.NavGraph
+	// Camera is the optional rear-camera HTTP API (capture endpoints). It is
+	// mounted under /camera/ and /api/camera when non-nil; nil keeps the
+	// feature disabled (the routes 404) so builds without the capture module
+	// and tests that do not care about the camera behave exactly as before.
+	Camera http.Handler
 }
 
 // Clock is an injectable clock.
@@ -233,6 +238,16 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/sprites", s.handleSprites)
 	mux.HandleFunc("/sprites/", s.handleSprites)
 	mux.HandleFunc("/ws", s.Hub.ServeHTTP)
+	// Rear-view mirror camera (optional). A nil Camera keeps the default
+	// http.NotFoundHandler so every camera path 404s: the feature is opt-in at
+	// composition time and never changes dashboard behaviour when unset.
+	camera := s.cfg.Camera
+	if camera == nil {
+		camera = http.NotFoundHandler()
+	}
+	mux.Handle("/api/camera", camera)
+	mux.Handle("/api/camera/", camera)
+	mux.Handle("/camera/", camera)
 	static := NewStatic(StaticConfig{WebDir: s.cfg.WebDir, MaplibreDir: s.cfg.MapLibreDir, SpriteDir: s.cfg.SpriteDir})
 	mux.Handle("/", static)
 	return mux

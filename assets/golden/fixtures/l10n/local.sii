@@ -1,0 +1,47 @@
+﻿SiiNunit
+{
+
+localization_db : .localization
+{
+
+@include "/locale/common.sui"
+
+	key[]: "game_name"
+	val[]: "American Truck Simulator"
+
+# Regional settings
+# Sign currency prefix
+	key[]: "eurosp"
+	val[]: ""
+
+# Prefixed Euro currency symbol
+	key[]: "europ"
+	val[]: "€"
+
+# Suffixed Euro currency symbol
+	key[]: "euros"
+	val[]: ""
+
+# Decimal symbol
+	key[]: "ds"
+	val[]: "."
+
+# Digit grouping symbol
+	key[]: "dg"
+	val[]: ","
+
+# euro symbol
+	key[]: "euro"
+	val[]: "€"
+
+@include "localization.sui"
+@include "photoalbum.sui"
+@include "loading_screens.sui"
+@include "academy.sui"
+@include "tutorial_hints.sui"
+@include "paintjobs.sui"
+@include "accessories.sui"
+@include "road_trip_map.sui"
+
+}
+}

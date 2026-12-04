@@ -1143,16 +1143,16 @@
     },
     {
       "path": "assets/web/app.css",
-      "sha256": "156629ff946ca63e9117ecd07c0487592fe1b06e7d18525ca8eca4bfa54ecd30",
-      "size": 44594,
+      "sha256": "66c2c39bbf40408f75437b2c99e08bf7702ec9bb0b7fba1ec9011971c38142c2",
+      "size": 45971,
       "source": "src/packages/apps/codriver/web/app.css",
       "category": "web",
       "license": "GPL-3.0-or-later (ATS Co-Driver project)"
     },
     {
       "path": "assets/web/app.js",
-      "sha256": "d2b0655367909d144a6426390c3e4129487acd12f2465fe84d6b6fb2bb18c8ff",
-      "size": 75199,
+      "sha256": "3fe9b5f37861be2a85a83aa35604a790eb95cd6fbc7708e11c437c0a40e47813",
+      "size": 78850,
       "source": "src/packages/apps/codriver/web/app.js",
       "category": "web",
       "license": "GPL-3.0-or-later (ATS Co-Driver project)"
@@ -1183,8 +1183,8 @@
     },
     {
       "path": "assets/web/index.html",
-      "sha256": "d657bebf118fb51474c2f447074a378b69d5efdc2bee828d9eb21bec53e247e9",
-      "size": 7595,
+      "sha256": "8998a5a3c09fe33f45b3a9219200e3c73497ecd6ae48c8c9893827076dad9e6d",
+      "size": 7954,
       "source": "src/packages/apps/codriver/web/index.html",
       "category": "web",
       "license": "GPL-3.0-or-later (ATS Co-Driver project)"

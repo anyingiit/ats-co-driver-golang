@@ -98,6 +98,13 @@ func runServer(ctx context.Context, p cli.Parsed) (int, error) {
 		Port:        port,
 		PluginWS:    flagOr(p, "plugin-ws", envOr("CODRIVER_PLUGIN_WS", "ws://127.0.0.1:25555/ws")),
 	}
+	// Rear-view camera: optional, opt-in (CODRIVER_CAMERA_ENABLED=1) and never
+	// fatal - a capture backend that cannot start leaves /camera/* reporting
+	// the error instead of blocking server startup.
+	if handler, manager, cerr := newCameraHandler(osGetenv); cerr == nil && handler != nil {
+		config.Camera = handler
+		defer func() { _ = manager.Close() }()
+	}
 	if err := serverRun(ctx, config); err != nil {
 		return 1, err
 	}

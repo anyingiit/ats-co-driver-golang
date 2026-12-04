@@ -1,14 +1,14 @@
 {
   "schema": "p6-coverage/v1",
-  "ok": true,
+  "ok": false,
   "strict": true,
   "packages": [
     {
       "package": "cmd/ats-co-driver",
-      "statements": 276,
-      "covered": 276,
+      "statements": 312,
+      "covered": 312,
       "pct": 100.0,
-      "blocksPct": 98.95
+      "blocksPct": 99.07
     },
     {
       "package": "internal/app/server",
@@ -30,6 +30,20 @@
       "covered": 742,
       "pct": 100.0,
       "blocksPct": 100.0
+    },
+    {
+      "package": "internal/capture",
+      "statements": 308,
+      "covered": 308,
+      "pct": 100.0,
+      "blocksPct": 98.91
+    },
+    {
+      "package": "internal/ci",
+      "statements": 2792,
+      "covered": 2691,
+      "pct": 96.38,
+      "blocksPct": 95.26
     },
     {
       "package": "internal/cli",
@@ -97,9 +111,9 @@
     {
       "package": "internal/launcher",
       "statements": 903,
-      "covered": 903,
-      "pct": 100.0,
-      "blocksPct": 99.37
+      "covered": 901,
+      "pct": 99.78,
+      "blocksPct": 99.21
     },
     {
       "package": "internal/libs/base",
@@ -152,17 +166,17 @@
     },
     {
       "package": "internal/mapdata",
-      "statements": 482,
-      "covered": 482,
-      "pct": 100.0,
-      "blocksPct": 100.0
+      "statements": 494,
+      "covered": 493,
+      "pct": 99.8,
+      "blocksPct": 99.71
     },
     {
       "package": "internal/nav",
-      "statements": 992,
+      "statements": 1316,
       "covered": 992,
-      "pct": 100.0,
-      "blocksPct": 100.0
+      "pct": 75.38,
+      "blocksPct": 75.61
     },
     {
       "package": "internal/parser/binary",
@@ -284,6 +298,13 @@
       "blocksPct": 100.0
     },
     {
+      "package": "internal/server/camera",
+      "statements": 171,
+      "covered": 171,
+      "pct": 100.0,
+      "blocksPct": 100.0
+    },
+    {
       "package": "internal/server/controls",
       "statements": 60,
       "covered": 60,
@@ -292,8 +313,8 @@
     },
     {
       "package": "internal/server/dashboard",
-      "statements": 2009,
-      "covered": 2009,
+      "statements": 2015,
+      "covered": 2015,
       "pct": 100.0,
       "blocksPct": 100.0
     },
@@ -309,7 +330,7 @@
       "statements": 100,
       "covered": 100,
       "pct": 100.0,
-      "blocksPct": 98.41
+      "blocksPct": 100.0
     },
     {
       "package": "internal/server/suggest",
@@ -341,13 +362,49 @@
     },
     {
       "package": "internal/sys",
-      "statements": 176,
-      "covered": 176,
-      "pct": 100.0,
-      "blocksPct": 100.0
+      "statements": 347,
+      "covered": 339,
+      "pct": 97.69,
+      "blocksPct": 97.6
     }
   ],
-  "packageGaps": [],
+  "packageGaps": [
+    {
+      "package": "internal/ci",
+      "statements": 2792,
+      "covered": 2691,
+      "pct": 96.38,
+      "blocksPct": 95.26
+    },
+    {
+      "package": "internal/launcher",
+      "statements": 903,
+      "covered": 901,
+      "pct": 99.78,
+      "blocksPct": 99.21
+    },
+    {
+      "package": "internal/mapdata",
+      "statements": 494,
+      "covered": 493,
+      "pct": 99.8,
+      "blocksPct": 99.71
+    },
+    {
+      "package": "internal/nav",
+      "statements": 1316,
+      "covered": 992,
+      "pct": 75.38,
+      "blocksPct": 75.61
+    },
+    {
+      "package": "internal/sys",
+      "statements": 347,
+      "covered": 339,
+      "pct": 97.69,
+      "blocksPct": 97.6
+    }
+  ],
   "collectionGroups": [
     {
       "group": "libs",
@@ -402,29 +459,133 @@
       "rc": 0
     }
   ],
-  "testPackages": 42,
+  "testPackages": 46,
   "inputs": [
     "tests/reports/p6-coverage/host"
   ],
   "profiles": 13,
   "covdataDirs": 0,
-  "blocksProfile": 9176,
+  "blocksProfile": 11494,
   "statements": {
-    "covered": 13849,
-    "total": 13849,
-    "pct": 100.0
+    "covered": 17233,
+    "total": 17669,
+    "pct": 97.5324
   },
   "functions": {
-    "covered": 1518,
-    "total": 1518,
-    "pct": 100.0
+    "covered": 1764,
+    "total": 1793,
+    "pct": 98.3826
   },
   "blocks": {
-    "covered": 9167,
-    "total": 9176,
-    "pct": 99.9019
+    "covered": 11178,
+    "total": 11494,
+    "pct": 97.2507
   },
-  "errors": [],
-  "uncoveredFunctions": [],
+  "errors": [
+    "statements 97.53% < 100%",
+    "functions 98.38% < 100%"
+  ],
+  "uncoveredFunctions": [
+    {
+      "file": "internal/ci/deps.go",
+      "func": "Exited",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/ci/dispatch.go",
+      "func": "runVersion",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "JunctionPanelAt",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "isTurnManeuver",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "LanePlans",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "RouteManeuvers",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "edgeManeuver",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "laneHintForBranches",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "roundaboutExitNumber",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "RouteTokens",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "EnrichRouteSteps",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/junctionpanel.go",
+      "func": "itoa",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/traffic.go",
+      "func": "IsTrafficLight",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/traffic.go",
+      "func": "TrafficAheadOf",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/traffic.go",
+      "func": "TrafficIconsOnRoute",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/traffic.go",
+      "func": "prefabTrafficIcons",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/traffic.go",
+      "func": "hasSignalSemaphore",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/traffic.go",
+      "func": "firstSemaphore",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/traffic.go",
+      "func": "semaphoreType",
+      "pct": 0.0
+    },
+    {
+      "file": "internal/nav/traffic.go",
+      "func": "semaphoreCenter",
+      "pct": 0.0
+    }
+  ],
   "merged": "tests/reports/p6-coverage/merged.out"
 }

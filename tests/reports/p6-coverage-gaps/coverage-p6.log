@@ -1,0 +1,169 @@
+[coverage-p6] collecting host coverage (GOOS/GOARCH=darwin/arm64)
+[coverage-p6] group libs
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/libs/base	0.137s	coverage: 5.4% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/libs/io	0.135s	coverage: 54.2% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/libs/map	0.135s	coverage: 14.4% of statements in ./internal/..., ./cmd/...
+[coverage-p6] group navigation
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/navigation/adr007	0.120s	coverage: 0.9% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/bearing	0.135s	coverage: 2.1% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/constants	0.122s	coverage: 0.4% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/contracts	0.116s	coverage: 0.5% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/events	0.121s	coverage: 2.5% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/guidance	0.117s	coverage: 3.0% of statements in ./internal/..., ./cmd/...
+?   	ats-co-driver/tests/navigation/internal/navtest	[no test files]
+ok  	ats-co-driver/tests/navigation/junction	0.114s	coverage: 0.5% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/lookup	0.127s	coverage: 4.0% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/mapconsume	0.140s	coverage: 2.5% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/navcover	0.135s	coverage: 26.5% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/routekey	0.116s	coverage: 1.7% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/routes	0.110s	coverage: 9.0% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/routing	0.293s	coverage: 5.1% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/scoreline	0.120s	coverage: 1.9% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/search	0.128s	coverage: 3.8% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/session	0.124s	coverage: 4.2% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/navigation/startdirection	0.135s	coverage: 7.1% of statements in ./internal/..., ./cmd/...
+--- FAIL: TestStopRuleWithBadCurveIndexIsIgnored (0.00s)
+    traffic_test.go:219: got [{Type:stopSign Kind:parity X:100 Z:0 LngLat:{Lng:-95.977138941426 Lat:38.99999776533525} PrefabToken:test_prefab PrefabUID:4096 SemaphoreType:<nil> ShowSemaphores:false CurveIndex:0 Rule:stop RouteIndex:0 Along:100 StopLineAlong:100 StopLineLngLat:{Lng:-95.977138941426 Lat:38.99999776533525}}]
+--- FAIL: TestOriginNodeIndexRotatesNodeList (0.00s)
+    traffic_test.go:320: rotated prefab: got []
+--- FAIL: TestRotateRightHandlesNegativeAndOversizedCount (0.00s)
+panic: runtime error: index out of range [2] with length 2 [recovered, repanicked]
+
+goroutine 60 [running]:
+testing.tRunner.func1.2({0x103124788, 0x48de0efaa0a8})
+	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2128 +0x2c8
+panic({0x103124788?, 0x48de0efaa0a8?})
+	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+ats-co-driver/internal/libs/map.ToMapPosition({0x0, 0x0}, 0x48de0effd720?, 0x2?, 0x102f469f6?)
+	/Users/user_laptop/Workspace/ats-co-driver-golang/internal/libs/map/prefabs.go:160 +0x170
+ats-co-driver/internal/nav.TrafficIconsOnRoute({0x48de0efdfd28, 0x2, 0x2002?}, 0x10315a060?, 0x48de0effdc20)
+	/Users/user_laptop/Workspace/ats-co-driver-golang/internal/nav/traffic.go:187 +0x474
+ats-co-driver/tests/navigation/traffic.(*fixture).icons(0x48de0f000d50, 0x48de0efcd6c0?)
+	/Users/user_laptop/Workspace/ats-co-driver-golang/tests/navigation/traffic/fixtures_test.go:85 +0xf8
+ats-co-driver/tests/navigation/traffic.TestRotateRightHandlesNegativeAndOversizedCount(0x48de0efffb08)
+	/Users/user_laptop/Workspace/ats-co-driver-golang/tests/navigation/traffic/traffic_test.go:329 +0x9c
+testing.tRunner(0x48de0efffb08, 0x103133068)
+	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+FAIL	ats-co-driver/tests/navigation/traffic	0.323s
+ok  	ats-co-driver/tests/navigation/voice	0.118s	coverage: 1.2% of statements in ./internal/..., ./cmd/...
+FAIL
+[coverage-p6] group parser
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/go/parser	6.697s	coverage: 52.3% of statements in ./internal/..., ./cmd/...
+[coverage-p6] group generator
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/go/generator	0.696s	coverage: 17.7% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/go/generator/commands	0.291s	coverage: 14.7% of statements in ./internal/..., ./cmd/...
+[coverage-p6] group app
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/app/launcher	1.350s	coverage: 42.1% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/app/platform	0.812s	coverage: 35.1% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/app/server	4.012s	coverage: 34.7% of statements in ./internal/..., ./cmd/...
+ok  	ats-co-driver/tests/app/suggest	0.117s	coverage: 89.1% of statements in ./internal/..., ./cmd/...
+[coverage-p6] group suggest
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/app/suggest	0.115s	coverage: 89.1% of statements in ./internal/..., ./cmd/...
+[coverage-p6] group plugin
+warning: no packages being tested depend on matches for pattern ./internal/...
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/plugin/contracts	0.169s	coverage: [no statements]
+?   	ats-co-driver/tests/plugin/harness	[no test files]
+ok  	ats-co-driver/tests/plugin/integration	1.933s	coverage: [no statements]
+?   	ats-co-driver/tests/plugin/internal/reqimpl	[no test files]
+ok  	ats-co-driver/tests/plugin/p7	2.175s	coverage: [no statements]
+[coverage-p6] group web
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/web	0.162s	coverage: 2.4% of statements in ./internal/..., ./cmd/...
+[coverage-p6] group map
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/map	0.158s	coverage: 37.5% of statements in ./internal/..., ./cmd/...
+[coverage-p6] group build
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/build	0.161s	coverage: 60.7% of statements in ./internal/..., ./cmd/...
+[coverage-p6] group integration
+warning: no packages being tested depend on matches for pattern ./cmd/...
+ok  	ats-co-driver/tests/integration/generator	1.860s	coverage: 9.3% of statements in ./internal/..., ./cmd/...
+[coverage-p6] group internal
+warning: no packages being tested depend on matches for pattern ./cmd/...
+# ats-co-driver/internal/sys
+internal/sys/capture_darwin.go:75:73: invalid argument: raw (variable of struct type nativeWindowList) for built-in len
+internal/sys/capture_darwin.go:76:23: cannot range over raw (variable of struct type nativeWindowList)
+internal/sys/capture_darwin.go:86:75: invalid argument: raw (variable of struct type nativeDisplayList) for built-in len
+internal/sys/capture_darwin.go:87:23: cannot range over raw (variable of struct type nativeDisplayList)
+internal/sys/capture_darwin.go:100:58: assignment mismatch: 7 variables but cgoPullSession returns 3 values
+FAIL	ats-co-driver/internal/app/server [build failed]
+FAIL	ats-co-driver/internal/assets [build failed]
+FAIL	ats-co-driver/internal/build [build failed]
+FAIL	ats-co-driver/internal/capture [build failed]
+FAIL	ats-co-driver/internal/ci [build failed]
+FAIL	ats-co-driver/internal/cli [build failed]
+FAIL	ats-co-driver/internal/generator [build failed]
+FAIL	ats-co-driver/internal/generator/cli [build failed]
+FAIL	ats-co-driver/internal/generator/commands [build failed]
+FAIL	ats-co-driver/internal/generator/geojson [build failed]
+FAIL	ats-co-driver/internal/generator/graph [build failed]
+FAIL	ats-co-driver/internal/generator/loader [build failed]
+FAIL	ats-co-driver/internal/generator/roundabouts [build failed]
+FAIL	ats-co-driver/internal/generator/serialize [build failed]
+FAIL	ats-co-driver/internal/generator/spritesheet [build failed]
+FAIL	ats-co-driver/internal/launcher [build failed]
+FAIL	ats-co-driver/internal/libs/base [build failed]
+FAIL	ats-co-driver/internal/libs/geom [build failed]
+FAIL	ats-co-driver/internal/libs/ioutil [build failed]
+FAIL	ats-co-driver/internal/libs/jsonx [build failed]
+FAIL	ats-co-driver/internal/libs/map [build failed]
+FAIL	ats-co-driver/internal/libs/proj [build failed]
+FAIL	ats-co-driver/internal/libs/rtree [build failed]
+FAIL	ats-co-driver/internal/logging [build failed]
+FAIL	ats-co-driver/internal/mapdata [build failed]
+FAIL	ats-co-driver/internal/nav [build failed]
+FAIL	ats-co-driver/internal/parser [build failed]
+FAIL	ats-co-driver/internal/parser/binary [build failed]
+FAIL	ats-co-driver/internal/parser/cli [build failed]
+FAIL	ats-co-driver/internal/parser/def [build failed]
+FAIL	ats-co-driver/internal/parser/logger [build failed]
+FAIL	ats-co-driver/internal/parser/mapfiles [build failed]
+FAIL	ats-co-driver/internal/parser/output [build failed]
+FAIL	ats-co-driver/internal/parser/pipeline [build failed]
+FAIL	ats-co-driver/internal/parser/schema [build failed]
+FAIL	ats-co-driver/internal/parser/scs [build failed]
+FAIL	ats-co-driver/internal/parser/sector [build failed]
+FAIL	ats-co-driver/internal/parser/sii [build failed]
+FAIL	ats-co-driver/internal/platform [build failed]
+FAIL	ats-co-driver/internal/plugin [build failed]
+FAIL	ats-co-driver/internal/plugin/httpapi [build failed]
+FAIL	ats-co-driver/internal/plugin/ipc [build failed]
+FAIL	ats-co-driver/internal/plugin/loglines [build failed]
+FAIL	ats-co-driver/internal/plugin/metrics [build failed]
+FAIL	ats-co-driver/internal/plugin/panicbound [build failed]
+FAIL	ats-co-driver/internal/plugin/state [build failed]
+FAIL	ats-co-driver/internal/protocol [build failed]
+FAIL	ats-co-driver/internal/server/camera [build failed]
+FAIL	ats-co-driver/internal/server/controls [build failed]
+FAIL	ats-co-driver/internal/server/dashboard [build failed]
+FAIL	ats-co-driver/internal/server/persistence [build failed]
+FAIL	ats-co-driver/internal/server/routing [build failed]
+FAIL	ats-co-driver/internal/server/suggest [build failed]
+FAIL	ats-co-driver/internal/server/telemetry [build failed]
+FAIL	ats-co-driver/internal/server/tiles [build failed]
+FAIL	ats-co-driver/internal/server/voice [build failed]
+FAIL	ats-co-driver/internal/sys [build failed]
+FAIL	ats-co-driver/internal/version [build failed]
+FAIL
+[coverage-p6] group cmd
+# ats-co-driver/internal/sys
+internal/sys/capture_darwin.go:71:17: undefined: captureBridgeWindows
+internal/sys/capture_darwin.go:72:17: undefined: captureBridgeDisplays
+internal/sys/capture_darwin.go:73:17: undefined: captureBridgeStart
+internal/sys/capture_darwin.go:74:17: undefined: captureBridgePull
+internal/sys/capture_darwin.go:75:17: undefined: captureBridgeStop
+FAIL	ats-co-driver/cmd/ats-co-driver [build failed]
+FAIL
+[coverage-p6] WARN one or more collection groups failed (see tests/reports/p6-coverage-gaps/coverage-p6.log)
+[coverage-p6] FAIL collection groups failed in strict mode

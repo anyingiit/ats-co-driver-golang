@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"os/signal"
+	"runtime"
 	"syscall"
 
 	"ats-co-driver/internal/assets"
@@ -44,6 +45,11 @@ func run(ctx context.Context, args []string) int {
 }
 
 func main() {
+	// ScreenCaptureKit (the rear-camera backend) needs the process to be
+	// connected to the WindowServer from the main thread. Pinning the main
+	// goroutine guarantees platform init/capture never migrates off it; the
+	// camera module is still opt-in and captures nothing unless enabled.
+	runtime.LockOSThread()
 	args := mainArgs
 	if args == nil {
 		args = os.Args[1:]

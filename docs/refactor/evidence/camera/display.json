@@ -1,0 +1,32 @@
+{
+  "harness": "tests/capture.TestRealMacCaptureEvidence",
+  "host": "Users-MacBook-Pro.local",
+  "os": "darwin",
+  "arch": "arm64",
+  "measuredAt": "2026-12-04T00:16:09.078911Z",
+  "live": {
+    "platform": "screencapturekit",
+    "targetKind": "display",
+    "target": "display 1512x982",
+    "frames": 152,
+    "seconds": 6.007239292,
+    "fps": 25.30280426858015,
+    "avgFrameBytes": 31645,
+    "minFrameBytes": 31568,
+    "maxFrameBytes": 31698,
+    "width": 640,
+    "height": 415,
+    "jpegQuality": 60,
+    "dropped": 151
+  },
+  "encoder": {
+    "frames": 300,
+    "seconds": 0.920610959,
+    "fps": 325.8705504938487,
+    "avgEncodeMs": 3.0687031966666667,
+    "avgFrameBytes": 14661,
+    "width": 640,
+    "height": 415
+  },
+  "acceptanceOk": true
+}

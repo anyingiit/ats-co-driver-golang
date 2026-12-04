@@ -32,6 +32,8 @@
       </div>
       <div id="navThen" hidden>then <span id="navThenArrow">↑</span></div>
       <div id="laneStrip" hidden></div>
+      <!-- Combined lanes + exit + "then" panel for complex junctions (server: nav.JunctionPanel). -->
+      <div id="junctionPanel" hidden></div>
       <div id="navProgress"><i id="navProgressBar"></i></div>
     </div>
 
@@ -58,6 +60,11 @@
       <div class="apText"><b id="apTitle">–</b><span id="apSub">–</span><span id="apInfo" hidden></span></div>
       <button id="apGo" class="apGo">⏎ Enter</button>
       <button id="apClose" class="apClose" title="Hide">✕</button>
+    </div>
+
+    <!-- Rear-view mirror: opt-in screen capture of the game window (server: /camera/stream). -->
+    <div id="mirror" hidden title="Click to close">
+      <img id="mirrorImg" alt="Rear view camera">
     </div>
 
     <div id="connBadge">Connecting…</div>

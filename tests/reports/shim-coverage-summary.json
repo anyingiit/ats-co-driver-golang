@@ -1,12 +1,18 @@
 {
   "lines": {
-    "covered": 207,
-    "count": 261,
-    "percent": 79.3103448275862
+    "covered": 307,
+    "count": 307,
+    "percent": 100
   },
   "branches": {
-    "covered": 133,
-    "count": 230,
-    "percent": 57.826086956521735
+    "covered": 200,
+    "count": 200,
+    "percent": 100
+  },
+  "exempt": [],
+  "gate": {
+    "ok": true,
+    "min_lines": 95.0,
+    "min_branches": 85.0
   }
 }

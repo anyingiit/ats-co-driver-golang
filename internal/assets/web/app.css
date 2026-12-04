@@ -582,3 +582,27 @@ body.editing .zone.accept::before { content: '＋ ' attr(data-label); font-weigh
 .w.btn svg.i { width: 22px; height: 22px; }
 #zone-dock { gap: 5px; }
 @media (orientation: portrait) { #connBadge { bottom: 44px; } }
+
+
+/* ---- junction panel (lanes + exit + then in one block) ---------------------------------- */
+#junctionPanel { position: absolute; top: calc(96px + var(--safe-t)); left: 8px; z-index: 3;
+  display: flex; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 12px;
+  background: rgba(12, 16, 22, .78); box-shadow: 0 2px 10px rgba(0,0,0,.35);
+  font-size: 13px; color: var(--fg, #e8eef6); pointer-events: none; }
+#junctionPanel[hidden] { display: none; }
+#junctionPanel .jpLanes { display: flex; gap: 4px; }
+#junctionPanel .lane { width: 22px; opacity: .55; }
+#junctionPanel .lane.use { opacity: 1; }
+#junctionPanel .jpExit { font-weight: 600; letter-spacing: .3px; }
+#junctionPanel .jpExit b { font-size: 15px; }
+#junctionPanel .jpThen { opacity: .85; }
+#junctionPanel .jpArrow { font-size: 16px; }
+
+/* ---- rear-view mirror (opt-in screen capture) ------------------------------------------- */
+#mirror { position: absolute; right: 8px; bottom: calc(8px + var(--safe-b)); z-index: 4;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 3px 14px rgba(0,0,0,.5);
+  border: 1px solid rgba(255,255,255,.18); background: #000; cursor: pointer;
+  max-width: 42vw; }
+#mirror[hidden] { display: none; }
+#mirror img { display: block; width: 100%; height: auto; max-height: 26vh; object-fit: contain; }
+@media (orientation: landscape) { #mirror { max-width: 24vw; } }

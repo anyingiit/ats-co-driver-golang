@@ -139,6 +139,9 @@ type RouteStep struct {
 	Duration  float64
 	LonLat    LngLat
 	Then      BranchType
+	// Lanes carries the lane guidance for this step when the junction offers a
+	// choice of input lanes (JunctionPanel inputs, REQ-NAV-020/023).
+	Lanes *LaneHint
 }
 
 func NormalizeDeg(d float64) float64 {

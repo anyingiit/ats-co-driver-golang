@@ -19,3 +19,9 @@ tests/reports/ats-co-driver
 tests/reports/plugin-sidecar
 tests/reports/codriver-build
 tests/reports/realdata/
+
+# Built binaries in the repo root (go build without -o drops them here).
+/ats-co-driver
+/codriver-ci
+/plugin-sidecar
+/codriver-build

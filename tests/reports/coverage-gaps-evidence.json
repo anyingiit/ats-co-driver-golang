@@ -1,0 +1,27 @@
+{
+  "schema": "codriver/coverage-gaps-evidence/v1",
+  "generated": "2026-12-04T08:21:58+0800",
+  "real_data": {
+    "ppd_records": 1391,
+    "icons_png": 672,
+    "sprites_frames": 363,
+    "pois": 4411,
+    "companies": 776,
+    "routes": 91,
+    "roads": 79278,
+    "nodes": 304150,
+    "sprites_png": [
+      1293,
+      1210
+    ]
+  },
+  "game": {
+    "dir": "~/Library/Application Support/Steam/steamapps/common/American Truck Simulator",
+    "scs_archives": 58
+  },
+  "fixtures": {
+    "assets/golden/fixtures/mini-map-ppd/usa-prefabDescriptions.json": 794266,
+    "assets/golden/fixtures/l10n/local.sii": 693,
+    "assets/golden/fixtures/l10n/localization.sui": 615171
+  }
+}

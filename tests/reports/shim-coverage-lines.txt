@@ -1,744 +1,838 @@
     1|       |/* P7-E2: B2 shim with official SCS SDK ABI (SDK 1.17 headers).
     2|       | * - callbacks receive const scs_value_t* / official event info structs
     3|       | * - registration tables generated from real P1 plugin (registration_tables.h)
-    4|       | * - forwards state JSON over IPC v1 to the Go sidecar (no Go runtime in-process). */
-    5|       |#include <stdint.h>
-    6|       |#include <stdio.h>
-    7|       |#include <stdlib.h>
-    8|       |#include <string.h>
-    9|       |
-   10|       |#include <atomic>
-   11|       |#include <chrono>
-   12|       |#include <condition_variable>
-   13|       |#include <cerrno>
-   14|       |#include <cstdio>
-   15|       |#include <mutex>
-   16|       |#include <string>
-   17|       |#include <thread>
-   18|       |#include <utility>
-   19|       |#include <vector>
-   20|       |
-   21|       |#if defined(_WIN32)
-   22|       |#include <winsock2.h>
-   23|       |#include <ws2tcpip.h>
-   24|       |#pragma comment(lib, "ws2_32.lib")
-   25|       |typedef SOCKET shim_socket_t;
-   26|       |#define SHIM_INVALID_SOCKET INVALID_SOCKET
-   27|       |#else
-   28|       |#include <arpa/inet.h>
-   29|       |#include <netinet/in.h>
-   30|       |#include <sys/time.h>
-   31|       |#include <sys/socket.h>
-   32|       |#include <sys/un.h>
-   33|       |#include <unistd.h>
-   34|       |typedef int shim_socket_t;
-   35|    404|#define SHIM_INVALID_SOCKET (-1)
-   36|       |#endif
-   37|       |
-   38|       |#include "scssdk.h"
-   39|       |#include "scssdk_value.h"
-   40|       |#include "scssdk_telemetry.h"
-   41|       |#include "scssdk_telemetry_event.h"
-   42|       |#include "scssdk_telemetry_channel.h"
-   43|       |#include "scssdk_input.h"
-   44|       |#include "scssdk_input_device.h"
-   45|       |#include "registration_tables.h"
-   46|       |
-   47|       |#if defined(SO_NOSIGPIPE) && !defined(SHIM_SEND_FLAGS)
-   48|    234|#define SHIM_SEND_FLAGS 0
-   49|       |#endif
-   50|       |#ifndef SHIM_SEND_FLAGS
-   51|       |#ifdef MSG_NOSIGNAL
-   52|       |#define SHIM_SEND_FLAGS MSG_NOSIGNAL
-   53|       |#else
-   54|       |#define SHIM_SEND_FLAGS 0
-   55|       |#endif
-   56|       |#endif
-   57|       |
-   58|       |#if defined(_WIN32)
-   59|       |#define EXPORT extern "C" __declspec(dllexport)
-   60|       |#else
-   61|       |#define EXPORT extern "C" __attribute__((visibility("default")))
-   62|       |#endif
-   63|       |static const uint32_t MAGIC = 0x41434431u;
-   64|       |static const uint8_t VERSION = 1;
-   65|       |enum { T_TELEMETRY = 1, T_EVENT = 2, T_PRESS = 3, T_HELLO = 5 };
-   66|       |
-   67|       |static scs_log_t g_log = nullptr;
-   68|       |static scs_value_t g_values[SHIM_CHANNEL_COUNT];
-   69|       |static unsigned char g_has[SHIM_CHANNEL_COUNT];
-   70|       |static std::mutex g_lock;
-   71|       |static std::mutex g_send_lock;
-   72|       |static std::mutex g_press_lock;
-   73|       |// REQ-SHIM-SHUTDOWN: wake-up channel for the worker threads. Workers wait here instead of
-   74|       |// sleeping, so scs_telemetry_shutdown() returns in microseconds rather than after the longest
-   75|       |// pending sleep (measured: 170 ms per init/shutdown round in host_rounds, and a visible stall when
-   76|       |// the game unloads the plugin).
-   77|       |static std::mutex g_wait_lock;
-   78|       |static std::condition_variable g_wait_cv;
-   79|       |static std::vector<std::pair<int,int>> g_press;
-   80|       |static uint32_t g_input_types[SHIM_INPUT_COUNT];
-   81|       |static std::atomic<int> g_run(0);
-   82|       |static std::atomic<uint64_t> g_seq(0), g_frames(0), g_reconnects(0), g_cb_n(0), g_cb_us(0), g_cb_max_us(0);
-   83|       |static std::atomic<int> g_connected(0), g_paused(1);
-   84|       |static shim_socket_t g_fd = SHIM_INVALID_SOCKET;
-   85|       |#if defined(_WIN32)
-   86|       |static char g_ipc[256] = "tcp:127.0.0.1:25556";
-   87|       |#else
-   88|       |static char g_ipc[256] = "/tmp/ats-codriver-plugin.sock";
-   89|       |#endif
-   90|       |static std::thread g_thread, g_reader_th;
-   91|       |static std::atomic<int> g_reader_on(0);
-   92|       |
-   93|    164|static bool wait_for_interrupt(int ms) {
-   94|    164|  std::unique_lock<std::mutex> lk(g_wait_lock);
-   95|    309|  g_wait_cv.wait_for(lk, std::chrono::milliseconds(ms), []() { return g_run.load() == 0; });
-   96|    164|  return g_run.load() != 0;
-   97|    164|}
-   98|       |static std::string g_game = "ats 1.8";
-   99|       |static std::string g_game_id = "ats";
-  100|       |static uint32_t g_game_version = 0x00010008u;
-  101|       |static bool send_frame(uint8_t type, const std::string &payload);
-  102|       |static std::string g_cfg = "{}";
-  103|       |static std::string g_events = "[]";
-  104|       |static int g_event_count = 0;
-  105|       |
-  106|  15.8k|static uint64_t now_ns() {
-  107|  15.8k|  return (uint64_t)std::chrono::duration_cast<std::chrono::nanoseconds>(
-  108|  15.8k|             std::chrono::system_clock::now().time_since_epoch())
-  109|  15.8k|      .count();
-  110|  15.8k|}
-  111|      0|static void sleep_ms(int ms) { std::this_thread::sleep_for(std::chrono::milliseconds(ms)); }
-  112|       |
-  113|       |// wait_for_interrupt sleeps up to ms milliseconds but returns at once when shutdown flips g_run.
-  114|       |// Returns false when the shim is shutting down.
-  115|       |static bool wait_for_interrupt(int ms);
-  116|       |
-  117|       |#if defined(_WIN32)
-  118|       |static void shim_socket_init() {
-  119|       |  static std::once_flag once;
-  120|       |  std::call_once(once, []() { WSADATA d; WSAStartup(MAKEWORD(2, 2), &d); });
-  121|       |}
-  122|       |static void shim_close(shim_socket_t s) { closesocket(s); }
-  123|       |#else
-  124|     23|static void shim_socket_init() {}
-  125|     24|static void shim_close(shim_socket_t s) { close(s); }
-  126|       |#endif
-  127|    234|static bool shim_write_all(shim_socket_t s, const char *p, size_t n) {
-  128|    234|  size_t off = 0;
-  129|    468|  while (off < n) {
+    4|       | * - forwards state JSON over IPC v1 to the Go sidecar (no Go runtime in-process).
+    5|       | *
+    6|       | * Coverage/testability: the fake SDK host (tests/plugin/fakehost/host_cov.cpp) compiles this file
+    7|       | * as part of its own translation unit so it can drive the static helpers directly. It builds with
+    8|       | * SHIM_TEST_FAULTS, which enables the fault-injection seam further down; the shipped dylib/so never
+    9|       | * defines it, so the production code paths are unchanged. plugin-shim/coverage.sh owns the
+   10|       | * measurement, the platform/build exemptions and the line/branch gate. */
+   11|       |#include <stdint.h>
+   12|       |#include <stdio.h>
+   13|       |#include <stdlib.h>
+   14|       |#include <string.h>
+   15|       |
+   16|       |#include <atomic>
+   17|       |#include <chrono>
+   18|       |#include <condition_variable>
+   19|       |#include <cerrno>
+   20|       |#include <cstdio>
+   21|       |#include <mutex>
+   22|       |#include <string>
+   23|       |#include <thread>
+   24|       |#include <utility>
+   25|       |#include <vector>
+   26|       |
+   27|       |#if defined(_WIN32)
+   28|       |#include <winsock2.h>
+   29|       |#include <ws2tcpip.h>
+   30|       |#pragma comment(lib, "ws2_32.lib")
+   31|       |typedef SOCKET shim_socket_t;
+   32|       |#define SHIM_INVALID_SOCKET INVALID_SOCKET
+   33|       |#else
+   34|       |#include <arpa/inet.h>
+   35|       |#include <netinet/in.h>
+   36|       |#include <sys/time.h>
+   37|       |#include <sys/socket.h>
+   38|       |#include <sys/un.h>
+   39|       |#include <unistd.h>
+   40|       |typedef int shim_socket_t;
+   41|    131|#define SHIM_INVALID_SOCKET (-1)
+   42|       |#endif
+   43|       |
+   44|       |#include "scssdk.h"
+   45|       |#include "scssdk_value.h"
+   46|       |#include "scssdk_telemetry.h"
+   47|       |#include "scssdk_telemetry_event.h"
+   48|       |#include "scssdk_telemetry_channel.h"
+   49|       |#include "scssdk_input.h"
+   50|       |#include "scssdk_input_device.h"
+   51|       |#include "registration_tables.h"
+   52|       |
+   53|       |// On Linux MSG_NOSIGNAL suppresses SIGPIPE on send; on macOS/BSD the socket option SO_NOSIGPIPE is
+   54|       |// used instead (see shim_tune_socket). Both keep a sidecar dying mid-frame from killing the game.
+   55|       |#if defined(SO_NOSIGPIPE) && !defined(SHIM_SEND_FLAGS)
+   56|     12|#define SHIM_SEND_FLAGS 0
+   57|       |#endif
+   58|       |#ifndef SHIM_SEND_FLAGS
+   59|       |#ifdef MSG_NOSIGNAL
+   60|       |#define SHIM_SEND_FLAGS MSG_NOSIGNAL
+   61|       |#else
+   62|       |#define SHIM_SEND_FLAGS 0
+   63|       |#endif
+   64|       |#endif
+   65|       |
+   66|       |#if defined(_WIN32)
+   67|       |#define EXPORT extern "C" __declspec(dllexport)
+   68|       |#else
+   69|       |#define EXPORT extern "C" __attribute__((visibility("default")))
+   70|       |#endif
+   71|       |static const uint32_t MAGIC = 0x41434431u;
+   72|       |static const uint8_t VERSION = 1;
+   73|       |enum { T_TELEMETRY = 1, T_EVENT = 2, T_PRESS = 3, T_HELLO = 5 };
+   74|       |
+   75|       |// Frame pacing and reconnect policy.
+   76|       |static const uint64_t SHIM_FRAME_NS = 16666666ull;  // ~60 Hz telemetry frames
+   77|       |static const int SHIM_RECONNECT_MS = 300;           // back-off after a failed connect/write
+   78|       |static const int SHIM_READER_IDLE_MS = 50;          // reader poll when no connection is up
+   79|       |static const int SHIM_RCV_TIMEOUT_US = 100000;      // sockets are non-blocking-ish: wake every 100 ms
+   80|       |static const uint32_t SHIM_MAX_PAYLOAD = 65536;     // hard cap for inbound IPC frames
+   81|       |
+   82|       |static scs_log_t g_log = nullptr;
+   83|       |static scs_value_t g_values[SHIM_CHANNEL_COUNT];
+   84|       |static unsigned char g_has[SHIM_CHANNEL_COUNT];
+   85|       |static std::mutex g_lock;
+   86|       |static std::mutex g_send_lock;
+   87|       |static std::mutex g_press_lock;
+   88|       |// REQ-SHIM-SHUTDOWN: wake-up channel for the worker threads. Workers wait here instead of
+   89|       |// sleeping, so scs_telemetry_shutdown() returns in microseconds rather than after the longest
+   90|       |// pending sleep (measured: 170 ms per init/shutdown round in host_rounds, and a visible stall when
+   91|       |// the game unloads the plugin).
+   92|       |static std::mutex g_wait_lock;
+   93|       |static std::condition_variable g_wait_cv;
+   94|       |static std::vector<std::pair<int,int>> g_press;
+   95|       |static uint32_t g_input_types[SHIM_INPUT_COUNT];
+   96|       |static std::atomic<int> g_run(0);
+   97|       |static std::atomic<uint64_t> g_seq(0), g_frames(0), g_reconnects(0), g_cb_n(0), g_cb_us(0);
+   98|       |static std::mutex g_stats_lock;
+   99|       |static uint64_t g_cb_max_us = 0;  // guarded by g_stats_lock
+  100|       |static std::atomic<uint64_t> g_bad_frames(0), g_last_frame_ns(0);
+  101|       |static std::atomic<int> g_connected(0), g_paused(1);
+  102|       |static shim_socket_t g_fd = SHIM_INVALID_SOCKET;
+  103|       |#if defined(_WIN32)
+  104|       |static char g_ipc[256] = "tcp:127.0.0.1:25556";
+  105|       |#else
+  106|       |static char g_ipc[256] = "/tmp/ats-codriver-plugin.sock";
+  107|       |#endif
+  108|       |static std::thread g_thread, g_reader_th;
+  109|       |static std::atomic<int> g_reader_on(0);
+  110|       |
+  111|       |// Test-only fault injection (see the file header). An interrupted recv() needs a signal to land
+  112|       |// exactly inside the syscall, which a test cannot reproduce; the host sets this budget instead.
+  113|       |#if defined(SHIM_TEST_FAULTS)
+  114|       |static std::atomic<int> g_test_eintr(0);
+  115|     27|static bool test_take_eintr() {
+  116|     27|  int b = g_test_eintr.load();
+  117|     27|  if (b <= 0) return false;
+                            ^25
   ------------------
-  |  Branch (129:10): [True: 234, False: 234]
+  |  Branch (117:7): [True: 25, False: 2]
   ------------------
-  130|       |#if defined(_WIN32)
-  131|       |    int k = send(s, p + off, (int)(n - off), 0);
-  132|       |#else
-  133|    234|    ssize_t k = send(s, p + off, n - off, SHIM_SEND_FLAGS);
-  134|    234|#endif
-  135|    234|    if (k <= 0) return false;
-                              ^0
-  ------------------
-  |  Branch (135:9): [True: 0, False: 234]
-  ------------------
-  136|    234|    off += (size_t)k;
-  137|    234|  }
-  138|    234|  return true;
-  139|    234|}
-  140|       |// shim_read_some returns >0 bytes read, 0 on a closed connection, and -1 on an idle timeout that
-  141|       |// must be retried.
-  142|     24|static int shim_read_some(shim_socket_t s, char *p, size_t n) {
+  118|      2|  g_test_eintr.store(b - 1);
+  119|      2|  return true;
+  120|     27|}
+  121|       |#else
+  122|       |static bool test_take_eintr() { return false; }
+  123|       |#endif
+  124|       |
+  125|       |// wait_for_interrupt sleeps up to ms milliseconds but returns at once when shutdown flips g_run.
+  126|       |// Returns false when the shim is shutting down.
+  127|     23|static bool wait_for_interrupt(int ms) {
+  128|     23|  std::unique_lock<std::mutex> lk(g_wait_lock);
+  129|     43|  g_wait_cv.wait_for(lk, std::chrono::milliseconds(ms), []() { return g_run.load() == 0; });
+  130|     23|  return g_run.load() != 0;
+  131|     23|}
+  132|       |static std::string g_game = "ats 1.8";
+  133|       |static std::string g_game_id = "ats";
+  134|       |static uint32_t g_game_version = 0x00010008u;
+  135|       |static bool send_frame(uint8_t type, const std::string &payload);
+  136|       |
+  137|     41|static uint64_t now_ns() {
+  138|     41|  return (uint64_t)std::chrono::duration_cast<std::chrono::nanoseconds>(
+  139|     41|             std::chrono::system_clock::now().time_since_epoch())
+  140|     41|      .count();
+  141|     41|}
+  142|       |
   143|       |#if defined(_WIN32)
-  144|       |  int k = recv(s, p, (int)n, 0);
-  145|       |  if (k == SOCKET_ERROR) {
-  146|       |    int e = WSAGetLastError();
-  147|       |    if (e == WSAETIMEDOUT || e == WSAEWOULDBLOCK) return -1;
-  148|       |    return 0;
-  149|       |  }
-  150|       |  return k;
-  151|       |#else
-  152|     24|  ssize_t k = recv(s, p, n, 0);
-  153|     24|  if (k < 0) {
+  144|       |static void shim_socket_init() {
+  145|       |  static std::once_flag once;
+  146|       |  std::call_once(once, []() { WSADATA d; WSAStartup(MAKEWORD(2, 2), &d); });
+  147|       |}
+  148|       |static void shim_close(shim_socket_t s) { closesocket(s); }
+  149|       |#else
+  150|     26|static void shim_socket_init() {}
+  151|     23|static void shim_close(shim_socket_t s) { close(s); }
+  152|       |#endif
+  153|       |
+  154|       |// shim_tune_socket makes a connected IPC socket usable by the sender/reader threads: small receive
+  155|       |// timeout so the reader wakes up often, and no SIGPIPE when the sidecar disappears.
+  156|     11|static void shim_tune_socket(shim_socket_t s) {
+  157|     11|#if !defined(_WIN32) && defined(SO_NOSIGPIPE)
+  158|     11|  int one = 1;
+  159|     11|  setsockopt(s, SOL_SOCKET, SO_NOSIGPIPE, (const char *)&one, sizeof one);
+  160|     11|#endif
+  161|     11|  struct timeval tv; tv.tv_sec = 0; tv.tv_usec = SHIM_RCV_TIMEOUT_US;
+  162|     11|  setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char *)&tv, sizeof tv);
+  163|     11|}
+  164|       |
+  165|       |// drop_connection tears down the IPC socket from whichever worker notices the failure first.
+  166|     13|static void drop_connection() {
+  167|     13|  shim_socket_t fd = g_fd;
+  168|     13|  g_fd = SHIM_INVALID_SOCKET;
+  169|     13|  if (fd != SHIM_INVALID_SOCKET) shim_close(fd);  // shutdown may have closed it already
+                                               ^7
   ------------------
-  |  Branch (153:7): [True: 24, False: 0]
+  |  Branch (169:7): [True: 7, False: 6]
   ------------------
-  154|     24|    if (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR) return -1;
-                                              ^1  ^1                  ^1  ^1     ^23
-  ------------------
-  |  Branch (154:9): [True: 23, False: 1]
-  |  Branch (154:28): [True: 0, False: 1]
-  |  Branch (154:52): [True: 0, False: 1]
-  ------------------
-  155|      1|    return 0;
-  156|     24|  }
-  157|      0|  return (int)k;
-  158|     24|#endif
-  159|     24|}
-  160|     24|static bool shim_read_timeout(int n) { return n < 0; }
-  161|      1|static void log_line(const char *m) { if (g_log) g_log(SCS_LOG_TYPE_message, m); }
-  ------------------
-  |  Branch (161:43): [True: 1, False: 0]
-  ------------------
-  162|       |
-  163|  4.75k|static std::string json_quote(const char *s) {
-  164|  4.75k|  std::string o; o += (char)34;
-  165|  91.9k|  for (const unsigned char *p = (const unsigned char *)s; p && *p; p++) {
-                                                                                 ^87.2k
-  ------------------
-  |  Branch (165:59): [True: 91.9k, False: 0]
-  |  Branch (165:64): [True: 87.2k, False: 4.75k]
-  ------------------
-  166|  87.2k|    if (*p == 34 || *p == 92) { o += (char)92; o += (char)*p; }
-                                            ^0
-  ------------------
-  |  Branch (166:9): [True: 0, False: 87.2k]
-  |  Branch (166:21): [True: 0, False: 87.2k]
-  ------------------
-  167|  87.2k|    else if (*p < 0x20) { char b[8]; snprintf(b, sizeof b, "u%04x", *p); o += (char)92; o += 'u'; o += b; }
-                                      ^0
-  ------------------
-  |  Branch (167:14): [True: 0, False: 87.2k]
-  ------------------
-  168|  87.2k|    else o += (char)*p;
-  169|  87.2k|  }
-  170|  4.75k|  o += (char)34; return o;
-  171|  4.75k|}
+  170|     13|  g_connected.store(0);
+  171|     13|}
   172|       |
-  173|  4.62k|static void fmt_value(std::string &o, const scs_value_t &v) {
-  174|  4.62k|  char b[256];
-  175|  4.62k|  switch (v.type) {
-  176|  1.49k|    case SCS_VALUE_TYPE_bool: o += v.value_bool.value ? "true" : "false"; break;
-                                                                      ^321     ^1.17k
+  173|     12|static bool shim_write_all(shim_socket_t s, const char *p, size_t n) {
+  174|     12|  size_t off = 0;
+  175|     21|  while (off < n) {
+  ------------------
+  |  Branch (175:10): [True: 12, False: 9]
+  ------------------
+  176|       |#if defined(_WIN32)
+  177|       |    int k = send(s, p + off, (int)(n - off), 0);
+  178|       |#else
+  179|     12|    ssize_t k = send(s, p + off, n - off, SHIM_SEND_FLAGS);
+  180|     12|#endif
+  181|     12|    if (k <= 0) return false;
+                              ^3
+  ------------------
+  |  Branch (181:9): [True: 3, False: 9]
+  ------------------
+  182|       |
+  183|      9|    off += (size_t)k;
+  184|      9|  }
+  185|      9|  return true;
+  186|     12|}
+  187|       |// shim_read_some returns >0 bytes read, and -1 for an idle timeout or an interrupted syscall, both
+  188|       |// of which the caller retries. Any other result (including 0) means the connection is gone.
+  189|     27|static int shim_read_some(shim_socket_t s, char *p, size_t n) {
+  190|       |#if defined(_WIN32)
+  191|       |  int k = recv(s, p, (int)n, 0);
+  192|       |  if (k == SOCKET_ERROR) {
+  193|       |    int e = WSAGetLastError();
+  194|       |    if (e == WSAETIMEDOUT || e == WSAEWOULDBLOCK) return -1;
+  195|       |    return 0;
+  196|       |  }
+  197|       |  return k;
+  198|       |#else
+  199|     27|  ssize_t k;
+  200|     27|  if (test_take_eintr()) { errno = EINTR; k = -1; }
+                                       ^2^2      ^2
+  ------------------
+  |  Branch (200:7): [True: 2, False: 25]
+  ------------------
+  201|     25|  else k = recv(s, p, n, 0);
+  202|     27|  if (k < 0) {
+  ------------------
+  |  Branch (202:7): [True: 7, False: 20]
+  ------------------
+  203|      7|    const int e = errno;
+  204|      7|#if EAGAIN == EWOULDBLOCK
+  205|       |    // POSIX guarantees EAGAIN == EWOULDBLOCK, so a single comparison covers both names.
+  206|      7|    if (e == EAGAIN) return -1;
+                                   ^4
   ------------------
-  |  Branch (176:5): [True: 1.49k, False: 3.12k]
-  |  Branch (176:36): [True: 321, False: 1.17k]
+  |  Branch (206:9): [True: 4, False: 3]
   ------------------
-  177|    321|    case SCS_VALUE_TYPE_s32: snprintf(b, sizeof b, "%d", v.value_s32.value); o += b; break;
+  207|       |#else
+  208|       |    if (e == EAGAIN || e == EWOULDBLOCK) return -1;
+  209|       |#endif
+  210|      3|    if (e == EINTR) return -1;
+                                  ^2
   ------------------
-  |  Branch (177:5): [True: 321, False: 4.30k]
+  |  Branch (210:9): [True: 2, False: 1]
   ------------------
-  178|    111|    case SCS_VALUE_TYPE_u32: snprintf(b, sizeof b, "%u", v.value_u32.value); o += b; break;
+  211|      1|    return 0;
+  212|      3|  }
+  213|     20|  return (int)k;
+  214|     27|#endif
+  215|     27|}
+  216|       |// read_full fills exactly n bytes. Returns 1 on success and 0 when the peer closed the stream or
+  217|       |// the descriptor failed; shutdown closes the socket, so an in-flight read unblocks with 0 instead
+  218|       |// of spinning here.
+  219|     16|static int read_full(shim_socket_t s, char *p, size_t n) {
+  220|     16|  size_t got = 0;
+  221|     35|  while (got < n) {
   ------------------
-  |  Branch (178:5): [True: 111, False: 4.51k]
+  |  Branch (221:10): [True: 22, False: 13]
   ------------------
-  179|      0|    case SCS_VALUE_TYPE_u64: snprintf(b, sizeof b, "%llu", (unsigned long long)v.value_u64.value); o += b; break;
+  222|     22|    int k = shim_read_some(s, p + got, n - got);
+  223|     22|    if (k < 0) continue;
+                             ^4
   ------------------
-  |  Branch (179:5): [True: 0, False: 4.62k]
+  |  Branch (223:9): [True: 4, False: 18]
   ------------------
-  180|      0|    case SCS_VALUE_TYPE_s64: snprintf(b, sizeof b, "%lld", (long long)v.value_s64.value); o += b; break;
+  224|     18|    if (k == 0) return 0;
+                              ^3
   ------------------
-  |  Branch (180:5): [True: 0, False: 4.62k]
+  |  Branch (224:9): [True: 3, False: 15]
   ------------------
-  181|  2.57k|    case SCS_VALUE_TYPE_float: snprintf(b, sizeof b, "%.4g", (double)v.value_float.value); o += b; break;
+  225|     15|    got += (size_t)k;
+  226|     15|  }
+  227|     13|  return 1;
+  228|     16|}
+  229|       |
+  230|      5|static void log_line(const char *m) { if (g_log) g_log(SCS_LOG_TYPE_message, m); }
+                                                               ^4
   ------------------
-  |  Branch (181:5): [True: 2.57k, False: 2.04k]
+  |  Branch (230:43): [True: 4, False: 1]
   ------------------
-  182|      0|    case SCS_VALUE_TYPE_double: snprintf(b, sizeof b, "%.6f", v.value_double.value); o += b; break;
+  231|       |
+  232|     30|static std::string json_quote(const char *s) {
+  233|     30|  if (!s) return "\"\"";  // the SDK never passes NULL, but config ids/strings are host supplied
+                        ^1
   ------------------
-  |  Branch (182:5): [True: 0, False: 4.62k]
+  |  Branch (233:7): [True: 1, False: 29]
   ------------------
-  183|      0|    case SCS_VALUE_TYPE_fvector: snprintf(b, sizeof b, "[%.4g,%.4g,%.4g]", v.value_fvector.x, v.value_fvector.y, v.value_fvector.z); o += b; break;
+  234|     29|  std::string o; o += (char)34;
+  235|    251|  for (const unsigned char *p = (const unsigned char *)s; *p; p++) {
+                                                                            ^222
   ------------------
-  |  Branch (183:5): [True: 0, False: 4.62k]
+  |  Branch (235:59): [True: 222, False: 29]
   ------------------
-  184|      0|    case SCS_VALUE_TYPE_dvector: snprintf(b, sizeof b, "[%.3f,%.3f,%.3f]", v.value_dvector.x, v.value_dvector.y, v.value_dvector.z); o += b; break;
+  236|    222|    if (*p == 34 || *p == 92) { o += (char)92; o += (char)*p; }
+                                  ^221      ^2
   ------------------
-  |  Branch (184:5): [True: 0, False: 4.62k]
+  |  Branch (236:9): [True: 1, False: 221]
+  |  Branch (236:21): [True: 1, False: 220]
   ------------------
-  185|      0|    case SCS_VALUE_TYPE_euler: snprintf(b, sizeof b, "[%.5f,%.5f,%.5f]", v.value_euler.heading, v.value_euler.pitch, v.value_euler.roll); o += b; break;
+  237|    220|    else if (*p < 0x20) { char b[8]; snprintf(b, sizeof b, "u%04x", *p); o += (char)92; o += 'u'; o += b; }
+                                      ^2
   ------------------
-  |  Branch (185:5): [True: 0, False: 4.62k]
+  |  Branch (237:14): [True: 2, False: 218]
   ------------------
-  186|      0|    case SCS_VALUE_TYPE_fplacement: snprintf(b, sizeof b, R"({"pos":[%.3f,%.3f,%.3f],"rot":[%.5f,%.5f,%.5f]})", v.value_fplacement.position.x, v.value_fplacement.position.y, v.value_fplacement.position.z, v.value_fplacement.orientation.heading, v.value_fplacement.orientation.pitch, v.value_fplacement.orientation.roll); o += b; break;
+  238|    218|    else o += (char)*p;
+  239|    222|  }
+  240|     29|  o += (char)34; return o;
+  241|     30|}
+  242|       |
+  243|     25|static void fmt_value(std::string &o, const scs_value_t &v) {
+  244|     25|  char b[256];
+  245|     25|  switch (v.type) {
+  246|      4|    case SCS_VALUE_TYPE_bool: o += v.value_bool.value ? "true" : "false"; break;
+                                                                      ^1       ^3
   ------------------
-  |  Branch (186:5): [True: 0, False: 4.62k]
+  |  Branch (246:5): [True: 4, False: 21]
+  |  Branch (246:36): [True: 1, False: 3]
   ------------------
-  187|    107|    case SCS_VALUE_TYPE_dplacement: snprintf(b, sizeof b, R"({"pos":[%.3f,%.3f,%.3f],"rot":[%.5f,%.5f,%.5f]})", v.value_dplacement.position.x, v.value_dplacement.position.y, v.value_dplacement.position.z, v.value_dplacement.orientation.heading, v.value_dplacement.orientation.pitch, v.value_dplacement.orientation.roll); o += b; break;
+  247|      1|    case SCS_VALUE_TYPE_s32: snprintf(b, sizeof b, "%d", v.value_s32.value); o += b; break;
   ------------------
-  |  Branch (187:5): [True: 107, False: 4.51k]
+  |  Branch (247:5): [True: 1, False: 24]
   ------------------
-  188|     12|    case SCS_VALUE_TYPE_string: o += json_quote(v.value_string.value ? v.value_string.value : ""); break;
-                                                                                                            ^0
+  248|      2|    case SCS_VALUE_TYPE_u32: snprintf(b, sizeof b, "%u", v.value_u32.value); o += b; break;
   ------------------
-  |  Branch (188:5): [True: 12, False: 4.60k]
-  |  Branch (188:49): [True: 12, False: 0]
+  |  Branch (248:5): [True: 2, False: 23]
   ------------------
-  189|      0|    default: o += "null"; break;
+  249|      1|    case SCS_VALUE_TYPE_u64: snprintf(b, sizeof b, "%llu", (unsigned long long)v.value_u64.value); o += b; break;
   ------------------
-  |  Branch (189:5): [True: 0, False: 4.62k]
+  |  Branch (249:5): [True: 1, False: 24]
   ------------------
-  190|  4.62k|  }
-  191|  4.62k|}
-  192|       |
-  193|     16|static void append_attrs(std::string &o, const scs_named_value_t *attrs) {
-  194|     16|  o += '{';
-  195|     16|  bool first = true;
-  196|     36|  for (unsigned i = 0; attrs && attrs[i].name; i++) {
-                                              ^28            ^20
+  250|      1|    case SCS_VALUE_TYPE_s64: snprintf(b, sizeof b, "%lld", (long long)v.value_s64.value); o += b; break;
   ------------------
-  |  Branch (196:24): [True: 28, False: 8]
-  |  Branch (196:33): [True: 20, False: 8]
+  |  Branch (250:5): [True: 1, False: 24]
   ------------------
-  197|     20|    if (!first) o += ','; first = false;
-                              ^12
+  251|      4|    case SCS_VALUE_TYPE_float: snprintf(b, sizeof b, "%.4g", (double)v.value_float.value); o += b; break;
   ------------------
-  |  Branch (197:9): [True: 12, False: 8]
+  |  Branch (251:5): [True: 4, False: 21]
   ------------------
-  198|     20|    o += json_quote(attrs[i].name); o += ':'; fmt_value(o, attrs[i].value);
-  199|     20|  }
-  200|     16|  o += '}';
-  201|     16|}
-  202|       |
-  203|      8|static std::string build_event_config(const scs_telemetry_configuration_t *c) {
-  204|      8|  std::string o = R"({"kind":"config","id":)"; o += json_quote(c->id ? c->id : ""); o += R"(,"attrs":)"; append_attrs(o, c->attributes); o += '}'; return o;
-                                                                                             ^0
+  252|      1|    case SCS_VALUE_TYPE_double: snprintf(b, sizeof b, "%.6f", v.value_double.value); o += b; break;
   ------------------
-  |  Branch (204:64): [True: 8, False: 0]
+  |  Branch (252:5): [True: 1, False: 24]
   ------------------
-  205|      8|}
-  206|      8|static std::string build_event_gameplay(const scs_telemetry_gameplay_event_t *g) {
-  207|      8|  char t[64]; snprintf(t, sizeof t, "%llu", (unsigned long long)(now_ns() / 1000000ull));
-  208|      8|  std::string o = R"({"kind":"event","name":)"; o += json_quote(g->id ? g->id : ""); o += R"(,"time":)"; o += t; o += R"(,"attr":)"; append_attrs(o, g->attributes); o += '}'; return o;
-                                                                                              ^0
+  253|      1|    case SCS_VALUE_TYPE_fvector: snprintf(b, sizeof b, "[%.4g,%.4g,%.4g]", v.value_fvector.x, v.value_fvector.y, v.value_fvector.z); o += b; break;
   ------------------
-  |  Branch (208:65): [True: 8, False: 0]
+  |  Branch (253:5): [True: 1, False: 24]
   ------------------
-  209|      8|}
-  210|       |
-  211|  7.74k|static void on_channel(const char *name, const scs_u32_t index, const scs_value_t *const value, const scs_context_t context) {
-  212|  7.74k|  (void)name; (void)index; uint64_t t0 = now_ns(); int i = (int)(intptr_t)context;
-  213|  7.74k|  if (value && i >= 0 && i < SHIM_CHANNEL_COUNT) {
+  254|      1|    case SCS_VALUE_TYPE_dvector: snprintf(b, sizeof b, "[%.3f,%.3f,%.3f]", v.value_dvector.x, v.value_dvector.y, v.value_dvector.z); o += b; break;
   ------------------
-  |  Branch (213:7): [True: 7.74k, False: 0]
-  |  Branch (213:16): [True: 7.74k, False: 0]
-  |  Branch (213:26): [True: 7.74k, False: 0]
+  |  Branch (254:5): [True: 1, False: 24]
   ------------------
-  214|  7.74k|    g_lock.lock(); g_values[i] = *value; g_has[i] = 1; g_lock.unlock();
-  215|  7.74k|  }
-  216|  7.74k|  uint64_t d = now_ns() - t0; g_cb_n.fetch_add(1); g_cb_us.fetch_add(d / 1000);
-  217|  7.74k|  uint64_t old = g_cb_max_us.load(); while ((d / 1000) > old && !g_cb_max_us.compare_exchange_weak(old, d / 1000)) {}
-                                                                              ^7                                                 ^0
+  255|      1|    case SCS_VALUE_TYPE_euler: snprintf(b, sizeof b, "[%.5f,%.5f,%.5f]", v.value_euler.heading, v.value_euler.pitch, v.value_euler.roll); o += b; break;
   ------------------
-  |  Branch (217:45): [True: 7, False: 7.73k]
-  |  Branch (217:65): [True: 0, False: 7]
+  |  Branch (255:5): [True: 1, False: 24]
   ------------------
-  218|  7.74k|}
-  219|     16|static void on_event(const scs_event_t event, const void *const event_info, const scs_context_t context) {
-  220|     16|  (void)context; g_event_count++;
-  221|     16|  if (event == SCS_TELEMETRY_EVENT_paused) { g_paused.store(1); return; }
-                                                         ^0
+  256|      1|    case SCS_VALUE_TYPE_fplacement: snprintf(b, sizeof b, R"({"pos":[%.3f,%.3f,%.3f],"rot":[%.5f,%.5f,%.5f]})", v.value_fplacement.position.x, v.value_fplacement.position.y, v.value_fplacement.position.z, v.value_fplacement.orientation.heading, v.value_fplacement.orientation.pitch, v.value_fplacement.orientation.roll); o += b; break;
   ------------------
-  |  Branch (221:7): [True: 0, False: 16]
+  |  Branch (256:5): [True: 1, False: 24]
   ------------------
-  222|     16|  if (event == SCS_TELEMETRY_EVENT_started) { g_paused.store(0); return; }
-                                                          ^0
+  257|      2|    case SCS_VALUE_TYPE_dplacement: snprintf(b, sizeof b, R"({"pos":[%.3f,%.3f,%.3f],"rot":[%.5f,%.5f,%.5f]})", v.value_dplacement.position.x, v.value_dplacement.position.y, v.value_dplacement.position.z, v.value_dplacement.orientation.heading, v.value_dplacement.orientation.pitch, v.value_dplacement.orientation.roll); o += b; break;
   ------------------
-  |  Branch (222:7): [True: 0, False: 16]
+  |  Branch (257:5): [True: 2, False: 23]
   ------------------
-  223|     16|  if (event == SCS_TELEMETRY_EVENT_configuration && event_info) {
-                                                                  ^8
+  258|      4|    case SCS_VALUE_TYPE_string: o += json_quote(v.value_string.value ? v.value_string.value : ""); break;
+                                                                                     ^3                     ^1
   ------------------
-  |  Branch (223:7): [True: 8, False: 8]
-  |  Branch (223:53): [True: 8, False: 0]
+  |  Branch (258:5): [True: 4, False: 21]
+  |  Branch (258:49): [True: 3, False: 1]
   ------------------
-  224|      8|    send_frame(T_EVENT, build_event_config((const scs_telemetry_configuration_t *)event_info)); return;
-  225|      8|  }
-  226|      8|  if (event == SCS_TELEMETRY_EVENT_gameplay && event_info) {
+  259|      1|    default: o += "null"; break;
   ------------------
-  |  Branch (226:7): [True: 8, False: 0]
-  |  Branch (226:48): [True: 8, False: 0]
+  |  Branch (259:5): [True: 1, False: 24]
   ------------------
-  227|      8|    send_frame(T_EVENT, build_event_gameplay((const scs_telemetry_gameplay_event_t *)event_info)); return;
-  228|      8|  }
-  229|      8|}
-  230|       |
-  231|     23|static shim_socket_t connect_ipc() {
-  232|     23|  shim_socket_init();
-  233|     23|  if (strncmp(g_ipc, "tcp:", 4) == 0) {
+  260|     25|  }
+  261|     25|}
+  262|       |
+  263|      9|static void append_attrs(std::string &o, const scs_named_value_t *attrs) {
+  264|      9|  o += '{';
+  265|      9|  bool first = true;
+  266|     12|  for (unsigned i = 0; attrs && attrs[i].name; i++) {
+                                              ^6             ^3
   ------------------
-  |  Branch (233:7): [True: 0, False: 23]
+  |  Branch (266:24): [True: 6, False: 6]
+  |  Branch (266:33): [True: 3, False: 3]
   ------------------
-  234|      0|    shim_socket_t s = socket(AF_INET, SOCK_STREAM, 0);
-  235|      0|    if (s == SHIM_INVALID_SOCKET) return SHIM_INVALID_SOCKET;
+  267|      3|    if (!first) o += ','; first = false;
+                              ^1
   ------------------
-  |  Branch (235:9): [True: 0, False: 0]
+  |  Branch (267:9): [True: 1, False: 2]
   ------------------
-  236|      0|    struct sockaddr_in a; memset(&a, 0, sizeof a); a.sin_family = AF_INET;
-  237|      0|    const char *hp = g_ipc + 4; const char *c = strchr(hp, ':'); if (!c) { shim_close(s); return SHIM_INVALID_SOCKET; }
+  268|      3|    o += json_quote(attrs[i].name); o += ':'; fmt_value(o, attrs[i].value);
+  269|      3|  }
+  270|      9|  o += '}';
+  271|      9|}
+  272|       |
+  273|      3|static std::string build_event_config(const scs_telemetry_configuration_t *c) {
+  274|      3|  std::string o = R"({"kind":"config","id":)"; o += json_quote(c->id ? c->id : ""); o += R"(,"attrs":)"; append_attrs(o, c->attributes); o += '}'; return o;
+                                                                                     ^2      ^1
   ------------------
-  |  Branch (237:70): [True: 0, False: 0]
+  |  Branch (274:64): [True: 2, False: 1]
   ------------------
-  238|      0|    std::string host(hp, (size_t)(c - hp)); int port = atoi(c + 1);
-  239|      0|    if (inet_pton(AF_INET, host.c_str(), &a.sin_addr) != 1) { shim_close(s); return SHIM_INVALID_SOCKET; }
+  275|      3|}
+  276|      3|static std::string build_event_gameplay(const scs_telemetry_gameplay_event_t *g) {
+  277|      3|  char t[64]; snprintf(t, sizeof t, "%llu", (unsigned long long)(now_ns() / 1000000ull));
+  278|      3|  std::string o = R"({"kind":"event","name":)"; o += json_quote(g->id ? g->id : ""); o += R"(,"time":)"; o += t; o += R"(,"attr":)"; append_attrs(o, g->attributes); o += '}'; return o;
+                                                                                      ^2      ^1
   ------------------
-  |  Branch (239:9): [True: 0, False: 0]
+  |  Branch (278:65): [True: 2, False: 1]
   ------------------
-  240|      0|    a.sin_port = htons((uint16_t)port);
+  279|      3|}
+  280|       |
+  281|     12|static void note_cb_sample(uint64_t d) {
+  282|     12|  g_cb_n.fetch_add(1); g_cb_us.fetch_add(d / 1000);
+  283|     12|  std::lock_guard<std::mutex> lk(g_stats_lock);
+  284|     12|  if (d / 1000 > g_cb_max_us) g_cb_max_us = d / 1000;
+                                            ^2
   ------------------
-  |  Branch (240:18): [True: 0, False: 0]
+  |  Branch (284:7): [True: 2, False: 10]
   ------------------
-  241|      0|    if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
-  ------------------
-  |  Branch (241:9): [True: 0, False: 0]
-  ------------------
-  242|      0|    {
-  243|      0|      struct timeval tv; tv.tv_sec = 0; tv.tv_usec = 100000;
-  244|      0|      setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char *)&tv, sizeof tv);
-  245|      0|    }
-  246|      0|    return s;
-  247|      0|  }
-  248|       |#if defined(_WIN32)
-  249|       |  return SHIM_INVALID_SOCKET;
-  250|       |#else
-  251|     23|  const char *path = strncmp(g_ipc, "unix:", 5) == 0 ? g_ipc + 5 : g_ipc;
-                                                                     ^1          ^22
-  ------------------
-  |  Branch (251:22): [True: 1, False: 22]
-  ------------------
-  252|     23|  shim_socket_t s = socket(AF_UNIX, SOCK_STREAM, 0);
-  253|     23|  if (s == SHIM_INVALID_SOCKET) return SHIM_INVALID_SOCKET;
-                                              ^0     ^0
-  ------------------
-  |  Branch (253:7): [True: 0, False: 23]
-  ------------------
-  254|     23|  struct sockaddr_un a; memset(&a, 0, sizeof a); a.sun_family = AF_UNIX; strncpy(a.sun_path, path, sizeof(a.sun_path) - 1);
-  255|     23|  if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
-                                                                      ^22                     ^22
-  ------------------
-  |  Branch (255:7): [True: 22, False: 1]
-  ------------------
-  256|       |  // The reader thread blocks in recv; a short timeout keeps shutdown responsive and lets it notice a
-  257|       |  // closed sidecar even when no frame arrives.
-  258|      1|  struct timeval tv; tv.tv_sec = 0; tv.tv_usec = 100000;
-  259|      1|  setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
-  260|      1|  return s;
-  261|     23|#endif
-  262|     23|}
-  263|  2.10k|static void put_u64(std::string &h, uint64_t v) { for (int i = 7; i >= 0; i--) h += (char)((v >> (i * 8)) & 0xff); }
-                                                              ^234                      ^1.87k^1.87k
-  ------------------
-  |  Branch (263:67): [True: 1.87k, False: 234]
-  ------------------
-  264|    125|static bool send_frame(uint8_t type, const std::string &payload) {
-  265|    125|  if (g_fd == SHIM_INVALID_SOCKET) return false;
-                                                 ^8
-  ------------------
-  |  Branch (265:7): [True: 8, False: 117]
-  ------------------
-  266|    117|  g_send_lock.lock();
-  267|    117|  std::string h; h.reserve(26); h += (char)(MAGIC >> 24); h += (char)(MAGIC >> 16); h += (char)(MAGIC >> 8); h += (char)MAGIC; h += (char)VERSION; h += (char)type;
-  268|    117|  put_u64(h, g_seq.fetch_add(1)); put_u64(h, now_ns()); uint32_t len = (uint32_t)payload.size();
-  269|    117|  h += (char)(len >> 24); h += (char)(len >> 16); h += (char)(len >> 8); h += (char)len;
-  270|    117|  bool ok = shim_write_all(g_fd, h.data(), h.size()) && shim_write_all(g_fd, payload.data(), payload.size());
-  ------------------
-  |  Branch (270:13): [True: 117, False: 0]
-  |  Branch (270:57): [True: 117, False: 0]
-  ------------------
-  271|    117|  g_send_lock.unlock();
-  272|    117|  return ok;
-  273|    125|}
-  274|       |
-  275|    108|static void build_telemetry(std::string &o) {
-  276|    108|  o = R"({"game":)"; o += json_quote(g_game.c_str()); o += R"(,"paused":)"; o += g_paused.load() ? "true" : "false"; o += R"(,"ch":{)";
-                                                                                                                          ^0
-  ------------------
-  |  Branch (276:82): [True: 108, False: 0]
-  ------------------
-  277|    108|  bool first = true; g_lock.lock();
-  278|  4.75k|  for (int i = 0; i < SHIM_CHANNEL_COUNT; i++) {
-                                                        ^4.64k
-  ------------------
-  |  Branch (278:19): [True: 4.64k, False: 108]
-  ------------------
-  279|  4.64k|    if (!g_has[i]) continue;
-                                 ^43
-  ------------------
-  |  Branch (279:9): [True: 43, False: 4.60k]
-  ------------------
-  280|  4.60k|    if (!first) o += ','; first = false;
-                              ^4.49k
-  ------------------
-  |  Branch (280:9): [True: 4.49k, False: 107]
-  ------------------
-  281|  4.60k|    o += json_quote(SHIM_CHANNELS[i].name); o += ':'; fmt_value(o, g_values[i]);
-  282|  4.60k|  }
-  283|    108|  g_lock.unlock();
-  284|    108|  o += "}}";
-  285|    108|}
+  285|     12|}
   286|       |
-  287|     22|static void *sender(void *) {
-  288|    133|  while (g_run.load()) {
+  287|      9|static void on_channel(const char *name, const scs_u32_t index, const scs_value_t *const value, const scs_context_t context) {
+  288|      9|  (void)name; (void)index; uint64_t t0 = now_ns(); int i = (int)(intptr_t)context;
+  289|      9|  if (value && i >= 0 && i < SHIM_CHANNEL_COUNT) {
+                             ^8        ^7  ^7
+  ------------------
+  |  Branch (289:7): [True: 8, False: 1]
+  |  Branch (289:16): [True: 7, False: 1]
+  |  Branch (289:26): [True: 6, False: 1]
+  ------------------
+  290|      6|    g_lock.lock(); g_values[i] = *value; g_has[i] = 1; g_lock.unlock();
+  291|      6|  }
+  292|      9|  note_cb_sample(now_ns() - t0);
+  293|      9|}
+  294|      7|static void on_event(const scs_event_t event, const void *const event_info, const scs_context_t context) {
+  295|      7|  (void)context;
+  296|      7|  if (event == SCS_TELEMETRY_EVENT_paused) { g_paused.store(1); return; }
+                                                         ^1
+  ------------------
+  |  Branch (296:7): [True: 1, False: 6]
+  ------------------
+  297|      6|  if (event == SCS_TELEMETRY_EVENT_started) { g_paused.store(0); return; }
+                                                          ^1
+  ------------------
+  |  Branch (297:7): [True: 1, False: 5]
+  ------------------
+  298|      5|  if (event == SCS_TELEMETRY_EVENT_configuration && event_info) {
+                                                                  ^2
+  ------------------
+  |  Branch (298:7): [True: 2, False: 3]
+  |  Branch (298:53): [True: 1, False: 1]
+  ------------------
+  299|      1|    send_frame(T_EVENT, build_event_config((const scs_telemetry_configuration_t *)event_info)); return;
+  300|      1|  }
+  301|      4|  if (event == SCS_TELEMETRY_EVENT_gameplay && event_info) {
+                                                             ^2
+  ------------------
+  |  Branch (301:7): [True: 2, False: 2]
+  |  Branch (301:48): [True: 1, False: 1]
+  ------------------
+  302|      1|    send_frame(T_EVENT, build_event_gameplay((const scs_telemetry_gameplay_event_t *)event_info)); return;
+  303|      1|  }
+  304|      4|}
+  305|       |
+  306|       |#if defined(_WIN32)
+  307|       |static shim_socket_t connect_unix() { return SHIM_INVALID_SOCKET; }
+  308|       |#else
+  309|     21|static shim_socket_t connect_unix() {
+  310|     21|  const char *path = strncmp(g_ipc, "unix:", 5) == 0 ? g_ipc + 5 : g_ipc;
+                                                                     ^18         ^3
+  ------------------
+  |  Branch (310:22): [True: 18, False: 3]
+  ------------------
+  311|     21|  shim_socket_t s = socket(AF_UNIX, SOCK_STREAM, 0);
+  312|     21|  if (s == SHIM_INVALID_SOCKET) return SHIM_INVALID_SOCKET;
+                                              ^1     ^1
+  ------------------
+  |  Branch (312:7): [True: 1, False: 20]
+  ------------------
+  313|     20|  struct sockaddr_un a; memset(&a, 0, sizeof a); a.sun_family = AF_UNIX; strncpy(a.sun_path, path, sizeof(a.sun_path) - 1);
+  314|     20|  if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
+                                                                      ^10                     ^10
+  ------------------
+  |  Branch (314:7): [True: 10, False: 10]
+  ------------------
+  315|     10|  shim_tune_socket(s);
+  316|     10|  return s;
+  317|     20|}
+  318|       |#endif
+  319|      5|static shim_socket_t connect_tcp() {
+  320|      5|  shim_socket_t s = socket(AF_INET, SOCK_STREAM, 0);
+  321|      5|  if (s == SHIM_INVALID_SOCKET) return SHIM_INVALID_SOCKET;
+                                              ^1     ^1
+  ------------------
+  |  Branch (321:7): [True: 1, False: 4]
+  ------------------
+  322|      4|  struct sockaddr_in a; memset(&a, 0, sizeof a); a.sin_family = AF_INET;
+  323|      4|  const char *hp = g_ipc + 4; const char *c = strchr(hp, ':');
+  324|      4|  if (!c) { shim_close(s); return SHIM_INVALID_SOCKET; }
+                        ^1                      ^1
+  ------------------
+  |  Branch (324:7): [True: 1, False: 3]
+  ------------------
+  325|      3|  std::string host(hp, (size_t)(c - hp)); int port = atoi(c + 1);
+  326|      3|  if (inet_pton(AF_INET, host.c_str(), &a.sin_addr) != 1) { shim_close(s); return SHIM_INVALID_SOCKET; }
+                                                                        ^1                      ^1
+  ------------------
+  |  Branch (326:7): [True: 1, False: 2]
+  ------------------
+  327|       |  // Network byte order encoded by hand: htons() on Darwin expands to a constant-p check whose
+  328|       |  // false arm is unreachable from here and would pollute the branch gate.
+  329|      2|  const uint16_t p16 = (uint16_t)port;
+  330|      2|  unsigned char *pb = (unsigned char *)&a.sin_port;
+  331|      2|  pb[0] = (unsigned char)(p16 >> 8); pb[1] = (unsigned char)p16;
+  332|      2|  if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
+                                                                      ^1                      ^1
+  ------------------
+  |  Branch (332:7): [True: 1, False: 1]
+  ------------------
+  333|      1|  shim_tune_socket(s);
+  334|      1|  return s;
+  335|      2|}
+  336|     26|static shim_socket_t connect_ipc() {
+  337|     26|  shim_socket_init();
+  338|     26|  if (strncmp(g_ipc, "tcp:", 4) == 0) return connect_tcp();
+                                                    ^5
+  ------------------
+  |  Branch (338:7): [True: 5, False: 21]
+  ------------------
+  339|     21|  return connect_unix();
+  340|     26|}
+  341|    198|static void put_u64(std::string &h, uint64_t v) { for (int i = 7; i >= 0; i--) h += (char)((v >> (i * 8)) & 0xff); }
+                                                              ^22                       ^176 ^176
+  ------------------
+  |  Branch (341:67): [True: 176, False: 22]
+  ------------------
+  342|     12|static bool send_frame(uint8_t type, const std::string &payload) {
+  343|     12|  if (g_fd == SHIM_INVALID_SOCKET) return false;
+                                                 ^1
+  ------------------
+  |  Branch (343:7): [True: 1, False: 11]
+  ------------------
+  344|     11|  g_send_lock.lock();
+  345|       |  // One frame buffer, one write loop: a partial header write followed by a failing payload write
+  346|       |  // would otherwise have to be handled separately.
+  347|     11|  std::string h; h.reserve(26 + payload.size());
+  348|     11|  h += (char)(MAGIC >> 24); h += (char)(MAGIC >> 16); h += (char)(MAGIC >> 8); h += (char)MAGIC; h += (char)VERSION; h += (char)type;
+  349|     11|  put_u64(h, g_seq.fetch_add(1)); put_u64(h, now_ns()); uint32_t len = (uint32_t)payload.size();
+  350|     11|  h += (char)(len >> 24); h += (char)(len >> 16); h += (char)(len >> 8); h += (char)len;
+  351|     11|  h += payload;
+  352|     11|  bool ok = shim_write_all(g_fd, h.data(), h.size());
+  353|     11|  g_send_lock.unlock();
+  354|     11|  return ok;
+  355|     12|}
+  356|       |
+  357|      7|static void build_telemetry(std::string &o) {
+  358|      7|  o = R"({"game":)"; o += json_quote(g_game.c_str()); o += R"(,"paused":)"; o += g_paused.load() ? "true" : "false"; o += R"(,"ch":{)";
+                                                                                                                 ^1       ^6
+  ------------------
+  |  Branch (358:82): [True: 1, False: 6]
+  ------------------
+  359|      7|  bool first = true; g_lock.lock();
+  360|    308|  for (int i = 0; i < SHIM_CHANNEL_COUNT; i++) {
+                                                        ^301
+  ------------------
+  |  Branch (360:19): [True: 301, False: 7]
+  ------------------
+  361|    301|    if (!g_has[i]) continue;
+                                 ^295
+  ------------------
+  |  Branch (361:9): [True: 295, False: 6]
+  ------------------
+  362|      6|    if (!first) o += ','; first = false;
+                              ^1
+  ------------------
+  |  Branch (362:9): [True: 1, False: 5]
+  ------------------
+  363|      6|    o += json_quote(SHIM_CHANNELS[i].name); o += ':'; fmt_value(o, g_values[i]);
+  364|      6|  }
+  365|      7|  g_lock.unlock();
+  366|      7|  o += "}}";
+  367|      7|}
+  368|       |
+  369|     13|static void *sender(void *) {
+  370|       |  // One shutdown check per iteration: every wait below is interruptible, so a shutdown is noticed
+  371|       |  // at the top of the loop within one wait, and there is exactly one place where the thread exits.
+  372|     26|  for (;;) {
+  373|     26|    if (g_run.load() == 0) break;
+                                         ^13
+  ------------------
+  |  Branch (373:9): [True: 13, False: 13]
+  ------------------
+  374|     13|    if (g_fd == SHIM_INVALID_SOCKET) {
+  ------------------
+  |  Branch (374:9): [True: 12, False: 1]
+  ------------------
+  375|     12|      g_fd = connect_ipc();
+  376|     12|      if (g_fd == SHIM_INVALID_SOCKET) {
+  ------------------
+  |  Branch (376:11): [True: 9, False: 3]
+  ------------------
+  377|      9|        g_reconnects.fetch_add(1);
+  378|      9|        wait_for_interrupt(SHIM_RECONNECT_MS);  // back-off, cut short by shutdown
+  379|      9|        continue;
+  380|      9|      }
+  381|      3|      g_connected.store(1); send_frame(T_HELLO, R"({"shim":"b2-sdk-abi"})");
+  382|      3|      log_line("[ATS Co-Driver] telemetry ready (port 25555, this PC only)");
+  383|      3|    }
+  384|      4|    std::string body; build_telemetry(body);
+  385|      4|    if (!send_frame(T_TELEMETRY, body)) {
+  ------------------
+  |  Branch (385:9): [True: 1, False: 3]
+  ------------------
+  386|      1|      drop_connection(); g_reconnects.fetch_add(1);
+  387|      1|      wait_for_interrupt(SHIM_RECONNECT_MS);  // back-off, cut short by shutdown
+  388|      1|      continue;
+  389|      1|    }
+  390|      3|    g_frames.fetch_add(1);
+  391|       |    // Pace to ~60 Hz. A frame that overran its budget yields a non-positive wait, and
+  392|       |    // wait_for_interrupt(<=0) returns immediately, so no separate elapsed-time branch is needed.
+  393|      3|    wait_for_interrupt((int)((int64_t)(now_ns() + SHIM_FRAME_NS - now_ns()) / 1000000) + 1);
+  394|      3|  }
+  395|     13|  return nullptr;
+  396|     13|}
+  397|       |
+  398|      9|static void *reader(void *) {
+  399|       |  // Same shutdown model as the sender: one check at the top, every wait interruptible.
+  400|     27|  for (;;) {
+  401|     27|    if (g_run.load() == 0) break;
+                                         ^9
+  ------------------
+  |  Branch (401:9): [True: 9, False: 18]
+  ------------------
+  402|     18|    if (g_fd == SHIM_INVALID_SOCKET) { wait_for_interrupt(SHIM_READER_IDLE_MS); continue; }
+                                                   ^10
+  ------------------
+  |  Branch (402:9): [True: 10, False: 8]
+  ------------------
+  403|      8|    unsigned char hdr[26];
+  404|      8|    if (read_full(g_fd, (char *)hdr, sizeof hdr) != 1) { drop_connection(); continue; }
+                                                                     ^1
+  ------------------
+  |  Branch (404:9): [True: 1, False: 7]
+  ------------------
+  405|      7|    uint32_t magic = ((uint32_t)hdr[0] << 24) | ((uint32_t)hdr[1] << 16) | ((uint32_t)hdr[2] << 8) | hdr[3];
+  406|      7|    if (magic != MAGIC || hdr[4] != VERSION) { g_bad_frames.fetch_add(1); drop_connection(); continue; }
+                                        ^6                 ^2
+  ------------------
+  |  Branch (406:9): [True: 1, False: 6]
+  |  Branch (406:27): [True: 1, False: 5]
+  ------------------
+  407|      5|    uint32_t len = ((uint32_t)hdr[22] << 24) | ((uint32_t)hdr[23] << 16) | ((uint32_t)hdr[24] << 8) | hdr[25];
+  408|      5|    if (len > SHIM_MAX_PAYLOAD) { g_bad_frames.fetch_add(1); drop_connection(); continue; }
+                                              ^1
+  ------------------
+  |  Branch (408:9): [True: 1, False: 4]
+  ------------------
+  409|      4|    std::string b; b.resize(len);
+  410|      4|    if (read_full(g_fd, &b[0], len) != 1) { g_bad_frames.fetch_add(1); drop_connection(); continue; }
+                                                        ^1
+  ------------------
+  |  Branch (410:9): [True: 1, False: 3]
+  ------------------
+  411|      3|    g_last_frame_ns.store(now_ns());
+  412|      3|    const char *mp = strstr(b.c_str(), "mix"); const char *hp = strstr(b.c_str(), "hold"); int mix = -1, hold = 0;
+  413|      3|    if (mp) mix = atoi(mp + 5); if (hp) hold = atoi(hp + 6);
+                          ^2                          ^2
   ------------------
-  |  Branch (288:10): [True: 130, False: 3]
+  |  Branch (413:9): [True: 2, False: 1]
+  |  Branch (413:37): [True: 2, False: 1]
   ------------------
-  289|    130|    if (g_fd == SHIM_INVALID_SOCKET) {
+  414|      3|    if (mix >= 0) { g_press_lock.lock(); g_press.push_back({mix, hold}); g_press_lock.unlock(); }
+                                ^2
   ------------------
-  |  Branch (289:9): [True: 23, False: 107]
+  |  Branch (414:9): [True: 2, False: 1]
   ------------------
-  290|     23|      g_fd = connect_ipc();
-  291|     23|      if (g_fd == SHIM_INVALID_SOCKET) { g_reconnects.fetch_add(1); if (!wait_for_interrupt(300)) break; continue; }
-                                                     ^22                              ^22                       ^18    ^4
+  415|      3|  }
+  416|      9|  return nullptr;
+  417|      9|}
+  418|       |
+  419|      6|static scs_result_t input_event_cb(scs_input_event_t *const event_info, const scs_u32_t flags, const scs_context_t context) {
+  420|      6|  (void)flags; (void)context;
+  421|      6|  g_press_lock.lock();
+  422|      6|  if (g_press.empty()) { g_press_lock.unlock(); return SCS_RESULT_not_found; }
+                                     ^1
   ------------------
-  |  Branch (291:11): [True: 22, False: 1]
-  |  Branch (291:73): [True: 18, False: 4]
+  |  Branch (422:7): [True: 1, False: 5]
+  ------------------
+  423|      5|  std::pair<int,int> p = g_press.front(); g_press.erase(g_press.begin());
+  424|      5|  g_press_lock.unlock();
+  425|       |  // Never forward a mix index the device did not declare: the SDK host would index its own table
+  426|       |  // with it. The sidecar already filters names, but the IPC stream can contain any integer.
+  427|      5|  if (p.first < 0 || p.first >= SHIM_INPUT_COUNT) return SCS_RESULT_not_found;
+                                   ^4         ^4                ^2
+  ------------------
+  |  Branch (427:7): [True: 1, False: 4]
+  |  Branch (427:22): [True: 1, False: 3]
+  ------------------
+  428|      3|  event_info->input_index = (scs_u32_t)p.first;
+  429|      3|  if (g_input_types[p.first] == SCS_VALUE_TYPE_float) event_info->value_float.value = (scs_float_t)p.second;
+                                                                    ^1
   ------------------
-  292|      1|      g_connected.store(1); send_frame(T_HELLO, R"({"shim":"b2-sdk-abi"})");
-  293|      1|      log_line("[ATS Co-Driver] telemetry ready (port 25555, this PC only)");
-  294|      1|    }
-  295|    108|    std::string body; build_telemetry(body);
-  296|    108|    if (!send_frame(T_TELEMETRY, body)) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; g_connected.store(0); g_reconnects.fetch_add(1); if (!wait_for_interrupt(300)) break; continue; }
-                                                      ^0                         ^0                                                                        ^0                        ^0     ^0
+  |  Branch (429:7): [True: 1, False: 2]
   ------------------
-  |  Branch (296:9): [True: 0, False: 108]
-  |  Branch (296:142): [True: 0, False: 0]
+  430|      2|  else event_info->value_bool.value = p.second >= 0 ? 1 : 0;
+                                                                    ^1  ^1
   ------------------
-  297|    108|    g_frames.fetch_add(1);
-  298|    108|    uint64_t target = now_ns() + 16666666ull; uint64_t cur = now_ns();
-  299|    108|    if (cur < target && !wait_for_interrupt((int)((target - cur) / 1000000ull) + 1)) break;
-                                                                                                   ^1
+  |  Branch (430:39): [True: 1, False: 1]
   ------------------
-  |  Branch (299:9): [True: 108, False: 0]
-  |  Branch (299:25): [True: 1, False: 107]
+  431|      3|  return SCS_RESULT_ok;
+  432|      5|}
+  433|       |
+  434|     11|static void game_version_string(char *buf, size_t n) {
+  435|     11|  unsigned major = (g_game_version >> 16) & 0xffffu;
+  436|     11|  unsigned minor = g_game_version & 0xffffu;
+  437|     11|  snprintf(buf, n, "%s %u.%u", g_game_id.c_str(), major, minor);
+  438|     11|}
+  439|     33|EXPORT scs_result_t scs_telemetry_init(const scs_u32_t version, const scs_telemetry_init_params_t *const params) {
+  440|     33|  if (!params) return SCS_RESULT_invalid_parameter;
+                             ^1
+  ------------------
+  |  Branch (440:7): [True: 1, False: 32]
+  ------------------
+  441|     32|  if (version != SCS_TELEMETRY_VERSION_1_00 && version != SCS_TELEMETRY_VERSION_1_01) return SCS_RESULT_unsupported;
+                                                             ^29        ^29                         ^1
   ------------------
-  300|    108|  }
-  301|     22|  if (g_fd != SHIM_INVALID_SOCKET) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; g_connected.store(0); }
-                                                 ^0                         ^0
-  ------------------
-  |  Branch (301:7): [True: 0, False: 22]
-  ------------------
-  302|     22|  return nullptr;
-  303|     22|}
-  304|       |
-  305|     22|static void *reader(void *) {
-  306|     46|  while (g_run.load()) {
-  ------------------
-  |  Branch (306:10): [True: 35, False: 11]
-  ------------------
-  307|     35|    if (g_fd == SHIM_INVALID_SOCKET) { if (!wait_for_interrupt(50)) break; continue; }
-                                                   ^34   ^34                      ^11    ^23
-  ------------------
-  |  Branch (307:9): [True: 34, False: 1]
-  |  Branch (307:44): [True: 11, False: 23]
-  ------------------
-  308|      1|    unsigned char hdr[26]; size_t got = 0;
-  309|      1|    bool closed = false;
-  310|     24|    while (got < 26) {
-  ------------------
-  |  Branch (310:12): [True: 24, False: 0]
-  ------------------
-  311|     24|      int n = shim_read_some(g_fd, (char *)hdr + got, 26 - got);
-  312|     24|      if (shim_read_timeout(n)) { if (g_run.load() == 0) { closed = true; break; } continue; }
-                                              ^23   ^23                ^0                        ^23
-  ------------------
-  |  Branch (312:11): [True: 23, False: 1]
-  |  Branch (312:39): [True: 0, False: 23]
-  ------------------
-  313|      1|      if (n <= 0) { closed = true; break; }
-  ------------------
-  |  Branch (313:11): [True: 1, False: 0]
-  ------------------
-  314|      0|      got += (size_t)n;
-  315|      0|    }
-  316|      1|    if (closed) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; continue; }
-  ------------------
-  |  Branch (316:9): [True: 1, False: 0]
-  ------------------
-  317|      0|    if (got < 26) continue;
-  ------------------
-  |  Branch (317:9): [True: 0, False: 0]
-  ------------------
-  318|      0|    uint32_t len = ((uint32_t)hdr[22] << 24) | ((uint32_t)hdr[23] << 16) | ((uint32_t)hdr[24] << 8) | hdr[25];
-  319|      0|    if (len > 65536) continue;
-  ------------------
-  |  Branch (319:9): [True: 0, False: 0]
-  ------------------
-  320|      0|    std::string b(len, 0); size_t off = 0;
-  321|      0|    while (off < len) {
-  ------------------
-  |  Branch (321:12): [True: 0, False: 0]
-  ------------------
-  322|      0|      int n = shim_read_some(g_fd, b.data() + off, len - off);
-  323|      0|      if (shim_read_timeout(n)) { if (g_run.load() == 0) break; continue; }
-  ------------------
-  |  Branch (323:11): [True: 0, False: 0]
-  |  Branch (323:39): [True: 0, False: 0]
-  ------------------
-  324|      0|      if (n <= 0) break;
-  ------------------
-  |  Branch (324:11): [True: 0, False: 0]
-  ------------------
-  325|      0|      off += (size_t)n;
-  326|      0|    }
-  327|      0|    if (off < len) continue;
-  ------------------
-  |  Branch (327:9): [True: 0, False: 0]
-  ------------------
-  328|      0|    const char *mp = strstr(b.c_str(), "mix"); const char *hp = strstr(b.c_str(), "hold"); int mix = -1, hold = 0;
-  329|      0|    if (mp) mix = atoi(mp + 5); if (hp) hold = atoi(hp + 6);
-  ------------------
-  |  Branch (329:9): [True: 0, False: 0]
-  |  Branch (329:37): [True: 0, False: 0]
-  ------------------
-  330|      0|    if (mix >= 0) { g_press_lock.lock(); g_press.push_back({mix, hold}); g_press_lock.unlock(); }
-  ------------------
-  |  Branch (330:9): [True: 0, False: 0]
-  ------------------
-  331|      0|  }
-  332|     22|  return nullptr;
-  333|     22|}
-  334|       |
-  335|    180|static scs_result_t input_event_cb(scs_input_event_t *const event_info, const scs_u32_t flags, const scs_context_t context) {
-  336|    180|  (void)flags; (void)context;
-  337|    180|  g_press_lock.lock();
-  338|    180|  if (g_press.empty()) { g_press_lock.unlock(); return SCS_RESULT_not_found; }
-  ------------------
-  |  Branch (338:7): [True: 180, False: 0]
-  ------------------
-  339|      0|  std::pair<int,int> p = g_press.front(); g_press.erase(g_press.begin());
-  340|      0|  g_press_lock.unlock();
-  341|      0|  event_info->input_index = (scs_u32_t)p.first;
-  342|      0|  uint32_t vt = (p.first >= 0 && p.first < SHIM_INPUT_COUNT) ? g_input_types[p.first] : SCS_VALUE_TYPE_bool;
-  ------------------
-  |  Branch (342:18): [True: 0, False: 0]
-  |  Branch (342:34): [True: 0, False: 0]
-  ------------------
-  343|      0|  if (vt == SCS_VALUE_TYPE_float) event_info->value_float.value = (scs_float_t)p.second;
-  ------------------
-  |  Branch (343:7): [True: 0, False: 0]
-  ------------------
-  344|      0|  else event_info->value_bool.value = p.second >= 0 ? 1 : 0;
-  ------------------
-  |  Branch (344:39): [True: 0, False: 0]
-  ------------------
-  345|      0|  return SCS_RESULT_ok;
-  346|    180|}
-  347|       |
-  348|     22|static void game_version_string(char *buf, size_t n) {
-  349|     22|  unsigned major = (g_game_version >> 16) & 0xffffu;
-  350|     22|  unsigned minor = g_game_version & 0xffffu;
-  351|     22|  snprintf(buf, n, "%s %u.%u", g_game_id.c_str(), major, minor);
-  352|     22|}
-  353|     22|EXPORT scs_result_t scs_telemetry_init(const scs_u32_t version, const scs_telemetry_init_params_t *const params) {
-  354|     22|  if (!params) return SCS_RESULT_invalid_parameter;
-                             ^0
-  ------------------
-  |  Branch (354:7): [True: 0, False: 22]
-  ------------------
-  355|     22|  if (version != SCS_TELEMETRY_VERSION_1_00 && version != SCS_TELEMETRY_VERSION_1_01) return SCS_RESULT_unsupported;
-                                                                                                    ^0
-  ------------------
-  |  Branch (355:7): [True: 22, False: 0]
-  |  Branch (355:48): [True: 0, False: 22]
-  ------------------
-  356|     22|  const scs_telemetry_init_params_v100_t *p = (const scs_telemetry_init_params_v100_t *)params;
-  357|     22|  g_log = p->common.log;
-  358|     22|  if (p->common.game_id) g_game_id = p->common.game_id;
-  ------------------
-  |  Branch (358:7): [True: 22, False: 0]
-  ------------------
-  359|     22|  g_game_version = p->common.game_version;
-  360|     22|  char gb[256]; game_version_string(gb, sizeof gb); g_game = gb;
-  361|     22|  const char *ipc = getenv("CODRIVER_PLUGIN_IPC"); if (ipc && *ipc) strncpy(g_ipc, ipc, sizeof(g_ipc) - 1);
-                                                                            ^1    ^1
-  ------------------
-  |  Branch (361:56): [True: 1, False: 21]
-  |  Branch (361:63): [True: 1, False: 0]
-  ------------------
-  362|    968|  for (int i = 0; i < SHIM_CHANNEL_COUNT; i++) {
-                                                        ^946
-  ------------------
-  |  Branch (362:19): [True: 946, False: 22]
-  ------------------
-  363|    946|    g_input_types[i] = SCS_VALUE_TYPE_bool;
-  364|    946|    if (p->register_for_channel) p->register_for_channel(SHIM_CHANNELS[i].name, SCS_U32_NIL, (scs_value_type_t)SHIM_CHANNELS[i].type, SHIM_CHANNELS[i].flags, on_channel, (scs_context_t)(intptr_t)i);
-                                               ^86
-  ------------------
-  |  Branch (364:9): [True: 86, False: 860]
-  ------------------
-  365|    946|  }
-  366|     22|  if (p->register_for_event) for (unsigned i = 0; i < SHIM_EVENT_COUNT; i++) p->register_for_event((scs_event_t)SHIM_EVENTS[i], on_event, nullptr);
-                                           ^2                   ^10 ^10               ^8   ^8
-  ------------------
-  |  Branch (366:7): [True: 2, False: 20]
-  |  Branch (366:51): [True: 8, False: 2]
-  ------------------
-  367|     22|  if (!g_run.exchange(1)) { g_thread = std::thread(sender, nullptr); }
-  ------------------
-  |  Branch (367:7): [True: 22, False: 0]
-  ------------------
-  368|     22|  if (!g_reader_on.exchange(1)) { g_reader_th = std::thread(reader, nullptr); }
-  ------------------
-  |  Branch (368:7): [True: 22, False: 0]
-  ------------------
-  369|     22|  return SCS_RESULT_ok;
-  370|     22|}
-  371|     22|EXPORT void scs_telemetry_shutdown(void) {
-  372|       |  // Wake both workers first: they block in wait_for_interrupt/recv, and joining before waking them
-  373|       |  // cost up to the longest pending sleep (see the note on g_wait_cv).
-  374|     22|  if (g_run.exchange(0)) {
-  ------------------
-  |  Branch (374:7): [True: 22, False: 0]
-  ------------------
-  375|     22|    if (g_fd != SHIM_INVALID_SOCKET) { shim_close(g_fd); g_fd = SHIM_INVALID_SOCKET; }
-                                                   ^1                         ^1
-  ------------------
-  |  Branch (375:9): [True: 1, False: 21]
-  ------------------
-  376|     22|    g_wait_cv.notify_all();
-  377|     22|    if (g_thread.joinable()) g_thread.join();
-  ------------------
-  |  Branch (377:9): [True: 22, False: 0]
-  ------------------
-  378|     22|  }
-  379|     22|  if (g_reader_on.exchange(0)) {
-  ------------------
-  |  Branch (379:7): [True: 22, False: 0]
-  ------------------
-  380|     22|    g_wait_cv.notify_all();
-  381|     22|    if (g_reader_th.joinable()) g_reader_th.join();
-  ------------------
-  |  Branch (381:9): [True: 22, False: 0]
-  ------------------
-  382|     22|  }
-  383|     22|}
-  384|     22|EXPORT scs_result_t scs_input_init(const scs_u32_t version, const scs_input_init_params_t *const params) {
-  385|     22|  if (!params) return SCS_RESULT_invalid_parameter;
-                             ^0
-  ------------------
-  |  Branch (385:7): [True: 0, False: 22]
-  ------------------
-  386|     22|  if (version != SCS_INPUT_VERSION_1_00) return SCS_RESULT_unsupported;
-                                                       ^0
-  ------------------
-  |  Branch (386:7): [True: 0, False: 22]
-  ------------------
-  387|     22|  const scs_input_init_params_v100_t *p = (const scs_input_init_params_v100_t *)params;
-  388|     22|  static scs_input_device_input_t inputs[SHIM_INPUT_COUNT];
-  389|  1.18k|  for (int i = 0; i < SHIM_INPUT_COUNT; i++) {
-                                                      ^1.16k
-  ------------------
-  |  Branch (389:19): [True: 1.16k, False: 22]
-  ------------------
-  390|  1.16k|    inputs[i].name = SHIM_INPUTS[i].name; inputs[i].display_name = SHIM_INPUTS[i].name;
-  391|  1.16k|    inputs[i].value_type = (scs_value_type_t)SHIM_INPUTS[i].value_type; g_input_types[i] = SHIM_INPUTS[i].value_type;
-  392|  1.16k|  }
-  393|     22|  scs_input_device_t dev; memset(&dev, 0, sizeof dev);
-  394|     22|  dev.name = "ats_codriver"; dev.display_name = "ATS Co Driver"; dev.type = SCS_INPUT_DEVICE_TYPE_generic;
-  395|     22|  dev.input_count = SHIM_INPUT_COUNT; dev.inputs = inputs; dev.input_event_callback = input_event_cb;
-  396|     22|  if (!p->register_device) return SCS_RESULT_generic_error;
-                                         ^20
-  ------------------
-  |  Branch (396:7): [True: 20, False: 2]
-  ------------------
-  397|      2|  return p->register_device(&dev);
-  398|     22|}
-  399|      2|EXPORT void scs_input_shutdown(void) {}
-  400|      0|EXPORT const char *b2_shim_stats(void) {
-  401|      0|  static char b[512]; snprintf(b, sizeof b, R"({"frames":%llu,"cb_n":%llu,"cb_avg_us":%.3f,"cb_max_us":%llu,"reconnects":%llu,"connected":%d})",
-  402|      0|    (unsigned long long)g_frames.load(), (unsigned long long)g_cb_n.load(), g_cb_n.load() ? (double)g_cb_us.load() / (double)g_cb_n.load() : 0.0,
-  ------------------
-  |  Branch (402:77): [True: 0, False: 0]
-  ------------------
-  403|      0|    (unsigned long long)g_cb_max_us.load(), (unsigned long long)g_reconnects.load(), g_connected.load());
-  404|      0|  return b;
-  405|      0|}
+  |  Branch (441:7): [True: 29, False: 3]
+  |  Branch (441:48): [True: 1, False: 28]
+  ------------------
+  442|     31|  const scs_telemetry_init_params_v100_t *p = (const scs_telemetry_init_params_v100_t *)params;
+  443|     31|  g_log = p->common.log;
+  444|     31|  if (p->common.game_id) g_game_id = p->common.game_id;
+                                       ^30
+  ------------------
+  |  Branch (444:7): [True: 30, False: 1]
+  ------------------
+  445|     31|  g_game_version = p->common.game_version;
+  446|     31|  char gb[256]; game_version_string(gb, sizeof gb); g_game = gb;
+  447|     31|  const char *ipc = getenv("CODRIVER_PLUGIN_IPC"); if (ipc && *ipc) strncpy(g_ipc, ipc, sizeof(g_ipc) - 1);
+                                                                            ^9    ^7
+  ------------------
+  |  Branch (447:56): [True: 9, False: 22]
+  |  Branch (447:63): [True: 7, False: 2]
+  ------------------
+  448|  1.36k|  for (int i = 0; i < SHIM_CHANNEL_COUNT; i++) {
+                                                        ^1.33k
+  ------------------
+  |  Branch (448:19): [True: 1.33k, False: 31]
+  ------------------
+  449|  1.33k|    g_input_types[i] = SCS_VALUE_TYPE_bool;
+  450|  1.33k|    if (p->register_for_channel) p->register_for_channel(SHIM_CHANNELS[i].name, SCS_U32_NIL, (scs_value_type_t)SHIM_CHANNELS[i].type, SHIM_CHANNELS[i].flags, on_channel, (scs_context_t)(intptr_t)i);
+                                               ^430
+  ------------------
+  |  Branch (450:9): [True: 430, False: 903]
+  ------------------
+  451|  1.33k|  }
+  452|     50|  if (p->register_for_event) for (unsigned i = 0; i < SHIM_EVENT_COUNT; i++) p->register_for_event((scs_event_t)SHIM_EVENTS[i], on_event, nullptr);
+                    ^31                    ^10                                        ^40  ^40
+  ------------------
+  |  Branch (452:7): [True: 10, False: 21]
+  |  Branch (452:51): [True: 40, False: 10]
+  ------------------
+  453|     31|  if (!g_run.exchange(1)) { g_thread = std::thread(sender, nullptr); }
+                                        ^29
+  ------------------
+  |  Branch (453:7): [True: 29, False: 2]
+  ------------------
+  454|     31|  if (!g_reader_on.exchange(1)) { g_reader_th = std::thread(reader, nullptr); }
+                                              ^29
+  ------------------
+  |  Branch (454:7): [True: 29, False: 2]
+  ------------------
+  455|     31|  return SCS_RESULT_ok;
+  456|     32|}
+  457|     30|EXPORT void scs_telemetry_shutdown(void) {
+  458|       |  // Wake both workers first: they block in wait_for_interrupt/recv, and joining before waking them
+  459|       |  // cost up to the longest pending sleep (see the note on g_wait_cv).
+  460|     30|  if (g_run.exchange(0)) {
+  ------------------
+  |  Branch (460:7): [True: 29, False: 1]
+  ------------------
+  461|     29|    drop_connection();
+  462|     29|    g_wait_cv.notify_all();
+  463|       |    // g_thread is assigned whenever g_run flips 0->1 above, so it is always joinable here.
+  464|     29|    g_thread.join();
+  465|     29|  }
+  466|     30|  if (g_reader_on.exchange(0)) {
+  ------------------
+  |  Branch (466:7): [True: 29, False: 1]
+  ------------------
+  467|     29|    g_wait_cv.notify_all();
+  468|     29|    g_reader_th.join();
+  469|     29|  }
+  470|     30|}
+  471|     27|EXPORT scs_result_t scs_input_init(const scs_u32_t version, const scs_input_init_params_t *const params) {
+  472|     27|  if (!params) return SCS_RESULT_invalid_parameter;
+                             ^1
+  ------------------
+  |  Branch (472:7): [True: 1, False: 26]
+  ------------------
+  473|     26|  if (version != SCS_INPUT_VERSION_1_00) return SCS_RESULT_unsupported;
+                                                       ^1
+  ------------------
+  |  Branch (473:7): [True: 1, False: 25]
+  ------------------
+  474|     25|  const scs_input_init_params_v100_t *p = (const scs_input_init_params_v100_t *)params;
+  475|     25|  static scs_input_device_input_t inputs[SHIM_INPUT_COUNT];
+  476|  1.35k|  for (int i = 0; i < SHIM_INPUT_COUNT; i++) {
+                                                      ^1.32k
+  ------------------
+  |  Branch (476:19): [True: 1.32k, False: 25]
+  ------------------
+  477|  1.32k|    inputs[i].name = SHIM_INPUTS[i].name; inputs[i].display_name = SHIM_INPUTS[i].name;
+  478|  1.32k|    inputs[i].value_type = (scs_value_type_t)SHIM_INPUTS[i].value_type; g_input_types[i] = SHIM_INPUTS[i].value_type;
+  479|  1.32k|  }
+  480|     25|  scs_input_device_t dev; memset(&dev, 0, sizeof dev);
+  481|     25|  dev.name = "ats_codriver"; dev.display_name = "ATS Co Driver"; dev.type = SCS_INPUT_DEVICE_TYPE_generic;
+  482|     25|  dev.input_count = SHIM_INPUT_COUNT; dev.inputs = inputs; dev.input_event_callback = input_event_cb;
+  483|     25|  if (!p->register_device) return SCS_RESULT_generic_error;
+                                         ^21
+  ------------------
+  |  Branch (483:7): [True: 21, False: 4]
+  ------------------
+  484|      4|  return p->register_device(&dev);
+  485|     25|}
+  486|      3|EXPORT void scs_input_shutdown(void) {}
+  487|      6|static uint64_t read_cb_max_us() {
+  488|      6|  std::lock_guard<std::mutex> lk(g_stats_lock);
+  489|      6|  return g_cb_max_us;
+  490|      6|}
+  491|      2|EXPORT const char *b2_shim_stats(void) {
+  492|      2|  static char b[640];
+  493|      2|  uint64_t n = g_cb_n.load();
+  494|      2|  snprintf(b, sizeof b, R"({"frames":%llu,"cb_n":%llu,"cb_avg_us":%.3f,"cb_max_us":%llu,"reconnects":%llu,"connected":%d,"bad_frames":%llu,"last_frame_ns":%llu})",
+  495|      2|    (unsigned long long)g_frames.load(), (unsigned long long)n, n ? (double)g_cb_us.load() / (double)n : 0.0,
+                                                                                  ^1                                   ^1
+  ------------------
+  |  Branch (495:65): [True: 1, False: 1]
+  ------------------
+  496|      2|    (unsigned long long)read_cb_max_us(), (unsigned long long)g_reconnects.load(), g_connected.load(),
+  497|      2|    (unsigned long long)g_bad_frames.load(), (unsigned long long)g_last_frame_ns.load());
+  498|      2|  return b;
+  499|      2|}
 

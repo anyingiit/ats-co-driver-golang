@@ -38,29 +38,20 @@ func SignalGroup(p Process, sig os.Signal) error { return p.Signal(sig) }
 func KillGroup(p Process) error { return p.Kill() }
 
 // PIDAlive reports whether pid is a live process (W2 refines with
-// OpenProcess/QueryFullProcessImageName).
+// OpenProcess/QueryFullProcessImageName). The branch logic lives in
+// platformtest_windows.go so it is covered on every host.
 func PIDAlive(pid int) bool {
-	if pid <= 0 {
-		return false
-	}
-	p, err := os.FindProcess(pid)
-	return err == nil && p.Signal(os.Interrupt) == nil
+	return windowsPIDAlive(pid, os.FindProcess, func(p *os.Process, sig os.Signal) error { return p.Signal(sig) })
 }
 
-// Stop sends a console interrupt, waits, then kills. A full Job Object
-// implementation (JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE) lands in W2.
+// Stop sends a console interrupt, waits, then kills. The orchestration lives in
+// platformtest_windows.go (windowsStop) so the timeout/kill path is covered by
+// the fake-hook tests on every platform; a full Job Object implementation
+// (JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE) lands in W2.
 func (s *windowsSupervisor) Stop(p Process, timeout time.Duration) error {
-	if p == nil {
-		return nil
-	}
-	_ = p.Signal(os.Interrupt)
-	done := make(chan struct{})
-	go func() { _ = p.Wait(); close(done) }()
-	select {
-	case <-done:
-		return nil
-	case <-time.After(timeout):
-		_ = p.Kill()
-		return nil
-	}
+	return windowsStop(p, timeout, windowsStopHooks{
+		signal: func(p Process) error { return p.Signal(os.Interrupt) },
+		kill:   func(p Process) error { return p.Kill() },
+		wait:   func(p Process) error { return p.Wait() },
+	})
 }

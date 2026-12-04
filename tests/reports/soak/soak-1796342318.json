@@ -1,0 +1,64 @@
+{
+  "schema": "codriver/soak/v1",
+  "duration": "20s",
+  "interval": "5s",
+  "clients": 8,
+  "telemetry_hz": 10,
+  "samples": [
+    {
+      "at": 5000961542,
+      "rss_kb": 21488,
+      "goroutines": 36,
+      "fds": 31,
+      "frames_10s": 408
+    },
+    {
+      "at": 10001038459,
+      "rss_kb": 22304,
+      "goroutines": 36,
+      "fds": 31,
+      "frames_10s": 400
+    },
+    {
+      "at": 15002199375,
+      "rss_kb": 22576,
+      "goroutines": 36,
+      "fds": 31,
+      "frames_10s": 400
+    },
+    {
+      "at": 20002245125,
+      "rss_kb": 23040,
+      "goroutines": 36,
+      "fds": 31,
+      "frames_10s": 400
+    }
+  ],
+  "first": {
+    "at": 10001038459,
+    "rss_kb": 22304,
+    "goroutines": 36,
+    "fds": 31,
+    "frames_10s": 400
+  },
+  "last": {
+    "at": 22081049334,
+    "rss_kb": 23072,
+    "goroutines": 36,
+    "fds": 31,
+    "frames_10s": 0
+  },
+  "rss_growth_kb": 768,
+  "rss_growth_pct": 3.443328550932568,
+  "rss_slope_kb_per_min": 3814.5661023670227,
+  "goroutine_growth": 0,
+  "fd_growth": 0,
+  "fps_start": 119.9855217550406,
+  "fps_end": 119.9855217550406,
+  "fps_ratio": 1,
+  "bridge_frames": 221,
+  "bridge_errors": 0,
+  "client_errors": 0,
+  "ok": true,
+  "failures": null
+}

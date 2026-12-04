@@ -89,6 +89,33 @@ function renderLanes(n, show) {
   el.hidden = false;
 }
 
+
+// Junction panel: one block that answers "which lane, then what, which exit".
+// The three fragments used to be rendered separately (laneStrip / navThen / exit number), which
+// reads badly at a complex interchange: the driver has to scan three places while moving.
+// Everything here is derived from s.nav (server-side nav.JunctionPanel); nothing is invented.
+function renderJunctionPanel(nav, cfg) {
+  const el = $('junctionPanel');
+  const panel = nav && nav.junctionPanel;
+  const off = !nav || nav.offRoute;
+  if (off || !panel) { el.hidden = true; el.dataset.key = ''; return; }
+  const lanes = cfg && cfg.lanes === false ? null : panel.lanes;
+  const thenDir = panel.then ? Number(panel.then.direction) : 0;
+  const then = thenDir !== 0 ? thenDir : null;
+  const exit = Number(panel.exitNumber) || 0;
+  const showLanes = lanes && lanes.length >= 2;
+  if (!showLanes && then == null && !exit) { el.hidden = true; el.dataset.key = ''; return; }
+  const key = JSON.stringify([lanes, then, exit]);
+  if (el.dataset.key !== key) {            // rebuild only when the junction changes
+    el.dataset.key = key;
+    el.innerHTML =
+      (showLanes ? '<div class="jpLanes">' + lanes.map(l => '<div class="lane ' + (l.active != null ? 'use' : '') + '">' + laneSvg(l.branches, l.active) + '</div>').join('') + '</div>' : '') +
+      (exit ? '<div class="jpExit">exit <b>' + exit + '</b></div>' : '') +
+      (then != null ? '<div class="jpThen">then <span class="jpArrow">' + dirArrow(then) + '</span></div>' : '');
+  }
+  el.hidden = false;
+}
+
 // Is the next maneuver worth zooming in for? Plain "continue" on a simple road is not; turns,
 // exits, roundabouts, lane splits and maneuvers that follow each other closely (interchange ramps)
 // are. `busy` junctions get a longer lead time.
@@ -149,12 +176,20 @@ function updateJunction(s) {
   banner.classList.toggle('now', approaching && secs <= 6);
   $('navProgressBar').style.width = approaching ? Math.round(Math.min(1, Math.max(0, 1 - secs / lead)) * 100) + '%' : '0';
   if (info && cfg.vibrate && secs <= 7 && speed > 3 && jx.buzzed !== jx.step) { jx.buzzed = jx.step; navigator.vibrate?.([80, 60, 80]); }
-  renderLanes(nav?.next, cfg.lanes && !nav?.offRoute && (approaching || nav?.toNext < 1500));
-
-  // "then ↰" when another maneuver follows right after this one
-  const after = nav?.after, then = after && (nav.next?.distance ?? Infinity) < 500 ? Number(after.direction) : null;
-  $('navThen').hidden = then == null || then === 0 || !!nav?.offRoute;
-  if (then != null) $('navThenArrow').textContent = dirArrow(then);
+  // One junction panel (lanes + exit + then) instead of three separate fragments.
+  // The legacy strip/then fields stay populated for older clients and when the server does not
+  // send junctionPanel yet (rolling deploy / old server).
+  if (nav && nav.junctionPanel) {
+    renderJunctionPanel(nav, cfg);
+    $('laneStrip').hidden = true;
+    $('navThen').hidden = true;
+  } else {
+    $('junctionPanel').hidden = true;
+    renderLanes(nav?.next, cfg.lanes && !nav?.offRoute && (approaching || nav?.toNext < 1500));
+    const after = nav?.after, then = after && (nav.next?.distance ?? Infinity) < 500 ? Number(after.direction) : null;
+    $('navThen').hidden = then == null || then === 0 || !!nav?.offRoute;
+    if (then != null) $('navThenArrow').textContent = dirArrow(then);
+  }
 }
 
 // Map style modelled on the in-game map (palette and widths follow truckermudgeon's GameMapStyle,
@@ -1189,6 +1224,51 @@ async function api(method, url, body) {
   } catch (e) { toast('Server not reachable'); return null; }
 }
 
+
+// ---- rear-view mirror ---------------------------------------------------------------------
+// Opt-in MJPEG view of the game window (server: GET /camera/stream, PUT /api/camera).
+// Privacy: capture is OFF until the user turns it on, and the native capture API is not even
+// called before that; the choice is remembered on this device only.
+const mirrorState = { enabled: false, url: '' };
+
+function mirrorApply(on) {
+  const el = $('mirror');
+  const img = $('mirrorImg');
+  mirrorState.enabled = !!on;
+  store.set('mirrorOn', mirrorState.enabled);
+  if (!mirrorState.enabled) {
+    el.hidden = true;
+    img.removeAttribute('src');           // dropping the <img> source stops the server-side pump
+    mirrorState.url = '';
+    return;
+  }
+  mirrorState.url = '/camera/stream?t=' + Date.now();  // cache-bust a stale/broken stream
+  img.src = mirrorState.url;
+  el.hidden = false;
+}
+
+async function mirrorRefresh() {
+  try {
+    const st = await (await fetch('/api/camera', { cache: 'no-store' })).json();
+    if (!st.supported) { mirrorApply(false); return; }
+    // The server may have restarted with capture disabled; follow its state.
+    if (!st.enabled && mirrorState.enabled) mirrorApply(false);
+  } catch { /* server gone: keep the last frame until the next poll */ }
+}
+
+function mirrorInit() {
+  const el = $('mirror');
+  if (!el) return;
+  el.addEventListener('click', () => mirrorApply(false));
+  $('mirrorImg').addEventListener('error', () => {
+    if (!mirrorState.enabled) return;
+    setTimeout(() => { if (mirrorState.enabled) $('mirrorImg').src = mirrorState.url + '&r=' + Date.now(); }, 2000);
+  });
+  mirrorApply(store.get('mirrorOn', false));
+  mirrorRefresh();
+  setInterval(mirrorRefresh, 10000);
+}
+
 function connect() {
   ws = new WebSocket(`ws://${location.host}/ws`);
   ws.onmessage = e => {
@@ -1288,4 +1368,5 @@ keepAwake();
 
 fetch('/api/favourites').then(r => r.json()).then(renderFavourites).catch(() => {});
 // Connect right away: gauges, controls and job info must work even if the map is slow or fails.
+mirrorInit();
 connect();

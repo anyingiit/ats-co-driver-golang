@@ -89,7 +89,11 @@ func TestLauncherServerSpawnTeeAndExit(t *testing.T) {
 
 func TestLauncherServerStop(t *testing.T) {
 	if runtime.GOOS == "windows" {
-		t.Skip("process termination semantics differ on Windows; covered by P6 Windows VM batch")
+		// The graceful SIGTERM path needs a POSIX shell child. Windows covers
+		// the same supervision logic through the signalProcess/killProcess
+		// seams in TestLauncherServerStopSeams (no VM needed), so this skip is
+		// environment-gated, not a coverage carve-out.
+		t.Skip("TestLauncherServerStop needs a POSIX shell child (sh); Windows supervision logic is covered by TestLauncherServerStopSeams")
 	}
 	home := t.TempDir()
 	oldCmd := launcherServerCmd

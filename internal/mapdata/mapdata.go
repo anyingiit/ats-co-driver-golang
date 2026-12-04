@@ -48,7 +48,11 @@ type Prefab struct {
 	X, Y            float64
 	Hidden          bool
 	Secret          bool
-	FerryLinkUID    *uint64
+	// ShowSemaphores mirrors the P1 prefab flag (sector item flags bit
+	// 0x00080000): the prefab's semaphores are shown in-game, so its nav
+	// branches carry real traffic lights (REQ-NAV-022).
+	ShowSemaphores bool
+	FerryLinkUID   *uint64
 }
 
 type Company struct {
@@ -116,12 +120,36 @@ type NavCurve struct {
 	TrafficRule              *string
 }
 
+// DescSign is one sign placed inside a prefab (.ppd signs array). Model is the
+// sign model token; the stop-sign model used by P1 is "107" (REQ-NAV-022).
+type DescSign struct {
+	X, Y, Z  float64
+	Rotation float64
+	Model    string
+	Part     string
+}
+
+// DescSemaphore is one traffic signal placed inside a prefab (.ppd semaphores
+// array). Type is the game semaphore type: 0/1 are normal signals, 2/9 are the
+// signal variants that the P1 traffic-icon logic treats as traffic lights
+// (REQ-NAV-022).
+type DescSemaphore struct {
+	X, Y, Z   float64
+	Rotation  float64
+	Type      int
+	Intervals [4]float64
+	Cycle     float64
+	Profile   string
+}
+
 type PrefabDescription struct {
-	Token     string
-	Path      string
-	Nodes     []DescNode
-	MapPoints []MapPoint
-	NavCurves []NavCurve
+	Token      string
+	Path       string
+	Nodes      []DescNode
+	MapPoints  []MapPoint
+	NavCurves  []NavCurve
+	Signs      []DescSign
+	Semaphores []DescSemaphore
 }
 
 type MappedData struct {
@@ -262,6 +290,7 @@ func parsePrefab(v any) *Prefab {
 func parsePrefabFull(v any) *Prefab {
 	m := asMap(v)
 	p := parsePrefab(v)
+	p.ShowSemaphores = boolean(m["showSemaphores"])
 	if fl, ok := m["ferryLinkUid"]; ok && str(fl) != "" {
 		u := uid(fl)
 		p.FerryLinkUID = &u
@@ -339,6 +368,28 @@ func parsePrefabDescription(token string, v any) *PrefabDescription {
 			mp.Neighbors = append(mp.Neighbors, int(num(nb)))
 		}
 		d.MapPoints = append(d.MapPoints, mp)
+	}
+	for _, sRaw := range asList(m["signs"]) {
+		s := asMap(sRaw)
+		d.Signs = append(d.Signs, DescSign{
+			X: num(s["x"]), Y: num(s["y"]), Z: num(s["z"]),
+			Rotation: num(s["rotation"]), Model: str(s["model"]), Part: str(s["part"]),
+		})
+	}
+	for _, sRaw := range asList(m["semaphores"]) {
+		s := asMap(sRaw)
+		sem := DescSemaphore{
+			X: num(s["x"]), Y: num(s["y"]), Z: num(s["z"]),
+			Rotation: num(s["rotation"]), Type: int(num(s["type"])),
+			Cycle: num(s["cycle"]), Profile: str(s["profile"]),
+		}
+		for i, v := range asList(s["intervals"]) {
+			if i >= len(sem.Intervals) {
+				break
+			}
+			sem.Intervals[i] = num(v)
+		}
+		d.Semaphores = append(d.Semaphores, sem)
 	}
 	for _, cRaw := range asList(m["navCurves"]) {
 		c := asMap(cRaw)

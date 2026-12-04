@@ -54,6 +54,10 @@ type Config struct {
 	StateInterval time.Duration
 	ReadyWriter   io.Writer
 	Clock         dashboard.Clock
+	// Camera is the optional rear-camera HTTP API (internal/server/camera).
+	// nil disables the feature: the dashboard routes 404 and no capture
+	// backend is ever created (privacy default).
+	Camera http.Handler
 }
 
 // Runtime is one server instance.
@@ -110,7 +114,7 @@ func New(cfg Config) *Runtime {
 		WebDir: cfg.WebDir, MapLibreDir: cfg.MapLibreDir, SpriteDir: cfg.SpriteDir,
 		TileDir: cfg.TileDir, ParserDir: cfg.ParserDir, Voices: cfg.Voices, Clock: cfg.Clock,
 		GeoJSONPath: cfg.GeoJSONPath, GameDocs: cfg.GameDocs, Port: cfg.Port,
-		MapData: md, NavGraph: navGraph,
+		MapData: md, NavGraph: navGraph, Camera: cfg.Camera,
 	})
 	if cfg.GeoJSONPath != "" {
 		api.TileGen = tiles.NewGenerator(cfg.GeoJSONPath, tiles.DefaultPlan())

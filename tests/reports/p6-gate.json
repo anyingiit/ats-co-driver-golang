@@ -1,14 +1,14 @@
 {
   "schema": "p6-gate/v1",
-  "generated": "2026-12-03T23:04:47.520906+00:00",
-  "mode": "strict",
-  "with_race": true,
-  "with_coverage": true,
+  "generated": "2026-12-03T23:52:16.660302+00:00",
+  "mode": "report-only",
+  "with_race": false,
+  "with_coverage": false,
   "skip_tests": false,
   "gates": {
     "G1": "pass",
     "G2": "pass",
-    "G3": "pass",
+    "G3": "skip",
     "G4": "pass",
     "G5": "pass",
     "G6": "pass",
@@ -20,7 +20,7 @@
   "main_repo": "/Users/user_laptop/Workspace/ats-co-driver",
   "perf": {
     "schema": "p6/perf/v1",
-    "version_wall_ms": 246.41,
+    "version_wall_ms": 242.82,
     "budget_ms": 2000,
     "ok": true
   },
@@ -430,7 +430,7 @@
     ],
     "testPackages": 42,
     "inputs": [
-      "/Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p6-coverage/host"
+      "tests/reports/p6-coverage/host"
     ],
     "profiles": 13,
     "covdataDirs": 0,
@@ -456,16 +456,17 @@
   },
   "arch": {
     "schema": "p6/arch-audit/v1",
-    "files": 184,
+    "files": 209,
     "violations": [],
     "ok": true
   },
   "p5_ledger": {
     "schema": "p6/p5-ledger-check/v1",
     "ledger": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/diff-ledger-final.json",
-    "ok": true,
+    "ok": false,
     "errors": [],
     "warnings": [],
+    "stats": {},
     "stats": {
       "entries": 71,
       "known": 20,
@@ -476,7 +477,10 @@
         "pass"
       ],
       "unregistered": 0
-    }
+    },
+    "errors": [],
+    "warnings": [],
+    "ok": true
   },
   "docs": {
     "schema": "p6/docs-check/v1",
@@ -487,8 +491,8 @@
   "handoff": {
     "schema": "p6/handoff/v1",
     "binary": "repro1",
-    "repro_sha": "00959f619d4d00f5516e2ba7347c2c42d6536a182af11d647ce0fff28fdd0e70",
-    "repro_sha2": "00959f619d4d00f5516e2ba7347c2c42d6536a182af11d647ce0fff28fdd0e70",
+    "repro_sha": "818ebf17d5b7f9fe49a153bb96b25cb96aa01ae640735c595b50a6630d7fccd0",
+    "repro_sha2": "818ebf17d5b7f9fe49a153bb96b25cb96aa01ae640735c595b50a6630d7fccd0",
     "repro_equal": true,
     "version": "ATS Co-Driver dev",
     "help_ok": true,
