@@ -28,13 +28,17 @@ env:
   GOFLAGS: -mod=mod
 jobs:
   macos-baseline:
-    runs-on: [self-hosted, ats-mac]
+    # Hosted macOS by default so this lane always runs. Set the repository variable
+    # CODRIVER_SELF_HOSTED=true to use the maintainer's own Mac (queue=0, has the game install);
+    # the safety gate below only matters in that mode.
+    runs-on: ${{ vars.CODRIVER_SELF_HOSTED == 'true' && 'ats-mac' || 'macos-latest' }}
     steps:
       # --- self-hosted safety gate -------------------------------------------------------
       # This job runs on the maintainer's own Mac. Fork pull requests must never execute here:
       # a PR can edit workflow files, so refuse anything that is not a trusted master-branch run.
       - name: refuse untrusted contexts on the self-hosted runner
         shell: bash
+        if: vars.CODRIVER_SELF_HOSTED == 'true'
         run: |
           echo "event=${{ github.event_name }} repo=${{ github.repository }} ref=${{ github.ref }}"
           if [ "${{ github.event_name }}" = "pull_request" ] || [ "${{ github.event_name }}" = "pull_request_target" ]; then

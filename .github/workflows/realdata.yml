@@ -9,7 +9,10 @@ permissions:
   contents: read
 jobs:
   realdata:
-    runs-on: [self-hosted, ats-mac]
+    # Real ATS data lives on the maintainer's Mac (legal ownership + install). Hosted runners do
+    # not have it, so this lane is opt-in via the repository variable.
+    if: vars.CODRIVER_SELF_HOSTED == 'true'
+    runs-on: ats-mac
     steps:
       # --- self-hosted safety gate -------------------------------------------------------
       # This job runs on the maintainer's own Mac. Fork pull requests must never execute here:
