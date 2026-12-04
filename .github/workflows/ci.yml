@@ -52,8 +52,8 @@ jobs:
       - name: build plugin shim + fake SDK host
         if: matrix.tag == 'linux-plugin'
         run: |
-          bash plugin-shim/build.sh
-          bash tests/plugin/fakehost/build.sh
+          go run ./cmd/codriver-ci shim-build
+          go run ./cmd/codriver-ci fakehost-build
       - run: go test ${{ matrix.pkgs }} -count=1
 
   # Windows plugin shim cross-build (official SCS SDK ABI, mingw-w64). Proves the shim and the
@@ -71,7 +71,7 @@ jobs:
       - name: build Windows shim + binaries
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq g++-mingw-w64-x86-64
-          bash plugin-shim/build-windows.sh
+          go run ./cmd/codriver-ci shim-build-windows
           GOOS=windows GOARCH=amd64 go build -o /tmp/plugin-sidecar.exe ./cmd/plugin-sidecar
           GOOS=windows GOARCH=amd64 go build -o /tmp/ats-co-driver.exe ./cmd/ats-co-driver
           ls -l plugin-shim/out /tmp/*.exe

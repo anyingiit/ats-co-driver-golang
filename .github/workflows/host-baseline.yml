@@ -20,7 +20,8 @@ on:
       - 'internal/nav/**'
       - 'internal/assets/**'
       - 'assets/**'
-      - 'tests/scripts/coverage-p6.sh'
+      - 'internal/ci/**'
+      - 'cmd/codriver-ci/**'
 permissions:
   contents: read
 env:
@@ -58,13 +59,13 @@ jobs:
           cache: false
       - name: build shim + SDK hosts
         run: |
-          bash plugin-shim/build.sh
-          bash tests/plugin/p7/host/build.sh
-          bash tests/plugin/fakehost/build.sh
+          go run ./cmd/codriver-ci shim-build
+          go run ./cmd/codriver-ci p7-host-build
+          go run ./cmd/codriver-ci fakehost-build
       - name: full test suite
         run: go test ./... -count=1
       - name: coverage gate (host baseline, 100 % statements)
-        run: bash tests/scripts/coverage-p6.sh --collect-host --strict
+        run: go run ./cmd/codriver-ci coverage-p6 --collect-host --strict
       # Long-running checks run on the nightly schedule, or when a manual run explicitly asks for
       # them (inputs.soak). A plain manual dispatch must stay in the minutes range.
       - name: soak (RSS/goroutine/fd leak check)

@@ -27,4 +27,4 @@ jobs:
       - run: go test ./... -count=1 -short
       - name: coverage gate (Linux only; full 100 % statement gate)
         if: matrix.os == 'ubuntu-latest'
-        run: bash tests/scripts/coverage-p6.sh --collect-host --strict
+        run: go run ./cmd/codriver-ci coverage-p6 --collect-host --strict

@@ -37,6 +37,7 @@ var commands = []command{
 	{"package-macos-dmg", "macOS DMG packaging", runPackageMacOSDMG},
 	{"red-baseline", "P3 libs red-baseline gate", runRedBaseline},
 	{"verify", "run the full acceptance suite locally", runVerify},
+	{"make", "run a legacy Makefile target (verify/build/test/gate/...)", runMake},
 	{"version", "print the codriver-ci version", runVersion},
 }
 

@@ -40,8 +40,8 @@
     },
     {
       "package": "internal/ci",
-      "statements": 2894,
-      "covered": 2894,
+      "statements": 2933,
+      "covered": 2933,
       "pct": 100.0,
       "blocksPct": 100.0
     },
@@ -429,21 +429,21 @@
   ],
   "profiles": 13,
   "covdataDirs": 0,
-  "blocksProfile": 11661,
+  "blocksProfile": 11688,
   "statements": {
-    "covered": 17889,
-    "total": 17889,
+    "covered": 17928,
+    "total": 17928,
     "pct": 100.0
   },
   "functions": {
-    "covered": 1835,
-    "total": 1835,
+    "covered": 1836,
+    "total": 1836,
     "pct": 100.0
   },
   "blocks": {
-    "covered": 11650,
-    "total": 11661,
-    "pct": 99.9057
+    "covered": 11677,
+    "total": 11688,
+    "pct": 99.9059
   },
   "errors": [],
   "uncoveredFunctions": [],

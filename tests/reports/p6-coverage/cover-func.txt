@@ -285,10 +285,10 @@ ats-co-driver/internal/ci/deps.go:615:					GlobRecursiveMatch		100.0%
 ats-co-driver/internal/ci/deps.go:640:					CommandPath			100.0%
 ats-co-driver/internal/ci/deps.go:648:					Exited				100.0%
 ats-co-driver/internal/ci/deps.go:651:					MkdirTemp			100.0%
-ats-co-driver/internal/ci/dispatch.go:44:				Main				100.0%
-ats-co-driver/internal/ci/dispatch.go:71:				usage				100.0%
-ats-co-driver/internal/ci/dispatch.go:81:				runVersion			100.0%
-ats-co-driver/internal/ci/dispatch.go:87:				runVerify			100.0%
+ats-co-driver/internal/ci/dispatch.go:45:				Main				100.0%
+ats-co-driver/internal/ci/dispatch.go:72:				usage				100.0%
+ats-co-driver/internal/ci/dispatch.go:82:				runVersion			100.0%
+ats-co-driver/internal/ci/dispatch.go:88:				runVerify			100.0%
 ats-co-driver/internal/ci/gatep6.go:27:					setGate				100.0%
 ats-co-driver/internal/ci/gatep6.go:38:					setGateLog			100.0%
 ats-co-driver/internal/ci/gatep6.go:49:					runGateP6			100.0%
@@ -307,6 +307,7 @@ ats-co-driver/internal/ci/helpers.go:17:				fnmatch				100.0%
 ats-co-driver/internal/ci/helpers.go:27:				fnmatchTranslate		100.0%
 ats-co-driver/internal/ci/helpers.go:70:				osGetpid			100.0%
 ats-co-driver/internal/ci/helpers.go:73:				osEnviron			100.0%
+ats-co-driver/internal/ci/makecmd.go:6:					runMake				100.0%
 ats-co-driver/internal/ci/package.go:12:				runSmoke			100.0%
 ats-co-driver/internal/ci/package.go:150:				Write				100.0%
 ats-co-driver/internal/ci/package.go:156:				firstHTTPURL			100.0%
