@@ -4,6 +4,7 @@ package sys
 
 import (
 	"testing"
+	"unsafe"
 )
 
 // These tests cover the remaining cgo-wrapper branches: nil native arrays,
@@ -57,5 +58,22 @@ func TestCaptureBridgePullForeignSession(t *testing.T) {
 func TestCaptureBridgeStopForeignSession(t *testing.T) {
 	if err := captureBridgeStop(&fakeNativeSession{}); err != nil {
 		t.Fatalf("foreign session stop = %v want nil", err)
+	}
+}
+
+// TestClearSessionPtr covers forgetting the native pointer after a stop, so a double stop can
+// never touch freed native memory. The production path only runs inside the cgo stop seam, which
+// the headless tests replace, so drive it directly.
+func TestClearSessionPtr(t *testing.T) {
+	// Foreign session type: must be a no-op.
+	clearSessionPtr(sessionOf(nil))
+	// Real cSession: the pointer must be cleared.
+	cs := &cSession{ptr: unsafe.Pointer(&struct{ x int }{1})}
+	if ptr := sessionPtrOf(cs); ptr == nil {
+		t.Fatal("expected a non-nil native pointer before clearing")
+	}
+	clearSessionPtr(cs)
+	if ptr := sessionPtrOf(cs); ptr != nil {
+		t.Fatalf("pointer not cleared: %v", ptr)
 	}
 }

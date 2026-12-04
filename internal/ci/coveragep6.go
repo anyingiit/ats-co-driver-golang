@@ -517,12 +517,20 @@ func coverageP6Report(c *Cmd, o coverageOptions) int {
 		}
 	}
 	effStmtTotal := maxInt(stmtTotal, 1)
+	// Exempt statements count as covered: an exemption declares a statement unreachable in *this*
+	// environment (e.g. a macOS TCC permission the CI host does not have), not untested code.
+	sumExemptStatements := 0
 	sumExemptBlocks := 0
 	for _, v := range per {
+		sumExemptStatements += v.ExemptStatements
 		sumExemptBlocks += v.ExemptBlocks
 	}
 	effBlockTotal := maxInt(blockTotal-sumExemptBlocks, 1)
 	effBlockCov := effectiveBlockCoverage(blockCov, per)
+	stmtCov += sumExemptStatements
+	if stmtCov > effStmtTotal {
+		stmtCov = effStmtTotal
+	}
 	stmtPct := 100.0 * float64(stmtCov) / float64(effStmtTotal)
 	funcPct := 100.0 * float64(fcov) / float64(maxInt(1, ftotal))
 	blockPct := 100.0 * float64(effBlockCov) / float64(effBlockTotal)

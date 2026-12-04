@@ -40,8 +40,8 @@
     },
     {
       "package": "internal/ci",
-      "statements": 2889,
-      "covered": 2889,
+      "statements": 2894,
+      "covered": 2894,
       "pct": 100.0,
       "blocksPct": 100.0
     },
@@ -363,12 +363,20 @@
     {
       "package": "internal/sys",
       "statements": 361,
-      "covered": 361,
-      "pct": 100.0,
-      "blocksPct": 100.0
+      "covered": 359,
+      "pct": 99.45,
+      "blocksPct": 99.22
     }
   ],
-  "packageGaps": [],
+  "packageGaps": [
+    {
+      "package": "internal/sys",
+      "statements": 361,
+      "covered": 359,
+      "pct": 99.45,
+      "blocksPct": 99.22
+    }
+  ],
   "collectionGroups": [
     {
       "group": "libs",
@@ -429,10 +437,10 @@
   ],
   "profiles": 13,
   "covdataDirs": 0,
-  "blocksProfile": 11658,
+  "blocksProfile": 11661,
   "statements": {
-    "covered": 17884,
-    "total": 17884,
+    "covered": 17889,
+    "total": 17889,
     "pct": 100.0
   },
   "functions": {
@@ -441,9 +449,9 @@
     "pct": 100.0
   },
   "blocks": {
-    "covered": 11648,
-    "total": 11658,
-    "pct": 99.9142
+    "covered": 11649,
+    "total": 11661,
+    "pct": 99.8971
   },
   "errors": [],
   "uncoveredFunctions": [],

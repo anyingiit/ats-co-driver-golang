@@ -1,9 +1,9 @@
 # P6 coverage gaps (generated)
 
 - ok: True
-- statements: 17884/17884 (100.0%)
+- statements: 17889/17889 (100.0%)
 - functions: 1835/1835 (100.0%)
-- blocks: 11648/11658 (99.91%)
+- blocks: 11649/11661 (99.9%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 | internal/assets | 45 | 45 | 100.00 | 100.00 |
 | internal/build | 742 | 742 | 100.00 | 100.00 |
 | internal/capture | 308 | 308 | 100.00 | 98.91 |
-| internal/ci | 2889 | 2889 | 100.00 | 100.00 |
+| internal/ci | 2894 | 2894 | 100.00 | 100.00 |
 | internal/cli | 103 | 103 | 100.00 | 100.00 |
 | internal/generator/cli | 54 | 54 | 100.00 | 100.00 |
 | internal/generator/commands | 178 | 178 | 100.00 | 100.00 |
@@ -58,4 +58,4 @@
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
 | internal/server/voice | 29 | 29 | 100.00 | 100.00 |
-| internal/sys | 361 | 361 | 100.00 | 100.00 |
+| internal/sys | 361 | 359 | 99.45 | 99.22 |
