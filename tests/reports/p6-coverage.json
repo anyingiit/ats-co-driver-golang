@@ -2,6 +2,19 @@
   "schema": "p6-coverage/v1",
   "ok": true,
   "strict": true,
+  "uncovered": [
+    "cmd/ats-co-driver/commands.go:137.13,137.13",
+    "cmd/ats-co-driver/launcher_server.go:169.12,169.12",
+    "internal/capture/manager.go:407.10,407.10",
+    "internal/capture/manager.go:412.10,412.10",
+    "internal/launcher/default.go:183.13,183.13",
+    "internal/launcher/default.go:189.13,189.13",
+    "internal/launcher/mapbuild.go:131.33,131.33",
+    "internal/launcher/supervisor_spawn.go:69.13,69.13",
+    "internal/platform/steamlinux.go:89.31,89.31",
+    "internal/platform/tts.go:247.31,247.31",
+    "internal/server/routing/routing.go:89.24,89.24"
+  ],
   "packages": [
     {
       "package": "cmd/ats-co-driver",
@@ -40,8 +53,8 @@
     },
     {
       "package": "internal/ci",
-      "statements": 2938,
-      "covered": 2938,
+      "statements": 2949,
+      "covered": 2949,
       "pct": 100.0,
       "blocksPct": 100.0
     },
@@ -330,7 +343,7 @@
       "statements": 100,
       "covered": 100,
       "pct": 100.0,
-      "blocksPct": 100.0
+      "blocksPct": 98.41
     },
     {
       "package": "internal/server/suggest",
@@ -362,8 +375,8 @@
     },
     {
       "package": "internal/sys",
-      "statements": 374,
-      "covered": 374,
+      "statements": 365,
+      "covered": 365,
       "pct": 100.0,
       "blocksPct": 100.0
     }
@@ -429,21 +442,21 @@
   ],
   "profiles": 13,
   "covdataDirs": 0,
-  "blocksProfile": 11704,
+  "blocksProfile": 11708,
   "statements": {
-    "covered": 17949,
-    "total": 17949,
+    "covered": 17951,
+    "total": 17951,
     "pct": 100.0
   },
   "functions": {
-    "covered": 1842,
-    "total": 1842,
+    "covered": 1840,
+    "total": 1840,
     "pct": 100.0
   },
   "blocks": {
-    "covered": 11694,
-    "total": 11704,
-    "pct": 99.9146
+    "covered": 11697,
+    "total": 11708,
+    "pct": 99.906
   },
   "errors": [],
   "uncoveredFunctions": [],

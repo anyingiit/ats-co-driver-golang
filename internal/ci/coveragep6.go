@@ -611,8 +611,28 @@ func coverageP6Report(c *Cmd, o coverageOptions) int {
 			gaps = append(gaps, row)
 		}
 	}
+	// Name every zero-coverage block so a red gate explains itself instead of only giving a
+	// percentage (a hosted runner differs from a developer Mac in ways the aggregate hides).
+	uncoveredAll := []any{}
+	for _, f := range order {
+		for _, loc := range per[f].Uncovered {
+			uncoveredAll = append(uncoveredAll, loc)
+		}
+	}
+	if len(uncoveredAll) > 0 {
+		c.PL(fmtSprintf("uncovered blocks: %d", len(uncoveredAll)))
+		for _, u := range uncoveredAll {
+			c.PL("  " + asStr(u))
+		}
+	}
 	relMerged := relOrSelf(root, merged)
 	out := Obj("schema", "p6-coverage/v1", "ok", len(errorsList) == 0, "strict", o.Strict,
+		"uncovered", func() any {
+			if len(uncoveredAll) == 0 {
+				return nil
+			}
+			return uncoveredAll
+		}(),
 		"packages", packageRows, "packageGaps", gaps, "collectionGroups", groups, "testPackages", testPkgs,
 		"inputs", toAnySlice(roots), "profiles", len(files), "covdataDirs", len(covdirs), "blocksProfile", nblocks,
 		"statements", Obj("covered", stmtCov, "total", stmtTotal, "pct", pyRound(stmtPct, 4)),
