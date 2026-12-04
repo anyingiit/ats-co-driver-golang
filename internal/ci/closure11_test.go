@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"net"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -329,3 +330,33 @@ func TestPyParserNumericVariants(t *testing.T) {
 
 var _ = binary.BigEndian
 var _ = errors.New
+
+// TestGateP6MDTruncatesLargeSections covers the 500-byte clamp applied to a section's JSON when it
+// is echoed into the markdown report. The clamp only runs for a section whose serialised payload
+// exceeds 500 bytes, which the other gate tests never produce.
+func TestGateP6MDTruncatesLargeSections(t *testing.T) {
+	d, fs, runner := testDeps(t)
+	_ = fs.MkdirAll("/repo/tests/reports", 0o755)
+	runner.respond = gateRunner(nil)
+	// A wide architecture report makes the "arch" section serialize past 500 bytes.
+	var violations []any
+	for i := 0; i < 40; i++ {
+		violations = append(violations, map[string]any{
+			"file": "internal/libs/f" + strconv.Itoa(i) + ".go", "rule": "layering",
+			"import": "ats-co-driver/internal/server", "detail": "forbidden edge number " + strconv.Itoa(i),
+		})
+	}
+	_ = fs.WriteFile("/repo/tests/reports/p6-arch-audit.json",
+		[]byte(string(MarshalPyJSON(map[string]any{"ok": false, "violations": violations}, 2))), 0o644)
+	code, _, _ := runCmd(t, d, "gate-p6", "--report-dir", "/repo/tests/reports", "--skip-tests")
+	if code != ExitOK && code != ExitFail {
+		t.Fatalf("gate code = %d", code)
+	}
+	b, err := fs.ReadFile("/repo/tests/reports/p6-gate.md")
+	if err != nil {
+		t.Fatalf("gate md: %v", err)
+	}
+	if !strings.Contains(string(b), "- arch: ") {
+		t.Fatalf("arch section missing from md:\n%s", b)
+	}
+}

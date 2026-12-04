@@ -399,7 +399,22 @@ func TestPhaseLabelAndMergeEnv(t *testing.T) {
 			t.Fatalf("phaseLabel(%q, %v) = %q want %q", c.script, c.args, got, c.want)
 		}
 	}
-	merged := mergeEnv(map[string]string{"NO_COLOR": "1"})
+	// Force the variable into the process environment so the "replace an existing key" branch is
+	// deterministic: it used to depend on whether the host happened to export NO_COLOR.
+	t.Setenv("CODRIVER_MERGE_ENV_PROBE", "old")
+	merged := mergeEnv(map[string]string{"NO_COLOR": "1", "CODRIVER_MERGE_ENV_PROBE": "new"})
+	probeSeen := 0
+	for _, entry := range merged {
+		if entry == "CODRIVER_MERGE_ENV_PROBE=new" {
+			probeSeen++
+		}
+		if entry == "CODRIVER_MERGE_ENV_PROBE=old" {
+			t.Fatalf("stale env entry kept: %q", entry)
+		}
+	}
+	if probeSeen != 1 {
+		t.Fatalf("replaced env entries = %d want 1", probeSeen)
+	}
 	seen := 0
 	for _, entry := range merged {
 		if strings.HasPrefix(entry, "NO_COLOR=") {
