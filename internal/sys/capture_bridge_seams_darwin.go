@@ -40,10 +40,7 @@ var (
 		code := C.sck_session_start(C.uint64_t(cfg.WindowID), C.uint32_t(cfg.DisplayID), C.int(cfg.FPS), C.int(cfg.TargetWidth), &session,
 			(*C.char)(unsafe.Pointer(&buf[0])), C.size_t(len(buf)))
 		msg := C.GoString((*C.char)(unsafe.Pointer(&buf[0])))
-		if int(code) != 0 {
-			return nil, int(code), msg
-		}
-		return sessionOf(session), 0, msg
+		return sessionTokenFromStart(unsafe.Pointer(session), int(code), msg)
 	}
 
 	cgoPullSession = func(sess nativeSession, timeoutMS int) (nativeFrame, int, string) {
@@ -56,11 +53,8 @@ var (
 			C.sck_session_error(ptr, (*C.char)(unsafe.Pointer(&buf[0])), C.size_t(len(buf)))
 			msg = C.GoString((*C.char)(unsafe.Pointer(&buf[0])))
 		}
-		nf := nativeFrame{width: int(raw.width), height: int(raw.height), stride: int(raw.stride), status: int(code)}
-		if raw.len > 0 {
-			nf.data = C.GoBytes(unsafe.Pointer(raw.data), C.int(raw.len))
-		}
-		return nf, int(code), msg
+		return frameFromNative(unsafe.Pointer(raw.data), int(raw.len),
+			int(raw.width), int(raw.height), int(raw.stride), int(code), cgoCopyBytes), int(code), msg
 	}
 
 	cgoStopSession = func(sess nativeSession) int {
@@ -70,10 +64,11 @@ var (
 	}
 )
 
-// sessionOf wraps a native session pointer as a Go session token.
-func sessionOf(ptr *C.sck_session) nativeSession {
-	return &cSession{ptr: unsafe.Pointer(ptr)}
-}
+// cgoCopyBytes is the native byte copy used by frameFromNative.
+func cgoCopyBytes(p unsafe.Pointer, n int) []byte { return C.GoBytes(p, C.int(n)) }
+
+// sessionOf wraps a native session pointer as a Go session token (test/helper convenience).
+func sessionOf(ptr *C.sck_session) nativeSession { return sessionTokenOf(unsafe.Pointer(ptr)) }
 
 // cWindows copies the native window array into Go values and frees it.
 func cWindows(out *C.sck_window_info, count int) []nativeWindow {

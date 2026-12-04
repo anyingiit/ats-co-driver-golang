@@ -1,18 +1,18 @@
 # P6 coverage gaps (generated)
 
 - ok: True
-- statements: 17928/17928 (100.0%)
-- functions: 1836/1836 (100.0%)
-- blocks: 11675/11688 (99.89%)
+- statements: 17948/17948 (100.0%)
+- functions: 1842/1842 (100.0%)
+- blocks: 11693/11703 (99.91%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
-| cmd/ats-co-driver | 312 | 312 | 100.00 | 99.07 |
+| cmd/ats-co-driver | 315 | 315 | 100.00 | 99.08 |
 | internal/app/server | 165 | 165 | 100.00 | 100.00 |
 | internal/assets | 45 | 45 | 100.00 | 100.00 |
 | internal/build | 742 | 742 | 100.00 | 100.00 |
 | internal/capture | 308 | 308 | 100.00 | 98.91 |
-| internal/ci | 2933 | 2933 | 100.00 | 100.00 |
+| internal/ci | 2937 | 2937 | 100.00 | 100.00 |
 | internal/cli | 103 | 103 | 100.00 | 100.00 |
 | internal/generator/cli | 54 | 54 | 100.00 | 100.00 |
 | internal/generator/commands | 178 | 178 | 100.00 | 100.00 |
@@ -53,9 +53,9 @@
 | internal/server/controls | 60 | 60 | 100.00 | 100.00 |
 | internal/server/dashboard | 2101 | 2101 | 100.00 | 100.00 |
 | internal/server/persistence | 223 | 223 | 100.00 | 100.00 |
-| internal/server/routing | 100 | 100 | 100.00 | 98.41 |
+| internal/server/routing | 100 | 100 | 100.00 | 100.00 |
 | internal/server/suggest | 76 | 76 | 100.00 | 100.00 |
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
 | internal/server/voice | 29 | 29 | 100.00 | 100.00 |
-| internal/sys | 361 | 359 | 99.45 | 99.22 |
+| internal/sys | 374 | 374 | 100.00 | 100.00 |

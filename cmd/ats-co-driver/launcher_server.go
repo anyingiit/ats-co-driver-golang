@@ -91,11 +91,15 @@ func (s *launcherServer) spawn(ctx context.Context, gameDocs string) (<-chan str
 	ready := make(chan string, 1)
 	exit := make(chan int, 1)
 	done := make(chan struct{})
+	readerDone := make(chan struct{})
 	s.mu.Lock()
 	s.cmd = cmd
 	s.done = done
 	s.mu.Unlock()
-	go teeServerOutput(pr, s.home, ready)
+	go func() {
+		teeServerOutput(pr, s.home, ready)
+		close(readerDone)
+	}()
 	go func() {
 		waitErr := cmd.Wait()
 		code := 0

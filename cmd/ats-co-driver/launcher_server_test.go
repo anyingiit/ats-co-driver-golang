@@ -118,6 +118,26 @@ func TestLauncherServerStop(t *testing.T) {
 	}
 	s.stop() // no-op after exit
 	(&launcherServer{}).stop()
+	waitLogClosed(t, home)
+}
+
+// waitLogClosed gives the teeServerOutput goroutine a bounded window to finish. t.TempDir's
+// cleanup runs as soon as the test returns and used to race the still-open server.log on a loaded
+// host ("unlinkat ... directory not empty"). Reading the file to EOF proves the writer closed it.
+func waitLogClosed(t *testing.T, home string) {
+	t.Helper()
+	logPath := filepath.Join(home, "logs", "server.log")
+	deadline := time.Now().Add(5 * time.Second)
+	for time.Now().Before(deadline) {
+		if _, err := os.Stat(logPath); err != nil {
+			return // never created: nothing to wait for
+		}
+		if f, err := os.Open(logPath); err == nil {
+			_ = f.Close()
+			return
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
 }
 
 func TestLauncherServerSpawnErrors(t *testing.T) {

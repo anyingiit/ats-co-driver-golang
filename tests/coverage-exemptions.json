@@ -4,22 +4,5 @@
   "adr": "ADR-022 D-P4-05",
   "policy": "statement/line/function 100%; branch(block) >=95% + explicit exemptions. P4-W5b reached 100% block coverage with injected Runtime.Exec/Kind seams; no exemption needed.",
   "instrumentation": "go test <each of internal/platform, internal/launcher, internal/cli, tests/app/platform, tests/app/launcher> -coverpkg=./internal/platform/...,./internal/launcher/...,./internal/cli/... -coverprofile=...; profiles merged by union (max count) then go tool cover -func => 100.0% (1071/1071 statements, 780/780 blocks)",
-  "exemptions": [
-    {
-      "metric": "statements",
-      "path": "internal/sys/capture_bridge_seams_darwin.go",
-      "lineStart": 46,
-      "lineEnd": 46,
-      "reason": "cgoStartSession success return (sessionOf(session), 0, msg). Reachable only when the process holds macOS Screen Recording permission AND a real SCStream starts. The self-hosted CI runner is a launchd-less nohup process, so TCC denies it; a developer Mac covers it locally. The same decision logic is covered headless through the cgoStartSession seam in capture_darwin_seams_test.go.",
-      "env": "macOS TCC Screen Recording grant"
-    },
-    {
-      "metric": "statements",
-      "path": "internal/sys/capture_bridge_seams_darwin.go",
-      "lineStart": 61,
-      "lineEnd": 62,
-      "reason": "cgoPullSession raw.len > 0 -> C.GoBytes frame copy. Same permission requirement as above: without a live SCStream no frame bytes exist. Frame marshalling is covered by the headless seam tests; only the native byte copy needs the real stream.",
-      "env": "macOS TCC Screen Recording grant"
-    }
-  ]
+  "exemptions": []
 }

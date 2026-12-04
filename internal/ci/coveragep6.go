@@ -133,8 +133,15 @@ func runCoverageP6(c *Cmd, args []string) int {
 		}
 		for _, g := range groups {
 			say("[coverage-p6] group %s", g.name)
-			res := c.GoRes("test", "-p", "1", g.pkgs, "-count=1", "-coverpkg="+cover,
+			args := []string{"test", "-p", "1"}
+			// Extra build tags: the internal group enables the cgo copy probe so the native
+			// byte-copy path is measured on hosts without a Screen Recording grant.
+			if g.name == "internal" {
+				args = append(args, "-tags", "codriver_cgoprobe")
+			}
+			args = append(args, g.pkgs, "-count=1", "-coverpkg="+cover,
 				"-coverprofile="+filepath.Join(out, "host", g.name+".out"))
+			res := c.GoRes(args...)
 			c.AppendFile(logPath, res.Stdout+res.Stderr)
 			c.AppendFile(groupFile, g.name+" "+strconv.Itoa(res.ExitCode)+"\n")
 			if res.ExitCode != 0 {
