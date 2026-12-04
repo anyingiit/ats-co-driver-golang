@@ -330,7 +330,7 @@
       "statements": 100,
       "covered": 100,
       "pct": 100.0,
-      "blocksPct": 100.0
+      "blocksPct": 98.41
     },
     {
       "package": "internal/server/suggest",
@@ -363,20 +363,12 @@
     {
       "package": "internal/sys",
       "statements": 361,
-      "covered": 359,
-      "pct": 99.45,
-      "blocksPct": 99.22
+      "covered": 361,
+      "pct": 100.0,
+      "blocksPct": 100.0
     }
   ],
-  "packageGaps": [
-    {
-      "package": "internal/sys",
-      "statements": 361,
-      "covered": 359,
-      "pct": 99.45,
-      "blocksPct": 99.22
-    }
-  ],
+  "packageGaps": [],
   "collectionGroups": [
     {
       "group": "libs",
@@ -449,9 +441,9 @@
     "pct": 100.0
   },
   "blocks": {
-    "covered": 11649,
+    "covered": 11650,
     "total": 11661,
-    "pct": 99.8971
+    "pct": 99.9057
   },
   "errors": [],
   "uncoveredFunctions": [],

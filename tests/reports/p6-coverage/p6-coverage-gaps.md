@@ -3,7 +3,7 @@
 - ok: True
 - statements: 17889/17889 (100.0%)
 - functions: 1835/1835 (100.0%)
-- blocks: 11649/11661 (99.9%)
+- blocks: 11650/11661 (99.91%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
@@ -53,9 +53,9 @@
 | internal/server/controls | 60 | 60 | 100.00 | 100.00 |
 | internal/server/dashboard | 2101 | 2101 | 100.00 | 100.00 |
 | internal/server/persistence | 223 | 223 | 100.00 | 100.00 |
-| internal/server/routing | 100 | 100 | 100.00 | 100.00 |
+| internal/server/routing | 100 | 100 | 100.00 | 98.41 |
 | internal/server/suggest | 76 | 76 | 100.00 | 100.00 |
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
 | internal/server/voice | 29 | 29 | 100.00 | 100.00 |
-| internal/sys | 361 | 359 | 99.45 | 99.22 |
+| internal/sys | 361 | 361 | 100.00 | 100.00 |

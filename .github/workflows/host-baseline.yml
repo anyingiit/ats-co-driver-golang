@@ -1,6 +1,15 @@
 name: host-baseline
 on:
   workflow_dispatch:
+    inputs:
+      soak:
+        description: "also run the long soak (adds ~30 min)"
+        type: boolean
+        default: false
+      soak_duration:
+        description: "soak duration when soak is enabled"
+        type: string
+        default: "30m"
   schedule:
     - cron: '0 18 * * *'
   push:
@@ -56,12 +65,13 @@ jobs:
         run: go test ./... -count=1
       - name: coverage gate (host baseline, 100 % statements)
         run: bash tests/scripts/coverage-p6.sh --collect-host --strict
-      # Long-running checks: only on the scheduled/manual runs, never on the path-triggered pushes.
-      - name: soak (30 min, RSS/goroutine/fd leak check)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      # Long-running checks run on the nightly schedule, or when a manual run explicitly asks for
+      # them (inputs.soak). A plain manual dispatch must stay in the minutes range.
+      - name: soak (RSS/goroutine/fd leak check)
+        if: github.event_name == 'schedule' || inputs.soak
         env:
           CODRIVER_SOAK: "1"
-          CODRIVER_SOAK_DURATION: "30m"
+          CODRIVER_SOAK_DURATION: ${{ inputs.soak_duration || '30m' }}
         run: go test ./tests/soak -count=1 -timeout 45m -v
       - name: real game data (PPD / icons / L10n / route chain)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
