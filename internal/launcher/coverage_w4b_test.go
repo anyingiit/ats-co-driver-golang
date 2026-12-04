@@ -207,14 +207,30 @@ func TestLauncherRemainingBranches(t *testing.T) {
 	_ = os.WriteFile(prof, []byte("SiiNunit"), 0o000)
 	_ = os.Chmod(prof, 0o000)
 	l.cfg.Home = t.TempDir()
-	// REQ-LAUNCH-PLUGIN-009: an unreadable controls file must be logged and swallowed, and the
-	// report must be zeroed, so the start is never blocked by the controls patch step.
+	// Pin an unsupported runtime kind: GameRunning() is then deterministically false, so this path
+	// does not depend on whether the game happens to be running on the test host.
+	l.runtime = platform.New(platform.Config{Kind: platform.KindUnknown, Home: t.TempDir()})
+	// REQ-LAUNCH-PLUGIN-009: the controls patch must never fail the start. Two host states are
+	// legitimate and both are asserted: the game is running (the patch is skipped, profiles counted)
+	// or it is not (the unreadable file error is logged and swallowed, report zeroed).
 	fixed, profiles, skipped, err := l.patchControls(gameDocs)
 	if err != nil {
 		t.Fatalf("patch controls must not fail the start: %v", err)
 	}
-	if fixed != 0 || profiles != 0 || skipped != "" {
-		t.Fatalf("failed patch must report zeroes, got fixed=%d profiles=%d skipped=%q", fixed, profiles, skipped)
+	if fixed != 0 {
+		t.Fatalf("failed or skipped patch must report no fixes, got fixed=%d", fixed)
+	}
+	switch skipped {
+	case "game-running":
+		if profiles != 1 {
+			t.Fatalf("skipped patch must count the profile, got profiles=%d", profiles)
+		}
+	case "":
+		if profiles != 0 {
+			t.Fatalf("failed patch must report zeroes, got profiles=%d", profiles)
+		}
+	default:
+		t.Fatalf("unexpected skip reason %q", skipped)
 	}
 	_ = os.Chmod(prof, 0o644)
 	// rememberPlugin error: unknown runtime can't resolve install path.

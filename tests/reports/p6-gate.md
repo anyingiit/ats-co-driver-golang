@@ -1,12 +1,12 @@
 # P6 gate report (generated)
 
-- generated: 2026-12-04T14:21:57.116053+00:00
+- generated: 2026-12-04T18:56:49.447242+00:00
 - mode: strict
 - gates: G1=pass, G2=pass, G3=pass, G4=pass, G5=pass, G6=pass, G7=pass, G8=pass, G9=pass
 - strict_ok: True
 
-- perf: {"schema": "p6/perf/v1", "version_wall_ms": 222.78, "budget_ms": 2000, "ok": true}
-- coverage: {"schema": "p6-coverage/v1", "ok": true, "strict": true, "packages": [{"package": "cmd/ats-co-driver", "statements": 315, "covered": 315, "pct": 100.0, "blocksPct": 99.08}, {"package": "internal/app/server", "statements": 165, "covered": 165, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/assets", "statements": 45, "covered": 45, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/build", "statements": 742, "covered": 742, "pct": 100.0, "blocksPct": 100.0}, {"package": "internal/c
+- perf: {"schema": "p6/perf/v1", "version_wall_ms": 240.31, "budget_ms": 2000, "ok": true}
+- coverage: {"schema": "p6-coverage/v1", "ok": true, "strict": true, "uncovered": ["cmd/ats-co-driver/commands.go:137.13,137.13", "cmd/ats-co-driver/launcher_server.go:169.12,169.12", "internal/capture/manager.go:407.10,407.10", "internal/capture/manager.go:412.10,412.10", "internal/launcher/default.go:183.13,183.13", "internal/launcher/default.go:189.13,189.13", "internal/launcher/mapbuild.go:131.33,131.33", "internal/launcher/supervisor_spawn.go:69.13,69.13", "internal/platform/steamlinux.go:89.31,89.31",
 - arch: {"schema": "p6/arch-audit/v1", "files": 222, "violations": [], "ok": true}
 - p5_ledger: {"schema": "p6/p5-ledger-check/v1", "ledger": "/Users/user_laptop/Workspace/ats-co-driver/docs/refactor/evidence/p5/diff-ledger-final.json", "ok": false, "errors": [], "warnings": [], "stats": {}, "stats": {"entries": 71, "known": 20, "accepted": 1, "gapClosed": 7, "blocked": 12, "finalVerify": ["pass"], "unregistered": 0}, "errors": [], "warnings": [], "ok": true}
 - docs: {"schema": "p6/docs-check/v1", "required": 5, "missing": [], "ok": true}
