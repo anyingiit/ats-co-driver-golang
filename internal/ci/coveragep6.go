@@ -489,6 +489,8 @@ func coverageP6Report(c *Cmd, o coverageOptions) int {
 				st.BlocksCovered++
 				stmtCov += n
 				blockCov++
+			} else {
+				st.Uncovered = append(st.Uncovered, f+":"+info)
 			}
 			if exempt(f, "statements", start, "") {
 				st.ExemptStatements += n
@@ -656,6 +658,8 @@ func coverageP6Report(c *Cmd, o coverageOptions) int {
 // coverageFileStat is one file's coverage counters.
 type coverageFileStat struct {
 	Statements, Covered, Blocks, BlocksCovered, ExemptStatements, ExemptBlocks int
+	// Uncovered records the block locations with zero coverage, so a red gate can name them.
+	Uncovered []string
 }
 
 func maxInt(a, b int) int {

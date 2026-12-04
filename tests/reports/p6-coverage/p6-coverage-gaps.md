@@ -1,9 +1,9 @@
 # P6 coverage gaps (generated)
 
 - ok: True
-- statements: 17948/17948 (100.0%)
+- statements: 17949/17949 (100.0%)
 - functions: 1842/1842 (100.0%)
-- blocks: 11692/11703 (99.91%)
+- blocks: 11694/11704 (99.91%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 | internal/assets | 45 | 45 | 100.00 | 100.00 |
 | internal/build | 742 | 742 | 100.00 | 100.00 |
 | internal/capture | 308 | 308 | 100.00 | 98.91 |
-| internal/ci | 2937 | 2937 | 100.00 | 100.00 |
+| internal/ci | 2938 | 2938 | 100.00 | 100.00 |
 | internal/cli | 103 | 103 | 100.00 | 100.00 |
 | internal/generator/cli | 54 | 54 | 100.00 | 100.00 |
 | internal/generator/commands | 178 | 178 | 100.00 | 100.00 |
@@ -53,7 +53,7 @@
 | internal/server/controls | 60 | 60 | 100.00 | 100.00 |
 | internal/server/dashboard | 2101 | 2101 | 100.00 | 100.00 |
 | internal/server/persistence | 223 | 223 | 100.00 | 100.00 |
-| internal/server/routing | 100 | 100 | 100.00 | 98.41 |
+| internal/server/routing | 100 | 100 | 100.00 | 100.00 |
 | internal/server/suggest | 76 | 76 | 100.00 | 100.00 |
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
