@@ -243,3 +243,26 @@ type recordingStream struct {
 
 func (r *recordingStream) OnCaptureFrame(frame CaptureFrame) { r.frames <- frame }
 func (r *recordingStream) OnCaptureError(err error)          { r.errs <- err }
+
+// TestNewScreenCaptureConstructsProductionBridge covers the production constructor and the
+// default bridge wiring. These lines only run through NewScreenCapture(), which the real
+// ScreenCaptureKit tests reach after their permission probe; on a headless CI host that probe
+// skips, so without this test the two lines would stay uncovered there.
+func TestNewScreenCaptureConstructsProductionBridge(t *testing.T) {
+	port := NewScreenCapture()
+	if port == nil {
+		t.Fatal("NewScreenCapture returned nil")
+	}
+	if port.Platform() != "screencapturekit" {
+		t.Fatalf("platform = %q", port.Platform())
+	}
+	// The production bridge must be fully wired: every seam non-nil.
+	bridge := defaultNativeBridge()
+	if bridge.initPlatform == nil || bridge.listWindows == nil || bridge.listDisplays == nil ||
+		bridge.start == nil || bridge.pull == nil || bridge.stop == nil {
+		t.Fatalf("default bridge has a nil seam: %+v", bridge)
+	}
+	if sc, ok := newDarwinScreenCapture(bridge).(*screenCapture); !ok || sc.native != bridge {
+		t.Fatal("newDarwinScreenCapture must keep the injected bridge")
+	}
+}

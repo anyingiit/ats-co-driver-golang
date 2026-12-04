@@ -91,9 +91,15 @@ jobs:
       - name: install Chromium + Firefox + geckodriver
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq chromium-browser firefox-geckodriver 2>/dev/null || \
-            sudo apt-get install -y -qq chromium firefox-geckodriver
+          # The ubuntu-latest image ships both browsers; firefox-geckodriver is NOT a package.
+          sudo apt-get install -y -qq chromium-browser firefox || sudo apt-get install -y -qq chromium firefox
+          # geckodriver is a standalone binary distributed on GitHub releases.
+          GECKO_VER=$(curl -fsSL https://api.github.com/repos/mozilla/geckodriver/releases/latest | grep -o '"tag_name": *"[^"]*"' | head -1 | cut -d'"' -f4)
+          curl -fsSL -o /tmp/geckodriver.tgz "https://github.com/mozilla/geckodriver/releases/download/${GECKO_VER}/geckodriver-${GECKO_VER}-linux64.tar.gz"
+          sudo tar -xzf /tmp/geckodriver.tgz -C /usr/local/bin
+          sudo chmod +x /usr/local/bin/geckodriver
           which chromium chromium-browser geckodriver firefox || true
+          geckodriver --version | head -1 || true
       - name: real browser E2E
         env:
           CODRIVER_E2E_BROWSERS: "1"
