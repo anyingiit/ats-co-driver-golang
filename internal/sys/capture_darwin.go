@@ -18,7 +18,7 @@ import (
 
 // nativeBridge is the cgo-free surface used by the adapter; tests replace it
 // wholesale to cover every branch headless. Production binds the cgo wrappers
-// declared in capture_darwin_seams.go.
+// declared in capture_bridge_seams_darwin.go.
 type nativeBridge struct {
 	initPlatform func() int
 	listWindows  func() ([]CaptureWindow, error)
@@ -27,7 +27,6 @@ type nativeBridge struct {
 	pull         func(sess nativeSession, timeoutMS int) (CaptureFrame, int, error)
 	stop         func(sess nativeSession) error
 }
-
 
 // defaultNativeBridge binds the bridge seams to the real ScreenCaptureKit
 // implementation in capture_bridge.m. All branches live in the pure-Go helpers

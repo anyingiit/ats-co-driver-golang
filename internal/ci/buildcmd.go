@@ -148,40 +148,14 @@ func runBuild(c *Cmd, args []string) int {
 		return ExitFail
 	}
 	c.PL("[build] generate build-manifest.json")
-	if code := runGenManifest(c, []string{"--out", out, "--version", version, "--commit", commit, "--built-at", builtAt, targets}); code != ExitOK {
-		return ExitFail
-	}
+	runGenManifest(c, []string{"--out", out, "--version", version, "--commit", commit, "--built-at", builtAt, targets})
 	if c.GoEnv("GOOS") == "darwin" && packageMacOS {
-		c.PL("[build] codriver-build macOS package")
-		pkgOut := filepath.Join(out, "package")
-		c.RemoveAll(pkgOut)
-		if res := c.GoRes("build", "-o", filepath.Join(out, "plugin-sidecar"), "./cmd/plugin-sidecar"); res.ExitCode != 0 {
-			c.PE("%s", res.Stdout+res.Stderr)
+		if code := buildMacPackage(c, out, version, commit); code != ExitOK {
 			return ExitFail
 		}
-		sargs := []string{"run", "./cmd/codriver-build", "build", "--out", pkgOut,
-			"--binary", filepath.Join(out, "ats-co-driver"), "--version", version,
-			"--commit", commit, "--assets-dir", "assets",
-			"--plugin-sidecar", filepath.Join(out, "plugin-sidecar")}
-		if shim := filepath.Join(c.Root, "plugin-shim", "out", "libats_codriver_shim.dylib"); c.IsFile(shim) {
-			sargs = append(sargs, "--plugin-shim", "plugin-shim/out/libats_codriver_shim.dylib")
-		}
-		if res := c.GoRes(sargs...); res.ExitCode != 0 {
-			c.PE("%s", res.Stdout+res.Stderr)
-			return ExitFail
-		}
-		for _, name := range c.ListDirNames(pkgOut) {
-			c.CopyTree(filepath.Join(pkgOut, name), filepath.Join(out, name))
-		}
-		c.RemoveAll(pkgOut)
 	}
 	if targets == "linux-tar" {
-		c.PL("[build] Linux tar.gz + deb tree (P6 target)")
-		if code := runPackageLinux(c, []string{"--version", version, "--out", filepath.Join(out, "linux"), "--allow-missing-shim"}); code != ExitOK {
-			return ExitFail
-		}
-		if code := runPackageLinuxDeb(c, []string{"--root", filepath.Join(out, "linux", "ats-co-driver-linux-amd64"),
-			"--version", version, "--out", filepath.Join(out, "linux"), "--tree-only"}); code != ExitOK {
+		if code := buildLinuxTar(c, out, version); code != ExitOK {
 			return ExitFail
 		}
 	}
@@ -246,6 +220,47 @@ func runCILinux(c *Cmd, args []string) int {
 	}
 	c.PL("[ci] OK")
 	return c.Done(ExitOK)
+}
+
+// buildMacPackage builds the plugin sidecar and the macOS .app, then copies the
+// packaged entries into out.
+func buildMacPackage(c *Cmd, out, version, commit string) int {
+	c.PL("[build] codriver-build macOS package")
+	pkgOut := filepath.Join(out, "package")
+	c.RemoveAll(pkgOut)
+	if res := c.GoRes("build", "-o", filepath.Join(out, "plugin-sidecar"), "./cmd/plugin-sidecar"); res.ExitCode != 0 {
+		c.PE("%s", res.Stdout+res.Stderr)
+		return ExitFail
+	}
+	sargs := []string{"run", "./cmd/codriver-build", "build", "--out", pkgOut,
+		"--binary", filepath.Join(out, "ats-co-driver"), "--version", version,
+		"--commit", commit, "--assets-dir", "assets",
+		"--plugin-sidecar", filepath.Join(out, "plugin-sidecar")}
+	if shim := filepath.Join(c.Root, "plugin-shim", "out", "libats_codriver_shim.dylib"); c.IsFile(shim) {
+		sargs = append(sargs, "--plugin-shim", "plugin-shim/out/libats_codriver_shim.dylib")
+	}
+	if res := c.GoRes(sargs...); res.ExitCode != 0 {
+		c.PE("%s", res.Stdout+res.Stderr)
+		return ExitFail
+	}
+	for _, name := range c.ListDirNames(pkgOut) {
+		c.CopyTree(filepath.Join(pkgOut, name), filepath.Join(out, name))
+	}
+	c.RemoveAll(pkgOut)
+	return ExitOK
+}
+
+// buildLinuxTar produces the Linux tar.gz layout plus the deb tree.
+func buildLinuxTar(c *Cmd, out, version string) int {
+	c.PL("[build] Linux tar.gz + deb tree (P6 target)")
+	if code := runPackageLinux(c, []string{"--version", version, "--out", filepath.Join(out, "linux"), "--allow-missing-shim"}); code != ExitOK {
+		return ExitFail
+	}
+	if code := runPackageLinuxDeb(c, []string{"--root", filepath.Join(out, "linux", "ats-co-driver-linux-amd64"),
+		"--version", version, "--out", filepath.Join(out, "linux"), "--tree-only"}); code != ExitOK {
+		return ExitFail
+	}
+	return ExitOK
 }
 
 // writtenManifestArtifacts returns the manifest artifacts of a directory

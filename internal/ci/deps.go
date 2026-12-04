@@ -8,6 +8,7 @@ package ci
 
 import (
 	"context"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -91,6 +92,10 @@ type Deps struct {
 	Sleep   func(time.Duration)
 	HTTPGet HTTPGet
 	Listen  Listen
+	// Rand fills n random bytes (crypto/rand in production, injectable in tests).
+	Rand func([]byte) error
+	// Getwd reports the process working directory (injectable in tests).
+	Getwd   func() (string, error)
 	GOOS    string
 	GOARCH  string
 	TempDir func(dir, pattern string) (string, error)
@@ -99,8 +104,11 @@ type Deps struct {
 }
 
 // DefaultDeps returns the production wiring for the current host.
+// defaultDepsGetwd is the injectable working-directory probe used by DefaultDeps.
+var defaultDepsGetwd = os.Getwd
+
 func DefaultDeps() *Deps {
-	root, err := os.Getwd()
+	root, err := defaultDepsGetwd()
 	if err != nil {
 		root = "."
 	}
@@ -251,8 +259,29 @@ type Cmd struct {
 	err error
 }
 
-// NewCmd wraps deps for one command invocation.
-func NewCmd(d *Deps) *Cmd { return &Cmd{Deps: d} }
+// NewCmd wraps deps for one command invocation. Optional seams are filled with
+// their production implementations so a partial Deps literal still works.
+func NewCmd(d *Deps) *Cmd {
+	if d.Rand == nil {
+		d.Rand = func(b []byte) error { _, err := rand.Read(b); return err }
+	}
+	if d.Now == nil {
+		d.Now = time.Now
+	}
+	if d.Sleep == nil {
+		d.Sleep = time.Sleep
+	}
+	if d.Env == nil {
+		d.Env = os.Getenv
+	}
+	if d.FS == nil {
+		d.FS = RealFS{}
+	}
+	if d.Runner == nil {
+		d.Runner = RealRunner{}
+	}
+	return &Cmd{Deps: d}
+}
 
 // Err returns the first recorded error.
 func (c *Cmd) Err() error { return c.err }
@@ -455,13 +484,9 @@ func (c *Cmd) IsFile(path string) bool {
 
 // ReadDirEntries lists a directory (nil on failure).
 func (c *Cmd) ReadDirEntries(path string) []os.DirEntry {
-	if c.err != nil {
-		return nil
-	}
 	entries, err := c.FS.ReadDir(path)
 	if err != nil {
 		c.fail(err)
-		return nil
 	}
 	return entries
 }

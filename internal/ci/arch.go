@@ -112,10 +112,7 @@ func runAuditArchitecture(c *Cmd, args []string) int {
 	}
 	sort.Strings(goFiles)
 	for _, path := range goFiles {
-		rel, err := filepath.Rel(root, path)
-		if err != nil {
-			continue
-		}
+		rel, _ := filepath.Rel(root, path)
 		rel = filepath.ToSlash(rel)
 		if strings.HasSuffix(path, "_test.go") || strings.Contains("/"+rel, "/testdata/") {
 			continue
@@ -151,11 +148,7 @@ func runAuditArchitecture(c *Cmd, args []string) int {
 	c.WriteJSON(target, out, 2)
 	c.PL(string(MarshalPyJSON(Obj("files", files, "violations", len(violations), "ok", len(violations) == 0), -1)))
 	if len(violations) > 0 {
-		head := violations
-		if len(head) > 10 {
-			head = head[:10]
-		}
-		c.PL(string(MarshalPyJSON(head, 2)))
+		c.PL(string(MarshalPyJSON(headN(violations, 10), 2)))
 		return ExitFail
 	}
 	return c.Done(ExitOK)
@@ -246,4 +239,12 @@ func hasAnyPrefix(s string, prefixes []string) bool {
 		}
 	}
 	return false
+}
+
+// headN returns at most n leading items of a JSON slice.
+func headN(items []any, n int) []any {
+	if len(items) > n {
+		return items[:n]
+	}
+	return items
 }

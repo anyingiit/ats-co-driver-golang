@@ -1,6 +1,7 @@
 package mapdata
 
 import (
+	"encoding/json"
 	"errors"
 	"math"
 	"os"
@@ -68,9 +69,15 @@ func TestScalarHelpersAndUIDPanic(t *testing.T) {
 }
 
 func TestParseHelpers(t *testing.T) {
-	p := parsePrefabFull(map[string]any{"uid": "0x1", "token": "t", "nodeUids": []any{"0x2"}, "originNodeIndex": 2.0, "x": 1.0, "y": 2.0, "hidden": true, "ferryLinkUid": "0x9"})
+	p := parsePrefabFull(map[string]any{"uid": "0x1", "token": "t", "nodeUids": []any{"0x2"}, "originNodeIndex": 2.0, "x": 1.0, "y": 2.0, "hidden": true, "ferryLinkUid": "0x9", "showSemaphores": true})
 	if p.FerryLinkUID == nil || *p.FerryLinkUID != 9 {
 		t.Fatalf("ferry link = %v", p.FerryLinkUID)
+	}
+	if !p.ShowSemaphores {
+		t.Fatalf("showSemaphores = %v, want true", p.ShowSemaphores)
+	}
+	if p3 := parsePrefabFull(map[string]any{"uid": "0x1"}); p3.ShowSemaphores {
+		t.Fatalf("showSemaphores default = %v, want false", p3.ShowSemaphores)
 	}
 	if p2 := parsePrefabFull(map[string]any{"ferryLinkUid": ""}); p2.FerryLinkUID != nil {
 		t.Fatalf("empty ferry link = %v", p2.FerryLinkUID)
@@ -87,6 +94,10 @@ func TestParseHelpers(t *testing.T) {
 			"inputLanes": []any{1.0, 2.0}, "outputLanes": []any{3.0}}},
 		"mapPoints": []any{map[string]any{"x": 1.0, "y": 2.0, "type": "t", "lanesLeft": []any{1.0}, "lanesRight": []any{2.0},
 			"offset": 3.0, "color": 4.0, "roadOver": 5.0, "neighbors": []any{1.0, 2.0}}},
+		// Traffic-light data: a prefab sign (stop-sign model 107) and a semaphore.
+		"signs": []any{map[string]any{"x": 10.0, "y": 20.0, "z": 30.0, "rotation": 0.5, "model": "107", "part": "p"}},
+		"semaphores": []any{map[string]any{"x": 1.0, "y": 2.0, "z": 3.0, "rotation": 0.25, "type": 2.0,
+			"cycle": 30.0, "profile": "prof", "intervals": []any{15.0, 2.0}}},
 		"navCurves": []any{
 			map[string]any{"start": map[string]any{"x": 1.0, "y": 2.0, "rotation": 3.0},
 				"end":       map[string]any{"x": 4.0, "y": 5.0, "rotation": 6.0},
@@ -99,6 +110,15 @@ func TestParseHelpers(t *testing.T) {
 	}
 	if len(desc.MapPoints) != 1 || len(desc.MapPoints[0].Neighbors) != 2 {
 		t.Fatalf("desc map points = %+v", desc.MapPoints)
+	}
+	if len(desc.Signs) != 1 || desc.Signs[0].Model != "107" || desc.Signs[0].Part != "p" {
+		t.Fatalf("desc signs = %+v", desc.Signs)
+	}
+	if len(desc.Semaphores) != 1 || desc.Semaphores[0].Type != 2 || desc.Semaphores[0].Profile != "prof" {
+		t.Fatalf("desc semaphores = %+v", desc.Semaphores)
+	}
+	if got := desc.Semaphores[0].Intervals; got != [4]float64{15, 2, 0, 0} {
+		t.Fatalf("desc semaphore intervals = %v", got)
 	}
 	if len(desc.NavCurves) != 2 {
 		t.Fatalf("desc nav curves = %+v", desc.NavCurves)
@@ -332,5 +352,29 @@ func TestLoadAllAndDLCState(t *testing.T) {
 	dlc.Reload()
 	if notified != 1 || dlc.Rebuilds() != 1 {
 		t.Fatalf("reload notified=%d rebuilds=%d", notified, dlc.Rebuilds())
+	}
+}
+
+// TestSemaphoreIntervalsTruncated covers the guard that stops copying once the fixed-size
+// Intervals array is full. Real prefab descriptions can carry longer interval lists (the array is
+// a [4]float64), so the overflow branch is reachable with real data, not just defensive code.
+func TestSemaphoreIntervalsTruncated(t *testing.T) {
+	const raw = `[{"token":"t","path":"p","semaphores":[
+		{"x":1,"y":2,"z":3,"rotation":0,"type":0,"cycle":1,"profile":"a","intervals":[1,2,3,4,5,6]}]}]`
+	var descs []any
+	if err := json.Unmarshal([]byte(raw), &descs); err != nil {
+		t.Fatal(err)
+	}
+	m, _ := descs[0].(map[string]any)
+	d := parsePrefabDescription("t", m)
+	if d == nil {
+		t.Fatal("description not parsed")
+	}
+	if len(d.Semaphores) != 1 {
+		t.Fatalf("semaphores = %d", len(d.Semaphores))
+	}
+	want := [4]float64{1, 2, 3, 4}
+	if d.Semaphores[0].Intervals != want {
+		t.Fatalf("intervals = %v, want %v (overflow must be truncated, not panic)", d.Semaphores[0].Intervals, want)
 	}
 }

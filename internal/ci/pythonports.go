@@ -2,11 +2,9 @@ package ci
 
 import (
 	"bufio"
-	"crypto/rand"
 	"encoding/base64"
 	"encoding/binary"
 	"fmt"
-	"io"
 	"net"
 	"os"
 	"path/filepath"
@@ -112,22 +110,19 @@ func runCheckP5Ledger(c *Cmd, args []string) int {
 	out.Set("stats", stats)
 	errs := []any{}
 	warns := []any{}
-	if unregistered == nil || asInt(unregistered) != 0 {
-		if getStr(doc, "unregistered") != "" && asInt(unregistered) == 0 {
-		} else if !(unregistered != nil && asInt(unregistered) == 0) {
-			errs = append(errs, "unregistered != 0")
-		}
+	if unregisteredIsNonZero(unregistered) {
+		errs = append(errs, "unregistered != 0")
 	}
 	for _, e := range known {
 		if getStr(e, "leadApproval") == "" {
 			errs = append(errs, fmtSprintf("KNOWN-DIFF without leadApproval: %s", getStr(e, "id")))
 		}
 		st := getStr(e, "status")
-		if st != "approved" && st != "pending-approval" {
-			warns = append(warns, fmtSprintf("KNOWN-DIFF status %s: %s", st, getStr(e, "id")))
-		}
 		if st != "approved" {
 			errs = append(errs, fmtSprintf("KNOWN-DIFF not approved: %s", getStr(e, "id")))
+			if st != "pending-approval" {
+				warns = append(warns, fmtSprintf("KNOWN-DIFF status %s: %s", st, getStr(e, "id")))
+			}
 		}
 	}
 	for _, e := range accepted {
@@ -176,6 +171,22 @@ func headAny(list []any, n int) []any {
 		return list[:n]
 	}
 	return list
+}
+
+// unregisteredIsNonZero mirrors python's "unregistered != 0": numbers compare by
+// value, any other non-nil value counts as non-zero, and nil is a failure too.
+func unregisteredIsNonZero(v any) bool {
+	switch n := v.(type) {
+	case nil:
+		return true
+	case int64:
+		return n != 0
+	case float64:
+		return n != 0
+	case int:
+		return n != 0
+	}
+	return true
 }
 
 // runGenManifest ports scripts/gen_manifest.py.
@@ -301,7 +312,7 @@ func runWSHello(c *Cmd, args []string) int {
 		return ExitFail
 	}
 	keyBytes := make([]byte, 16)
-	if _, err := io.ReadFull(rand.Reader, keyBytes); err != nil {
+	if err := c.Rand(keyBytes); err != nil {
 		c.PEL("rand: " + err.Error())
 		return ExitFail
 	}
@@ -351,16 +362,10 @@ func runWSHello(c *Cmd, args []string) int {
 		return ExitFail
 	}
 	deadline := c.Now().Add(5 * time.Second)
-	// Hard cap in addition to the wall deadline: a misbehaving peer (or a fake
-	// reader in tests) must never spin this loop forever.
+	// Bound the loop by iterations as well as wall time: a peer that trickles
+	// bytes forever (or a test reader that never returns EOF) must terminate.
 	const maxFrameIterations = 100000
-	iterations := 0
-	for c.Now().Before(deadline) {
-		iterations++
-		if iterations > maxFrameIterations {
-			c.PEL("timeout waiting for hello")
-			return ExitFail
-		}
+	for iterations := 0; iterations < maxFrameIterations && c.Now().Before(deadline); iterations++ {
 		if len(payload) >= 2 {
 			b1, b2 := payload[0], payload[1]
 			opcode := b1 & 0x0F

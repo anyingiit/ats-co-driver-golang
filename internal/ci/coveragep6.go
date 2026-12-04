@@ -261,18 +261,82 @@ func findProfiles(c *Cmd, roots []string) (files, covdirs []string) {
 		if len(fs) > 0 {
 			files = append(files, fs...)
 		}
-		if len(c.GlobRecursivePrefix(abs, "covcounters")) > 0 || len(c.Glob(filepath.Join(abs, "covcounters*"))) > 0 {
+		if hasCovdata(c, abs) {
 			covdirs = append(covdirs, abs)
 		} else if len(fs) == 0 {
-			for _, d := range c.Glob(filepath.Join(abs, "*")) {
-				if !c.IsDir(d) {
-					continue
-				}
-				files = append(files, c.GlobRecursive(d, ".out")...)
-				if len(c.GlobRecursivePrefix(d, "covcounters")) > 0 {
-					covdirs = append(covdirs, d)
-				}
-			}
+			// A directory of per-platform subdirectories is also accepted.
+			files, covdirs = appendPlatformSubdirs(c, abs, files, covdirs)
+		}
+	}
+	return files, covdirs
+}
+
+// hasCovdata reports whether dir holds GOCOVERDIR counter files.
+func hasCovdata(c *Cmd, dir string) bool {
+	return len(c.GlobRecursivePrefix(dir, "covcounters")) > 0 || len(c.Glob(filepath.Join(dir, "covcounters*"))) > 0
+}
+
+// parseCoverLine parses one "file:range numStmt count" profile line.
+func parseCoverLine(line string) (loc string, n, cnt int, ok bool) {
+	parts := splitNFromRight(line, " ", 2)
+	if len(parts) != 3 {
+		return "", 0, 0, false
+	}
+	n, errN := strconv.Atoi(parts[1])
+	cnt, errC := strconv.Atoi(parts[2])
+	if errN != nil || errC != nil {
+		return "", 0, 0, false
+	}
+	return parts[0], n, cnt, true
+}
+
+// productionCoverLoc extracts the file and range of a profile line that belongs to
+// production code (internal/ or cmd/), reporting false for anything else.
+func productionCoverLoc(line string) (file, info string, ok bool) {
+	loc, _, _, okLine := parseCoverLine(line)
+	if !okLine {
+		return "", "", false
+	}
+	f, info, okCut := strings.Cut(loc, ":")
+	if !okCut {
+		return "", "", false
+	}
+	f = strings.TrimPrefix(f, "ats-co-driver/")
+	if !strings.HasPrefix(f, "internal/") && !strings.HasPrefix(f, "cmd/") {
+		return "", "", false
+	}
+	return f, info, true
+}
+
+// effectiveBlockCoverage subtracts exempt covered blocks from the block coverage,
+// clamping at zero.
+func effectiveBlockCoverage(blockCov int, per map[string]*coverageFileStat) int {
+	cov := blockCov
+	for _, v := range per {
+		cov -= minInt(v.ExemptBlocks, v.BlocksCovered)
+	}
+	if cov < 0 {
+		return 0
+	}
+	return cov
+}
+
+// relOrSelf returns target relative to base (both are absolute paths inside the
+// repository, so the relativization always succeeds).
+func relOrSelf(base, target string) string {
+	rel, _ := filepath.Rel(base, target)
+	return rel
+}
+
+// appendPlatformSubdirs folds per-platform subdirectories of root into files/covdirs.
+func appendPlatformSubdirs(c *Cmd, root string, files, covdirs []string) ([]string, []string) {
+	for _, d := range c.Glob(filepath.Join(root, "*")) {
+		if !c.IsDir(d) {
+			continue
+		}
+		files = append(files, c.GlobRecursive(d, ".out")...)
+		if hasCovdata(c, d) {
+			covdirs = append(covdirs, d)
 		}
 	}
 	return files, covdirs
@@ -393,23 +457,11 @@ func coverageP6Report(c *Cmd, o coverageOptions) int {
 			if line == "" || strings.HasPrefix(line, "mode:") {
 				continue
 			}
-			parts := splitNFromRight(line, " ", 2)
-			if len(parts) != 3 {
+			f, info, okLoc := productionCoverLoc(line)
+			if !okLoc {
 				continue
 			}
-			n, errN := strconv.Atoi(parts[1])
-			cnt, errC := strconv.Atoi(parts[2])
-			if errN != nil || errC != nil {
-				continue
-			}
-			f, info, ok := strings.Cut(parts[0], ":")
-			if !ok {
-				continue
-			}
-			f = strings.TrimPrefix(f, "ats-co-driver/")
-			if !strings.HasPrefix(f, "internal/") && !strings.HasPrefix(f, "cmd/") {
-				continue
-			}
+			_, n, cnt, _ := parseCoverLine(line)
 			start := 0
 			first := startRe.Split(info, 2)[0]
 			if isDigits(first) {
@@ -470,13 +522,7 @@ func coverageP6Report(c *Cmd, o coverageOptions) int {
 		sumExemptBlocks += v.ExemptBlocks
 	}
 	effBlockTotal := maxInt(blockTotal-sumExemptBlocks, 1)
-	effBlockCov := blockCov
-	for _, v := range per {
-		effBlockCov -= minInt(v.ExemptBlocks, v.BlocksCovered)
-	}
-	if effBlockCov < 0 {
-		effBlockCov = 0
-	}
+	effBlockCov := effectiveBlockCoverage(blockCov, per)
 	stmtPct := 100.0 * float64(stmtCov) / float64(effStmtTotal)
 	funcPct := 100.0 * float64(fcov) / float64(maxInt(1, ftotal))
 	blockPct := 100.0 * float64(effBlockCov) / float64(effBlockTotal)
@@ -548,10 +594,7 @@ func coverageP6Report(c *Cmd, o coverageOptions) int {
 			gaps = append(gaps, row)
 		}
 	}
-	relMerged, err := filepath.Rel(root, merged)
-	if err != nil {
-		relMerged = merged
-	}
+	relMerged := relOrSelf(root, merged)
 	out := Obj("schema", "p6-coverage/v1", "ok", len(errorsList) == 0, "strict", o.Strict,
 		"packages", packageRows, "packageGaps", gaps, "collectionGroups", groups, "testPackages", testPkgs,
 		"inputs", toAnySlice(roots), "profiles", len(files), "covdataDirs", len(covdirs), "blocksProfile", nblocks,

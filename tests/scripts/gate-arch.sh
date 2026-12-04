@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
-# P6 gate G5 architecture audit (ADR-026): business packages must depend on
-# internal/sys ports instead of direct os/exec, syscall, os/signal, net or
-# Windows registry primitives.
-# Usage: bash tests/scripts/gate-arch.sh [--strict]
-set -o pipefail
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+# gate-arch.sh - P6 gate G5 architecture audit.
+# Thin wrapper: the implementation lives in cmd/codriver-ci (Go).
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Walk up to the module root so wrappers work from any nesting depth.
+while [ ! -f "$ROOT/go.mod" ] && [ "$ROOT" != "/" ]; do ROOT="$(dirname "$ROOT")"; done
 cd "$ROOT"
-STRICT=0
-[ "${1:-}" = "--strict" ] && STRICT=1
-go list -f '{{.ImportPath}}|{{join .Imports ","}}' ./internal/... 2>/dev/null | python3 "$ROOT/tests/scripts/arch-audit.py" "$ROOT/tests/scripts/arch-allowlist.txt" "$STRICT"
+exec "$(go env GOROOT)/bin/go" run ./cmd/codriver-ci gate-arch "$@"

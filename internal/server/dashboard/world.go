@@ -14,6 +14,7 @@ import (
 	"strconv"
 	"strings"
 
+	"ats-co-driver/internal/libs/ioutil"
 	"ats-co-driver/internal/mapdata"
 	"ats-co-driver/internal/nav"
 )
@@ -90,6 +91,14 @@ type world struct {
 	graph       nav.GraphData
 	lut         nav.NodeLUT
 	enabled     map[int]bool
+	// mapData is the loaded parser world. It supplies the prefab descriptions
+	// and prefab items that traffic-light awareness and the junction panel need
+	// (REQ-NAV-022/023); nil keeps both features off.
+	mapData *mapdata.MappedData
+	// roundaboutTokens is the generated roundabouts file's prefab-token set
+	// (<map>-roundabouts.json), the same source P1 uses to decide that a prefab
+	// is a roundabout. nil means no roundabout data.
+	roundaboutTokens map[string]bool
 }
 
 func emptyWorld() *world {
@@ -127,6 +136,12 @@ func buildWorld(cfg Config) *world {
 				NodeUID: uid, Facilities: area.Facilities, X: p.X, Y: p.Y,
 				Description: area.Description,
 			})
+		}
+	}
+	w.mapData = cfg.MapData
+	if cfg.ParserDir != "" {
+		if rb, err := mapdata.ReadRoundaboutsData(ioutil.FromDir(cfg.ParserDir), "usa"); err == nil {
+			w.roundaboutTokens = nav.RouteTokens(rb.PrefabTokens)
 		}
 	}
 	if cfg.MapData != nil {

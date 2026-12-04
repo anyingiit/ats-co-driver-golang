@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-set -euo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../../../.." && pwd)"; OUT="$HERE/out"; mkdir -p "$OUT"
-ARCH=""; [[ "$(uname -s)" == "Darwin" ]] && ARCH="-arch x86_64"
-clang++ -std=c++17 -O1 $ARCH -I "$ROOT/assets/plugin-sdk/include" -o "$OUT/realplugin_host" "$HERE/realplugin_host.cpp"
-echo "built $OUT/realplugin_host"
+# tests/plugin/p7/host/build.sh - build the P7 real-plugin host.
+# Thin wrapper: the implementation lives in cmd/codriver-ci (Go).
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Walk up to the module root so wrappers work from any nesting depth.
+while [ ! -f "$ROOT/go.mod" ] && [ "$ROOT" != "/" ]; do ROOT="$(dirname "$ROOT")"; done
+cd "$ROOT"
+exec "$(go env GOROOT)/bin/go" run ./cmd/codriver-ci p7-host-build "$@"

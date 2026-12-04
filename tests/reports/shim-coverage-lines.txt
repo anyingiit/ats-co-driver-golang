@@ -38,7 +38,7 @@
    38|       |#include <sys/un.h>
    39|       |#include <unistd.h>
    40|       |typedef int shim_socket_t;
-   41|    131|#define SHIM_INVALID_SOCKET (-1)
+   41|    124|#define SHIM_INVALID_SOCKET (-1)
    42|       |#endif
    43|       |
    44|       |#include "scssdk.h"
@@ -128,11 +128,11 @@
   124|       |
   125|       |// wait_for_interrupt sleeps up to ms milliseconds but returns at once when shutdown flips g_run.
   126|       |// Returns false when the shim is shutting down.
-  127|     23|static bool wait_for_interrupt(int ms) {
-  128|     23|  std::unique_lock<std::mutex> lk(g_wait_lock);
-  129|     43|  g_wait_cv.wait_for(lk, std::chrono::milliseconds(ms), []() { return g_run.load() == 0; });
-  130|     23|  return g_run.load() != 0;
-  131|     23|}
+  127|     19|static bool wait_for_interrupt(int ms) {
+  128|     19|  std::unique_lock<std::mutex> lk(g_wait_lock);
+  129|     35|  g_wait_cv.wait_for(lk, std::chrono::milliseconds(ms), []() { return g_run.load() == 0; });
+  130|     19|  return g_run.load() != 0;
+  131|     19|}
   132|       |static std::string g_game = "ats 1.8";
   133|       |static std::string g_game_id = "ats";
   134|       |static uint32_t g_game_version = 0x00010008u;
@@ -151,8 +151,8 @@
   147|       |}
   148|       |static void shim_close(shim_socket_t s) { closesocket(s); }
   149|       |#else
-  150|     26|static void shim_socket_init() {}
-  151|     23|static void shim_close(shim_socket_t s) { close(s); }
+  150|     25|static void shim_socket_init() {}
+  151|     22|static void shim_close(shim_socket_t s) { close(s); }
   152|       |#endif
   153|       |
   154|       |// shim_tune_socket makes a connected IPC socket usable by the sender/reader threads: small receive
@@ -407,9 +407,9 @@
   282|     12|  g_cb_n.fetch_add(1); g_cb_us.fetch_add(d / 1000);
   283|     12|  std::lock_guard<std::mutex> lk(g_stats_lock);
   284|     12|  if (d / 1000 > g_cb_max_us) g_cb_max_us = d / 1000;
-                                            ^2
+                                            ^3
   ------------------
-  |  Branch (284:7): [True: 2, False: 10]
+  |  Branch (284:7): [True: 3, False: 9]
   ------------------
   285|     12|}
   286|       |
@@ -459,27 +459,27 @@
   306|       |#if defined(_WIN32)
   307|       |static shim_socket_t connect_unix() { return SHIM_INVALID_SOCKET; }
   308|       |#else
-  309|     21|static shim_socket_t connect_unix() {
-  310|     21|  const char *path = strncmp(g_ipc, "unix:", 5) == 0 ? g_ipc + 5 : g_ipc;
-                                                                     ^18         ^3
+  309|     20|static shim_socket_t connect_unix() {
+  310|     20|  const char *path = strncmp(g_ipc, "unix:", 5) == 0 ? g_ipc + 5 : g_ipc;
+                                                                     ^18         ^2
   ------------------
-  |  Branch (310:22): [True: 18, False: 3]
+  |  Branch (310:22): [True: 18, False: 2]
   ------------------
-  311|     21|  shim_socket_t s = socket(AF_UNIX, SOCK_STREAM, 0);
-  312|     21|  if (s == SHIM_INVALID_SOCKET) return SHIM_INVALID_SOCKET;
+  311|     20|  shim_socket_t s = socket(AF_UNIX, SOCK_STREAM, 0);
+  312|     20|  if (s == SHIM_INVALID_SOCKET) return SHIM_INVALID_SOCKET;
                                               ^1     ^1
   ------------------
-  |  Branch (312:7): [True: 1, False: 20]
+  |  Branch (312:7): [True: 1, False: 19]
   ------------------
-  313|     20|  struct sockaddr_un a; memset(&a, 0, sizeof a); a.sun_family = AF_UNIX; strncpy(a.sun_path, path, sizeof(a.sun_path) - 1);
-  314|     20|  if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
-                                                                      ^10                     ^10
+  313|     19|  struct sockaddr_un a; memset(&a, 0, sizeof a); a.sun_family = AF_UNIX; strncpy(a.sun_path, path, sizeof(a.sun_path) - 1);
+  314|     19|  if (connect(s, (struct sockaddr *)&a, sizeof a) != 0) { shim_close(s); return SHIM_INVALID_SOCKET; }
+                                                                      ^9                      ^9
   ------------------
-  |  Branch (314:7): [True: 10, False: 10]
+  |  Branch (314:7): [True: 9, False: 10]
   ------------------
   315|     10|  shim_tune_socket(s);
   316|     10|  return s;
-  317|     20|}
+  317|     19|}
   318|       |#endif
   319|      5|static shim_socket_t connect_tcp() {
   320|      5|  shim_socket_t s = socket(AF_INET, SOCK_STREAM, 0);
@@ -514,15 +514,15 @@
   333|      1|  shim_tune_socket(s);
   334|      1|  return s;
   335|      2|}
-  336|     26|static shim_socket_t connect_ipc() {
-  337|     26|  shim_socket_init();
-  338|     26|  if (strncmp(g_ipc, "tcp:", 4) == 0) return connect_tcp();
+  336|     25|static shim_socket_t connect_ipc() {
+  337|     25|  shim_socket_init();
+  338|     25|  if (strncmp(g_ipc, "tcp:", 4) == 0) return connect_tcp();
                                                     ^5
   ------------------
-  |  Branch (338:7): [True: 5, False: 21]
+  |  Branch (338:7): [True: 5, False: 20]
   ------------------
-  339|     21|  return connect_unix();
-  340|     26|}
+  339|     20|  return connect_unix();
+  340|     25|}
   341|    198|static void put_u64(std::string &h, uint64_t v) { for (int i = 7; i >= 0; i--) h += (char)((v >> (i * 8)) & 0xff); }
                                                               ^22                       ^176 ^176
   ------------------
@@ -578,25 +578,25 @@
   369|     13|static void *sender(void *) {
   370|       |  // One shutdown check per iteration: every wait below is interruptible, so a shutdown is noticed
   371|       |  // at the top of the loop within one wait, and there is exactly one place where the thread exits.
-  372|     26|  for (;;) {
-  373|     26|    if (g_run.load() == 0) break;
+  372|     25|  for (;;) {
+  373|     25|    if (g_run.load() == 0) break;
                                          ^13
   ------------------
-  |  Branch (373:9): [True: 13, False: 13]
+  |  Branch (373:9): [True: 13, False: 12]
   ------------------
-  374|     13|    if (g_fd == SHIM_INVALID_SOCKET) {
+  374|     12|    if (g_fd == SHIM_INVALID_SOCKET) {
   ------------------
-  |  Branch (374:9): [True: 12, False: 1]
+  |  Branch (374:9): [True: 11, False: 1]
   ------------------
-  375|     12|      g_fd = connect_ipc();
-  376|     12|      if (g_fd == SHIM_INVALID_SOCKET) {
+  375|     11|      g_fd = connect_ipc();
+  376|     11|      if (g_fd == SHIM_INVALID_SOCKET) {
   ------------------
-  |  Branch (376:11): [True: 9, False: 3]
+  |  Branch (376:11): [True: 8, False: 3]
   ------------------
-  377|      9|        g_reconnects.fetch_add(1);
-  378|      9|        wait_for_interrupt(SHIM_RECONNECT_MS);  // back-off, cut short by shutdown
-  379|      9|        continue;
-  380|      9|      }
+  377|      8|        g_reconnects.fetch_add(1);
+  378|      8|        wait_for_interrupt(SHIM_RECONNECT_MS);  // back-off, cut short by shutdown
+  379|      8|        continue;
+  380|      8|      }
   381|      3|      g_connected.store(1); send_frame(T_HELLO, R"({"shim":"b2-sdk-abi"})");
   382|      3|      log_line("[ATS Co-Driver] telemetry ready (port 25555, this PC only)");
   383|      3|    }
@@ -619,16 +619,16 @@
   397|       |
   398|      9|static void *reader(void *) {
   399|       |  // Same shutdown model as the sender: one check at the top, every wait interruptible.
-  400|     27|  for (;;) {
-  401|     27|    if (g_run.load() == 0) break;
+  400|     24|  for (;;) {
+  401|     24|    if (g_run.load() == 0) break;
                                          ^9
   ------------------
-  |  Branch (401:9): [True: 9, False: 18]
+  |  Branch (401:9): [True: 9, False: 15]
   ------------------
-  402|     18|    if (g_fd == SHIM_INVALID_SOCKET) { wait_for_interrupt(SHIM_READER_IDLE_MS); continue; }
-                                                   ^10
+  402|     15|    if (g_fd == SHIM_INVALID_SOCKET) { wait_for_interrupt(SHIM_READER_IDLE_MS); continue; }
+                                                   ^7
   ------------------
-  |  Branch (402:9): [True: 10, False: 8]
+  |  Branch (402:9): [True: 7, False: 8]
   ------------------
   403|      8|    unsigned char hdr[26];
   404|      8|    if (read_full(g_fd, (char *)hdr, sizeof hdr) != 1) { drop_connection(); continue; }

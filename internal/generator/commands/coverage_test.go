@@ -57,6 +57,33 @@ func TestInternalCommandsCoverage(t *testing.T) {
 	if err := sp.Run(Args{Flags: map[string]string{"input": bad, "output": t.TempDir()}}); err == nil {
 		t.Fatalf("bad png")
 	}
+	// "<input>/icons" is used as the icon directory when it exists (the game's PPD output lays icons
+	// out that way), so the resolved dir must follow the subdirectory instead of the parent.
+	nested := t.TempDir()
+	icons := filepath.Join(nested, "icons")
+	if err := os.MkdirAll(icons, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	copyIcon := func(name string) {
+		src := filepath.Join(repoRoot(), "assets", "icons", name)
+		data, err := os.ReadFile(src)
+		if err != nil {
+			t.Skipf("fixture icon %s: %v", name, err)
+		}
+		if err := os.WriteFile(filepath.Join(icons, name), data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	copyIcon("icon-1024.png")
+	copyIcon("raw.png")
+	copyIcon("codriver.ico")
+	outNested := t.TempDir()
+	if err := sp.Run(Args{Flags: map[string]string{"input": nested, "output": outNested}}); err != nil {
+		t.Fatalf("icons subdirectory: %v", err)
+	}
+	if entries, _ := os.ReadDir(outNested); len(entries) == 0 {
+		t.Fatal("icons subdirectory produced no output")
+	}
 	// ets2/errors.
 	ev, _ := Find("ets2-villages")
 	if err := ev.Run(Args{Flags: map[string]string{"input": filepath.Join(t.TempDir(), "missing")}}); err == nil {

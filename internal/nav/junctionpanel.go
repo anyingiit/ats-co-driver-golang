@@ -19,6 +19,9 @@ package nav
 // can render "no junction here" without guessing.
 
 import (
+	"math"
+	"strconv"
+
 	libsmap "ats-co-driver/internal/libs/map"
 	"ats-co-driver/internal/mapdata"
 )
@@ -78,9 +81,6 @@ func JunctionPanelAt(steps []RouteStep, nextIndex int, toNext float64, showLanes
 	panel := &JunctionPanel{}
 	if showLanes && next.Lanes != nil && len(next.Lanes.Branches) >= 2 {
 		panel.Lanes = LanePlans(next.Lanes, next.Direction)
-		if panel.Lanes == nil {
-			panel.Lanes = []LanePlan{}
-		}
 	}
 	if nextIndex+1 < len(steps) {
 		after := &steps[nextIndex+1]
@@ -217,19 +217,13 @@ func edgeManeuver(p *mapdata.Prefab, desc *mapdata.PrefabDescription, laneInfo m
 	}
 	info := ManeuverInfo{}
 	roundabout := opts.RoundaboutTokens != nil && opts.RoundaboutTokens[p.Token]
-	var dir BranchType
-	var err error
+	dir := BranchTypeForAngle(branch.Angle)
 	if roundabout {
-		dir, err = RoundaboutBranchTypeFromAngle(Radians(branch.Angle))
-	} else {
-		dir, err = BranchTypeFromAngle(Radians(branch.Angle))
-	}
-	if err != nil {
-		return ManeuverInfo{}, false
+		dir = RoundaboutBranchFromType(dir)
 	}
 	info.Direction = dir
 	if roundabout {
-		info.Exit = roundaboutExitNumber(startIdx, endIdx, len(laneInfo))
+		info.Exit = RoundaboutExitIndex(startIdx, endIdx, len(laneInfo))
 		return info, true
 	}
 	if isMergeManeuver(p, laneInfo, startIdx, endIdx, dir) {
@@ -241,14 +235,96 @@ func edgeManeuver(p *mapdata.Prefab, desc *mapdata.PrefabDescription, laneInfo m
 	return info, true
 }
 
+// WireDirection maps an internal BranchType to the P1 wire direction number the
+// web client renders (THROUGH=0, SLIGHT_LEFT=1, LEFT=2, SLIGHT_RIGHT=3,
+// RIGHT=4, SHARP_LEFT=5, SHARP_RIGHT=6, ROUND_BR=21..ROUND_EXIT=29, MERGE=-1,
+// DEPART=-2, ARRIVE=-3). Unknown directions fall back to THROUGH.
+func WireDirection(b BranchType) int {
+	switch b {
+	case TurnStraight:
+		return 0
+	case TurnSlightLeft:
+		return 1
+	case TurnLeft:
+		return 2
+	case TurnSlightRight:
+		return 3
+	case TurnRight:
+		return 4
+	case TurnSharpLeft:
+		return 5
+	case TurnSharpRight:
+		return 6
+	case Depart:
+		return -2
+	case Arrive:
+		return -3
+	case Merge:
+		return -1
+	case RoundBR:
+		return 21
+	case RoundBL:
+		return 22
+	case RoundTR:
+		return 23
+	case RoundTL:
+		return 24
+	case RoundT:
+		return 25
+	case RoundR:
+		return 26
+	case RoundL:
+		return 27
+	case RoundB:
+		return 28
+	}
+	return 0
+}
+
+// BranchTypeForAngle maps a lane branch angle to a maneuver direction. The angle
+// is clamped to ±π first, so the result is always a valid BranchType: lane
+// angles come from the prefab spline walk and are already normalised, and a
+// clamped out-of-range angle must not drop the lane from the panel.
+func BranchTypeForAngle(angle float64) BranchType {
+	if angle > math.Pi {
+		angle = math.Pi
+	}
+	if angle < -math.Pi {
+		angle = -math.Pi
+	}
+	dir, _ := BranchTypeFromAngle(Radians(angle))
+	return dir
+}
+
+// RoundaboutBranchFromType maps a maneuver direction to the matching roundabout
+// branch type (P1 toRoundaboutBranchType). Inputs that are not turns fall back
+// to a bottom-left roundabout branch, like P1's default arm.
+func RoundaboutBranchFromType(d BranchType) BranchType {
+	switch d {
+	case TurnStraight:
+		return RoundT
+	case TurnSlightRight:
+		return RoundTR
+	case TurnSlightLeft:
+		return RoundTL
+	case TurnRight:
+		return RoundR
+	case TurnLeft:
+		return RoundL
+	case TurnSharpRight:
+		return RoundBR
+	}
+	return RoundBL
+}
+
 // isMergeManeuver ports the P1 merge rule: a slight left/right maneuver on a
 // three-node prefab where exactly one other input node reaches the same exit is
 // a merge, not a turn.
 func isMergeManeuver(p *mapdata.Prefab, laneInfo map[int][]libsmap.Lane, startIdx, endIdx int, dir BranchType) bool {
-	if dir != TurnSlightLeft && dir != TurnSlightRight {
+	if len(p.NodeUIDs) != 3 {
 		return false
 	}
-	if len(p.NodeUIDs) != 3 {
+	if dir != TurnSlightLeft && dir != TurnSlightRight {
 		return false
 	}
 	others := 0
@@ -275,11 +351,7 @@ func laneHintForBranches(inputLanes []libsmap.Lane, direction BranchType) *LaneH
 	for _, lane := range inputLanes {
 		var branches []BranchType
 		for _, b := range lane.Branches {
-			dir, err := BranchTypeFromAngle(Radians(b.Angle))
-			if err != nil {
-				continue
-			}
-			branches = append(branches, dir)
+			branches = append(branches, BranchTypeForAngle(b.Angle))
 		}
 		hint.Branches = append(hint.Branches, branches)
 		for _, b := range branches {
@@ -292,10 +364,11 @@ func laneHintForBranches(inputLanes []libsmap.Lane, direction BranchType) *LaneH
 	return hint
 }
 
-// roundaboutExitNumber ports the P1 formula: with the entry and exit node
+// RoundaboutExitIndex ports the P1 formula: with the entry and exit node
 // indices in the rotated prefab node list and n nodes, the exit number is
-// (entry - exit + n) % n, and 0 becomes n. n <= 0 yields 0.
-func roundaboutExitNumber(entryIdx, exitIdx, n int) int {
+// (entry - exit + n) % n, and 0 becomes n (driving the full circle). n <= 0
+// yields 0, so a description without nodes cannot panic.
+func RoundaboutExitIndex(entryIdx, exitIdx, n int) int {
 	if n <= 0 {
 		return 0
 	}
@@ -339,10 +412,12 @@ func EnrichRouteSteps(br *BuiltRoute, lut NodeLUT, md *mapdata.MappedData, opts 
 			Lanes:     m.Lanes,
 		}
 		if m.Exit > 0 {
-			step.Banner = "Exit " + itoa(m.Exit)
+			step.Banner = "Exit " + strconv.Itoa(m.Exit)
 		}
 		if p, ok := lut[route[m.RouteIndex]]; ok {
-			step.LonLat = ToLngLatGame(GameXZ{X: p.X, Y: p.Y}, MapUSA)
+			// Same convention as BuiltRoute.Points: LonLat carries the graph x/z
+			// (game) coordinates; the server converts them for the wire.
+			step.LonLat = LngLat{Lng: p.X, Lat: p.Y}
 		}
 		steps = append(steps, step)
 	}
@@ -351,19 +426,4 @@ func EnrichRouteSteps(br *BuiltRoute, lut NodeLUT, md *mapdata.MappedData, opts 
 		steps[i].Then = steps[i+1].Direction
 	}
 	br.Steps = steps
-}
-
-// itoa renders a small non-negative int without importing strconv.
-func itoa(v int) string {
-	if v == 0 {
-		return "0"
-	}
-	var b [8]byte
-	i := len(b)
-	for v > 0 {
-		i--
-		b[i] = byte('0' + v%10)
-		v /= 10
-	}
-	return string(b[i:])
 }

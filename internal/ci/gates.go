@@ -194,6 +194,60 @@ func runRedBaseline(c *Cmd, args []string) int {
 	return ExitFail
 }
 
+// mergeCoverProfiles unions every profile in dir by max hit count, ignoring
+// malformed lines (mirrors the shell's block merge).
+func mergeCoverProfiles(c *Cmd, dir string) map[string][2]int {
+	blocks := map[string][2]int{}
+	for _, name := range c.ListDirNames(dir) {
+		if !strings.HasSuffix(name, ".out") {
+			continue
+		}
+		b, ok := c.TryReadFile(filepath.Join(dir, name))
+		if !ok {
+			continue
+		}
+		for _, line := range strings.Split(string(b), "\n") {
+			line = strings.TrimSpace(line)
+			if line == "" || strings.HasPrefix(line, "mode:") {
+				continue
+			}
+			parts := splitNFromRight(line, " ", 2)
+			if len(parts) != 3 {
+				continue
+			}
+			n, err1 := strconv.Atoi(parts[1])
+			cnt, err2 := strconv.Atoi(parts[2])
+			if err1 != nil || err2 != nil {
+				continue
+			}
+			old, ok := blocks[parts[0]]
+			if !ok || cnt > old[1] {
+				blocks[parts[0]] = [2]int{n, cnt}
+			}
+		}
+	}
+	return blocks
+}
+
+// gapRow is one package's coverage shortfall.
+type gapRow struct {
+	pkg                                                                                                       string
+	statements, covered, uncovered, blocks, blocksCovered, blocksUncovered, functions, funcsCovered, funcsUnc int
+	profile                                                                                                   bool
+}
+
+// gapRowLess orders coverage gaps: most uncovered statements first, then most
+// uncovered blocks, then package name.
+func gapRowLess(a, b gapRow) bool {
+	if a.uncovered != b.uncovered {
+		return a.uncovered > b.uncovered
+	}
+	if a.blocksUncovered != b.blocksUncovered {
+		return a.blocksUncovered > b.blocksUncovered
+	}
+	return a.pkg < b.pkg
+}
+
 // runGateCoverage ports tests/scripts/gate-coverage.sh (legacy P4 gate).
 func runGateCoverage(c *Cmd, args []string) int {
 	reportDir := filepath.Join(c.Root, "tests", "reports")
@@ -259,33 +313,7 @@ func runGateCoverage(c *Cmd, args []string) int {
 			testRC = 1
 		}
 	}
-	blocks := map[string][2]int{}
-	for _, name := range c.ListDirNames(parts) {
-		if !strings.HasSuffix(name, ".out") {
-			continue
-		}
-		if b, ok := c.TryReadFile(filepath.Join(parts, name)); ok {
-			for _, line := range strings.Split(string(b), "\n") {
-				line = strings.TrimSpace(line)
-				if line == "" || strings.HasPrefix(line, "mode:") {
-					continue
-				}
-				p2 := splitNFromRight(line, " ", 2)
-				if len(p2) != 3 {
-					continue
-				}
-				n, err1 := strconv.Atoi(p2[1])
-				cnt, err2 := strconv.Atoi(p2[2])
-				if err1 != nil || err2 != nil {
-					continue
-				}
-				old, ok := blocks[p2[0]]
-				if !ok || cnt > old[1] {
-					blocks[p2[0]] = [2]int{n, cnt}
-				}
-			}
-		}
-	}
+	blocks := mergeCoverProfiles(c, parts)
 	var mergedBuilder strings.Builder
 	mergedBuilder.WriteString("mode: atomic\n")
 	keys := make([]string, 0, len(blocks))
@@ -361,16 +389,11 @@ func gateCoverageReport(c *Cmd, reportDir, merged string, strict bool, coreRC in
 			if line == "" || strings.HasPrefix(line, "mode:") {
 				continue
 			}
-			p2 := splitNFromRight(line, " ", 2)
-			if len(p2) != 3 {
+			loc, n, cnt, okLine := parseCoverLine(line)
+			if !okLine {
 				continue
 			}
-			n, err1 := strconv.Atoi(p2[1])
-			cnt, err2 := strconv.Atoi(p2[2])
-			if err1 != nil || err2 != nil {
-				continue
-			}
-			f, info, okCut := strings.Cut(p2[0], ":")
+			f, info, okCut := strings.Cut(loc, ":")
 			if !okCut {
 				continue
 			}
@@ -475,11 +498,7 @@ func gateCoverageReport(c *Cmd, reportDir, merged string, strict bool, coreRC in
 	}
 	for _, f := range fileOrder {
 		v := perFile[f]
-		d, okd := pkgs[filepath.Dir(f)]
-		if !okd {
-			d = &coverageFileStat{}
-			pkgs[filepath.Dir(f)] = d
-		}
+		d := pkgs[filepath.Dir(f)]
 		d.Statements += v.Statements
 		d.Covered += v.Covered
 		d.Blocks += v.Blocks
@@ -523,11 +542,6 @@ func gateCoverageReport(c *Cmd, reportDir, merged string, strict bool, coreRC in
 	if funcTotal > 0 {
 		funcPct = 100.0 * float64(funcCov) / float64(funcTotal)
 	}
-	type gapRow struct {
-		pkg                                                                                                       string
-		statements, covered, uncovered, blocks, blocksCovered, blocksUncovered, functions, funcsCovered, funcsUnc int
-		profile                                                                                                   bool
-	}
 	var gapRows []gapRow
 	for p, d := range pkgs {
 		covered := d.Covered + d.ExemptStatements
@@ -551,15 +565,7 @@ func gateCoverageReport(c *Cmd, reportDir, merged string, strict bool, coreRC in
 				functions: ftotal, funcsCovered: fcov, funcsUnc: ftotal - fcov, profile: perFileHas(perFile, p)})
 		}
 	}
-	sort.SliceStable(gapRows, func(i, j int) bool {
-		if gapRows[i].uncovered != gapRows[j].uncovered {
-			return gapRows[i].uncovered > gapRows[j].uncovered
-		}
-		if gapRows[i].blocksUncovered != gapRows[j].blocksUncovered {
-			return gapRows[i].blocksUncovered > gapRows[j].blocksUncovered
-		}
-		return gapRows[i].pkg < gapRows[j].pkg
-	})
+	sort.SliceStable(gapRows, func(i, j int) bool { return gapRowLess(gapRows[i], gapRows[j]) })
 	var issues []any
 	if coreRC != 0 {
 		issues = append(issues, fmtSprintf("core tests rc=%d (see p4-coverage.txt)", coreRC))

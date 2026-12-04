@@ -1,5 +1,5 @@
 libs 0
-navigation 1
+navigation 0
 parser 0
 generator 0
 app 0
@@ -9,5 +9,5 @@ web 0
 map 0
 build 0
 integration 0
-internal 1
+internal 0
 cmd 0

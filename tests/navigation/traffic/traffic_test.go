@@ -326,6 +326,17 @@ func TestDescriptionWithoutNodesHasNoIcons(t *testing.T) {
 	}
 }
 
+func TestRouteNodesNotInPrefabHaveNoIcons(t *testing.T) {
+	// The prefab's node uids are not the route nodes: the entry/exit indices
+	// cannot be resolved, so the prefab contributes nothing.
+	f := newFixture(chained(semCurve(0)), []mapdata.DescSemaphore{sem(0, 0, 0)}, nil)
+	f.prefab.ShowSemaphores = true
+	f.prefab.NodeUIDs = []uint64{0xAAAA, 0xBBBB}
+	if got := f.icons(t); len(got) != 0 {
+		t.Fatalf("unknown route nodes: got %+v", got)
+	}
+}
+
 func TestOriginNodeIndexOutOfRangeHasNoIcons(t *testing.T) {
 	f := newFixture(chained(semCurve(0)), []mapdata.DescSemaphore{sem(0, 0, 0)}, nil)
 	f.prefab.ShowSemaphores = true

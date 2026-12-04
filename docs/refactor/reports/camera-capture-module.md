@@ -127,8 +127,10 @@ same capture path and the same window.
 internal/capture/{doc,types,ring,encode,backend,manager}.go(+6 test files)
 internal/sys/capture.go                    ScreenCapture port
 internal/sys/capture_darwin.go             ScreenCaptureKit adapter (darwin && cgo)
-internal/sys/capture_darwin_seams.go       cgo entry points behind injectable seams
+internal/sys/capture_bridge_seams_darwin.go cgo entry points behind injectable seams
 internal/sys/capture_bridge.h/.m           Objective-C ScreenCaptureKit bridge
+internal/sys/capture_bridge_convert.go     cgo-free bridge branches (error mapping, conversion)
+internal/sys/capture_bridge_darwin.go      bridge helpers wired to the cgo seams
 internal/sys/capture_other.go              non-darwin stub
 internal/sys/capture_errors.go             port sentinels
 internal/server/camera/{doc,camera,stream}.go + README.md + coverage test

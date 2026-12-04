@@ -1,9 +1,9 @@
 # P6 coverage gaps (generated)
 
-- ok: False
-- statements: 17233/17669 (97.53%)
-- functions: 1764/1793 (98.38%)
-- blocks: 11178/11494 (97.25%)
+- ok: True
+- statements: 17884/17884 (100.0%)
+- functions: 1835/1835 (100.0%)
+- blocks: 11648/11658 (99.91%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 | internal/assets | 45 | 45 | 100.00 | 100.00 |
 | internal/build | 742 | 742 | 100.00 | 100.00 |
 | internal/capture | 308 | 308 | 100.00 | 98.91 |
-| internal/ci | 2792 | 2691 | 96.38 | 95.26 |
+| internal/ci | 2889 | 2889 | 100.00 | 100.00 |
 | internal/cli | 103 | 103 | 100.00 | 100.00 |
 | internal/generator/cli | 54 | 54 | 100.00 | 100.00 |
 | internal/generator/commands | 178 | 178 | 100.00 | 100.00 |
@@ -22,7 +22,7 @@
 | internal/generator/roundabouts | 78 | 78 | 100.00 | 100.00 |
 | internal/generator/serialize | 57 | 57 | 100.00 | 100.00 |
 | internal/generator/spritesheet | 82 | 82 | 100.00 | 100.00 |
-| internal/launcher | 903 | 901 | 99.78 | 99.21 |
+| internal/launcher | 903 | 903 | 100.00 | 99.37 |
 | internal/libs/base | 199 | 199 | 100.00 | 100.00 |
 | internal/libs/geom | 105 | 105 | 100.00 | 100.00 |
 | internal/libs/ioutil | 57 | 57 | 100.00 | 100.00 |
@@ -30,8 +30,8 @@
 | internal/libs/map | 554 | 554 | 100.00 | 100.00 |
 | internal/libs/proj | 48 | 48 | 100.00 | 100.00 |
 | internal/libs/rtree | 32 | 32 | 100.00 | 100.00 |
-| internal/mapdata | 494 | 493 | 99.80 | 99.71 |
-| internal/nav | 1316 | 992 | 75.38 | 75.61 |
+| internal/mapdata | 494 | 494 | 100.00 | 100.00 |
+| internal/nav | 1334 | 1334 | 100.00 | 100.00 |
 | internal/parser/binary | 28 | 28 | 100.00 | 100.00 |
 | internal/parser/cli | 40 | 40 | 100.00 | 100.00 |
 | internal/parser/def | 1950 | 1950 | 100.00 | 100.00 |
@@ -51,11 +51,11 @@
 | internal/protocol | 71 | 71 | 100.00 | 100.00 |
 | internal/server/camera | 171 | 171 | 100.00 | 100.00 |
 | internal/server/controls | 60 | 60 | 100.00 | 100.00 |
-| internal/server/dashboard | 2015 | 2015 | 100.00 | 100.00 |
+| internal/server/dashboard | 2101 | 2101 | 100.00 | 100.00 |
 | internal/server/persistence | 223 | 223 | 100.00 | 100.00 |
 | internal/server/routing | 100 | 100 | 100.00 | 100.00 |
 | internal/server/suggest | 76 | 76 | 100.00 | 100.00 |
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
 | internal/server/voice | 29 | 29 | 100.00 | 100.00 |
-| internal/sys | 347 | 339 | 97.69 | 97.60 |
+| internal/sys | 361 | 361 | 100.00 | 100.00 |

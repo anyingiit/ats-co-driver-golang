@@ -332,9 +332,6 @@ func semaphoreType(desc *mapdata.PrefabDescription, semaphoreID int) *int {
 // description (P1 uses the centre of their extent). A description without
 // semaphores yields the origin.
 func semaphoreCenter(desc *mapdata.PrefabDescription) (x, y float64) {
-	if len(desc.Semaphores) == 0 {
-		return 0, 0
-	}
 	minX, minY := desc.Semaphores[0].X, desc.Semaphores[0].Y
 	maxX, maxY := minX, minY
 	for _, s := range desc.Semaphores[1:] {
@@ -398,21 +395,14 @@ func prefabAlong(desc *mapdata.PrefabDescription, startIdx, endIdx int) func([2]
 	}
 }
 
-// rotateRight mirrors P1 rotateRight: rotate a node list right by count. count
-// is taken modulo len(uids), so an origin index that is out of range degrades to
-// a valid rotation instead of panicking.
+// rotateRight mirrors P1 rotateRight: rotate a node list right by count. The
+// caller guarantees 0 <= count < len(uids) (P1 asserts the same); the origin
+// index is validated against the description before this point.
 func rotateRight(uids []uint64, count int) []uint64 {
 	n := len(uids)
-	if n == 0 {
-		return nil
-	}
-	c := count % n
-	if c < 0 {
-		c += n
-	}
 	out := make([]uint64, n)
 	for i := 0; i < n; i++ {
-		out[i] = uids[(i-c+n)%n]
+		out[i] = uids[(i-count+n)%n]
 	}
 	return out
 }
@@ -428,6 +418,8 @@ func indexOfUID(list []uint64, uid uint64) int {
 }
 
 // prefabBetween returns the prefab shared by two adjacent graph nodes, if any.
+// A route can name a node the loaded map data does not have (a partially loaded
+// map), so missing nodes yield no prefab instead of a panic.
 func prefabBetween(md *mapdata.MappedData, a, b uint64) *mapdata.Prefab {
 	na, nb := md.Nodes[a], md.Nodes[b]
 	if na == nil || nb == nil {

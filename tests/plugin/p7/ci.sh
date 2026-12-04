@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
-# P7-E CI: build SDK host, run real-plugin host/replay (if game data present),
-# B2 shim host, trace replay. Target: GitHub macos-13 (x86_64) runner.
-set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"; cd "$ROOT"
-go build -o tests/plugin/bin/plugin-sidecar ./cmd/plugin-sidecar
-bash plugin-shim/build.sh >/dev/null
-echo "[p7] host build"
-bash tests/plugin/p7/host/build.sh
-echo "[p7] go tests (real-plugin tests skip if game not installed; P7_REAL_PLUGIN overrides)"
-go test -v ./tests/plugin/p7/
-echo "[p7] OK"
+# tests/plugin/p7/ci.sh - P7 plugin host CI lane.
+# Thin wrapper: the implementation lives in cmd/codriver-ci (Go).
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Walk up to the module root so wrappers work from any nesting depth.
+while [ ! -f "$ROOT/go.mod" ] && [ "$ROOT" != "/" ]; do ROOT="$(dirname "$ROOT")"; done
+cd "$ROOT"
+exec "$(go env GOROOT)/bin/go" run ./cmd/codriver-ci p7-ci "$@"

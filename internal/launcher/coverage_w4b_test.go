@@ -205,9 +205,16 @@ func TestLauncherRemainingBranches(t *testing.T) {
 		t.Fatal(err)
 	}
 	_ = os.WriteFile(prof, []byte("SiiNunit"), 0o000)
+	_ = os.Chmod(prof, 0o000)
 	l.cfg.Home = t.TempDir()
-	if _, _, _, err := l.patchControls(gameDocs); err != nil {
-		t.Fatalf("patch controls: %v", err)
+	// REQ-LAUNCH-PLUGIN-009: an unreadable controls file must be logged and swallowed, and the
+	// report must be zeroed, so the start is never blocked by the controls patch step.
+	fixed, profiles, skipped, err := l.patchControls(gameDocs)
+	if err != nil {
+		t.Fatalf("patch controls must not fail the start: %v", err)
+	}
+	if fixed != 0 || profiles != 0 || skipped != "" {
+		t.Fatalf("failed patch must report zeroes, got fixed=%d profiles=%d skipped=%q", fixed, profiles, skipped)
 	}
 	_ = os.Chmod(prof, 0o644)
 	// rememberPlugin error: unknown runtime can't resolve install path.

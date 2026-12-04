@@ -49,7 +49,13 @@ type activeRoute struct {
 	stops       []*destination
 	stopEnd     []int
 	traffic     []trafficItem
-	destination *destination
+	// icons is the traffic-light/stop-sign awareness data of the route
+	// (REQ-NAV-022); tripPlanLocked projects it onto trafficItem.
+	icons []nav.TrafficIcon
+	// junctionRoundabouts is the roundabout prefab-token set used to derive the
+	// junction panel of this route (REQ-NAV-023).
+	junctionRoundabouts map[string]bool
+	destination         *destination
 	line        [][2]float64
 	lineMetres  float64
 	physPerLine float64
@@ -504,6 +510,12 @@ func (l *legacyState) routeBetween(from, to uint64) (*nav.BuiltRoute, error) {
 		br, _, err := nav.GenerateRoutes(key, graph, lut, enabled)
 		if err == nil && br.Success() {
 			out := br
+			// Derive the junction maneuvers (direction/exit/lane hint/then) so
+			// the dashboard can render the junction panel (REQ-NAV-023).
+			if l.world != nil && l.world.mapData != nil {
+				nav.EnrichRouteSteps(&out, l.world.lut, l.world.mapData,
+					nav.JunctionOptions{RoundaboutTokens: l.world.roundaboutTokens})
+			}
 			return &out, nil
 		}
 	}
@@ -614,23 +626,35 @@ func (l *legacyState) buildRoute(startNode uint64, stopsList []*destination) (*a
 		return nil, errors.New("No route found")
 	}
 	r := &activeRoute{stops: used, destination: used[len(used)-1], createdAt: time.Now().UnixMilli()}
+	r.junctionRoundabouts = l.world.roundaboutTokens
 	for _, lg := range legs {
 		r.distance += lg.br.Distance
 		r.duration += lg.br.Duration
+		lineStart := len(r.line)
 		for _, p := range lg.br.Points {
 			// nav BuiltRoute points carry graph x/z (game coordinates).
 			r.line = append(r.line, toLngLat(p.Lng, p.Lat))
 		}
+		// Traffic lights and stop signs of this leg (REQ-NAV-022). There is one
+		// route line point per route node, so a node index maps 1:1 onto a line
+		// index once the leg offset is added.
+		l.appendTrafficIcons(r, lg.br, lineStart)
 		for _, step := range lg.br.Steps {
 			r.stepStart = append(r.stepStart, len(r.line)-1)
-			r.steps = append(r.steps, map[string]any{
+			stepMap := map[string]any{
 				"direction": strconv.Itoa(int(step.Direction)),
 				"banner":    step.Banner,
 				"lngLat":    func() []float64 { ll := toLngLat(step.LonLat.Lng, step.LonLat.Lat); return []float64{ll[0], ll[1]} }(),
 				"distance":  step.Distance,
 				"duration":  step.Duration,
 				"exit":      step.Exit,
-			})
+			}
+			if step.Lanes != nil {
+				// Raw lane hint for the junction panel; routeForClient projects it.
+				stepMap["lanes"] = step.Lanes
+				stepMap["laneHint"] = laneHintWire(step.Lanes, step.Direction)
+			}
+			r.steps = append(r.steps, stepMap)
 		}
 		r.stopEnd = append(r.stopEnd, len(r.line)-1)
 	}
@@ -653,6 +677,126 @@ func (l *legacyState) buildRoute(startNode uint64, stopsList []*destination) (*a
 		l.srv.Hub.Broadcast(map[string]any{"type": "notice", "text": "Can't reach " + strings.Join(skipped, ", ") + ", skipped"})
 	}
 	return r, nil
+}
+
+// appendTrafficIcons resolves the traffic lights and stop signs of one route
+// leg and appends them to the route's traffic list (REQ-NAV-022).
+//
+// Each icon keeps the along-route distance the nav package computed (game units)
+// so the UI can say "traffic light in 120 m"; the list index used by the trip
+// planner is the nearest route line position of the icon, which is what the
+// legacy lightWait/stopSignWait estimate counts.
+func (l *legacyState) appendTrafficIcons(r *activeRoute, br *nav.BuiltRoute, lineStart int) {
+	if l.world == nil || l.world.mapData == nil || br == nil {
+		return
+	}
+	icons := nav.TrafficIconsOnRoute(br.Lookup.NodeUIDsFlat, l.world.lut, l.world.mapData)
+	if len(icons) == 0 {
+		return
+	}
+	r.icons = append(r.icons, icons...)
+	for _, icon := range icons {
+		idx := lineStart + icon.RouteIndex
+		if idx < 0 || idx > len(r.line) {
+			idx = lineStart
+		}
+		r.traffic = append(r.traffic, trafficItem{Idx: idx, Type: string(icon.Type)})
+	}
+}
+
+// trafficAheadLocked answers "is there a traffic light ahead of me" for the
+// current position (REQ-NAV-022): how far the next light is, whether it is within
+// the look-ahead horizon, and how many lights were already passed.
+func (l *legacyState) trafficAheadLocked(prog *progressInfo) (any, bool) {
+	if l.route == nil || len(l.route.icons) == 0 || prog == nil {
+		return nil, false
+	}
+	// prog.nearestIndex is a route line index; icons carry a game-unit distance
+	// along the route, and the line is the same polyline (one point per node).
+	along := 0.0
+	if prog.nearestIndex >= 0 && prog.nearestIndex < len(l.route.cum) {
+		along = l.route.cum[prog.nearestIndex] / math.Max(l.route.physPerLine, 1e-9)
+	}
+	return nav.TrafficAheadOf(l.route.icons, along, nav.TrafficDefaultHorizon), true
+}
+
+// junctionPanelLocked builds the junction panel of the upcoming maneuver from
+// the route steps and the traffic-light data (REQ-NAV-023). It returns nil when
+// the route has no upcoming maneuver or the settings hide the panel.
+func (l *legacyState) junctionPanelLocked() any {
+	if l.route == nil {
+		return nil
+	}
+	prog := l.routeProgressLocked()
+	if prog == nil {
+		return nil
+	}
+	steps := l.routeStepsLocked()
+	showLanes := boolVal(mapVal(l.settings["junction"])["lanes"])
+	if _, ok := mapVal(l.settings["junction"])["lanes"]; !ok {
+		showLanes = true
+	}
+	// prog.next is always a valid step index (routeProgressLocked falls back to
+	// the last step); a nil panel means the route has no junction content left to
+	// show. The explicit nil keeps the returned interface untyped, so callers can
+	// test it with == nil.
+	panel := nav.JunctionPanelAt(steps, prog.next, prog.toNext, showLanes)
+	if panel == nil {
+		return nil
+	}
+	return panel
+}
+
+// routeStepsLocked rebuilds the typed route steps the nav junction helpers take
+// from the wire step maps kept for the client.
+func (l *legacyState) routeStepsLocked() []nav.RouteStep {
+	out := make([]nav.RouteStep, 0, len(l.route.steps))
+	for _, s := range l.route.steps {
+		dir := 0
+		if v, ok := s["direction"].(string); ok {
+			if n, err := strconv.Atoi(v); err == nil {
+				dir = n
+			}
+		}
+		out = append(out, nav.RouteStep{
+			Direction: nav.BranchType(dir),
+			Exit:      int(numVal(s["exit"])),
+			Distance:  numVal(s["distance"]),
+			Lanes:     laneHintFromStep(s),
+		})
+	}
+	return out
+}
+
+// laneHintWire projects a lane hint into the P1 wire shape the web client
+// renders ({lanes:[{branches:[...],activeBranch}], active}).
+func laneHintWire(hint *nav.LaneHint, direction nav.BranchType) any {
+	plans := nav.LanePlans(hint, direction)
+	if plans == nil {
+		return nil
+	}
+	lanes := make([]map[string]any, 0, len(plans))
+	for _, plan := range plans {
+		branches := make([]any, 0, len(plan.Branches))
+		for _, b := range plan.Branches {
+			branches = append(branches, nav.WireDirection(b))
+		}
+		lane := map[string]any{"branches": branches, "active": plan.ActiveBranch}
+		if plan.ActiveBranch != nil {
+			lane["activeBranch"] = nav.WireDirection(*plan.ActiveBranch)
+		}
+		lanes = append(lanes, lane)
+	}
+	return map[string]any{"lanes": lanes, "active": hint.Active}
+}
+
+// laneHintFromStep decodes the lane hint a step carries for the junction panel.
+func laneHintFromStep(s map[string]any) *nav.LaneHint {
+	raw, ok := s["lanes"].(*nav.LaneHint)
+	if !ok {
+		return nil
+	}
+	return raw
 }
 
 func lastNodeUID(br *nav.BuiltRoute) uint64 {
@@ -1247,7 +1391,7 @@ func (l *legacyState) navLocked() any {
 	if prog.next+1 < len(l.route.steps) {
 		after = l.route.steps[prog.next+1]
 	}
-	return map[string]any{
+	out := map[string]any{
 		"remaining":     prog.remaining * mapScale,
 		"eta":           prog.eta * mapScale,
 		"next":          next,
@@ -1258,6 +1402,13 @@ func (l *legacyState) navLocked() any {
 		"progressIndex": prog.nearestIndex,
 		"progress":      prog.progress,
 	}
+	if panel := l.junctionPanelLocked(); panel != nil {
+		out["junctionPanel"] = panel
+	}
+	if ahead, ok := l.trafficAheadLocked(prog); ok {
+		out["trafficAhead"] = ahead
+	}
+	return out
 }
 
 func (l *legacyState) jobProgressLocked() any {
@@ -1334,7 +1485,41 @@ func (l *legacyState) routeForClient() any {
 		"steps":       r.steps,
 		"distance":    r.distance * mapScale,
 		"duration":    r.duration * mapScale,
+		"traffic":     trafficWire(r),
 	}
+}
+
+// trafficWire projects the route's traffic icons for the client (REQ-NAV-022).
+// Each icon keeps its kind so a parity light (P1 showSemaphores rule) and a
+// signal-type light (game semaphore type 2/9) stay distinguishable, and carries
+// the along-route distance to the icon and to its stop line (game units).
+func trafficWire(r *activeRoute) []map[string]any {
+	if r == nil || len(r.icons) == 0 {
+		return []map[string]any{}
+	}
+	out := make([]map[string]any, 0, len(r.icons))
+	for _, icon := range r.icons {
+		w := map[string]any{
+			"type":           string(icon.Type),
+			"kind":           string(icon.Kind),
+			"lngLat":         []float64{icon.LngLat.Lng, icon.LngLat.Lat},
+			"stopLineLngLat": []float64{icon.StopLineLngLat.Lng, icon.StopLineLngLat.Lat},
+			"along":          icon.Along * mapScale,
+			"stopLineAlong":  icon.StopLineAlong * mapScale,
+			"showSemaphores": icon.ShowSemaphores,
+		}
+		if icon.PrefabToken != "" {
+			w["prefabToken"] = icon.PrefabToken
+		}
+		if icon.SemaphoreType != nil {
+			w["semaphoreType"] = *icon.SemaphoreType
+		}
+		if icon.Rule != "" {
+			w["rule"] = icon.Rule
+		}
+		out = append(out, w)
+	}
+	return out
 }
 
 // ---- suggestions / needs loop -----------------------------------------

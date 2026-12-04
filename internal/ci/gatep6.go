@@ -23,6 +23,28 @@ type gateP6State struct {
 	tmp    string
 }
 
+// setGate records one gate verdict and prints its PASS/FAIL line.
+func setGate(c *Cmd, st *gateP6State, key string, ok bool) {
+	if ok {
+		st.gates[key] = "pass"
+		c.PL("  PASS")
+		return
+	}
+	st.gates[key] = "fail"
+	c.PL("  FAIL")
+}
+
+// setGateLog is setGate for gates whose FAIL line points at the log file.
+func setGateLog(c *Cmd, st *gateP6State, key string, ok bool) {
+	if ok {
+		st.gates[key] = "pass"
+		c.PL("  PASS")
+		return
+	}
+	st.gates[key] = "fail"
+	c.PL("  FAIL (see log)")
+}
+
 // runGateP6 ports tests/scripts/gate-p6.sh.
 func runGateP6(c *Cmd, args []string) int {
 	reportDir := filepath.Join(c.Root, "tests", "reports")
@@ -116,13 +138,7 @@ func runGateP6(c *Cmd, args []string) int {
 				ok = false
 			}
 		}
-		if ok {
-			st.gates["G1"] = "pass"
-			say("  PASS")
-		} else {
-			st.gates["G1"] = "fail"
-			say("  FAIL (see log)")
-		}
+		setGateLog(c, st, "G1", ok)
 	}
 	// G2 full tests
 	say("[G2] full test suite")
@@ -175,13 +191,7 @@ func runGateP6(c *Cmd, args []string) int {
 	} else if st.cov {
 		code := runCoverageP6(c, []string{"--collect-host", "--strict", "--json", filepath.Join(reportDir, "p6-coverage.json"),
 			"--out-dir", filepath.Join(reportDir, "p6-coverage")})
-		if code == ExitOK {
-			st.gates["G4"] = "pass"
-			say("  PASS")
-		} else {
-			st.gates["G4"] = "fail"
-			say("  FAIL")
-		}
+		setGate(c, st, "G4", code == ExitOK)
 	} else if c.IsFile(filepath.Join(reportDir, "p6-coverage.json")) {
 		passed := false
 		if b, ok := c.TryReadFile(filepath.Join(reportDir, "p6-coverage.json")); ok {
@@ -206,13 +216,7 @@ func runGateP6(c *Cmd, args []string) int {
 		say("  skipped")
 	} else {
 		code := runAuditArchitecture(c, []string{"--json", filepath.Join(reportDir, "p6-arch-audit.json")})
-		if code == ExitOK {
-			st.gates["G5"] = "pass"
-			say("  PASS")
-		} else {
-			st.gates["G5"] = "fail"
-			say("  FAIL")
-		}
+		setGate(c, st, "G5", code == ExitOK)
 	}
 	// G6 P5 ledger behaviour
 	say("[G6] P5 final ledger/approvals (G6 behavior handoff)")
@@ -220,13 +224,7 @@ func runGateP6(c *Cmd, args []string) int {
 		say("  skipped")
 	} else {
 		code := runCheckP5Ledger(c, []string{"--repo", mainRepo, "--json", filepath.Join(reportDir, "p6-p5-ledger-check.json")})
-		if code == ExitOK {
-			st.gates["G6"] = "pass"
-			say("  PASS")
-		} else {
-			st.gates["G6"] = "fail"
-			say("  FAIL")
-		}
+		setGate(c, st, "G6", code == ExitOK)
 	}
 	// G7 plugin + installer
 	say("[G7] plugin + installer")
@@ -269,13 +267,7 @@ func runGateP6(c *Cmd, args []string) int {
 		docCheck := Obj("schema", "p6/docs-check/v1", "required", len(need), "missing", missing, "ok", len(missing) == 0)
 		c.WriteJSON(filepath.Join(c.Root, "tests/reports/p6-docs-check.json"), docCheck, 2)
 		c.AppendFile(logPath, string(MarshalPyJSON(Obj("required", len(need), "missing", missing), -1))+"\n")
-		if len(missing) == 0 {
-			st.gates["G8"] = "pass"
-			say("  PASS")
-		} else {
-			st.gates["G8"] = "fail"
-			say("  FAIL")
-		}
+		setGate(c, st, "G8", len(missing) == 0)
 	}
 	// G9 reproducibility + P7 handoff
 	say("[G9] reproducible build + handoff")
@@ -298,13 +290,7 @@ func runGateP6(c *Cmd, args []string) int {
 		handoff.Set("ok", asBool(mustGet(handoff, "repro_equal")) && asBool(mustGet(handoff, "help_ok")))
 		c.WriteJSON(filepath.Join(reportDir, "p6-handoff.json"), handoff, 2)
 		c.AppendFile(logPath, string(MarshalPyJSON(handoff, -1))+"\n")
-		if asBool(mustGet(handoff, "ok")) {
-			st.gates["G9"] = "pass"
-			say("  PASS")
-		} else {
-			st.gates["G9"] = "fail"
-			say("  FAIL")
-		}
+		setGate(c, st, "G9", asBool(mustGet(handoff, "ok")))
 	}
 	// G10 report
 	say("[G10] report")

@@ -1,6 +1,6 @@
 {
   "schema": "p6-gate/v1",
-  "generated": "2026-12-03T23:52:16.660302+00:00",
+  "generated": "2026-12-04T01:10:31.035774+00:00",
   "mode": "report-only",
   "with_race": false,
   "with_coverage": false,
@@ -20,7 +20,7 @@
   "main_repo": "/Users/user_laptop/Workspace/ats-co-driver",
   "perf": {
     "schema": "p6/perf/v1",
-    "version_wall_ms": 242.82,
+    "version_wall_ms": 182.65,
     "budget_ms": 2000,
     "ok": true
   },
@@ -31,10 +31,10 @@
     "packages": [
       {
         "package": "cmd/ats-co-driver",
-        "statements": 276,
-        "covered": 276,
+        "statements": 312,
+        "covered": 312,
         "pct": 100.0,
-        "blocksPct": 98.95
+        "blocksPct": 99.07
       },
       {
         "package": "internal/app/server",
@@ -54,6 +54,20 @@
         "package": "internal/build",
         "statements": 742,
         "covered": 742,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
+        "package": "internal/capture",
+        "statements": 308,
+        "covered": 308,
+        "pct": 100.0,
+        "blocksPct": 98.91
+      },
+      {
+        "package": "internal/ci",
+        "statements": 2889,
+        "covered": 2889,
         "pct": 100.0,
         "blocksPct": 100.0
       },
@@ -178,15 +192,15 @@
       },
       {
         "package": "internal/mapdata",
-        "statements": 482,
-        "covered": 482,
+        "statements": 494,
+        "covered": 494,
         "pct": 100.0,
         "blocksPct": 100.0
       },
       {
         "package": "internal/nav",
-        "statements": 992,
-        "covered": 992,
+        "statements": 1334,
+        "covered": 1334,
         "pct": 100.0,
         "blocksPct": 100.0
       },
@@ -310,6 +324,13 @@
         "blocksPct": 100.0
       },
       {
+        "package": "internal/server/camera",
+        "statements": 171,
+        "covered": 171,
+        "pct": 100.0,
+        "blocksPct": 100.0
+      },
+      {
         "package": "internal/server/controls",
         "statements": 60,
         "covered": 60,
@@ -318,8 +339,8 @@
       },
       {
         "package": "internal/server/dashboard",
-        "statements": 2009,
-        "covered": 2009,
+        "statements": 2101,
+        "covered": 2101,
         "pct": 100.0,
         "blocksPct": 100.0
       },
@@ -335,7 +356,7 @@
         "statements": 100,
         "covered": 100,
         "pct": 100.0,
-        "blocksPct": 100.0
+        "blocksPct": 98.41
       },
       {
         "package": "internal/server/suggest",
@@ -367,8 +388,8 @@
       },
       {
         "package": "internal/sys",
-        "statements": 176,
-        "covered": 176,
+        "statements": 361,
+        "covered": 361,
         "pct": 100.0,
         "blocksPct": 100.0
       }
@@ -428,27 +449,27 @@
         "rc": 0
       }
     ],
-    "testPackages": 42,
+    "testPackages": 46,
     "inputs": [
-      "tests/reports/p6-coverage/host"
+      "/Users/user_laptop/Workspace/ats-co-driver-golang/tests/reports/p6-coverage/host"
     ],
     "profiles": 13,
     "covdataDirs": 0,
-    "blocksProfile": 9176,
+    "blocksProfile": 11658,
     "statements": {
-      "covered": 13849,
-      "total": 13849,
+      "covered": 17884,
+      "total": 17884,
       "pct": 100.0
     },
     "functions": {
-      "covered": 1518,
-      "total": 1518,
+      "covered": 1835,
+      "total": 1835,
       "pct": 100.0
     },
     "blocks": {
-      "covered": 9168,
-      "total": 9176,
-      "pct": 99.9128
+      "covered": 11647,
+      "total": 11658,
+      "pct": 99.9056
     },
     "errors": [],
     "uncoveredFunctions": [],
@@ -456,7 +477,7 @@
   },
   "arch": {
     "schema": "p6/arch-audit/v1",
-    "files": 209,
+    "files": 218,
     "violations": [],
     "ok": true
   },
@@ -491,8 +512,8 @@
   "handoff": {
     "schema": "p6/handoff/v1",
     "binary": "repro1",
-    "repro_sha": "818ebf17d5b7f9fe49a153bb96b25cb96aa01ae640735c595b50a6630d7fccd0",
-    "repro_sha2": "818ebf17d5b7f9fe49a153bb96b25cb96aa01ae640735c595b50a6630d7fccd0",
+    "repro_sha": "9f040b29ad5d54853dee72addae75fcbe3fddd98cd1f1d8289c9c83725171fdf",
+    "repro_sha2": "9f040b29ad5d54853dee72addae75fcbe3fddd98cd1f1d8289c9c83725171fdf",
     "repro_equal": true,
     "version": "ATS Co-Driver dev",
     "help_ok": true,
