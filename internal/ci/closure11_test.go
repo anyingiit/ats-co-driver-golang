@@ -338,16 +338,12 @@ func TestGateP6MDTruncatesLargeSections(t *testing.T) {
 	d, fs, runner := testDeps(t)
 	_ = fs.MkdirAll("/repo/tests/reports", 0o755)
 	runner.respond = gateRunner(nil)
-	// A wide architecture report makes the "arch" section serialize past 500 bytes.
-	var violations []any
+	// G5 regenerates p6-arch-audit.json, so seed wide *violating source files* instead: the audit
+	// then emits a large violation list itself, making the arch section exceed the 500-byte clamp.
 	for i := 0; i < 40; i++ {
-		violations = append(violations, map[string]any{
-			"file": "internal/libs/f" + strconv.Itoa(i) + ".go", "rule": "layering",
-			"import": "ats-co-driver/internal/server", "detail": "forbidden edge number " + strconv.Itoa(i),
-		})
+		_ = fs.WriteFile("/repo/internal/libs/f"+strconv.Itoa(i)+".go",
+			[]byte("package libs\n\nimport \"ats-co-driver/internal/server\"\n"), 0o644)
 	}
-	_ = fs.WriteFile("/repo/tests/reports/p6-arch-audit.json",
-		[]byte(string(MarshalPyJSON(map[string]any{"ok": false, "violations": violations}, 2))), 0o644)
 	code, _, _ := runCmd(t, d, "gate-p6", "--report-dir", "/repo/tests/reports", "--skip-tests")
 	if code != ExitOK && code != ExitFail {
 		t.Fatalf("gate code = %d", code)
