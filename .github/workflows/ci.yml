@@ -93,11 +93,16 @@ jobs:
           sudo apt-get update -qq
           # The ubuntu-latest image ships both browsers; firefox-geckodriver is NOT a package.
           sudo apt-get install -y -qq chromium-browser firefox || sudo apt-get install -y -qq chromium firefox
-          # geckodriver is a standalone binary distributed on GitHub releases.
-          GECKO_VER=$(curl -fsSL https://api.github.com/repos/mozilla/geckodriver/releases/latest | grep -o '"tag_name": *"[^"]*"' | head -1 | cut -d'"' -f4)
-          curl -fsSL -o /tmp/geckodriver.tgz "https://github.com/mozilla/geckodriver/releases/download/${GECKO_VER}/geckodriver-${GECKO_VER}-linux64.tar.gz"
-          sudo tar -xzf /tmp/geckodriver.tgz -C /usr/local/bin
-          sudo chmod +x /usr/local/bin/geckodriver
+          # geckodriver is a standalone binary. Pin the version: the unauthenticated GitHub API is
+          # rate-limited on shared runners, which made a "latest" probe return 403/empty and the
+          # download 404.
+          GECKO_VER=v0.36.0
+          if ! curl -fsSL -o /tmp/geckodriver.tgz "https://github.com/mozilla/geckodriver/releases/download/${GECKO_VER}/geckodriver-${GECKO_VER}-linux64.tar.gz"; then
+            echo "::warning::geckodriver download failed; Firefox lane will skip"
+          else
+            sudo tar -xzf /tmp/geckodriver.tgz -C /usr/local/bin
+            sudo chmod +x /usr/local/bin/geckodriver
+          fi
           which chromium chromium-browser geckodriver firefox || true
           geckodriver --version | head -1 || true
       - name: real browser E2E
