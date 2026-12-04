@@ -3,6 +3,7 @@
 package sys
 
 import (
+	"os"
 	"testing"
 	"time"
 )
@@ -15,6 +16,9 @@ import (
 
 func realCaptureAvailable(t *testing.T) ScreenCapture {
 	t.Helper()
+	if os.Getenv("CODRIVER_FORCE_HEADLESS") == "1" {
+		t.Skip("CODRIVER_FORCE_HEADLESS=1: reproducing a host without a Screen Recording grant")
+	}
 	port := NewScreenCapture()
 	if err := port.Init(); err != nil {
 		t.Skipf("screen capture init unavailable: %v", err)

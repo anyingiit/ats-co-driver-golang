@@ -12,8 +12,7 @@
     "internal/launcher/mapbuild.go:131.33,131.33",
     "internal/launcher/supervisor_spawn.go:69.13,69.13",
     "internal/platform/steamlinux.go:89.31,89.31",
-    "internal/platform/tts.go:247.31,247.31",
-    "internal/server/routing/routing.go:89.24,89.24"
+    "internal/platform/tts.go:247.31,247.31"
   ],
   "packages": [
     {
@@ -343,7 +342,7 @@
       "statements": 100,
       "covered": 100,
       "pct": 100.0,
-      "blocksPct": 98.41
+      "blocksPct": 100.0
     },
     {
       "package": "internal/server/suggest",
@@ -454,9 +453,9 @@
     "pct": 100.0
   },
   "blocks": {
-    "covered": 11703,
+    "covered": 11704,
     "total": 11714,
-    "pct": 99.9061
+    "pct": 99.9146
   },
   "errors": [],
   "uncoveredFunctions": [],

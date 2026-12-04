@@ -1,0 +1,37 @@
+name: coverage-probe
+# One-off diagnostic: collect host coverage on a hosted macOS runner and print the uncovered
+# block list, so an environment-specific gap is attributable without a long full run.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GOFLAGS: -mod=mod
+jobs:
+  probe:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: build shim + hosts
+        run: |
+          go run ./cmd/codriver-ci shim-build
+          go run ./cmd/codriver-ci p7-host-build
+          go run ./cmd/codriver-ci fakehost-build
+      - name: coverage (report-only, names every uncovered block)
+        run: |
+          go run ./cmd/codriver-ci coverage-p6 --collect-host --report-only || true
+          echo '--- uncovered ---'
+          python3 -c "import json;d=json.load(open('tests/reports/p6-coverage.json'));print('ok',d['ok']);print('stmt',d['statements']);[print(' ',u) for u in (d.get('uncovered') or [])]";
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-probe
+          path: tests/reports/p6-coverage/
+          retention-days: 7
