@@ -1,35 +1,32 @@
-# Test/verify scripts
+# tests/scripts — retired
 
-Every script here is a **thin wrapper** that execs `cmd/codriver-ci` (Go). All logic lives in
-`internal/ci/` so it is unit-tested to 100 % and portable — the wrappers only resolve the module
-root and forward `$@`.
+This directory is **empty by design**. Every build, test and verification step is a subcommand of
+the Go tool:
 
-| Wrapper | Go subcommand | Purpose |
-|---|---|---|
-| `tests/scripts/coverage-p6.sh` | `coverage-p6` | collect + merge coverage, `--strict` enforces 100 % statements/functions |
-| `tests/scripts/gate-p6.sh` | `gate-p6` | phase-6 gate G1–G10 |
-| `tests/scripts/gate-arch.sh` | `gate-arch` | architecture import-boundary audit (G5) |
-| `tests/scripts/gate-coverage.sh` | `gate-coverage` | legacy P4 coverage gate |
-| `plugin-shim/build.sh` | `shim-build` | build the B2 shim (`.dylib`/`.so`) |
-| `plugin-shim/build-windows.sh` | `shim-build-windows` | cross-build the Windows shim DLL |
-| `plugin-shim/coverage.sh` | `shim-coverage` | shim C/C++ coverage (lines ≥95 %, branches ≥85 %) |
-| `tests/plugin/fakehost/build.sh` | `fakehost-build` | build the fake SDK hosts (incl. `host_cov`) |
-| `tests/plugin/p7/host/build.sh` | `p7-host-build` | build the P7 real-plugin host |
-| `tests/plugin/p7/ci.sh` | `p7-ci` | P7 plugin host CI lane |
-| `scripts/build.sh` | `build` | host/cross product build + manifest |
-| `scripts/ci-linux.sh` | `ci-linux` | Linux CI job body |
-| `scripts/smoke.sh` | `smoke` | product smoke check |
-| `scripts/package-linux.sh` | `package-linux` | Linux tar.gz |
-| `scripts/package-linux-deb.sh` | `package-linux-deb` | Linux .deb |
-| `scripts/package-macos-dmg.sh` | `package-macos-dmg` | macOS DMG |
-| `tests/libs/run-red-baseline.sh` | `red-baseline` | P3 libs red-baseline gate |
+```
+go run ./cmd/codriver-ci <command> [flags]
+```
 
-Run any of them directly through Go instead: `go run ./cmd/codriver-ci <subcommand> [flags]`.
+`go run ./cmd/codriver-ci help` lists them all (coverage-p6, gate-p6, gate-arch, shim-build,
+fakehost-build, p7-host-build, build, smoke, package-linux, package-linux-deb,
+package-macos-dmg, red-baseline, verify, make, …). The implementations live in `internal/ci/`
+and are covered by the same 100 % statement/function gate as the rest of the repository.
 
 ## History
 
-These were real bash/python implementations until 2026-12-04. They were ported to Go and replaced
-by wrappers (shell: 105 KB → 7.6 KB; python: 23 KB → 0). The closed-phase gates (`gate-p3.sh`,
-`gate-p4.sh`, `gate-plugin.sh`, `cl-wp.sh`, `cl-verify.sh`, `handoff-smoke.sh`, `gate-p3-web.sh`)
-were deleted: their phases are closed, nothing referenced them, and `gate-p4.sh` reported FAIL
-against current state by design.
+These were bash and Python implementations until 2026-12-04:
+
+| Stage | Shell | Python |
+|---|---|---|
+| original | 105,251 B (24 files) | 23,496 B (7 files) |
+| shell→Go wrappers | 50,054 B | 23,496 B |
+| **now** | **0 B (0 files)** | **0 B (0 files)** |
+
+They were ported to Go one by one with byte-identical output verified for the JSON/exit-code
+contracts (audit-architecture, check-p5-ledger, coverage-p6, gen-manifest), then the wrappers were
+deleted once every call site (CI workflows, Makefile, Go test helpers) invoked `cmd/codriver-ci`
+directly. The closed-phase gates (gate-p3/p4/plugin, cl-wp, cl-verify, handoff-smoke) were deleted
+earlier: their phases are closed and nothing referenced them.
+
+The Makefile remains as a one-line forwarder (`go run ./cmd/codriver-ci make <target>`) purely
+because people type `make`; no logic lives there.
