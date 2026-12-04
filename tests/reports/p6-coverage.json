@@ -363,12 +363,20 @@
     {
       "package": "internal/sys",
       "statements": 361,
-      "covered": 361,
-      "pct": 100.0,
-      "blocksPct": 100.0
+      "covered": 359,
+      "pct": 99.45,
+      "blocksPct": 99.22
     }
   ],
-  "packageGaps": [],
+  "packageGaps": [
+    {
+      "package": "internal/sys",
+      "statements": 361,
+      "covered": 359,
+      "pct": 99.45,
+      "blocksPct": 99.22
+    }
+  ],
   "collectionGroups": [
     {
       "group": "libs",
@@ -441,9 +449,9 @@
     "pct": 100.0
   },
   "blocks": {
-    "covered": 11677,
+    "covered": 11675,
     "total": 11688,
-    "pct": 99.9059
+    "pct": 99.8888
   },
   "errors": [],
   "uncoveredFunctions": [],

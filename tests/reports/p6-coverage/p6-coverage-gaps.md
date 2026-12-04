@@ -3,7 +3,7 @@
 - ok: True
 - statements: 17928/17928 (100.0%)
 - functions: 1836/1836 (100.0%)
-- blocks: 11677/11688 (99.91%)
+- blocks: 11675/11688 (99.89%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
@@ -58,4 +58,4 @@
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
 | internal/server/voice | 29 | 29 | 100.00 | 100.00 |
-| internal/sys | 361 | 361 | 100.00 | 100.00 |
+| internal/sys | 361 | 359 | 99.45 | 99.22 |

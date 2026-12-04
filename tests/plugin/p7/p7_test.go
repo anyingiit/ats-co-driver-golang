@@ -31,7 +31,7 @@ func hostPath(t *testing.T) string {
 	t.Helper()
 	p := filepath.Join(repoRoot(t), "tests", "plugin", "p7", "host", "out", "realplugin_host")
 	if _, err := os.Stat(p); err != nil {
-		cmd := exec.Command("bash", filepath.Join(repoRoot(t), "tests", "plugin", "p7", "host", "build.sh"))
+		cmd := exec.Command("go", "run", "./cmd/codriver-ci", "p7-host-build")
 		cmd.Dir = repoRoot(t)
 		if out, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("build host: %v: %s", err, out)

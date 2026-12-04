@@ -2,7 +2,7 @@
 //
 // Every subcommand is a port of a script previously written in shell or Python
 // (scripts/*.sh, tests/scripts/*.sh, tests/scripts/*.py, plugin-shim/*.sh,
-// tests/plugin/**/build.sh). The original files remain as thin wrappers that
+// tests/plugin/**/build.sh). Those shell files are gone; this binary is the only entry point.
 // exec this binary, so CI call sites and documentation keep working.
 package main
 

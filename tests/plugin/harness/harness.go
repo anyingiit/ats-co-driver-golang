@@ -94,7 +94,7 @@ func shimPath(t *testing.T) string {
 	}
 	p := filepath.Join(repoRoot(t), "plugin-shim", "out", name)
 	if _, err := os.Stat(p); err != nil {
-		cmd := exec.Command("bash", "plugin-shim/build.sh")
+		cmd := exec.Command("go", "run", "./cmd/codriver-ci", "shim-build")
 		cmd.Dir = repoRoot(t)
 		if out, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("build shim: %v: %s", err, out)
@@ -108,7 +108,7 @@ func fakehostBin(t *testing.T, name string) string {
 	root := repoRoot(t)
 	p := filepath.Join(root, "tests", "plugin", "fakehost", "out", name)
 	if _, err := os.Stat(p); err != nil {
-		cmd := exec.Command("bash", "tests/plugin/fakehost/build.sh")
+		cmd := exec.Command("go", "run", "./cmd/codriver-ci", "fakehost-build")
 		cmd.Dir = root
 		if out, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("build fakehost: %v: %s", err, out)
