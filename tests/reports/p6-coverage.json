@@ -375,8 +375,8 @@
     },
     {
       "package": "internal/sys",
-      "statements": 365,
-      "covered": 365,
+      "statements": 374,
+      "covered": 374,
       "pct": 100.0,
       "blocksPct": 100.0
     }
@@ -442,21 +442,21 @@
   ],
   "profiles": 13,
   "covdataDirs": 0,
-  "blocksProfile": 11708,
+  "blocksProfile": 11714,
   "statements": {
-    "covered": 17951,
-    "total": 17951,
+    "covered": 17960,
+    "total": 17960,
     "pct": 100.0
   },
   "functions": {
-    "covered": 1840,
-    "total": 1840,
+    "covered": 1842,
+    "total": 1842,
     "pct": 100.0
   },
   "blocks": {
-    "covered": 11697,
-    "total": 11708,
-    "pct": 99.906
+    "covered": 11703,
+    "total": 11714,
+    "pct": 99.9061
   },
   "errors": [],
   "uncoveredFunctions": [],

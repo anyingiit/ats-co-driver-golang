@@ -1780,6 +1780,8 @@ ats-co-driver/internal/sys/capture_darwin.go:81:			Displays			100.0%
 ats-co-driver/internal/sys/capture_darwin.go:85:			StartCapture			100.0%
 ats-co-driver/internal/sys/capture_darwin.go:113:			pullLoop			100.0%
 ats-co-driver/internal/sys/capture_darwin.go:135:			StopCapture			100.0%
+ats-co-driver/internal/sys/cgoprobe_darwin.go:15:			init				100.0%
+ats-co-driver/internal/sys/cgoprobe_darwin.go:17:			testCgoCopyBytes		100.0%
 ats-co-driver/internal/sys/dial.go:16:					DialTCP				100.0%
 ats-co-driver/internal/sys/ipc_unix.go:8:				ListenUnix			100.0%
 ats-co-driver/internal/sys/ipc_unix.go:14:				DialUnix			100.0%

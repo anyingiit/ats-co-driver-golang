@@ -1,9 +1,9 @@
 # P6 coverage gaps (generated)
 
 - ok: True
-- statements: 17951/17951 (100.0%)
-- functions: 1840/1840 (100.0%)
-- blocks: 11697/11708 (99.91%)
+- statements: 17960/17960 (100.0%)
+- functions: 1842/1842 (100.0%)
+- blocks: 11703/11714 (99.91%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
@@ -58,4 +58,4 @@
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
 | internal/server/voice | 29 | 29 | 100.00 | 100.00 |
-| internal/sys | 365 | 365 | 100.00 | 100.00 |
+| internal/sys | 374 | 374 | 100.00 | 100.00 |
