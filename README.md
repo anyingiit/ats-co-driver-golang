@@ -110,18 +110,26 @@ go run ./cmd/codriver-ci verify   # = go build ./... + go vet ./... + go test ./
 go run ./cmd/codriver-ci help     # 列出全部子命令
 ```
 
-`Makefile` 只做转发（因为大家习惯敲 `make`），等价于 `go run ./cmd/codriver-ci make <target>`：
+`Makefile` 只做转发（因为大家习惯敲 `make`），等价于 `go run ./cmd/codriver-ci make <target>`。
+**所有 `make` 命令都在仓库根目录执行**：
 
-```sh
-make            # 同 make help
-make verify     # gofmt/vet/asset/ingress 检查
-make build      # 产出本地二进制 + build-manifest.json 到 bin/
-make test       # go test ./... -count=1
-make smoke      # 冒烟：version/help/tools/server ready+/api/meta/SIGTERM
-make build-all  # host + linux/amd64 + darwin/arm64 + windows/amd64
-make gate       # P6 门禁（报告模式）
-make clean      # 删除 bin/
-```
+| 命令 | 作用 |
+|---|---|
+| `make` / `make help` | 列出全部 target |
+| `make verify` | gofmt/vet/asset/ingress 检查 |
+| `make build` | 产出本地二进制 + `build-manifest.json` 到 `bin/` |
+| `make test` | `go test ./... -count=1` |
+| `make smoke` | 冒烟：version/help/tools/server ready+/api/meta/SIGTERM |
+| `make build-all` | host + linux/amd64 + darwin/arm64 + windows/amd64 |
+| `make gate` | P6 门禁（报告模式） |
+| `make clean` | 删除 `bin/` |
+
+> ⚠️ 两个常见误用：
+> 1. **不要在 `bin/` 目录里跑 `make`**——那里没有 `Makefile`，`make` 会往上找到别的规则并报
+>    `No rule to make target`。任何 `make` 命令都从仓库根执行。
+> 2. **命令行注释不要写在命令后面**。macOS 默认的 zsh **不开** `interactive_comments`，
+>    `make clean # 删除 bin/` 会把 `#`、`删除`、`bin/` 当成三个 target 传进去，报
+>    `No rule to make target '#'`。要么单独一行写注释，要么先 `setopt interactive_comments`。
 
 ---
 
@@ -131,23 +139,32 @@ make clean      # 删除 bin/
 make build        # 或 go run ./cmd/codriver-ci make build
 ```
 
-产物在 `bin/`：`ats-co-driver`（主程序）、`plugin-sidecar`、`build-manifest.json`，
-macOS 上还会额外生成 `.app` 与 `ATS-Co-Driver-*.zip`（这是给最终用户的历史产物形态；
-P7 起的推荐发行形态是 Homebrew / 便携 zip / tar.gz，见[打包与发布](#打包与发布)）。
+产物在 `bin/`，而且 **`bin/` 本身就是一个完整可运行的程序目录**（和 Homebrew 装出来的 `libexec` 同形）：
 
-直接产出二进制也可以：
+```
+bin/
+├── ats-co-driver                  主程序（单一开关）
+├── plugin-sidecar                 插件 sidecar
+├── plugin/
+│   ├── ats_codriver.dylib         游戏插件 shim
+│   └── ats-codriver-sidecar       兼容副本
+├── build-manifest.json
+├── ATS Co-Driver.app              macOS .app（历史产物形态）
+└── ATS-Co-Driver-*.zip
+```
+
+所以构建完可以直接 `cd bin && ./ats-co-driver`。`make build` 会自动构建插件 shim 并镜像到
+`bin/plugin/`；如果没构建 shim，构建日志会提示，且 supervisor 启动时会明确告诉你缺什么。
+
+> ⚠️ supervisor 启动前会检查 `<程序目录>/plugin/` 下有没有游戏插件，找不到就直接报错退出
+> （`plugin artifact ats_codriver.dylib not found`）而不是带病启动。这是有意的：装坏了要立刻说清楚。
+> 想跳过这个检查做纯 UI/服务端开发，用 `--skip-prepare --no-plugin`（见[启动与调试](#启动与调试)）。
+
+只改 Go 代码、只想拿二进制（不做插件检查）时也可以直接：
 
 ```sh
 go build -o bin/ats-co-driver ./cmd/ats-co-driver
 go build -o bin/plugin-sidecar ./cmd/plugin-sidecar
-```
-
-想连游戏插件一起本地跑，需要先构建 shim 并放到 `plugin/` 下（supervisor 启动前会检查它存在）：
-
-```sh
-go run ./cmd/codriver-ci shim-build          # -> plugin-shim/out/libats_codriver_shim.dylib
-mkdir -p bin/plugin
-cp plugin-shim/out/libats_codriver_shim.dylib bin/plugin/ats_codriver.dylib
 ```
 
 跨平台交叉构建（不需要对应平台的机器）：

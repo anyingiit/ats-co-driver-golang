@@ -184,3 +184,83 @@ func TestPreflightMissingPluginArtifact(t *testing.T) {
 	}
 	s.cleanup()
 }
+
+// TestLocatePluginArtifactEveryShippedLayout covers the four layouts this project
+// actually produces, because a bare binary started from any of them must find
+// the game plugin without the user copying files around.
+func TestLocatePluginArtifactEveryShippedLayout(t *testing.T) {
+	old := hostGOOS
+	t.Cleanup(func() { hostGOOS = old })
+	hostGOOS = func() string { return "linux" }
+
+	// Each case builds a throwaway tree and returns the directory the binary would
+	// live in (i.e. what defaultProgramDir resolves to).
+	cases := []struct {
+		name       string
+		programDir func(root string) string
+		pluginPath func(root string) string
+	}{
+		{
+			// Homebrew libexec / Windows portable / `make build` root layout.
+			name:       "program root",
+			programDir: func(root string) string { return root },
+			pluginPath: func(root string) string { return filepath.Join(root, "plugin", "ats_codriver.so") },
+		},
+		{
+			// A packaged tree whose binary sits in bin/ and plugin/ next to it.
+			name:       "bin subdirectory",
+			programDir: func(root string) string { return filepath.Join(root, "bin") },
+			pluginPath: func(root string) string { return filepath.Join(root, "bin", "plugin", "ats_codriver.so") },
+		},
+		{
+			// THE BUG THIS FIXED: `make build` + ./bin/ats-co-driver, and the Linux
+			// tar.gz run through bin/ats-co-driver, keep plugin/ one level up.
+			name:       "sibling plugin next to bin",
+			programDir: func(root string) string { return filepath.Join(root, "bin") },
+			pluginPath: func(root string) string { return filepath.Join(root, "plugin", "ats_codriver.so") },
+		},
+		{
+			// The macOS .app bundle: Contents/MacOS/binary -> Contents/Resources/plugin.
+			name:       "mac app bundle",
+			programDir: func(root string) string { return filepath.Join(root, "Contents", "MacOS") },
+			pluginPath: func(root string) string { return filepath.Join(root, "Contents", "Resources", "plugin", "ats_codriver.so") },
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			root := t.TempDir()
+			plugin := tc.pluginPath(root)
+			if err := os.MkdirAll(filepath.Dir(plugin), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(plugin, []byte("shim"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			got, err := locatePluginArtifact(tc.programDir(root), false, nil)
+			if err != nil {
+				t.Fatalf("layout %q must resolve: %v", tc.name, err)
+			}
+			if filepath.Clean(got) != filepath.Clean(plugin) {
+				t.Fatalf("layout %q resolved %q, want %q", tc.name, got, plugin)
+			}
+		})
+	}
+}
+
+// TestLocatePluginArtifactErrorNamesEveryPath keeps the failure actionable: the
+// message must list every candidate so a user can see where it looked.
+func TestLocatePluginArtifactErrorNamesEveryPath(t *testing.T) {
+	old := hostGOOS
+	t.Cleanup(func() { hostGOOS = old })
+	hostGOOS = func() string { return "linux" }
+	_, err := locatePluginArtifact(t.TempDir(), false, nil)
+	if err == nil {
+		t.Fatal("a tree without the plugin must fail")
+	}
+	msg := err.Error()
+	for _, want := range []string{"plugin/ats_codriver.so", filepath.Join("bin", "plugin"), filepath.Join("Resources", "plugin")} {
+		if !strings.Contains(msg, want) {
+			t.Fatalf("error must mention %q, got: %v", want, err)
+		}
+	}
+}

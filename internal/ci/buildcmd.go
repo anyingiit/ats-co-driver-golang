@@ -247,6 +247,37 @@ func buildMacPackage(c *Cmd, out, version, commit string) int {
 		c.CopyTree(filepath.Join(pkgOut, name), filepath.Join(out, name))
 	}
 	c.RemoveAll(pkgOut)
+	// Make <out> itself a self-contained program directory, exactly like the
+	// Homebrew libexec the installer uses: <out>/plugin/<shim> next to the
+	// binaries. Without this, `make build` only produced the .app bundle, so
+	// running ./bin/ats-co-driver failed the plugin-artifact preflight and the
+	// only way to try the product locally was to dig the dylib out of the bundle.
+	if code := exposePluginDir(c, out); code != ExitOK {
+		return code
+	}
+	return ExitOK
+}
+
+// exposePluginDir mirrors the plugin artifacts into <out>/plugin so the bare
+// binaries in <out> form a complete installation (ADR-037 layouts: Homebrew
+// libexec, Windows portable, Linux tar.gz). It is idempotent and best-effort:
+// a missing shim is reported (the supervisor will refuse to start) but does not
+// fail the build, because the shim is cross-compiled separately on Linux/CI.
+func exposePluginDir(c *Cmd, out string) int {
+	pluginDir := filepath.Join(out, "plugin")
+	c.MkdirAll(pluginDir)
+	sidecar := filepath.Join(out, "plugin-sidecar")
+	if c.IsFile(sidecar) {
+		c.CopyFile(sidecar, filepath.Join(pluginDir, "ats-codriver-sidecar"))
+	}
+	shim := filepath.Join(c.Root, "plugin-shim", "out", "libats_codriver_shim.dylib")
+	if c.IsFile(shim) {
+		c.CopyFile(shim, filepath.Join(pluginDir, "ats_codriver.dylib"))
+		c.PL("[build] plugin/ exposed for direct ./" + filepath.Base(out) + "/ats-co-driver runs")
+		return ExitOK
+	}
+	c.PL("[build] WARNING: plugin shim not built; run `go run ./cmd/codriver-ci shim-build`")
+	c.PL("[build]          (./" + filepath.Base(out) + "/ats-co-driver will refuse to start until plugin/ats_codriver.dylib exists)")
 	return ExitOK
 }
 

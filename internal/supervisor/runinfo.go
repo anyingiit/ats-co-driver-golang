@@ -195,16 +195,30 @@ func locatePluginArtifact(programDir string, isMac bool, stat func(string) (os.F
 	case hostGOOS() == "linux":
 		name = "ats_codriver.so"
 	}
+	// Every layout this project actually ships (ADR-037), in priority order:
+	//
+	//   <dir>/plugin/                       Homebrew libexec, Windows portable, `make build`
+	//   <dir>/bin/plugin/                   a packaged tree run through bin/ (tar.gz / .app-adjacent)
+	//   <dir>/../plugin/                    the Linux tar.gz and `make build` run as bin/ats-co-driver
+	//   <dir>/../Resources/plugin/          the macOS .app bundle (Contents/MacOS -> Contents/Resources)
+	//
+	// A bare binary built by `make build` therefore works whether it is started as
+	// bin/ats-co-driver or from inside the .app, without copying anything by hand.
 	candidates := []string{
 		filepath.Join(programDir, "plugin", name),
+		filepath.Join(programDir, "bin", "plugin", name),
+		filepath.Join(programDir, "..", "plugin", name),
 		filepath.Join(programDir, "..", "Resources", "plugin", name),
 	}
+	var tried []string
 	for _, p := range candidates {
 		if st, err := stat(p); err == nil && !st.IsDir() {
 			return p, nil
 		}
+		tried = append(tried, filepath.Clean(p))
 	}
-	return "", errors.New("supervisor: plugin artifact " + name + " not found under " + programDir)
+	return "", errors.New("supervisor: plugin artifact " + name + " not found (looked for " +
+		strings.Join(tried, ", ") + ")")
 }
 
 // parseSidecarSeq extracts the telemetry sequence counter from the sidecar
