@@ -167,9 +167,9 @@ func TestRoadWidthFromLaneConfiguration(t *testing.T) {
 			Nodes: map[uint64]*mapdata.Node{},
 			Roads: map[uint64]*mapdata.Road{},
 			RoadLooks: map[string]*mapdata.RoadLook{
-				"local2": {Token: "local2", LanesLeft: []string{"a"}, LanesRight: []string{"b"}},
-				"hwy6":   {Token: "hwy6", LanesLeft: []string{"a", "b", "c"}, LanesRight: []string{"d", "e", "f"}},
-				"oneway": {Token: "oneway", LanesLeft: []string{"a", "b"}},
+				"local2":  {Token: "local2", LanesLeft: []string{"a"}, LanesRight: []string{"b"}},
+				"hwy6":    {Token: "hwy6", LanesLeft: []string{"a", "b", "c"}, LanesRight: []string{"d", "e", "f"}},
+				"oneway":  {Token: "oneway", LanesLeft: []string{"a", "b"}},
 				"nolanes": {Token: "nolanes"},
 			},
 		}}
@@ -180,11 +180,11 @@ func TestRoadWidthFromLaneConfiguration(t *testing.T) {
 		want  float64
 		exact bool
 	}{
-		{"local2", 7.0 + 2.0, true},  // 2 lanes x3.5 + median
-		{"hwy6", 21.0 + 2.0, true},   // 6 lanes x3.5 + median
-		{"oneway", 7.0, true},        // 2 lanes, no median
-		{"nolanes", 7.0, true},       // no lane info -> 2 lanes default
-		{"missing", 7.0, true},       // unknown look -> sane fallback
+		{"local2", 7.0 + 2.0, true}, // 2 lanes x3.5 + median
+		{"hwy6", 21.0 + 2.0, true},  // 6 lanes x3.5 + median
+		{"oneway", 7.0, true},       // 2 lanes, no median
+		{"nolanes", 7.0, true},      // no lane info -> 2 lanes default
+		{"missing", 7.0, true},      // unknown look -> sane fallback
 	}
 	for _, c := range cases {
 		got, ok := roadWidthM(d, &mapdata.Road{RoadLookToken: c.look})

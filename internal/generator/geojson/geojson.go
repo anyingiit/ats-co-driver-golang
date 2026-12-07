@@ -119,9 +119,21 @@ func MapFeatureCollection(d *loader.Data) ([]map[string]any, error) {
 		if poiType == "" {
 			poiType = p.Type
 		}
-		props := map[string]any{"type": "poi", "poiType": poiType}
+		// The dashboard style addresses icons through the "sprite" property and
+		// groups them into company/facility/road symbol layers. Emitting only
+		// "icon" meant icon-image resolved to null for every POI, so no
+		// service-point marker ever rendered.
+		props := map[string]any{
+			"type": "poi", "poiType": poiType, "sprite": poiType,
+			// The dashboard style groups symbols into company/facility/road
+			// layers keyed on this category. Real poiType values are hundreds of
+			// concrete names (gas, parking, service, ...), so filtering the
+			// layers on poiType itself matched nothing and no icon was drawn.
+			"poiCategory": poiCategory(poiType),
+		}
 		if p.Icon != "" {
 			props["icon"] = p.Icon
+			props["sprite"] = p.Icon
 		}
 		if p.Label != "" {
 			props["label"] = p.Label
@@ -547,4 +559,29 @@ func roadWidthM(d *loader.Data, r *mapdata.Road) (float64, bool) {
 		width = 4
 	}
 	return width, true
+}
+
+// poiCategory maps a concrete ATS poiType to the dashboard's symbol-layer
+// category: company (business logos), facility (fuel/parking/service/rest) or
+// road (route shields). Unknown types fall back to "facility" so they still get
+// a marker instead of vanishing.
+func poiCategory(poiType string) string {
+	t := strings.ToLower(poiType)
+	switch {
+	case strings.HasPrefix(t, "is"), strings.HasPrefix(t, "us"), strings.HasPrefix(t, "az"),
+		strings.HasPrefix(t, "ca"), strings.HasPrefix(t, "nv"), strings.HasPrefix(t, "or"),
+		strings.HasPrefix(t, "wa"), strings.HasPrefix(t, "tx"), strings.HasPrefix(t, "nm"),
+		strings.HasPrefix(t, "ut"), strings.HasPrefix(t, "co"), strings.HasPrefix(t, "id"),
+		strings.HasPrefix(t, "mt"), strings.HasPrefix(t, "wy"), strings.HasPrefix(t, "ok"):
+		// Interstate/US/state route shield.
+		return "road"
+	case strings.Contains(t, "gas"), strings.Contains(t, "fuel"),
+		strings.Contains(t, "parking"), strings.Contains(t, "service"),
+		strings.Contains(t, "garage"), strings.Contains(t, "dealer"),
+		strings.Contains(t, "recruit"), strings.Contains(t, "weigh"),
+		strings.Contains(t, "viewpoint"), strings.Contains(t, "rest"),
+		strings.Contains(t, "photo"), strings.Contains(t, "repair"):
+		return "facility"
+	}
+	return "company"
 }
