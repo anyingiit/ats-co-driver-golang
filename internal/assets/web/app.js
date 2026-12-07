@@ -208,9 +208,18 @@ function iconSize(kind) {
   const norm = spriteNorm?.[kind];
   return ['interpolate', ['linear'], ['zoom'], ...ICON_ZOOM[kind].flatMap(([z, s]) => [z, norm ? ['*', s, norm] : s])];
 }
-fetch('/sprites.json').then(r => r.json()).then(sprites => {
+// Sprite index: MapLibre format ({name: {x,y,width,height,pixelRatio,sdf,...}}).
+// The server exposes it under /sprites/ (and the style's sprite URL is
+// /sprites), so fetch both spellings and treat a non-object payload as "no
+// sprites" instead of throwing.
+fetch('/sprites/sprites@2x.json')
+  .then(r => (r.ok ? r.json() : fetch('/sprites/sprites.json').then(r2 => (r2.ok ? r2.json() : {}))))
+  .then(sprites => {
+  if (!sprites || typeof sprites !== 'object' || Array.isArray(sprites)) sprites = {};
   const company = [], facility = [];
-  for (const [name, { width: w, height: h }] of Object.entries(sprites)) {
+  for (const [name, meta] of Object.entries(sprites)) {
+    const w = meta && meta.width, h = meta && meta.height;
+    if (!w || !h) continue;
     // logos: match the area of a standard 128×32 logo; small square icons: match a 44 px square
     const c = Math.min(2, Math.max(0.8, Math.sqrt((128 * 32) / (w * h))));
     const f = Math.min(2.4, Math.max(1, 44 / Math.max(w, h)));
@@ -227,6 +236,12 @@ function applyIconSizes() {
   if (!spriteNorm || !map.getLayer('company-icons')) return;
   map.setLayoutProperty('company-icons', 'icon-size', iconSize('company'));
   map.setLayoutProperty('facility-icons', 'icon-size', iconSize('facility'));
+}
+
+// poiFilter matches a POI symbol-layer category. Falls back to the legacy
+// poiType equality when the tile predates poiCategory.
+function poiFilter(category) {
+  return ['any', ['==', ['get', 'poiCategory'], category], ['==', ['get', 'poiType'], category]];
 }
 
 function mapStyle(night) {
@@ -281,10 +296,32 @@ function mapStyle(night) {
       { id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#3b9cff', 'line-width': routeWidth, 'line-opacity': 0.9 } },
       // Icons appear from zoom 6 and are drawn large so they can be found zoomed out (then zoom in).
       // Companies win over fuel/parking, which win over road shields, when icons would overlap.
-      { id: 'road-shields', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 5, filter: ['==', ['get', 'poiType'], 'road'], layout: { 'icon-image': ['get', 'sprite'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.4, 10, 0.6], 'icon-padding': 1 } },
+      // POIs are grouped by poiCategory (company/facility/road) coming from the
+      // server: real poiType values are hundreds of concrete names (gas,
+      // parking, service...), so filtering on poiType matched nothing.
+      { id: 'road-shields', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 5, filter: poiFilter('road'), layout: { 'icon-image': ['get', 'sprite'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.4, 10, 0.6, 16, 1.0], 'icon-padding': 1 } },
       // Fuel, service/mechanics, rest areas etc. are the biggest icons; companies next.
-      { id: 'company-icons', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 5, filter: ['==', ['get', 'poiType'], 'company'], layout: { 'icon-image': ['get', 'sprite'], 'icon-size': iconSize('company'), 'icon-padding': 0, 'icon-allow-overlap': ['step', ['zoom'], false, 10, true] } },
-      { id: 'facility-icons', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 4, filter: ['==', ['get', 'poiType'], 'facility'], layout: { 'icon-image': ['get', 'sprite'], 'icon-size': iconSize('facility'), 'icon-padding': 0, 'icon-allow-overlap': ['step', ['zoom'], false, 9, true] } },
+      { id: 'company-icons', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 5, filter: poiFilter('company'), layout: { 'icon-image': ['get', 'sprite'], 'icon-size': iconSize('company'), 'icon-padding': 0, 'icon-allow-overlap': ['step', ['zoom'], false, 10, true] } },
+      { id: 'facility-icons', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 4, filter: poiFilter('facility'), layout: { 'icon-image': ['get', 'sprite'], 'icon-size': iconSize('facility'), 'icon-padding': 0, 'icon-allow-overlap': ['step', ['zoom'], false, 9, true] } },
+      // Vector fallback: when the sprite atlas has no art for a POI (the shipped
+      // icon atlas is still a placeholder), show a categorised dot + label so
+      // fuel/parking/service stay findable on the map.
+      { id: 'poi-dots', type: 'circle', source: 'game', 'source-layer': 'pois', minzoom: 6,
+        filter: ['all', ['has', 'poiCategory'], ['!', ['has', 'spriteOk']]],
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2.2, 10, 4, 14, 6],
+          'circle-color': ['match', ['get', 'poiCategory'],
+            'road', '#5b8def', 'company', '#c4792a', '#25a86b'],
+          'circle-stroke-color': '#00000088', 'circle-stroke-width': 1,
+        } },
+      { id: 'poi-labels', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 11,
+        filter: ['all', ['has', 'poiCategory'], ['!', ['has', 'spriteOk']]],
+        layout: {
+          'text-field': ['coalesce', ['get', 'label'], ['get', 'poiType']],
+          'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top',
+          'text-max-width': 8,
+        },
+        paint: { 'text-color': '#e8e8e8', 'text-halo-color': '#000000cc', 'text-halo-width': 1 } },
     ],
   };
 }
