@@ -490,10 +490,14 @@ func appendMessage(b []byte, field int, msg []byte) []byte {
 	b = appendVarint(b, uint64(len(msg)))
 	return append(b, msg...)
 }
+// appendPacked appends a packed repeated field. Callers pass the final uint32
+// values: MVT geometry command integers are already zigzag-encoded by the
+// encoder, and feature tags are plain indices (not zigzag). Zigzagging here
+// would double-encode both, which made every tile undecodable.
 func appendPacked(b []byte, field int, vals []int) []byte {
 	body := []byte{}
 	for _, v := range vals {
-		body = appendVarint(body, uint64(zigzag(v)))
+		body = appendVarint(body, uint64(uint32(v)))
 	}
 	return appendMessage(b, field, body)
 }
