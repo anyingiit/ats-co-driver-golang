@@ -326,7 +326,43 @@ func (f *fakeStepper) StatusJSON() []byte { return f.status }
 func (f *fakeStepper) SetupAddr() string { return f.addr }
 
 // newTestSupervisor builds a supervisor with fakes and a temp home.
-func newTestSupervisor(t *testing.T, mutate func(*Config, *Deps)) (*Supervisor, *fakeSpawner, *fakeProbe, *fakeLocker, *[]string) {
+// openedRecorder records browser opens from the supervisor goroutine. The chain
+// opens the page asynchronously right after reaching serving, so readers must not
+// touch a bare slice: it is both a data race and a timing flake.
+type openedRecorder struct {
+	mu   sync.Mutex
+	urls []string
+}
+
+// Open records one URL.
+func (r *openedRecorder) Open(url string) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.urls = append(r.urls, url)
+	return nil
+}
+
+// snapshot returns a copy of the recorded URLs.
+func (r *openedRecorder) snapshot() []string {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return append([]string(nil), r.urls...)
+}
+
+// waitFor blocks until n URLs have been recorded or the deadline passes.
+func (r *openedRecorder) waitFor(t *testing.T, n int) []string {
+	t.Helper()
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		if got := r.snapshot(); len(got) >= n {
+			return got
+		}
+		time.Sleep(time.Millisecond)
+	}
+	return r.snapshot()
+}
+
+func newTestSupervisor(t *testing.T, mutate func(*Config, *Deps)) (*Supervisor, *fakeSpawner, *fakeProbe, *fakeLocker, *openedRecorder) {
 	t.Helper()
 	home := t.TempDir()
 	cfg := Config{
@@ -347,15 +383,12 @@ func newTestSupervisor(t *testing.T, mutate func(*Config, *Deps)) (*Supervisor, 
 	spawner := &fakeSpawner{}
 	probe := &fakeProbe{status: 200, body: []byte(`{"seq":1}`)}
 	lockFn, locker := fakeLockFunc(nil)
-	opened := &[]string{}
+	opened := &openedRecorder{}
 	deps := Deps{
 		Spawn: spawner,
 		Probe: probe,
 		Lock:  lockFn,
-		Open: func(url string) error {
-			*opened = append(*opened, url)
-			return nil
-		},
+		Open:  opened.Open,
 	}
 	if mutate != nil {
 		mutate(&cfg, &deps)

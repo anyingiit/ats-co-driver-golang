@@ -29,7 +29,7 @@ American Truck Simulator 的副驾驶：浏览器仪表盘（实时地图、导�
 ```sh
 brew tap anyingiit/codriver
 brew install ats-co-driver
-ats-co-driver          # 启动整条链；保持这个终端窗口打开
+ats-co-driver
 ```
 
 - 标准 Homebrew 二进制（装进 `libexec`，`bin/ats-co-driver` 是指向它的 wrapper）。
@@ -48,8 +48,8 @@ ats-co-driver          # 启动整条链；保持这个终端窗口打开
 ```sh
 tar -xzf ats-co-driver-<version>-linux-amd64.tar.gz
 cd ats-co-driver-<version>-linux-amd64
-./install.sh          # 用户级安装：~/.local/opt + ~/.local/bin wrapper + 桌面项，无 root
-ats-co-driver         # 启动整条链
+./install.sh
+ats-co-driver
 ```
 
 也可以直接在解压目录运行 `bin/ats-co-driver`（数据写 XDG 目录）。没有系统安装器、没有 systemd 服务。
@@ -100,14 +100,14 @@ ats-co-driver         # 启动整条链
 git clone https://github.com/anyingiit/ats-co-driver-golang.git
 cd ats-co-driver-golang
 
-go build ./...                 # 编译全部包（不产出文件）
-go run ./cmd/codriver-ci verify   # = go build ./... + go vet ./... + go test ./...
+go build ./...
+go run ./cmd/codriver-ci verify
 ```
 
 所有构建/测试/打包/门禁逻辑都在 Go 里，统一入口是 `codriver-ci`：
 
 ```sh
-go run ./cmd/codriver-ci help     # 列出全部子命令
+go run ./cmd/codriver-ci help
 ```
 
 `Makefile` 只做转发（因为大家习惯敲 `make`），等价于 `go run ./cmd/codriver-ci make <target>`。
@@ -127,16 +127,17 @@ go run ./cmd/codriver-ci help     # 列出全部子命令
 > ⚠️ 两个常见误用：
 > 1. **不要在 `bin/` 目录里跑 `make`**——那里没有 `Makefile`，`make` 会往上找到别的规则并报
 >    `No rule to make target`。任何 `make` 命令都从仓库根执行。
-> 2. **命令行注释不要写在命令后面**。macOS 默认的 zsh **不开** `interactive_comments`，
->    `make clean # 删除 bin/` 会把 `#`、`删除`、`bin/` 当成三个 target 传进去，报
->    `No rule to make target '#'`。要么单独一行写注释，要么先 `setopt interactive_comments`。
+> 2. **命令后面不要跟 `#` 注释**。macOS 默认的 zsh 不开 `interactive_comments`，复制
+>    `make build # 注释` 时，`#` 及其后的词会作为额外参数传给 make，于是构建先成功、最后却以
+>    `make: *** No rule to make target '#'. Stop.` 收尾（退出码非 0）。本文件所有命令都写成
+>    **可直接复制、不带行尾注释**的形式；需要说明时注释单独占一行。
 
 ---
 
 ## 构建
 
 ```sh
-make build        # 或 go run ./cmd/codriver-ci make build
+make build
 ```
 
 产物在 `bin/`，而且 **`bin/` 本身就是一个完整可运行的程序目录**（和 Homebrew 装出来的 `libexec` 同形）：
@@ -196,7 +197,7 @@ cd bin && ./ats-co-driver --no-browser
 ```sh
 ./ats-co-driver --no-browser --skip-prepare --no-plugin \
                 --home /tmp/codriver-dev --port 8090 --control-port 8091
-curl -s http://127.0.0.1:8091/api/health    # codriver/health/v1 状态文档
+curl -s http://127.0.0.1:8091/api/health
 ```
 
 常用参数（也可以写成对应的 `CODRIVER_*` 环境变量）：
@@ -216,8 +217,8 @@ curl -s http://127.0.0.1:8091/api/health    # codriver/health/v1 状态文档
 排障逃生门（不是用户路径）：
 
 ```sh
-./ats-co-driver --legacy-launcher    # 旧的交互式 launcher（P5 对比/回归）
-./ats-co-driver --headless           # 旧 headless harness
+./ats-co-driver --legacy-launcher
+./ats-co-driver --headless
 ```
 
 ### 2. 只跑 dashboard server（最常用的开发模式）
@@ -234,18 +235,18 @@ curl -s http://127.0.0.1:9000/api/meta
 ### 3. 控制 API（排障）
 
 ```sh
-curl -s http://127.0.0.1:8081/api/health                      # 健康/状态文档
-curl -N  http://127.0.0.1:8081/api/events                     # SSE 状态迁移
-curl -X POST http://127.0.0.1:8081/api/restart/sidecar        # 重启单个子进程
-curl -X POST http://127.0.0.1:8081/api/shutdown               # 优雅退出整条链
+curl -s http://127.0.0.1:8081/api/health
+curl -N  http://127.0.0.1:8081/api/events
+curl -X POST http://127.0.0.1:8081/api/restart/sidecar
+curl -X POST http://127.0.0.1:8081/api/shutdown
 ```
 
 ### 4. 验证「关掉就都结束」
 
 ```sh
 cd bin && ./ats-co-driver --no-browser --skip-prepare --no-plugin --home /tmp/dev &
-kill -TERM %1                       # 或 Ctrl+C，或控制页点 Quit
-pgrep -fl 'ats-co-driver|plugin-sidecar'   # 应无输出；端口也全部释放
+kill -TERM %1
+pgrep -fl 'ats-co-driver|plugin-sidecar'
 ```
 
 父进程被 `kill -9` 时子进程会通过 stdin lifeline 自行退出（可自行验证，见
@@ -256,18 +257,18 @@ pgrep -fl 'ats-co-driver|plugin-sidecar'   # 应无输出；端口也全部释�
 ## 测试与门禁
 
 ```sh
-go test ./...                                    # 全量测试，不需要游戏/浏览器
-go test ./internal/supervisor -count=1 -race     # 单个包 + 竞态
-go test ./tests/app/launcher -run TestName -v    # 单个测试
+go test ./...
+go test ./internal/supervisor -count=1 -race
+go test ./tests/app/launcher -run TestName -v
 ```
 
 任意包/子目录都可以按常规 Go 方式跑。覆盖率与门禁：
 
 ```sh
-go run ./cmd/codriver-ci coverage-p6 --collect-host --strict   # 覆盖率（statements/functions 100%）
-go run ./cmd/codriver-ci gate-p6 --strict                      # 聚合门禁 G1–G9
-go run ./cmd/codriver-ci gate-p6 --strict --with-race          # 含竞态
-go run ./cmd/codriver-ci gate-arch --strict                    # 架构 import 边界审计
+go run ./cmd/codriver-ci coverage-p6 --collect-host --strict
+go run ./cmd/codriver-ci gate-p6 --strict
+go run ./cmd/codriver-ci gate-p6 --strict --with-race
+go run ./cmd/codriver-ci gate-arch --strict
 ```
 
 当前基线：`internal/**` + `cmd/**` statements/functions **100%**，branch blocks ≥95%。
@@ -284,9 +285,9 @@ go run ./cmd/codriver-ci gate-arch --strict                    # 架构 import �
 ## 打包与发布
 
 ```sh
-go run ./cmd/codriver-ci release --version 1.0.4 --platform darwin   # macOS Homebrew payload tar.gz
-go run ./cmd/codriver-ci release --version 1.0.4 --platform windows  # Windows 便携 zip
-go run ./cmd/codriver-ci release --version 1.0.4 --platform linux    # Linux 同形 tar.gz
+go run ./cmd/codriver-ci release --version 1.0.4 --platform darwin
+go run ./cmd/codriver-ci release --version 1.0.4 --platform windows
+go run ./cmd/codriver-ci release --version 1.0.4 --platform linux
 go run ./cmd/codriver-ci brew-formula --version 1.0.4 --sha256 <sha> --url <tarball-url>
 ```
 

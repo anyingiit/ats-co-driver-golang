@@ -154,7 +154,8 @@ func TestRunChainServesThenShutdown(t *testing.T) {
 	if !strings.HasSuffix(spawner.specs[0].Args[1], ":25555") {
 		t.Fatalf("sidecar args %v", spawner.specs[0].Args)
 	}
-	if got := []string(*opened); len(got) != 1 || !strings.Contains(got[0], "http://127.0.0.1:") {
+	// The page opens right after serving; wait for the open instead of racing it.
+	if got := opened.waitFor(t, 1); len(got) != 1 || !strings.Contains(got[0], "http://127.0.0.1:") {
 		t.Fatalf("opened %v", got)
 	}
 	// A probe round reports waiting-for-game (sidecar has no fresh frames yet).
@@ -282,7 +283,7 @@ func TestRunLockHeldSecondLaunch(t *testing.T) {
 	if spawner.startCount() != 0 {
 		t.Fatal("second launch must not spawn children")
 	}
-	if got := *opened; len(got) != 1 || !strings.Contains(got[0], ":9123") {
+	if got := opened.waitFor(t, 1); len(got) != 1 || !strings.Contains(got[0], ":9123") {
 		t.Fatalf("second launch must open the running control page: %v", got)
 	}
 }

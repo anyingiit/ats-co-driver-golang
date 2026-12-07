@@ -446,8 +446,8 @@ func TestOnSecondLaunchNoRecord(t *testing.T) {
 	var buf syncBuffer
 	s, _, _, _, opened := newTestSupervisor(t, func(c *Config, _ *Deps) { c.Stdout = &buf })
 	s.onSecondLaunch(context.Background())
-	if len(*opened) != 0 {
-		t.Fatalf("must not open a page without a run record: %v", *opened)
+	if got := opened.snapshot(); len(got) != 0 {
+		t.Fatalf("must not open a page without a run record: %v", got)
 	}
 	if !strings.Contains(buf.String(), "already running") {
 		t.Fatalf("log %q", buf.String())
@@ -461,8 +461,8 @@ func TestOnSecondLaunchRecordWithoutPort(t *testing.T) {
 		t.Fatal(err)
 	}
 	s.onSecondLaunch(context.Background())
-	if len(*opened) != 0 {
-		t.Fatalf("no control port, nothing to open: %v", *opened)
+	if got := opened.snapshot(); len(got) != 0 {
+		t.Fatalf("no control port, nothing to open: %v", got)
 	}
 	if !strings.Contains(buf.String(), "already running") {
 		t.Fatalf("log %q", buf.String())
