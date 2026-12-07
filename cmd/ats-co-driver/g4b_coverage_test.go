@@ -88,6 +88,9 @@ func withVars(t *testing.T) (cleanup func()) {
 func TestRunHeadlessBranches(t *testing.T) {
 	cleanup := withVars(t)
 	defer cleanup()
+	// The no-port headless branch picks a free port only when neither the flag
+	// nor CODRIVER_PORT is set; clear the host env so the case is deterministic.
+	t.Setenv("CODRIVER_PORT", "")
 	// ready then graceful exit.
 	newServerProcess = func(string, []string, []string) (serverProcess, error) {
 		return &fakeProc{out: readCloser{strings.NewReader("ready: open http://x\n")}, waitCh: make(chan struct{})}, nil
@@ -174,14 +177,22 @@ func TestRunLauncherBranches(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", t.TempDir())
 	t.Setenv("CODRIVER_NO_BROWSER", "1")
-	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"port": "bad", "home": home}}); code != 2 || err == nil {
+	// Since ADR-037 the no-arg entry point is the supervisor; these cases pin
+	// the legacy interactive launcher, so opt in explicitly.
+	t.Setenv("CODRIVER_LEGACY_LAUNCHER", "")
+	t.Setenv("CODRIVER_PORT", "")
+	legacy := func(flags map[string]string) cli.Parsed {
+		flags["legacy-launcher"] = "1"
+		return cli.Parsed{Flags: flags}
+	}
+	if code, err := runLauncher(context.Background(), legacy(map[string]string{"port": "bad", "home": home})); code != 2 || err == nil {
 		t.Fatalf("bad port: %d %v", code, err)
 	}
 	listenTCP = func(string, string) (net.Listener, error) { return nil, errors.New("listen") }
-	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"port": "0", "home": home}}); code != 1 || err == nil {
+	if code, err := runLauncher(context.Background(), legacy(map[string]string{"port": "0", "home": home})); code != 1 || err == nil {
 		t.Fatalf("free port: %d %v", code, err)
 	}
-	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"port": "1234", "home": home}}); code != 1 || err == nil {
+	if code, err := runLauncher(context.Background(), legacy(map[string]string{"port": "1234", "home": home})); code != 1 || err == nil {
 		t.Fatalf("listen: %d %v", code, err)
 	}
 	// Headless dispatch via runLauncher.

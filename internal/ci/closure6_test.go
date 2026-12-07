@@ -157,17 +157,22 @@ func TestBuildWindowsPortableShimArg(t *testing.T) {
 	}
 }
 
-// TestPackageLinuxReadmeCopy covers the README/LICENSE copy-instead-of-fallback branch.
-func TestPackageLinuxReadmeCopy(t *testing.T) {
+// TestPackageLinuxLicenseCopy covers the LICENSE copy-instead-of-fallback branch
+// and the always-generated README-LINUX.txt single-switch documentation.
+func TestPackageLinuxLicenseCopy(t *testing.T) {
 	d, fs, runner := testDeps(t)
 	seedRepo(fs)
 	runner.respond = pkgRunner(nil)
 	if code, _, _ := runCmd(t, d, "package-linux", "--out", "/repo/dist", "--allow-missing-shim"); code != ExitOK {
-		t.Fatal("readme copy")
+		t.Fatal("license copy")
 	}
-	b, _ := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/README.md")
-	if string(b) != "readme" {
-		t.Fatalf("readme = %q", b)
+	b, _ := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/LICENSE")
+	if string(b) != "GPL" {
+		t.Fatalf("license = %q", b)
+	}
+	readme, err := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/README-LINUX.txt")
+	if err != nil || !strings.Contains(string(readme), "Keep the terminal open") {
+		t.Fatalf("readme-linux = %q %v", readme, err)
 	}
 }
 

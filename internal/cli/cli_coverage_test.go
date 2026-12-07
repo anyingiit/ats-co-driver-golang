@@ -34,6 +34,8 @@ func TestParseMatrix(t *testing.T) {
 		{[]string{"help"}, "help", false, nil},
 		{[]string{"launcher"}, "launcher", false, nil},
 		{[]string{"--port=9000", "--headless", "launcher"}, "launcher", false, func(p Parsed) bool { return p.Flags["port"] == "9000" && p.Flags["headless"] == "1" }},
+		{[]string{"--legacy-launcher"}, "launcher", false, func(p Parsed) bool { return p.Flags["legacy-launcher"] == "1" }},
+		{[]string{"--legacy-launcher", "launcher"}, "launcher", false, func(p Parsed) bool { return p.Flags["legacy-launcher"] == "1" }},
 		{[]string{"--home", "/tmp/x", "--data-dir=/tmp/y", "launcher"}, "launcher", false, func(p Parsed) bool { return p.Flags["home"] == "/tmp/x" && p.Flags["data-dir"] == "/tmp/y" }},
 		{[]string{"--flag"}, "launcher", false, func(p Parsed) bool { return p.Flags["flag"] == "" }},
 		{[]string{"--flag", "--other", "server"}, "launcher", false, func(p Parsed) bool { return p.Flags["flag"] == "" && p.Flags["other"] == "server" }},
@@ -63,8 +65,17 @@ func TestParseMatrix(t *testing.T) {
 }
 
 func TestHelpText(t *testing.T) {
-	if !strings.Contains(HelpText(), "launcher") {
-		t.Fatalf("help text: %q", HelpText())
+	help := HelpText()
+	// The default entry point is the single switch, and the pre-supervisor
+	// flow stays reachable through the explicit escape hatch (ADR-037).
+	for _, want := range []string{
+		"launcher", "launcher (default)", "supervise", "--legacy-launcher",
+		"server", "tools parser|generator", "version", "help", "Usage: ats-co-driver",
+		"close the window/terminal to stop",
+	} {
+		if !strings.Contains(help, want) {
+			t.Fatalf("help text %q missing %q", help, want)
+		}
 	}
 }
 
@@ -118,6 +129,20 @@ func TestMainDispatch(t *testing.T) {
 	deps.RunServer = func(context.Context, Parsed) (int, error) { return 3, nil }
 	if code := Main(context.Background(), []string{"server"}, deps); code != 3 {
 		t.Fatalf("server code: %d", code)
+	}
+	deps, _, _ = captureDeps()
+	if code := Main(context.Background(), []string{"supervise"}, deps); code != 1 {
+		t.Fatalf("nil supervise: %d", code)
+	}
+	deps, _, _ = captureDeps()
+	deps.RunSupervise = func(context.Context, Parsed) (int, error) { return 5, nil }
+	if code := Main(context.Background(), []string{"supervise"}, deps); code != 5 {
+		t.Fatalf("supervise code: %d", code)
+	}
+	deps, _, errb = captureDeps()
+	deps.RunSupervise = func(context.Context, Parsed) (int, error) { return 6, errors.New("supervise boom") }
+	if code := Main(context.Background(), []string{"supervise"}, deps); code != 1 || !strings.Contains(errb.String(), "supervise boom") {
+		t.Fatalf("supervise err: %d %q", code, errb.String())
 	}
 	deps, _, _ = captureDeps()
 	if code := Main(context.Background(), []string{"tools", "parser"}, deps); code != 1 {

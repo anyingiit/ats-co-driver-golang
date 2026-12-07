@@ -99,6 +99,25 @@
 9. 取代关系：BUN 组（esbuild TS bundle）对 Go 成品不适用（superseded；esbuild 仅 P2-W3 TS 重实现使用）；RT-001/002/011/012 中 Node 运行时/native addon 部分 superseded（Piper/签名/插件规则保留）；其余 REQ 保留，但不要求与 P1 Node 形态逐字节一致。P5 按 reports/p5-build-regression-plan.md v0.2（DIFF-GO-01..18）判定。
 10. 引用：06-go-design/build-system.md（BS-01..13）、06-go-design/cli-lifecycle.md、ADR-013/ADR-015、TRACEABILITY-BUILD §12。
 
+### 0.6 P7 发行形态回写（规范性，优先于本文 Node 时代产物描述）
+
+> 背景：ADR-037 把产品形态定为 **headless supervisor + 单一开关**（见 06-go-design/supervisor.md），并把发行收敛为三平台标准壳（见 06-go-design/distribution.md）。本节是 REQ-BUILD 的发行形态权威；与 §1、§4、§10 的 Node 时代产物/安装器/签名描述冲突时以本节为准；原 REQ 条目保留为 legacy 证据，不逐条改写。
+
+1. **产物矩阵（三平台，P7 发行契约）**：
+   - macOS：`ats-co-driver-<version>-macos-<arch>.tar.gz`（release tarball，brew 安装源）+ 预编译 **bottle**；formula 位于自定义 tap `anyingiit/homebrew-codriver`（`Formula/ats-co-driver.rb`）。**不再发布 `.app`/zip/卸载脚本作为主产物**（原 M1–M4 对 P7 发行不适用；若保留 `.app` 仅作开发/对照，不进入 release）。
+   - Windows：`ATS-Co-Driver-<version>-win-x64.zip` 为**主产物**（console-subsystem exe + sidecar + `plugin/` + LICENSE/NOTICES/README-PORTABLE/build-manifest；`installMode=portable-user`、`requiresAdmin=false`）；Inno 安装器 `ATS-Co-Driver-Setup-<version>.exe` 为**可选**增强，不是发布前置。
+   - Linux：`ats-co-driver-<version>-linux-<arch>.tar.gz` + `.sha256`（同形布局：bin/、plugin/、assets/、licenses/、desktop 项、`install.sh` 用户级安装）；无系统安装器。
+   - 每个 release 必须附各产物 sha256；不发布混合架构包（产品二进制按宿主架构，macOS 游戏插件 shim 为 x86_64，均须在 manifest 记录）。
+2. **不签名、不公证（决策，非缺失）**：不做 Apple Developer ID 签名、不做 notarization、不做 `.app` bundle/cask；Windows 不强制 Authenticode（推荐但不要求正确性）。release CI 因此**不需要**证书或 secrets。签名/公证若引入，须新增 ADR 与 REQ 条目。
+3. **macOS = Homebrew 标准二进制**：formula 从 release tarball 的 sha256 渲染，优先装**预编译 bottle**（用户无需本地编译）；安装进 `libexec` 并写 `bin/ats-co-driver` wrapper，wrapper 导出 `CODRIVER_PROGRAM_DIR` 指向 `opt/ats-co-driver/libexec`，使既有 `<ProgramDir>/plugin/ats_codriver.dylib` 查找成立；caveats 必须写明单一开关、升级/卸载前先退出应用、用户数据位置、以及 macOS 13+ App Management 授权摩擦。**不做 `brew services`**（本产品不是常驻服务）。
+4. **Windows = console + portable**：console-subsystem 窗口即开关（关闭窗口 = 关闭整条链）；supervisor 以隐藏方式启动 sidecar/server 且不产生额外可见窗口，输出重定向并 tee 到 console 与既有日志；便携 zip 无需管理员（唯一可能的提权是首次把插件复制进 `Program Files` 下的游戏目录，由应用引导）。
+5. **Linux = 同形 tar.gz**：用户级 `install.sh` 安装到 `~/.local/opt` 并写 `~/.local/bin` wrapper（导出 `CODRIVER_PROGRAM_DIR`）与桌面项；不写 `/usr`、不注册 systemd、不做 deb/rpm/AppImage 发行承诺。插件必须落在 `<ProgramDir>/plugin/ats_codriver.so` 以满足既有定位规则。
+6. **单一开关是打包硬要求**：打包后的产物必须做到「运行一个入口即启动整条链、关闭该入口即停止整条链」——supervisor 自己拉起 sidecar 与 server、自己处理崩溃重启与优雅关闭；**不得**依赖 brew services、launchd/systemd、登录项、快捷方式脚本拼接第二个进程或托盘常驻来实现"应用在跑"。打包物必须包含 supervisor 需要的全部外置文件（sidecar、`plugin/`、可选 `piper/`），使安装后无需额外配置即可单入口运行。**入口约定**：单一开关就是无参启动 `ats-co-driver`（等价显式 `ats-co-driver supervise`）；brew wrapper、Windows 便携 README/快捷方式、Linux `install.sh` 的 wrapper 都指向该入口（写成 `supervise` 或直接不带子命令均可，二者等价）。`--legacy-launcher` 与 `--headless` 是排障/P5 回归逃生门，打包层不得把用户入口指向它们。
+7. **更新与卸载**：应用**从不自更新**；升级由 `brew upgrade`（macOS）或用户替换（Windows/Linux）负责，且**要求用户先退出应用**（formula/安装器不可靠地终止运行中的应用）；卸载保留用户数据（`<HOME>`：map/voice/settings），不静默删除。
+8. **发布 CI**：tag 触发的托管 runner 三平台矩阵构建二进制 + shim、按平台打包、上传产物与 sha256、并从 tarball sha256 渲染 tap formula；任一平台失败则不发布该版本（三平台同版本发布）；可复现性口径沿用 §0.5/BS-12。
+9. **取代关系**：§1.1 中 M1–M4（`.app`/zip/卸载器/README-macOS）与 W2（Inno 作为必需产物）对 P7 发行 **superseded**（W2 降为可选、M1–M4 退出 release）；RT-007/008 的 macOS ad-hoc codesign 仅适用于开发/对照构建，**不是**发行要求；INS 组中 macOS 卸载脚本对 brew 发行不适用。其余 ART/LIC/VER/PIPE/CI/SEC 条目在语义上继续有效（产物名、许可、版本单源、可复现、无 secrets 等）。
+10. **引用**：ADR-037；06-go-design/supervisor.md（单一开关/状态机/控制 API）、06-go-design/distribution.md（产物矩阵/布局/formula/CI/摩擦）、06-go-design/build-system.md（BS-01..14）、REQ-LAUNCH §19、`internal/build`、`internal/ci`。
+
 ## 1. REQ-BUILD-ART — 产物矩阵与文件清单
 
 ### 1.1 产物矩阵总表

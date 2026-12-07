@@ -19,7 +19,10 @@ func TestW4bLauncherFactoryAndClamp(t *testing.T) {
 	old := newDefaultLauncher
 	defer func() { newDefaultLauncher = old }()
 	newDefaultLauncher = func(pl.DefaultConfig) (*pl.DefaultLauncher, error) { return nil, errors.New("factory") }
-	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"home": t.TempDir()}}); code != 1 || err == nil {
+	t.Setenv("CODRIVER_LEGACY_LAUNCHER", "")
+	t.Setenv("CODRIVER_PORT", "")
+	// --legacy-launcher pins the pre-supervisor interactive flow (ADR-037).
+	if code, err := runLauncher(context.Background(), cli.Parsed{Flags: map[string]string{"home": t.TempDir(), "legacy-launcher": "1"}}); code != 1 || err == nil {
 		t.Fatalf("factory error code=%d err=%v", code, err)
 	}
 	if clampParserPct(101) != 100 || clampParserPct(50) != 50 {

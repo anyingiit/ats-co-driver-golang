@@ -82,6 +82,13 @@ type Spec struct {
 	// supervisor-started children; StdoutPipe cannot be used after Start).
 	Stdout io.Writer
 	Stderr io.Writer
+	// Stdin, when set, is the child's standard input. The supervisor passes the
+	// read end of a lifeline pipe together with CODRIVER_LIFELINE=1 so the child
+	// shuts down when the supervisor dies (ADR-037).
+	Stdin io.Reader
+	// HideWindow asks the platform to start the child without flashing a
+	// console window (Windows: CREATE_NO_WINDOW; POSIX: no-op).
+	HideWindow bool
 }
 
 // Process is a started child.
@@ -355,7 +362,8 @@ func (e execRunner) Start(_ context.Context, spec Spec) (Process, error) {
 	cmd := exec.Command(spec.Name, spec.Args...)
 	cmd.Env, cmd.Dir = spec.Env, spec.Dir
 	cmd.Stdout, cmd.Stderr = spec.Stdout, spec.Stderr
-	setSysProcAttr(cmd)
+	cmd.Stdin = spec.Stdin
+	setSysProcAttr(cmd, spec.HideWindow)
 	return &execProcess{cmd: cmd}, nil
 }
 

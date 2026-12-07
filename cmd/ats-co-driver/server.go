@@ -19,8 +19,12 @@ var (
 )
 
 // runServerRuntime is the production server lifecycle: validate, start, wait
-// for ctx cancellation, then graceful shutdown.
+// for ctx cancellation, then graceful shutdown. When the supervisor started
+// this process it also watches the stdin lifeline (ADR-037 §6): parent death
+// closes stdin, which cancels ctx here and triggers the same graceful shutdown.
 func runServerRuntime(ctx context.Context, cfg appserver.Config) error {
+	ctx, stopLifeline := watchParentLifeline(ctx)
+	defer stopLifeline()
 	rt := appserver.New(cfg)
 	if err := rt.Validate(); err != nil {
 		fmt.Fprintln(stderrW, "ats-co-driver:", err)

@@ -40,7 +40,7 @@ func run(ctx context.Context, args []string) int {
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	deps := cli.Deps{Version: version, Stdout: mainStdout, Stderr: mainStderr,
-		RunLauncher: runLauncher, RunServer: runServer, RunTools: runTools}
+		RunLauncher: runLauncher, RunSupervise: runSuperviseCommand, RunServer: runServer, RunTools: runTools}
 	return cli.Main(ctx, args, deps)
 }
 

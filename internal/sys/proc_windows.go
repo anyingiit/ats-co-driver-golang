@@ -7,9 +7,23 @@ import (
 	"os"
 	"os/exec"
 	"time"
+
+	"golang.org/x/sys/windows"
 )
 
-func setSysProcAttr(*exec.Cmd) {}
+// setSysProcAttr gives the child its own console process group (so the
+// supervisor can deliver CTRL_BREAK to that group as a graceful stop) and hides
+// its console window when asked. The flag bits come from windowsCreationFlags,
+// which is platform-neutral and unit-tested on every host.
+func setSysProcAttr(cmd *exec.Cmd, hide bool) {
+	if cmd.SysProcAttr == nil {
+		cmd.SysProcAttr = &windows.SysProcAttr{}
+	}
+	if hide {
+		cmd.SysProcAttr.HideWindow = true
+	}
+	cmd.SysProcAttr.CreationFlags |= windowsCreationFlags(hide)
+}
 
 type windowsSupervisor struct{ runner CommandRunner }
 

@@ -1,19 +1,19 @@
 # P6 coverage gaps (generated)
 
 - ok: True
-- statements: 17960/17960 (100.0%)
-- functions: 1842/1842 (100.0%)
-- blocks: 11703/11714 (99.91%)
+- statements: 19378/19378 (100.0%)
+- functions: 2011/2011 (100.0%)
+- blocks: 12623/12634 (99.91%)
 
 | package | statements | covered | stmt % | blocks % |
 |---|---|---|---|---|
-| cmd/ats-co-driver | 315 | 315 | 100.00 | 99.08 |
+| cmd/ats-co-driver | 384 | 384 | 100.00 | 99.26 |
 | internal/app/server | 165 | 165 | 100.00 | 100.00 |
 | internal/assets | 45 | 45 | 100.00 | 100.00 |
-| internal/build | 742 | 742 | 100.00 | 100.00 |
+| internal/build | 843 | 843 | 100.00 | 100.00 |
 | internal/capture | 308 | 308 | 100.00 | 98.91 |
-| internal/ci | 2949 | 2949 | 100.00 | 100.00 |
-| internal/cli | 103 | 103 | 100.00 | 100.00 |
+| internal/ci | 3148 | 3148 | 100.00 | 100.00 |
+| internal/cli | 106 | 106 | 100.00 | 100.00 |
 | internal/generator/cli | 54 | 54 | 100.00 | 100.00 |
 | internal/generator/commands | 178 | 178 | 100.00 | 100.00 |
 | internal/generator/geojson | 223 | 223 | 100.00 | 100.00 |
@@ -22,7 +22,7 @@
 | internal/generator/roundabouts | 78 | 78 | 100.00 | 100.00 |
 | internal/generator/serialize | 57 | 57 | 100.00 | 100.00 |
 | internal/generator/spritesheet | 82 | 82 | 100.00 | 100.00 |
-| internal/launcher | 903 | 903 | 100.00 | 99.37 |
+| internal/launcher | 944 | 944 | 100.00 | 99.39 |
 | internal/libs/base | 199 | 199 | 100.00 | 100.00 |
 | internal/libs/geom | 105 | 105 | 100.00 | 100.00 |
 | internal/libs/ioutil | 57 | 57 | 100.00 | 100.00 |
@@ -53,9 +53,10 @@
 | internal/server/controls | 60 | 60 | 100.00 | 100.00 |
 | internal/server/dashboard | 2101 | 2101 | 100.00 | 100.00 |
 | internal/server/persistence | 223 | 223 | 100.00 | 100.00 |
-| internal/server/routing | 100 | 100 | 100.00 | 98.41 |
+| internal/server/routing | 100 | 100 | 100.00 | 100.00 |
 | internal/server/suggest | 76 | 76 | 100.00 | 100.00 |
 | internal/server/telemetry | 333 | 333 | 100.00 | 100.00 |
 | internal/server/tiles | 283 | 283 | 100.00 | 100.00 |
 | internal/server/voice | 29 | 29 | 100.00 | 100.00 |
-| internal/sys | 374 | 374 | 100.00 | 100.00 |
+| internal/supervisor | 917 | 917 | 100.00 | 99.84 |
+| internal/sys | 462 | 462 | 100.00 | 100.00 |

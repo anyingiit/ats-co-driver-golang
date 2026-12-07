@@ -33,6 +33,8 @@ var commands = []command{
 	{"ci-linux", "Linux CI job body", runCILinux},
 	{"smoke", "product smoke check (version/help/server/SIGTERM)", runSmoke},
 	{"package-linux", "Linux tar.gz packaging", runPackageLinux},
+	{"brew-formula", "render the Homebrew tap formula", runBrewFormula},
+	{"release", "assemble the release payload (macOS tarball / Windows ZIP / Linux)", runRelease},
 	{"package-linux-deb", "Linux .deb tree/build", runPackageLinuxDeb},
 	{"package-macos-dmg", "macOS DMG packaging", runPackageMacOSDMG},
 	{"red-baseline", "P3 libs red-baseline gate", runRedBaseline},

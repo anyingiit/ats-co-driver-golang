@@ -165,7 +165,11 @@ func firstHTTPURL(text string) string {
 	return rest
 }
 
-// runPackageLinux ports scripts/package-linux.sh.
+// runPackageLinux builds the Linux same-shape portable tar.gz. The payload is
+// shaped like the macOS release: bin/ + plugin/ + the licence/notice/readme/
+// manifest/documentation set at the top level. Single-switch semantics match the
+// other platforms: run bin/ats-co-driver in a terminal, keep it open, closing it
+// stops everything. No system service is installed.
 func runPackageLinux(c *Cmd, args []string) int {
 	version := ""
 	outdir := filepath.Join(c.Root, "dist")
@@ -210,14 +214,14 @@ func runPackageLinux(c *Cmd, args []string) int {
 	target := "ats-co-driver-linux-amd64"
 	pkg := filepath.Join(outdir, target)
 	c.RemoveAll(pkg)
-	c.MkdirAll(filepath.Join(pkg, "assets"))
-	c.MkdirAll(filepath.Join(pkg, "licenses"))
+	c.MkdirAll(filepath.Join(pkg, "bin"))
+	c.MkdirAll(filepath.Join(pkg, "plugin"))
 	ldflags := "-s -w -X main.version=" + version
 	c.PL("[linux-pkg] build binary + sidecar")
 	env := append(os.Environ(), "CGO_ENABLED=0", "GOOS=linux", "GOARCH=amd64")
 	for _, spec := range []struct{ out, pkgPath string }{
-		{filepath.Join(pkg, "ats-co-driver"), "./cmd/ats-co-driver"},
-		{filepath.Join(pkg, "plugin-sidecar"), "./cmd/plugin-sidecar"},
+		{filepath.Join(pkg, "bin", "ats-co-driver"), "./cmd/ats-co-driver"},
+		{filepath.Join(pkg, "bin", "plugin-sidecar"), "./cmd/plugin-sidecar"},
 	} {
 		res := c.RunIn(c.Root, env, "go", "build", "-trimpath", "-buildvcs=false", "-ldflags", ldflags, "-o", spec.out, spec.pkgPath)
 		if res.ExitCode != 0 {
@@ -236,36 +240,32 @@ func runPackageLinux(c *Cmd, args []string) int {
 	if shimPath != "" && !filepath.IsAbs(shimPath) {
 		shimPath = filepath.Join(c.Root, shimPath)
 	}
+	// plugin/ is also where the compat sidecar copy lives, so the tree matches the
+	// other platforms' <ProgramDir>/plugin/ resolution.
+	if c.IsFile(filepath.Join(pkg, "bin", "plugin-sidecar")) {
+		c.CopyFile(filepath.Join(pkg, "bin", "plugin-sidecar"), filepath.Join(pkg, "plugin", "ats-codriver-sidecar"))
+	}
 	if shim != "" && c.IsFile(shimPath) {
-		c.CopyFile(shimPath, filepath.Join(pkg, "ats_codriver.so"))
+		c.CopyFile(shimPath, filepath.Join(pkg, "plugin", "ats_codriver.so"))
 	} else if allow {
 		c.PEL("[linux-pkg] WARN: shim .so missing (build on Linux CI with bash plugin-shim/build.sh)")
 	} else {
 		c.PEL("[linux-pkg] ERROR: shim .so missing; run plugin-shim/build.sh on Linux or pass --shim/--allow-missing-shim")
 		return ExitFail
 	}
-	c.PL("[linux-pkg] assets")
-	for _, d := range []string{"web", "maplibre", "generator-resources", "icons", "plugin-sdk"} {
-		src := filepath.Join(c.Root, "assets", d)
-		if c.IsDir(src) {
-			c.CopyTree(src, filepath.Join(pkg, "assets", d))
-		}
-	}
-	c.CopyFile(filepath.Join(c.Root, "assets", "asset-manifest.json"), filepath.Join(pkg, "assets", "asset-manifest.json"))
-	if c.IsFile(filepath.Join(c.Root, "README.md")) {
-		c.CopyFile(filepath.Join(c.Root, "README.md"), filepath.Join(pkg, "README.md"))
-	} else {
-		c.WriteFile(filepath.Join(pkg, "README.md"), []byte("ATS Co-Driver (Linux)\n\nRun ./ats-co-driver for first-run setup, then ./ats-co-driver server.\n"), 0o644)
-	}
+	c.PL("[linux-pkg] licences + documentation")
 	if c.IsFile(filepath.Join(c.Root, "LICENSE")) {
 		c.CopyFile(filepath.Join(c.Root, "LICENSE"), filepath.Join(pkg, "LICENSE"))
 	} else {
-		c.WriteFile(filepath.Join(pkg, "LICENSE"), []byte("ATS Co-Driver is distributed under GPL-3.0-or-later (project repository license).\nThird-party licenses: see licenses/NOTICE and assets/asset-manifest.json.\n"), 0o644)
+		c.WriteFile(filepath.Join(pkg, "LICENSE"), []byte(gplFallback), 0o644)
 	}
-	c.WriteFile(filepath.Join(pkg, "licenses", "NOTICE"), []byte(buildNotices(c)), 0o644)
+	c.WriteFile(filepath.Join(pkg, "THIRD-PARTY-NOTICES.txt"), []byte(buildNotices(c)), 0o644)
+	c.WriteFile(filepath.Join(pkg, "README-LINUX.txt"), []byte(linuxReadme(version)), 0o644)
 	c.WriteFile(filepath.Join(pkg, "ats-co-driver.desktop"), []byte(desktopEntry), 0o644)
 	c.WriteFile(filepath.Join(pkg, "install.sh"), []byte(installScript), 0o755)
-	c.Chmod(filepath.Join(pkg, "ats-co-driver"), 0o755)
+	c.WriteFile(filepath.Join(pkg, "build-manifest.json"), linuxBuildManifest(c, version), 0o644)
+	c.Chmod(filepath.Join(pkg, "bin", "ats-co-driver"), 0o755)
+	c.Chmod(filepath.Join(pkg, "bin", "plugin-sidecar"), 0o755)
 	c.PL("[linux-pkg] tar.gz + checksums")
 	res := c.RunIn(outdir, nil, "tar", "-czf", target+".tar.gz", target)
 	if res.ExitCode != 0 {
@@ -275,8 +275,6 @@ func runPackageLinux(c *Cmd, args []string) int {
 	if _, ok := c.LookPath("sha256sum"); ok {
 		c.RunIn(outdir, nil, "sh", "-c", "sha256sum "+target+".tar.gz > "+target+".tar.gz.sha256")
 	} else {
-		c.RunIn(outdir, nil, "shasum", "-a", "256", target+".tar.gz")
-		// write checksum file like the shell redirect
 		sum := c.RunRes("shasum", "-a", "256", filepath.Join(outdir, target+".tar.gz"))
 		c.WriteFile(filepath.Join(outdir, target+".tar.gz.sha256"), []byte(sum.Stdout), 0o644)
 	}
@@ -284,7 +282,27 @@ func runPackageLinux(c *Cmd, args []string) int {
 	return c.Done(ExitOK)
 }
 
-// buildNotices renders the P6 Linux package third-party notice file.
+// linuxBuildManifest renders the Linux payload's build-manifest.json.
+func linuxBuildManifest(c *Cmd, version string) []byte {
+	commit := "unknown"
+	if res := c.RunRes("git", "rev-parse", "--short", "HEAD"); res.ExitCode == 0 {
+		if s := strings.TrimSpace(res.Stdout); s != "" {
+			commit = s
+		}
+	}
+	doc := Obj(
+		"schemaVersion", 1, "version", version, "commit", commit,
+		"targets", "linux-amd64", "console", true, "installMode", "portable-user",
+		"artifacts", []any{
+			Obj("id", "linux-binary", "path", "bin/ats-co-driver"),
+			Obj("id", "plugin-sidecar", "path", "bin/plugin-sidecar"),
+			Obj("id", "plugin-sidecar-compat", "path", "plugin/ats-codriver-sidecar"),
+		},
+	)
+	return MarshalPyJSON(doc, 2)
+}
+
+// buildNotices renders the Linux package third-party notice file.
 func buildNotices(c *Cmd) string {
 	var files []any
 	if b, ok := c.TryReadFile(filepath.Join(c.Root, "assets", "asset-manifest.json")); ok {
@@ -292,7 +310,7 @@ func buildNotices(c *Cmd) string {
 			files = getSlice(v, "files")
 		}
 	}
-	lines := []string{"ATS Co-Driver third-party notices (P6 Linux package)", ""}
+	lines := []string{"ATS Co-Driver third-party notices (Linux package)", ""}
 	for _, e := range files {
 		lines = append(lines, fmtSprintf("%-70s %s", getStr(e, "path"), getStr(e, "license")))
 	}
@@ -301,9 +319,38 @@ func buildNotices(c *Cmd) string {
 	return strings.Join(lines, "\n") + "\n"
 }
 
-const desktopEntry = "[Desktop Entry]\nType=Application\nName=ATS Co-Driver\nComment=Telemetry dashboard and co-driver for American Truck Simulator\nExec=ats-co-driver\nTerminal=false\nCategories=Game;Utility;\n"
+// gplFallback is the licence text used when the repository LICENSE is absent.
+const gplFallback = "ATS Co-Driver is distributed under GPL-3.0-or-later (project repository license).\nThird-party licenses: see THIRD-PARTY-NOTICES.txt.\n"
 
-const installScript = "#!/usr/bin/env bash\nset -euo pipefail\nHERE=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nDEST=\"$HOME/.local/opt/ats-co-driver\"\nmkdir -p \"$DEST\"\ncp -R \"$HERE\"/. \"$DEST\"/\nmkdir -p \"$HOME/.local/share/applications\"\nsed \"s#^Exec=ats-co-driver#Exec=$DEST/ats-co-driver#\" \"$HERE/ats-co-driver.desktop\" > \"$HOME/.local/share/applications/ats-co-driver.desktop\"\necho \"installed to $DEST (plugin .so: $DEST/ats_codriver.so)\"\n"
+// linuxReadme renders README-LINUX.txt: the single-switch contract the Linux
+// payload must state verbatim (same promises as the macOS and Windows builds).
+func linuxReadme(version string) string {
+	return "ATS Co-Driver " + version + " (Linux x64, portable)\n\n" +
+		"Run bin/ats-co-driver from a terminal. That is the single switch: it starts everything.\n\n" +
+		"Keep the terminal open while you play. Closing the terminal (or pressing Ctrl+C) stops\n" +
+		"Co-Driver and all of its helper processes: the sidecar and the game plugin never outlive it.\n\n" +
+		"Start American Truck Simulator before or after Co-Driver — the order does not matter.\n\n" +
+		"The first run asks for the American Truck Simulator game folder and opens the dashboard in\n" +
+		"your browser.\n\n" +
+		"No system service is installed and Co-Driver is foreground-only by design: there is no\n" +
+		"daemon, no login autostart and no tray icon. Closing the terminal is how you stop it.\n\n" +
+		"Optional: ./install.sh copies this directory to $HOME/.local/opt/ats-co-driver and creates a\n" +
+		"$HOME/.local/bin/ats-co-driver wrapper; afterwards run ats-co-driver from a terminal.\n\n" +
+		"Files: bin/ats-co-driver, bin/plugin-sidecar, plugin/ats_codriver.so, LICENSE,\n" +
+		"THIRD-PARTY-NOTICES.txt, README-LINUX.txt, build-manifest.json, ats-co-driver.desktop,\n" +
+		"install.sh.\n\n" +
+		"Licence: GNU GPL v3 or later. Not affiliated with SCS Software.\n"
+}
+
+// desktopEntry is the optional menu entry; Exec points at the installed wrapper
+// so the launched process keeps CODRIVER_PROGRAM_DIR set.
+const desktopEntry = "[Desktop Entry]\nType=Application\nName=ATS Co-Driver\nComment=Telemetry dashboard and co-driver for American Truck Simulator\nExec=$HOME/.local/bin/ats-co-driver\nTerminal=true\nCategories=Game;Utility;\n"
+
+// installScript copies the payload to the user prefix, creates the wrapper that
+// exports CODRIVER_PROGRAM_DIR (so <ProgramDir>/plugin/ resolves) and installs a
+// desktop entry whose Exec is the absolute wrapper path (desktop files do not
+// expand $HOME themselves).
+const installScript = "#!/usr/bin/env bash\nset -euo pipefail\nHERE=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\nDEST=\"$HOME/.local/opt/ats-co-driver\"\nWRAPPER=\"$HOME/.local/bin/ats-co-driver\"\nmkdir -p \"$DEST/bin\" \"$DEST/plugin\" \"$HOME/.local/bin\" \"$HOME/.local/share/applications\"\ncp -R \"$HERE\"/. \"$DEST\"/\ncat > \"$WRAPPER\" <<EOF\n#!/bin/bash\nexport CODRIVER_PROGRAM_DIR=\"$DEST\"\nexec \"$DEST/bin/ats-co-driver\" \"\\$@\"\nEOF\nchmod 0755 \"$WRAPPER\"\nsed \"s#^Exec=.*#Exec=$WRAPPER#\" \"$HERE/ats-co-driver.desktop\" > \"$HOME/.local/share/applications/ats-co-driver.desktop\"\necho \"installed to $DEST\"\necho \"run: $WRAPPER   (keep the terminal open; closing it stops everything)\"\n"
 
 // runPackageLinuxDeb ports scripts/package-linux-deb.sh.
 func runPackageLinuxDeb(c *Cmd, args []string) int {
@@ -363,12 +410,15 @@ func runPackageLinuxDeb(c *Cmd, args []string) int {
 		c.MkdirAll(filepath.Join(debroot, filepath.FromSlash(d)))
 	}
 	c.CopyTree(pkg, filepath.Join(debroot, "usr", "lib", "ats-co-driver"))
-	if err := c.FS.Symlink("/usr/lib/ats-co-driver/ats-co-driver", filepath.Join(debroot, "usr", "bin", "ats-co-driver")); err != nil {
+	if err := c.FS.Symlink("/usr/lib/ats-co-driver/bin/ats-co-driver", filepath.Join(debroot, "usr", "bin", "ats-co-driver")); err != nil {
 		c.fail(err)
 	}
 	if c.IsFile(filepath.Join(pkg, "ats-co-driver.desktop")) {
 		data, _ := c.TryReadFile(filepath.Join(pkg, "ats-co-driver.desktop"))
-		replaced := strings.Replace(string(data), "Exec=ats-co-driver", "Exec=/usr/bin/ats-co-driver", 1)
+		replaced := strings.Replace(string(data), "Exec=$HOME/.local/bin/ats-co-driver", "Exec=/usr/bin/ats-co-driver", 1)
+		if replaced == string(data) {
+			replaced = strings.Replace(string(data), "Exec=ats-co-driver", "Exec=/usr/bin/ats-co-driver", 1)
+		}
 		c.WriteFile(filepath.Join(debroot, "usr", "share", "applications", "ats-co-driver.desktop"), []byte(replaced), 0o644)
 	}
 	c.WriteFile(filepath.Join(debroot, "DEBIAN", "control"), []byte(debControl(version)), 0o644)
@@ -398,7 +448,7 @@ func debControl(version string) string {
 
 const postinstScript = "#!/bin/sh\nset -e\nif command -v update-desktop-database >/dev/null 2>&1; then update-desktop-database -q || true; fi\necho \"ATS Co-Driver installed. Run ats-co-driver to set up (the game plugin is installed by the launcher).\"\n"
 
-const prermScript = "#!/bin/sh\nset -e\npkill -f '/usr/lib/ats-co-driver/ats-co-driver' >/dev/null 2>&1 || true\nexit 0\n"
+const prermScript = "#!/bin/sh\nset -e\npkill -f '/usr/lib/ats-co-driver/bin/ats-co-driver' >/dev/null 2>&1 || true\nexit 0\n"
 
 // runPackageMacOSDMG ports scripts/package-macos-dmg.sh.
 func runPackageMacOSDMG(c *Cmd, args []string) int {

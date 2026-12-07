@@ -73,7 +73,7 @@ func Parse(args []string) (Parsed, error) {
 		return p, nil
 	}
 	switch args[i] {
-	case "launcher", "server", "version", "help":
+	case "launcher", "supervise", "server", "version", "help":
 		p.Command = args[i]
 	case "tools":
 		if i+1 >= len(args) {
@@ -88,7 +88,7 @@ func Parse(args []string) (Parsed, error) {
 	return p, nil
 }
 
-var boolFlags = map[string]bool{"headless": true, "no-browser": true, "no-plugin": true, "help": true, "version": true}
+var boolFlags = map[string]bool{"headless": true, "no-browser": true, "no-plugin": true, "skip-prepare": true, "legacy-launcher": true, "help": true, "version": true}
 
 func isBoolFlag(key string) bool { return boolFlags[key] }
 
@@ -103,15 +103,34 @@ func indexByte(s string, b byte) int {
 
 // Deps dispatches parsed commands; tests inject fake runners.
 type Deps struct {
-	Version     string
-	Stdout      io.Writer
-	Stderr      io.Writer
-	RunLauncher func(ctx context.Context, p Parsed) (int, error)
-	RunServer   func(ctx context.Context, p Parsed) (int, error)
-	RunTools    func(ctx context.Context, p Parsed) (int, error)
+	Version      string
+	Stdout       io.Writer
+	Stderr       io.Writer
+	RunLauncher  func(ctx context.Context, p Parsed) (int, error)
+	RunSupervise func(ctx context.Context, p Parsed) (int, error)
+	RunServer    func(ctx context.Context, p Parsed) (int, error)
+	RunTools     func(ctx context.Context, p Parsed) (int, error)
 }
 
-const helpText = "ATS Co-Driver\n\nUsage: ats-co-driver [command]\n\nCommands:\n  launcher (default)\n  server\n  tools parser|generator <args>\n  version\n  help"
+const helpText = "ATS Co-Driver\n\n" +
+	"Usage: ats-co-driver [command] [flags]\n\n" +
+	"Commands:\n" +
+	"  launcher (default)  start everything: plugin sidecar, first-run setup, dashboard;\n" +
+	"                      close the window/terminal to stop (the single switch)\n" +
+	"  supervise           start everything explicitly (same chain as the default)\n" +
+	"  server              run only the dashboard server (diagnostics/harness)\n" +
+	"  tools parser|generator <args>\n" +
+	"  version\n" +
+	"  help\n\n" +
+	"Flags:\n" +
+	"  --legacy-launcher   use the pre-supervisor interactive launcher (P5 comparison/CI)\n" +
+	"  --headless          legacy headless server harness (CODRIVER_HEADLESS=1)\n" +
+	"  --port N            dashboard port (default 8080)\n" +
+	"  --no-browser        do not open a browser\n" +
+	"  --no-plugin         skip the game plugin step\n" +
+	"  --skip-prepare      skip the first-run preparation step\n" +
+	"  --help, -h          show this help\n" +
+	"  --version           print the version"
 
 // Main parses and runs; returns the process exit code. A panic in any command
 // runner is recovered and mapped to exit code 1.
@@ -151,6 +170,11 @@ func Main(ctx context.Context, args []string, deps Deps) (code int) {
 			return 1
 		}
 		code, err = deps.RunLauncher(ctx, p)
+	case "supervise":
+		if deps.RunSupervise == nil {
+			return 1
+		}
+		code, err = deps.RunSupervise(ctx, p)
 	case "server":
 		if deps.RunServer == nil {
 			return 1

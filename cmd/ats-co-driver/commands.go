@@ -21,7 +21,7 @@ import (
 // Test seams (P4-G4b): process/listener/IO/exec are injected so headless and
 // setup errors can be exercised without spawning real server binaries.
 var (
-	newDefaultLauncher = pl.NewDefaultLauncher
+	newDefaultLauncher           = pl.NewDefaultLauncher
 	osExecutable                 = os.Executable
 	listenTCP                    = net.Listen
 	getenv                       = os.Getenv
@@ -43,15 +43,32 @@ func freePort() (int, error) {
 	return ln.Addr().(*net.TCPAddr).Port, nil
 }
 
-// runLauncher: interactive first-run flow (default) + headless server handoff
-// (P5 harness). The full flow lives in internal/launcher: this command only
-// parses flags/env, owns the listener/process seams and hands the server child
-// to the launcher for the 1800 ms handoff (REQ-LAUNCH-FLOW-004/GO-005).
+// launcherSuperviseDeps is the composition seam of the no-argument supervised
+// dispatch: production resolves the whole supervisor wiring, tests inject fakes
+// so the default `launcher` path is provable without spawning children.
+var launcherSuperviseDeps = superviseDepsDefault
+
+// runLauncher is the no-argument/default command dispatch. Since ADR-037 the
+// product is a single switch: `ats-co-driver` (no args) starts the whole
+// supervised chain (sidecar -> first-run preparation -> dashboard server ->
+// probes -> shutdown) instead of the legacy interactive setup flow. Two escape
+// hatches keep the pre-supervisor behaviour: `--legacy-launcher` (or
+// CODRIVER_LEGACY_LAUNCHER=1) for P5 comparison/CI, and `--headless` (or
+// CODRIVER_HEADLESS=1) for the P5 headless server harness. Headless never goes
+// through the supervisor.
+//
+// The supervised path is a separate function (runSupervise, supervise.go) so
+// both entry points share one supervisor wiring; `supervise` stays available as
+// an explicit subcommand.
 func runLauncher(ctx context.Context, p cli.Parsed) (int, error) {
 	home := flagOr(p, "home", defaultHome())
 	headless := p.Flags["headless"] == "1" || getenv("CODRIVER_HEADLESS") != ""
 	if headless {
 		return runHeadless(ctx, p, home)
+	}
+	legacyLauncherFlag := p.Flags["legacy-launcher"] == "1" || getenv("CODRIVER_LEGACY_LAUNCHER") != ""
+	if !legacyLauncherFlag {
+		return runSupervise(ctx, p, launcherSuperviseDeps())
 	}
 	port := 8080
 	if v := flagOr(p, "port", envOr("CODRIVER_PORT", "")); v != "" {

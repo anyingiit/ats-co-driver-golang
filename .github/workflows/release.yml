@@ -1,0 +1,360 @@
+name: release
+
+# Hosted-only release pipeline (ADR-036: self-hosted runners never serve tags).
+# Distribution contract (ADR-013 / REQ-BUILD §0.5): one standard console binary per
+# platform, no .app, no code signing, no notarization, no service manager.
+#
+#   macOS   ats-co-driver-<v>-macos-arm64.tar.gz  -> Homebrew tap payload (libexec)
+#   Windows ATS-Co-Driver-<v>-win-x64.zip        -> portable console + cmd wrapper
+#   Linux   ats-co-driver-<v>-linux-amd64.tar.gz -> same-shape portable tar.gz
+#
+# Each job uploads its artifacts; the brew job renders the tap formula from the
+# real macOS tarball SHA-256. No secrets are used.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build, e.g. 1.0.4 (defaults to the pushed tag)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  GOFLAGS: -mod=mod
+  CGO_ENABLED: "0"
+
+jobs:
+  # ------------------------------------------------------- cross-built shims
+  # The Windows plugin DLL and the Linux plugin .so are cross-built on one Linux
+  # runner with mingw-w64 (exactly the ci.yml path). Doing it here — instead of on
+  # windows-latest, which has no mingw — keeps the Windows portable ZIP complete:
+  # a ZIP without plugin/ats_codriver.dll is not a working product.
+  shim:
+    name: cross shims (windows DLL + linux .so)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: install mingw-w64
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq g++-mingw-w64-x86-64
+      - name: build cross shims
+        run: |
+          go run ./cmd/codriver-ci shim-build-windows
+          go run ./cmd/codriver-ci shim-build
+          ls -l plugin-shim/out
+          test -f plugin-shim/out/ats_codriver_shim.dll
+          test -f plugin-shim/out/libats_codriver_shim.so
+      - name: upload shims
+        uses: actions/upload-artifact@v4
+        with:
+          name: codriver-shims
+          path: plugin-shim/out/*
+          if-no-files-found: error
+          retention-days: 7
+
+  # ---------------------------------------------------------------- macOS arm64
+  macos:
+    name: macOS arm64 (Homebrew payload)
+    runs-on: macos-14
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: resolve version
+        id: v
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            VERSION="${{ inputs.version }}"
+            TAG="v${VERSION}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "built=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+      - name: build (console binaries, no .app)
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          SHA: ${{ steps.v.outputs.sha }}
+          BUILT: ${{ steps.v.outputs.built }}
+        run: |
+          mkdir -p bin
+          LDFLAGS="-s -w -X main.version=${VERSION} -X main.commit=${SHA} -X main.buildTime=${BUILT}"
+          go build -trimpath -buildvcs=false -ldflags "${LDFLAGS}" -o bin/ats-co-driver ./cmd/ats-co-driver
+          go build -trimpath -buildvcs=false -ldflags "${LDFLAGS}" -o bin/plugin-sidecar ./cmd/plugin-sidecar
+          file bin/ats-co-driver bin/plugin-sidecar
+      - name: build plugin shim (.dylib)
+        run: go run ./cmd/codriver-ci shim-build
+      - name: package release payload
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          SHA: ${{ steps.v.outputs.sha }}
+        run: go run ./cmd/codriver-ci release --version "${VERSION}" --commit "${SHA}" --platform darwin --out dist --bin-dir bin
+      - name: verify tarball + sha256
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          ARCHIVE="dist/ats-co-driver-${VERSION}-macos-arm64.tar.gz"
+          test -f "${ARCHIVE}"
+          test -f "${ARCHIVE}.sha256"
+          tar -tzf "${ARCHIVE}" | sort
+          # The payload must be shaped exactly like the formula's libexec.install list.
+          for want in ./ats-co-driver ./plugin-sidecar ./plugin/ats_codriver.dylib ./LICENSE ./THIRD-PARTY-NOTICES.txt ./build-manifest.json; do
+            tar -tzf "${ARCHIVE}" | grep -qx "${want}" || { echo "::error::payload missing ${want}"; exit 1; }
+          done
+          shasum -a 256 -c "${ARCHIVE}.sha256"
+      - name: render Homebrew formula
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          ARCHIVE="ats-co-driver-${VERSION}-macos-arm64.tar.gz"
+          SHA256=$(cut -d' ' -f1 "dist/${ARCHIVE}.sha256")
+          go run ./cmd/codriver-ci brew-formula \
+            --version "${VERSION}" \
+            --sha256 "${SHA256}" \
+            --url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ARCHIVE}" \
+            --out "dist/homebrew/Formula/ats-co-driver.rb"
+          cat dist/homebrew/Formula/ats-co-driver.rb
+          grep -q 'class AtsCoDriver < Formula' dist/homebrew/Formula/ats-co-driver.rb
+          if grep -q 'service do' dist/homebrew/Formula/ats-co-driver.rb; then
+            echo "::error::formula must not declare a brew service"; exit 1
+          fi
+      - name: upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: codriver-macos-arm64
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+            dist/homebrew/Formula/ats-co-driver.rb
+          if-no-files-found: error
+          retention-days: 30
+
+  # ------------------------------------------------------------------- Windows
+  windows:
+    name: Windows amd64 (portable console ZIP)
+    needs: [shim]
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch the cross-built plugin DLL
+        uses: actions/download-artifact@v4
+        with:
+          name: codriver-shims
+          path: plugin-shim/out
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: resolve version
+        id: v
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "built=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+      - name: build (console subsystem, no installer)
+        shell: bash
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          SHA: ${{ steps.v.outputs.sha }}
+          BUILT: ${{ steps.v.outputs.built }}
+        run: |
+          mkdir -p bin
+          LDFLAGS="-s -w -X main.version=${VERSION} -X main.commit=${SHA} -X main.buildTime=${BUILT}"
+          go build -trimpath -buildvcs=false -ldflags "${LDFLAGS}" -o bin/ats-co-driver.exe ./cmd/ats-co-driver
+          go build -trimpath -buildvcs=false -ldflags "${LDFLAGS}" -o bin/plugin-sidecar.exe ./cmd/plugin-sidecar
+      - name: verify the plugin DLL is present
+        shell: bash
+        run: |
+          ls -l plugin-shim/out
+          test -f plugin-shim/out/ats_codriver_shim.dll || { echo "::error::plugin DLL missing"; exit 1; }
+      - name: package portable ZIP
+        shell: bash
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          SHA: ${{ steps.v.outputs.sha }}
+        run: go run ./cmd/codriver-ci release --version "${VERSION}" --commit "${SHA}" --platform windows --out dist --bin-dir bin
+      - name: verify ZIP + sha256
+        shell: bash
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          ZIP="dist/ATS-Co-Driver-${VERSION}-win-x64.zip"
+          test -f "${ZIP}"
+          test -f "${ZIP}.sha256"
+          python3 - "${ZIP}" <<'PY'
+          import sys, zipfile
+          names = set(zipfile.ZipFile(sys.argv[1]).namelist())
+          required = {
+              "ats-co-driver.exe", "ats-co-driver.cmd", "plugin-sidecar.exe",
+              "plugin/ats-codriver-sidecar.exe", "LICENSE.txt",
+              "THIRD-PARTY-NOTICES.txt", "README-PORTABLE.txt", "build-manifest.json",
+          }
+          missing = required - names
+          if missing:
+              sys.exit("portable ZIP missing: " + ", ".join(sorted(missing)))
+          print("portable ZIP members:", ", ".join(sorted(names)))
+          PY
+      - name: upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: codriver-windows-amd64
+          path: |
+            dist/*.zip
+            dist/*.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  # --------------------------------------------------------------------- Linux
+  linux:
+    name: Linux amd64 (same-shape tar.gz)
+    needs: [shim]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+          cache-dependency-path: go.sum
+      - name: resolve version
+        id: v
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+      - name: fetch the cross-built plugin .so
+        uses: actions/download-artifact@v4
+        with:
+          name: codriver-shims
+          path: plugin-shim/out
+      - name: verify the plugin .so is present
+        run: |
+          ls -l plugin-shim/out
+          test -f plugin-shim/out/libats_codriver_shim.so || { echo "::error::plugin .so missing"; exit 1; }
+      - name: package release tar.gz
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: go run ./cmd/codriver-ci release --version "${VERSION}" --platform linux --out dist
+      - name: verify tar.gz + sha256
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          ARCHIVE="dist/ats-co-driver-linux-amd64.tar.gz"
+          test -f "${ARCHIVE}"
+          test -f "${ARCHIVE}.sha256"
+          # The artifact name is part of the contract (DeriveNames.LinuxArchive).
+          tar -tzf "${ARCHIVE}" | sort
+          for want in \
+            ats-co-driver-linux-amd64/bin/ats-co-driver \
+            ats-co-driver-linux-amd64/bin/plugin-sidecar \
+            ats-co-driver-linux-amd64/plugin/ats_codriver.so \
+            ats-co-driver-linux-amd64/README-LINUX.txt \
+            ats-co-driver-linux-amd64/install.sh \
+            ats-co-driver-linux-amd64/ats-co-driver.desktop \
+            ats-co-driver-linux-amd64/build-manifest.json; do
+            tar -tzf "${ARCHIVE}" | grep -qx "${want}" || { echo "::error::payload missing ${want}"; exit 1; }
+          done
+          sha256sum -c "${ARCHIVE}.sha256"
+      - name: upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: codriver-linux-amd64
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  # ------------------------------------------------------------------ assemble
+  # Publishes the release once all three platform payloads exist. The Homebrew
+  # formula is attached as an artifact for the maintainer to commit to the tap;
+  # nothing is signed and no service is registered.
+  publish:
+    name: publish GitHub release
+    needs: [macos, windows, linux]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: resolve version
+        id: v
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+            echo "tag=v${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: checksums
+        run: |
+          cd artifacts
+          ls -l
+          sha256sum *.tar.gz *.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          name: ATS Co-Driver ${{ steps.v.outputs.version }}
+          draft: false
+          prerelease: false
+          files: |
+            artifacts/*.tar.gz
+            artifacts/*.zip
+            artifacts/*.sha256
+            artifacts/SHA256SUMS.txt
+            artifacts/**/*.rb
+          body: |
+            ATS Co-Driver ${{ steps.v.outputs.version }}.
+
+            macOS (Apple Silicon, Homebrew): `brew install --formula ./ats-co-driver.rb`
+            or the tarball below; run `ats-co-driver` in a terminal.
+            Windows x64: unzip the portable ZIP and double-click `ats-co-driver.exe`.
+            Linux x64: unpack the tar.gz and run `bin/ats-co-driver`.
+
+            Co-Driver runs in the foreground: keep the terminal (or console) window open.
+            Closing it stops Co-Driver and all of its helper processes. There is no
+            system service, no login autostart and no tray icon. The game may be started
+            before or after Co-Driver.
+
+            Not signed, not notarized, not affiliated with SCS Software. GPL-3.0-or-later.
