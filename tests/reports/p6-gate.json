@@ -1,14 +1,14 @@
 {
   "schema": "p6-gate/v1",
-  "generated": "2026-12-07T21:00:21.340518+00:00",
-  "mode": "strict",
-  "with_race": true,
+  "generated": "2026-12-07T21:41:07.963705+00:00",
+  "mode": "report-only",
+  "with_race": false,
   "with_coverage": false,
   "skip_tests": false,
   "gates": {
     "G1": "pass",
     "G2": "pass",
-    "G3": "pass",
+    "G3": "skip",
     "G4": "pass",
     "G5": "pass",
     "G6": "pass",
@@ -20,7 +20,7 @@
   "main_repo": "/Users/user_laptop/Workspace/ats-co-driver",
   "perf": {
     "schema": "p6/perf/v1",
-    "version_wall_ms": 454.3,
+    "version_wall_ms": 251.93,
     "budget_ms": 2000,
     "ok": true
   },
