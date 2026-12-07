@@ -90,6 +90,12 @@ func MapReady(mapDir, gameDir, builder string) (bool, string) {
 	if st.Fingerprint != fp {
 		return false, fp
 	}
+	// The builder version participates in the stamp: a generator change (road
+	// chaining, geoJSON shape) must invalidate an existing map instead of being
+	// silently served as "Up to date" from the previous build.
+	if builder != "" && st.Builder != builder {
+		return false, fp
+	}
 	if _, err := os.Stat(filepath.Join(mapDir, "gen", "usa-map.geojson")); err != nil {
 		return false, fp
 	}

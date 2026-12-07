@@ -17,11 +17,11 @@ func featureCount(t *testing.T, tile []byte) int {
 func TestEncodeTileClipsFeaturesPerTile(t *testing.T) {
 	// Two roads far apart: one in California, one in New York.
 	fc := featureCollection{Features: []feature{
-		{Type: "Feature", Properties: map[string]any{"name": "ca"},
+		{Type: "Feature", Properties: map[string]any{"type": "road", "name": "ca"},
 			Geometry: geometry{Type: "LineString", Coordinates: []any{
 				[]any{-118.5, 34.0}, []any{-118.0, 34.5},
 			}}},
-		{Type: "Feature", Properties: map[string]any{"name": "ny"},
+		{Type: "Feature", Properties: map[string]any{"type": "road", "name": "ny"},
 			Geometry: geometry{Type: "LineString", Coordinates: []any{
 				[]any{-74.0, 40.7}, []any{-73.5, 41.0},
 			}}},
@@ -300,13 +300,13 @@ func TestEncodeTileEmptyAndZeroExtent(t *testing.T) {
 func TestEncodeTileDedupesProperties(t *testing.T) {
 	// Repeated key/value pairs share table entries (getVal hit path).
 	mk := func(name string) feature {
-		return feature{Type: "Feature", Properties: map[string]any{"roadType": "freeway", "name": name},
+		return feature{Type: "Feature", Properties: map[string]any{"type": "road", "roadType": "freeway", "name": name},
 			Geometry: geometry{Type: "LineString", Coordinates: []any{
 				[]any{-118.2, 34.05}, []any{-118.1, 34.1},
 			}}}
 	}
 	fc := featureCollection{Features: []feature{mk("a"), mk("b")}}
-	tile := mustTile(t, fc, 6, 11, 25, DefaultPlan())
+	tile := mustTile(t, fc, 6, 10, 25, DefaultPlan())
 	if n := featureCount(t, tile); n != 2 {
 		t.Fatalf("features %d", n)
 	}

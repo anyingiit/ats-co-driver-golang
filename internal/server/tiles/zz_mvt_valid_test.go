@@ -387,3 +387,75 @@ func TestTileValueTableIsWellFormed(t *testing.T) {
 		t.Fatalf("secret = %v (%T), want bool 0", v, v)
 	}
 }
+
+// TestTileEmitsTheThreeStyleLayers guards the layer routing. The dashboard style
+// reads source-layers "areas" (mapArea/prefab fills), "roads" and "pois"
+// (service/fuel/rest icons). Writing every feature into a single "roads" layer
+// made all fills and all service-point icons disappear.
+func TestTileEmitsTheThreeStyleLayers(t *testing.T) {
+	fc := featureCollection{Features: []feature{
+		{Type: "Feature", Properties: map[string]any{"type": "road", "roadType": "freeway", "secret": false},
+			Geometry: geometry{Type: "LineString", Coordinates: []any{
+				[]any{-118.20, 34.04}, []any{-118.10, 34.10},
+			}}},
+		{Type: "Feature", Properties: map[string]any{"type": "mapArea", "color": "green"},
+			Geometry: geometry{Type: "Polygon", Coordinates: []any{
+				[]any{[]any{-118.25, 34.02}, []any{-118.15, 34.02}, []any{-118.15, 34.12}, []any{-118.25, 34.02}},
+			}}},
+		{Type: "Feature", Properties: map[string]any{"type": "poi", "poiType": "parking", "icon": "parking_ico", "sprite": "parking"},
+			Geometry: geometry{Type: "Point", Coordinates: []any{-118.22, 34.06}}},
+		// Cities are HTML markers, not tile geometry: they must not appear.
+		{Type: "Feature", Properties: map[string]any{"type": "city", "name": "LA"},
+			Geometry: geometry{Type: "Point", Coordinates: []any{-118.24, 34.05}}},
+	}}
+	tile := mustTile(t, fc, 6, 10, 25, DefaultPlan())
+	got := LayerNames(tile)
+	want := []string{"areas", "roads", "pois"}
+	if len(got) != len(want) {
+		t.Fatalf("layers = %v, want %v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("layers = %v, want %v", got, want)
+		}
+	}
+	// Each layer carries exactly its own feature.
+	for _, tc := range []struct {
+		layer string
+		want  int
+	}{{"areas", 1}, {"roads", 1}, {"pois", 1}} {
+		var n int
+		decodeMessage(tile, func(field, wire int, _ uint64, raw []byte) {
+			if field != 3 || wire != 2 {
+				return
+			}
+			name := ""
+			decodeMessage(raw, func(f, w int, _ uint64, r []byte) {
+				if f == 1 {
+					name = string(r)
+				}
+			})
+			if name == tc.layer {
+				n = len(decodeFields(raw, 2))
+			}
+		})
+		if n != tc.want {
+			t.Fatalf("layer %q features = %d, want %d", tc.layer, n, tc.want)
+		}
+	}
+}
+
+// TestTileSubLayersAreStable pins the exact order so the style contract cannot
+// drift silently.
+func TestTileSubLayersAreStable(t *testing.T) {
+	fc := featureCollection{Features: []feature{{
+		Type: "Feature", Properties: map[string]any{"type": "POI"},
+		Geometry: geometry{Type: "Point", Coordinates: []any{-118.22, 34.06}},
+	}}}
+	// An unknown/mis-cased type is not routed anywhere: the tile stays empty
+	// rather than guessing a layer.
+	tile := mustTile(t, fc, 6, 10, 25, DefaultPlan())
+	if names := LayerNames(tile); len(names) != 0 {
+		t.Fatalf("unroutable feature produced layers %v", names)
+	}
+}

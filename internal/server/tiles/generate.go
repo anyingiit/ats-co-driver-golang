@@ -121,6 +121,7 @@ func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
 		tags     []int
 		geomType int
 		geom     []int
+		layer    string
 	}
 	// A tile carries only the geometry that intersects it, clipped at the tile
 	// boundary. Without this every tile received the whole map with off-tile
@@ -132,6 +133,10 @@ func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
 		kind := geomTypeCode(f.Geometry.Type)
 		if kind == 0 {
 			return nil, fmt.Errorf("unsupported geometry %q", f.Geometry.Type)
+		}
+		layerName := tileLayerFor(f.Properties)
+		if layerName == "" {
+			continue
 		}
 		propKeys := make([]string, 0, len(f.Properties))
 		for k := range f.Properties {
@@ -149,30 +154,65 @@ func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
 				tags:     tags,
 				geomType: geomTypeCode(part.Type),
 				geom:     encodeClippedGeometry(part, z, x, y, ext),
+				layer:    layerName,
 			})
 		}
 	}
-	layer := []byte{}
-	layer = appendString(layer, 1, "roads")
-	for _, f := range feats {
-		body := []byte{}
-		if len(f.tags) > 0 {
-			body = appendPacked(body, 2, f.tags)
+	// One MVT layer per style source-layer. The dashboard style asks for
+	// "roads" (lines), "areas" (mapArea/prefab fills) and "pois" (symbol icons);
+	// writing everything into a single "roads" layer made the fills and the
+	// service/fuel/rest icons disappear entirely.
+	tile := []byte{}
+	for _, layerName := range []string{"areas", "roads", "pois"} {
+		layer := []byte{}
+		layer = appendString(layer, 1, layerName)
+		layered := false
+		for _, f := range feats {
+			if f.layer != layerName {
+				continue
+			}
+			layered = true
+			body := []byte{}
+			if len(f.tags) > 0 {
+				body = appendPacked(body, 2, f.tags)
+			}
+			body = appendVarintField(body, 3, uint64(f.geomType))
+			body = appendPacked(body, 4, f.geom)
+			layer = appendMessage(layer, 2, body)
 		}
-		body = appendVarintField(body, 3, uint64(f.geomType))
-		body = appendPacked(body, 4, f.geom)
-		layer = appendMessage(layer, 2, body)
+		if !layered {
+			continue
+		}
+		for _, k := range keys {
+			layer = appendString(layer, 3, k)
+		}
+		for _, v := range values {
+			layer = appendValue(layer, 4, v)
+		}
+		layer = appendVarintField(layer, 5, uint64(plan.Extent))
+		layer = appendVarintField(layer, 15, 2)
+		tile = appendMessage(tile, 3, layer)
 	}
-	for _, k := range keys {
-		layer = appendString(layer, 3, k)
-	}
-	for _, v := range values {
-		layer = appendValue(layer, 4, v)
-	}
-	layer = appendVarintField(layer, 5, uint64(plan.Extent))
-	layer = appendVarintField(layer, 15, 2)
-	tile := appendMessage(nil, 3, layer)
 	return tile, nil
+}
+
+// tileLayerFor maps a feature's properties to its MVT source-layer name, or ""
+// when the feature is not part of the vector tiles (cities are rendered as HTML
+// markers from /api/cities, not as tile geometry).
+func tileLayerFor(props map[string]any) string {
+	if props == nil {
+		return ""
+	}
+	kind, _ := props["type"].(string)
+	switch kind {
+	case "road", "ferry":
+		return "roads"
+	case "mapArea", "prefab":
+		return "areas"
+	case "poi":
+		return "pois"
+	}
+	return ""
 }
 
 // tileBounds returns the tile's [minLng, minLat, maxLng, maxLat] extended by buf
