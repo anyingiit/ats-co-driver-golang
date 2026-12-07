@@ -1013,12 +1013,33 @@ func sidecarArgs(port int, ipc string) []string {
 func serverChildArgs() []string { return []string{"server"} }
 
 // serverChildEnv is the shared child environment plus the server overrides.
+//
+// The frozen CLI parses flags before the subcommand only, so every dashboard
+// setting travels in the environment. Map paths matter: without sprite/tile/map
+// dirs the dashboard 404s /sprites and the map renders without icons, which is
+// how the first supervisor build shipped a broken map view.
 func (s *Supervisor) serverChildEnv() []string {
 	return mergeEnv(s.childEnv(), map[string]string{
-		"CODRIVER_PORT":      itoa(s.cfg.ServerPort),
-		"CODRIVER_PLUGIN_WS": s.cfg.PluginWS,
-		"CODRIVER_GAME_DOCS": s.cfg.GameDocs,
+		"CODRIVER_PORT":         itoa(s.cfg.ServerPort),
+		"CODRIVER_PLUGIN_WS":    s.cfg.PluginWS,
+		"CODRIVER_GAME_DOCS":    s.cfg.GameDocs,
+		"CODRIVER_SPRITE_DIR":   s.mapPath("sprites"),
+		"CODRIVER_TILE_DIR":     s.mapPath("gen"),
+		"CODRIVER_MAP_DIR":      s.mapPath("parser"),
+		"CODRIVER_GRAPH_DIR":    s.mapPath("gen"),
+		"CODRIVER_DATA_DIR":     s.cfg.Home,
+		"CODRIVER_WEB_DIR":      s.cfg.WebDir,
+		"CODRIVER_MAPLIBRE_DIR": s.cfg.MapLibreDir,
 	})
+}
+
+// mapPath resolves a path under <Home>/map, or "" when no home is configured
+// (tests and the serve-only path keep their previous behaviour).
+func (s *Supervisor) mapPath(sub string) string {
+	if s.cfg.Home == "" {
+		return ""
+	}
+	return filepath.Join(s.cfg.Home, "map", sub)
 }
 
 // childEnv is the environment shared by all children, including the lifeline

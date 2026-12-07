@@ -266,3 +266,55 @@ func TestLocatePluginArtifactErrorNamesEveryPath(t *testing.T) {
 		}
 	}
 }
+
+// TestServerChildEnvCarriesMapPaths guards the dashboard map wiring: the frozen
+// CLI only parses flags before the subcommand, so the sprite/tile/map dirs must
+// travel in the environment. Without them /sprites 404s and the map renders
+// without icons (the first supervisor build shipped exactly that).
+func TestServerChildEnvCarriesMapPaths(t *testing.T) {
+	home := t.TempDir()
+	s, _, _, _, _ := newTestSupervisor(t, func(c *Config, _ *Deps) {
+		c.Home = home
+		c.ServerPort = 9099
+		c.PluginWS = "ws://127.0.0.1:25555/ws"
+		c.GameDocs = "/docs"
+		c.WebDir = "/web"
+		c.MapLibreDir = "/maplibre"
+	})
+	env := strings.Join(s.serverChildEnv(), " ")
+	wants := []string{
+		"CODRIVER_PORT=9099",
+		"CODRIVER_PLUGIN_WS=ws://127.0.0.1:25555/ws",
+		"CODRIVER_GAME_DOCS=/docs",
+		"CODRIVER_SPRITE_DIR=" + filepath.Join(home, "map", "sprites"),
+		"CODRIVER_TILE_DIR=" + filepath.Join(home, "map", "gen"),
+		"CODRIVER_MAP_DIR=" + filepath.Join(home, "map", "parser"),
+		"CODRIVER_GRAPH_DIR=" + filepath.Join(home, "map", "gen"),
+		"CODRIVER_DATA_DIR=" + home,
+		"CODRIVER_WEB_DIR=/web",
+		"CODRIVER_MAPLIBRE_DIR=/maplibre",
+		"CODRIVER_LIFELINE=1",
+	}
+	for _, w := range wants {
+		if !strings.Contains(env, w) {
+			t.Fatalf("server child env missing %q\nhave: %s", w, env)
+		}
+	}
+}
+
+func TestMapPathWithoutHome(t *testing.T) {
+	// A serve-only supervisor has no home: map paths stay empty so the child
+	// falls back to its own defaults instead of inheriting "map/sprites".
+	s, _, _, _, _ := newTestSupervisor(t, func(c *Config, _ *Deps) { c.Home = "" })
+	if got := s.mapPath("sprites"); got != "" {
+		t.Fatalf("no home must yield no path, got %q", got)
+	}
+	if got := s.mapPath(""); got != "" {
+		t.Fatalf("empty sub must yield no path, got %q", got)
+	}
+	// With a home the joins are rooted under it.
+	s2, _, _, _, _ := newTestSupervisor(t, func(c *Config, _ *Deps) { c.Home = "/data" })
+	if got := s2.mapPath("sprites"); got != filepath.Join("/data", "map", "sprites") {
+		t.Fatalf("mapPath = %q", got)
+	}
+}

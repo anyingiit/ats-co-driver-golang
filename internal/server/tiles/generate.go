@@ -490,6 +490,7 @@ func appendMessage(b []byte, field int, msg []byte) []byte {
 	b = appendVarint(b, uint64(len(msg)))
 	return append(b, msg...)
 }
+
 // appendPacked appends a packed repeated field. Callers pass the final uint32
 // values: MVT geometry command integers are already zigzag-encoded by the
 // encoder, and feature tags are plain indices (not zigzag). Zigzagging here
@@ -504,14 +505,17 @@ func appendPacked(b []byte, field int, vals []int) []byte {
 func appendValue(b []byte, field int, v any) []byte {
 	switch x := v.(type) {
 	case string:
-		return appendString(b, field, x)
+		// field 1: string_value (NOT the outer field number). The caller passes
+		// the "values" table field (4) as `field`; using it here encoded every
+		// string as int_value and corrupted the value table.
+		body := appendString(nil, 1, x)
+		return appendMessage(b, field, body)
 	case bool:
-		body := []byte{}
-		if x {
-			body = appendVarint(body, 1)
-		} else {
-			body = appendVarint(body, 0)
-		}
+		// MVT Value.bool_value is field 7. Writing the bare 0/1 here produced a
+		// Value message whose first byte decoded as field 0 / wire type 1, i.e.
+		// an unparsable value table. Every road carries "secret": false, so this
+		// corrupted EVERY tile and MapLibre dropped the whole layer.
+		body := appendVarintField(nil, 7, boolToUint64(x))
 		return appendMessage(b, field, body)
 	case float64:
 		body := make([]byte, 9)
@@ -523,4 +527,12 @@ func appendValue(b []byte, field int, v any) []byte {
 		body = appendVarintField(body, 4, 0)
 		return appendMessage(b, field, body)
 	}
+}
+
+// boolToUint64 renders a bool as the varint MVT expects for bool_value.
+func boolToUint64(v bool) uint64 {
+	if v {
+		return 1
+	}
+	return 0
 }

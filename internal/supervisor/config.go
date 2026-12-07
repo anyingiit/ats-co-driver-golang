@@ -50,6 +50,10 @@ type Config struct {
 	ProgramDir string
 	// GameDocs is the game's user-data folder (logs/profiles), when known.
 	GameDocs string
+	// WebDir/MapLibreDir optionally override the dashboard's static assets;
+	// empty means "use the embedded copies" (the normal installed case).
+	WebDir      string
+	MapLibreDir string
 
 	ServerPort  int
 	ControlPort int

@@ -56,11 +56,13 @@ func decodeMessage(b []byte, fn func(field, wire int, v uint64, raw []byte)) boo
 			if i+8 > len(b) {
 				return false
 			}
+			fn(field, wire, 0, b[i:i+8])
 			i += 8
 		case 5:
 			if i+4 > len(b) {
 				return false
 			}
+			fn(field, wire, 0, b[i:i+4])
 			i += 4
 		default:
 			return false
@@ -133,7 +135,11 @@ func decodeTile(t *testing.T, tile []byte) []mvtFeature {
 			return
 		}
 		var keys, values []string
-		type rawFeature struct{ tags []uint64; geomType int; geom []uint64 }
+		type rawFeature struct {
+			tags     []uint64
+			geomType int
+			geom     []uint64
+		}
 		var raws []rawFeature
 		decodeMessage(raw, func(f, w int, _ uint64, r []byte) {
 			switch f {
@@ -288,5 +294,96 @@ func TestMVTMoveToIsNotDoubleZigzagged(t *testing.T) {
 	}
 	if math.IsNaN(float64(len(firstGeom))) {
 		t.Fatal("unreachable")
+	}
+}
+
+// TestTileValueTableIsWellFormed guards the MVT Tile.Value encoding. Two bugs
+// lived here: strings were written with the outer table field number (so every
+// string decoded as int_value) and bools were written as bare 0/1 bytes (so the
+// Value message decoded as field 0 / wire type 1 and the whole table became
+// unparsable). Because every road carries "secret": false, the second bug broke
+// every tile, and MapLibre silently dropped the roads layer.
+func TestTileValueTableIsWellFormed(t *testing.T) {
+	fc := featureCollection{Features: []feature{{
+		Type: "Feature", Properties: map[string]any{
+			"type": "road", "roadType": "freeway", "name": "I-5", "w": 2.0, "secret": false,
+		},
+		Geometry: geometry{Type: "LineString", Coordinates: []any{
+			[]any{-118.2, 34.0}, []any{-118.1, 34.1},
+		}},
+	}}}
+	tile := mustTile(t, fc, 6, 11, 25, DefaultPlan())
+
+	var keys []string
+	got := map[string]any{}
+	decodeMessage(tile, func(field, wire int, _ uint64, raw []byte) {
+		if field != 3 || wire != 2 {
+			return
+		}
+		var valueMsgs [][]byte
+		decodeMessage(raw, func(f, w int, _ uint64, r []byte) {
+			switch f {
+			case 3:
+				keys = append(keys, string(r))
+			case 4:
+				valueMsgs = append(valueMsgs, r)
+			}
+		})
+		for i, vm := range valueMsgs {
+			// A Value message MUST decode cleanly and carry exactly one typed field.
+			var kind string
+			var val any
+			okMsg := decodeMessage(vm, func(vf, vw int, vv uint64, vr []byte) {
+				switch vf {
+				case 1:
+					kind, val = "string", string(vr)
+				case 2:
+					kind, val = "float", vr
+				case 3:
+					if len(vr) != 8 {
+						t.Fatalf("Value %d double payload is %d bytes: %x", i, len(vr), vm)
+					}
+					kind, val = "double", vr
+				case 4:
+					kind, val = "int", vv
+				case 5:
+					kind, val = "uint", vv
+				case 7:
+					kind, val = "bool", vv
+				default:
+					t.Fatalf("Value %d has unknown field %d (wire %d): the table is corrupt", i, vf, vw)
+				}
+			})
+			if !okMsg {
+				t.Fatalf("Value %d is not a valid protobuf message: %x", i, vm)
+			}
+			if kind == "" {
+				t.Fatalf("Value %d carries no typed field: %x", i, vm)
+			}
+			if i < len(keys) {
+				got[keys[i]] = val
+			}
+		}
+	})
+	if len(keys) == 0 {
+		t.Fatal("no keys decoded")
+	}
+	// Strings must round-trip as strings, not as numbers.
+	if got["type"] != "road" {
+		t.Fatalf("type = %v (%T), want the string \"road\"", got["type"], got["type"])
+	}
+	if got["roadType"] != "freeway" {
+		t.Fatalf("roadType = %v (%T)", got["roadType"], got["roadType"])
+	}
+	if got["name"] != "I-5" {
+		t.Fatalf("name = %v", got["name"])
+	}
+	// Numbers stay numbers.
+	if b, ok := got["w"].([]byte); !ok || len(b) != 8 {
+		t.Fatalf("w = %v (%T), want an 8-byte double payload", got["w"], got["w"])
+	}
+	// The bool must be field 7, not a bare byte.
+	if v, ok := got["secret"]; !ok || v != uint64(0) {
+		t.Fatalf("secret = %v (%T), want bool 0", v, v)
 	}
 }
