@@ -452,10 +452,15 @@ func TestTileSubLayersAreStable(t *testing.T) {
 		Type: "Feature", Properties: map[string]any{"type": "POI"},
 		Geometry: geometry{Type: "Point", Coordinates: []any{-118.22, 34.06}},
 	}}}
-	// An unknown/mis-cased type is not routed anywhere: the tile stays empty
-	// rather than guessing a layer.
+	// An unknown/mis-cased type is not routed anywhere: the feature is dropped.
+	// The tile is still a valid MVT (the "roads" layer is always emitted so the
+	// handler can distinguish "empty tile" from "no tile data"), but it carries
+	// no features.
 	tile := mustTile(t, fc, 6, 10, 25, DefaultPlan())
-	if names := LayerNames(tile); len(names) != 0 {
-		t.Fatalf("unroutable feature produced layers %v", names)
+	if n := CountFeatures(tile); n != 0 {
+		t.Fatalf("unroutable feature produced %d features", n)
+	}
+	if names := LayerNames(tile); len(names) != 1 || names[0] != "roads" {
+		t.Fatalf("an empty tile must still carry the roads layer, got %v", names)
 	}
 }

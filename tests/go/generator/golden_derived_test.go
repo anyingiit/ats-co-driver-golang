@@ -75,7 +75,11 @@ func TestDerivedGoldenMap(t *testing.T) {
 		p := f["properties"].(map[string]any)
 		counts[p["type"].(string)]++
 	}
-	want := map[string]int{"city": 2, "road": 3, "prefab": 3, "mapArea": 2, "poi": 14, "ferry": 1}
+	// Roads are chained into continuous polylines, so the fixture's three road
+	// edges collapse to ONE feature: edge 10 connects two distinct nodes, while
+	// the other two are self-loops (start == end) whose geometry degenerates to a
+	// single point and is dropped.
+	want := map[string]int{"city": 2, "road": 1, "prefab": 3, "mapArea": 2, "poi": 14, "ferry": 1}
 	if !reflect.DeepEqual(counts, want) {
 		t.Fatalf("feature counts=%v want=%v", counts, want)
 	}

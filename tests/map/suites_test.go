@@ -54,8 +54,17 @@ func runMAPREQ(t *testing.T, reqID string) {
 		if err != nil {
 			t.Fatalf("generate: %v", err)
 		}
-		if tiles.CountFeatures(tile) != 8 || tiles.LayerName(tile) != "roads" || tiles.LayerExtent(tile) != 4096 {
-			t.Fatalf("tile contract: features=%d layer=%q extent=%d", tiles.CountFeatures(tile), tiles.LayerName(tile), tiles.LayerExtent(tile))
+		// The fixture has 8 features; the city is rendered from /api/cities as an
+		// HTML marker and is not tile geometry, so 7 reach the tile, split across
+		// the areas/roads/pois layers the dashboard style consumes.
+		names := tiles.LayerNames(tile)
+		if tiles.CountFeatures(tile) != 7 || len(names) != 3 || names[0] != "areas" || names[1] != "roads" || names[2] != "pois" {
+			t.Fatalf("tile contract: features=%d layers=%v", tiles.CountFeatures(tile), names)
+		}
+		for _, n := range names {
+			if ext := tiles.LayerExtent(tile); ext != 4096 {
+				t.Fatalf("tile extent=%d layer=%q", ext, n)
+			}
 		}
 		chains := tiles.MergeRoadPieces([][2]uint64{{1, 2}, {2, 3}})
 		if len(chains) != 1 || len(chains[0]) != 3 {

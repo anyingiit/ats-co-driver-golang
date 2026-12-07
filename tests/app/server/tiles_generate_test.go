@@ -22,11 +22,16 @@ func TestTilesGenerator_G05Semantics(t *testing.T) {
 	if len(tile) == 0 {
 		t.Fatal("empty tile")
 	}
-	if got := tiles.CountFeatures(tile); got != 8 {
-		t.Fatalf("MVT feature count=%d want 8 (G-05 vt-layers numFeatures)", got)
+	// The mini-map fixture has 8 features: 2 roads, 1 ferry, 1 prefab, 1 mapArea,
+	// 1 poi, 1 traffic and 1 city. Cities are rendered as HTML markers from
+	// /api/cities, so they are deliberately NOT tile geometry: 7 features reach
+	// the tile, split across the areas/roads/pois layers.
+	if got := tiles.CountFeatures(tile); got != 7 {
+		t.Fatalf("MVT feature count=%d want 7 (8 fixture features minus the city marker)", got)
 	}
-	if name := tiles.LayerName(tile); name != "roads" {
-		t.Fatalf("layer=%q want roads", name)
+	names := tiles.LayerNames(tile)
+	if len(names) != 3 || names[0] != "areas" || names[1] != "roads" || names[2] != "pois" {
+		t.Fatalf("layers=%v want [areas roads pois]", names)
 	}
 	if ext := tiles.LayerExtent(tile); ext != 4096 {
 		t.Fatalf("extent=%d want 4096", ext)

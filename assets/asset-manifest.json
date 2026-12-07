@@ -511,8 +511,8 @@
     },
     {
       "path": "assets/golden/G-05/vt-layers.json",
-      "sha256": "0104071e0bfec6d8a4e8aa31d3fd480c26f1ca68b86d5f5461a4abce510f5254",
-      "size": 7908,
+      "sha256": "3e5419aac94d8ce790fa0251963fc9552a687c8d7d4e9ab2fdc20b23165e8c2e",
+      "size": 8071,
       "source": "docs/refactor/evidence/golden/G-05/vt-layers.json",
       "category": "golden-evidence",
       "license": "mixed: project-generated golden data + user-consented derived telemetry/prefab samples; see MANIFEST.json entries (license/real-data flags)"

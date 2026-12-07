@@ -164,6 +164,22 @@ func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
 	// service/fuel/rest icons disappear entirely.
 	tile := []byte{}
 	for _, layerName := range []string{"areas", "roads", "pois"} {
+		// Always emit the "roads" layer even when it has no features: an empty
+		// but valid MVT keeps the handler contract (a tile with data vs. "no
+		// data"), while areas/pois may legitimately be absent (a tile that only
+		// covers countryside has no fills or POIs).
+		if layerName != "roads" {
+			present := false
+			for _, f := range feats {
+				if f.layer == layerName {
+					present = true
+					break
+				}
+			}
+			if !present {
+				continue
+			}
+		}
 		layer := []byte{}
 		layer = appendString(layer, 1, layerName)
 		layered := false
@@ -180,9 +196,7 @@ func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
 			body = appendPacked(body, 4, f.geom)
 			layer = appendMessage(layer, 2, body)
 		}
-		if !layered {
-			continue
-		}
+		_ = layered
 		for _, k := range keys {
 			layer = appendString(layer, 3, k)
 		}
@@ -205,7 +219,7 @@ func tileLayerFor(props map[string]any) string {
 	}
 	kind, _ := props["type"].(string)
 	switch kind {
-	case "road", "ferry":
+	case "road", "ferry", "traffic":
 		return "roads"
 	case "mapArea", "prefab":
 		return "areas"
