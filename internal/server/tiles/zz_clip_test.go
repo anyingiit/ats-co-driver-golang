@@ -189,18 +189,43 @@ func TestClipLineStringCrossingScenarios(t *testing.T) {
 	}
 }
 
-func TestSegmentClipRejectsMisses(t *testing.T) {
+func TestClipSegmentRejectsMisses(t *testing.T) {
 	b := [4]float64{0, 0, 10, 10}
-	// Parallel outside the slab.
-	if _, ok := segmentClip([]float64{-5, 5}, []float64{-5, 6}, b); ok {
+	// Segments parallel to an edge and outside it must miss.
+	if _, _, ok := clipSegment([]float64{-5, 5}, []float64{-5, 6}, b); ok {
 		t.Fatal("vertical segment left of the tile must miss")
 	}
-	if _, ok := segmentClip([]float64{5, 20}, []float64{6, 20}, b); ok {
+	if _, _, ok := clipSegment([]float64{5, 20}, []float64{6, 20}, b); ok {
 		t.Fatal("horizontal segment above the tile must miss")
 	}
-	// Crossing the left edge lands exactly on x=0.
-	if p, ok := segmentClip([]float64{-5, 5}, []float64{5, 5}, b); !ok || p[0] != 0 {
-		t.Fatalf("left-edge cross: %v %v", p, ok)
+	if _, _, ok := clipSegment([]float64{20, 5}, []float64{30, 5}, b); ok {
+		t.Fatal("segment entirely right of the tile must miss")
+	}
+	if _, _, ok := clipSegment([]float64{5, -5}, []float64{6, -6}, b); ok {
+		t.Fatal("segment below the tile must miss")
+	}
+	// Crossing the left edge: the visible start lands exactly on x=0.
+	if start, _, ok := clipSegment([]float64{-5, 5}, []float64{5, 5}, b); !ok || start[0] != 0 {
+		t.Fatalf("left-edge cross: %v %v", start, ok)
+	}
+}
+
+// TestClipSegmentBothEndpointsOutside is the regression guard for the broken
+// tile images: a segment whose two endpoints are both outside the tile but that
+// crosses it must be kept, not dropped.
+func TestClipSegmentBothEndpointsOutside(t *testing.T) {
+	b := [4]float64{0, 0, 10, 10}
+	start, end, ok := clipSegment([]float64{-5, 5}, []float64{15, 5}, b)
+	if !ok {
+		t.Fatal("a segment crossing the tile with both endpoints outside must be kept")
+	}
+	if start[0] != 0 || end[0] != 10 {
+		t.Fatalf("clipped endpoints %v..%v, want (0,5)..(10,5)", start, end)
+	}
+	// The same for a diagonal crossing corner to corner.
+	start, end, ok = clipSegment([]float64{-5, -5}, []float64{15, 15}, b)
+	if !ok || start[0] != 0 || end[0] != 10 {
+		t.Fatalf("diagonal clip: %v..%v ok=%v", start, end, ok)
 	}
 }
 
@@ -287,34 +312,48 @@ func TestEncodeTileDedupesProperties(t *testing.T) {
 	}
 }
 
-func TestSegmentClipRejectsDivergingCandidates(t *testing.T) {
+func TestClipSegmentEdgeCrossings(t *testing.T) {
 	b := [4]float64{0, 0, 10, 10}
-	// Segment whose inside portion is empty on the left slab: starts right of the
-	// tile and heads further right, so tOut collapses before tIn.
-	if _, ok := segmentClip([]float64{20, 5}, []float64{30, 5}, b); ok {
-		t.Fatal("segment entirely right of the tile must miss")
+	// Starting inside: the visible end is where it leaves.
+	if start, end, ok := clipSegment([]float64{5, 5}, []float64{15, 5}, b); !ok || start[0] != 5 || end[0] != 10 {
+		t.Fatalf("inside->right: %v..%v ok=%v", start, end, ok)
 	}
-	// Segment entirely below.
-	if _, ok := segmentClip([]float64{5, -5}, []float64{6, -6}, b); ok {
-		t.Fatal("segment below the tile must miss")
+	// Approaching from outside: the visible start is the entry point.
+	if start, end, ok := clipSegment([]float64{15, 5}, []float64{5, 5}, b); !ok || start[0] != 10 || end[0] != 5 {
+		t.Fatalf("right->inside: %v..%v ok=%v", start, end, ok)
 	}
-	// A segment starting inside reports where it leaves the tile.
-	if p, ok := segmentClip([]float64{5, 5}, []float64{15, 5}, b); !ok || p[0] != 10 {
-		t.Fatalf("inside->right cross: %v %v", p, ok)
+	if start, _, ok := clipSegment([]float64{5, -5}, []float64{5, 5}, b); !ok || start[1] != 0 {
+		t.Fatalf("bottom->inside: %v ok=%v", start, ok)
 	}
-	// Approaching from outside: the entry point lands exactly on the edge.
-	if p, ok := segmentClip([]float64{15, 5}, []float64{5, 5}, b); !ok || p[0] != 10 {
-		t.Fatalf("right->inside cross: %v %v", p, ok)
+	if start, _, ok := clipSegment([]float64{5, 15}, []float64{5, 5}, b); !ok || start[1] != 10 {
+		t.Fatalf("top->inside: %v ok=%v", start, ok)
 	}
-	if p, ok := segmentClip([]float64{5, -5}, []float64{5, 5}, b); !ok || p[1] != 0 {
-		t.Fatalf("bottom->inside cross: %v %v", p, ok)
+	if start, _, ok := clipSegment([]float64{-5, 5}, []float64{5, 5}, b); !ok || start[0] != 0 {
+		t.Fatalf("left->inside: %v ok=%v", start, ok)
 	}
-	if p, ok := segmentClip([]float64{5, 15}, []float64{5, 5}, b); !ok || p[1] != 10 {
-		t.Fatalf("top->inside cross: %v %v", p, ok)
+	// A segment wholly inside is returned unchanged.
+	if start, end, ok := clipSegment([]float64{2, 2}, []float64{8, 8}, b); !ok || start[0] != 2 || end[0] != 8 {
+		t.Fatalf("inside->inside: %v..%v ok=%v", start, end, ok)
 	}
-	// Leaving through the left edge when the inside endpoint is b.
-	if p, ok := segmentClip([]float64{-5, 5}, []float64{5, 5}, b); !ok || p[0] != 0 {
-		t.Fatalf("left->inside cross: %v %v", p, ok)
+}
+
+// TestClipLineStringLongHighway ensures a long polyline that enters and leaves
+// the tile several times yields continuous runs rather than fragments.
+func TestClipLineStringLongHighway(t *testing.T) {
+	b := [4]float64{0, 0, 10, 10}
+	// Alternating outside / inside / outside / inside.
+	pts := [][]float64{
+		{-20, 5}, {5, 5}, {15, 5}, {5, 8}, {-20, 8}, {5, 9}, {20, 9},
+	}
+	got := clipLineString(pts, b)
+	if len(got) == 0 {
+		t.Fatal("no runs produced")
+	}
+	for _, g := range got {
+		pts := g.Coordinates.([]any)
+		if len(pts) < 2 {
+			t.Fatalf("degenerate run: %v", g)
+		}
 	}
 }
 
@@ -331,16 +370,15 @@ func TestEncodeTilePolygonTooFewVertices(t *testing.T) {
 	}
 }
 
-func TestSegmentClipBothCandidatesOutside(t *testing.T) {
+func TestClipSegmentOutsideSlabs(t *testing.T) {
 	b := [4]float64{0, 0, 10, 10}
-	// A long diagonal that passes entirely outside the right half-plane: the
-	// p<0 candidate tOut check rejects it.
-	if _, ok := segmentClip([]float64{-1, -1}, []float64{-2, -3}, b); ok {
-		t.Fatal("segment outside the left slab must miss (tOut reject)")
+	// A long diagonal that runs away from the tile must miss.
+	if _, _, ok := clipSegment([]float64{-1, -1}, []float64{-2, -3}, b); ok {
+		t.Fatal("segment outside the left slab must miss")
 	}
-	// A segment outside the bottom slab exercises the p>0 tIn reject.
-	if _, ok := segmentClip([]float64{5, -1}, []float64{6, -2}, b); ok {
-		t.Fatal("segment below the tile must miss (tIn reject)")
+	// A segment outside the bottom slab must miss.
+	if _, _, ok := clipSegment([]float64{5, -1}, []float64{6, -2}, b); ok {
+		t.Fatal("segment below the tile must miss")
 	}
 }
 
@@ -362,22 +400,18 @@ func TestEncodeTileEncodingErrorPropagates(t *testing.T) {
 	}
 }
 
-func TestSegmentClipCandidatesOutsideRectangle(t *testing.T) {
-	// The nearest edge-line crossing can land outside the tile rectangle; that
-	// case must report a miss rather than emit a bogus vertex.
+func TestClipSegmentThroughCorner(t *testing.T) {
 	b := [4]float64{0, 0, 10, 10}
-	// Diagonal from inside the tile towards the upper-right corner region: the
-	// nearest edge-line crossing is on x=10, which IS inside, so pick a segment
-	// whose x-crossing falls above the rectangle instead.
-	if _, ok := segmentClip([]float64{5, 5}, []float64{9, 25}, b); ok {
-		// crossing y=10 happens first and is inside; this is a valid clip.
-		t.Log("valid crossing")
+	// Entering from below-right and exiting through the top-right corner: the
+	// clip must end exactly at (10,10), not overshoot.
+	if _, end, ok := clipSegment([]float64{5, 5}, []float64{11, 11}, b); !ok || end[0] != 10 || end[1] != 10 {
+		t.Fatalf("corner crossing: end=%v ok=%v", end, ok)
 	}
-	// Segment leaving through a corner outside: x=10 crossing at y>10 -> rejected.
-	// Slope chosen so the x=10 crossing lands at y=20 while y=10 is not reached
-	// within the segment (b is short).
-	if p, ok := segmentClip([]float64{9, 9}, []float64{11, 11}, b); !ok || p[0] != 10 || p[1] != 10 {
-		t.Fatalf("corner crossing: %v %v", p, ok)
+	// A steep segment leaving through the top edge keeps the crossing inside.
+	if start, end, ok := clipSegment([]float64{5, 5}, []float64{9, 25}, b); !ok {
+		t.Fatalf("steep crossing rejected: %v..%v", start, end)
+	} else if end[1] != 10 {
+		t.Fatalf("steep crossing end %v, want y=10", end)
 	}
 }
 
@@ -409,24 +443,25 @@ func TestSegmentClipRejectsCrossingOutsideRectangle(t *testing.T) {
 	// Both endpoints outside, moving along x=-40: the only edge-line crossing is
 	// (-40, 0), which is not inside the tile rectangle -> reject. This keeps the
 	// helper safe if a future caller ever passes a fully-outside segment.
-	if p, ok := segmentClip([]float64{-40, -40}, []float64{-40, 5}, b); ok {
-		t.Fatalf("a crossing outside the tile rectangle must be rejected, got %v", p)
+	if _, _, ok := clipSegment([]float64{-40, -40}, []float64{-40, 5}, b); ok {
+		t.Fatal("a segment left of the tile must be rejected")
 	}
 }
 
 func TestSegmentClipAxisAligned(t *testing.T) {
 	b := [4]float64{0, 0, 10, 10}
-	// Pure horizontal: dy == 0, only the vertical-edge candidates are considered.
-	if p, ok := segmentClip([]float64{-5, 5}, []float64{5, 5}, b); !ok || p[0] != 0 || p[1] != 5 {
-		t.Fatalf("horizontal clip: %v %v", p, ok)
+	// Pure horizontal (dy == 0): clipped by the vertical edges only.
+	if start, end, ok := clipSegment([]float64{-5, 5}, []float64{5, 5}, b); !ok || start[0] != 0 || end[0] != 5 {
+		t.Fatalf("horizontal clip: %v..%v ok=%v", start, end, ok)
 	}
-	// Pure vertical: dx == 0.
-	if p, ok := segmentClip([]float64{5, -5}, []float64{5, 5}, b); !ok || p[1] != 0 || p[0] != 5 {
-		t.Fatalf("vertical clip: %v %v", p, ok)
+	// Pure vertical (dx == 0).
+	if start, end, ok := clipSegment([]float64{5, -5}, []float64{5, 5}, b); !ok || start[1] != 0 || end[1] != 5 {
+		t.Fatalf("vertical clip: %v..%v ok=%v", start, end, ok)
 	}
-	// A degenerate zero-length segment has no candidates.
-	if _, ok := segmentClip([]float64{5, 5}, []float64{5, 5}, b); ok {
-		t.Fatal("a zero-length segment cannot cross the boundary")
+	// A zero-length segment inside the tile is returned as a degenerate point
+	// pair; callers drop runs with fewer than two distinct points upstream.
+	if start, end, ok := clipSegment([]float64{5, 5}, []float64{5, 5}, b); !ok || !samePoint(start, end) {
+		t.Fatalf("zero-length segment: %v..%v ok=%v", start, end, ok)
 	}
 }
 

@@ -260,11 +260,14 @@ func ringIntersects(ring [][]float64, bounds [4]float64) bool {
 	return !(maxX < bounds[0] || minX > bounds[2] || maxY < bounds[1] || minY > bounds[3])
 }
 
-// clipLineString keeps the runs of the line that fall inside bounds, inserting
-// the exact edge intersection where a segment crosses. Runs shorter than two
-// points produce nothing.
+// clipLineString keeps the runs of the line that fall inside bounds.
+//
+// Every SEGMENT is clipped independently with Liang-Barsky, so a road that
+// crosses the tile with both endpoints outside is still drawn (the earlier
+// vertex-based version dropped those, which is why long inter-city highways
+// vanished and the map looked like a few disconnected hooks).
 func clipLineString(points [][]float64, bounds [4]float64) []geometry {
-	if len(points) == 0 {
+	if len(points) < 2 {
 		return nil
 	}
 	out := []geometry{}
@@ -273,27 +276,79 @@ func clipLineString(points [][]float64, bounds [4]float64) []geometry {
 		if len(cur) >= 2 {
 			out = append(out, geometry{Type: "LineString", Coordinates: lineCoords(cur)})
 		}
-		cur = [][]float64{}
+		cur = nil
 	}
-	for i, p := range points {
-		if pointInBounds(p, bounds) {
-			if len(cur) == 0 && i > 0 {
-				if cross, ok := segmentClip(points[i-1], p, bounds); ok {
-					cur = append(cur, cross)
-				}
-			}
-			cur = append(cur, p)
+	for i := 0; i+1 < len(points); i++ {
+		a, b := points[i], points[i+1]
+		start, end, ok := clipSegment(a, b, bounds)
+		if !ok {
+			flush()
 			continue
 		}
-		if len(cur) > 0 && i > 0 {
-			if cross, ok := segmentClip(points[i-1], p, bounds); ok {
-				cur = append(cur, cross)
-			}
+		// Continue the current run when the clipped segment starts where the
+		// previous one ended; otherwise begin a new polyline.
+		if len(cur) == 0 || !samePoint(cur[len(cur)-1], start) {
+			flush()
+			cur = append(cur, start)
+		}
+		cur = append(cur, end)
+		// The segment left the tile before its original end: the run stops here.
+		if !samePoint(end, b) {
 			flush()
 		}
 	}
 	flush()
 	return out
+}
+
+// clipSegment clips the segment a->b to bounds using the Liang-Barsky
+// algorithm and returns the visible start and end points. ok is false when the
+// segment does not touch the tile at all.
+func clipSegment(a, b []float64, bounds [4]float64) ([]float64, []float64, bool) {
+	dx, dy := b[0]-a[0], b[1]-a[1]
+	t0, t1 := 0.0, 1.0
+	for _, e := range [4][2]float64{
+		{-dx, a[0] - bounds[0]}, // left edge
+		{dx, bounds[2] - a[0]},  // right edge
+		{-dy, a[1] - bounds[1]}, // bottom edge
+		{dy, bounds[3] - a[1]},  // top edge
+	} {
+		p, q := e[0], e[1]
+		if p == 0 {
+			// Parallel to this edge: outside means no intersection at all.
+			if q < 0 {
+				return nil, nil, false
+			}
+			continue
+		}
+		r := q / p
+		if p < 0 {
+			if r > t1 {
+				return nil, nil, false
+			}
+			if r > t0 {
+				t0 = r
+			}
+			continue
+		}
+		if r < t0 {
+			return nil, nil, false
+		}
+		if r < t1 {
+			t1 = r
+		}
+	}
+	if t0 > t1 {
+		return nil, nil, false
+	}
+	return []float64{a[0] + t0*dx, a[1] + t0*dy}, []float64{a[0] + t1*dx, a[1] + t1*dy}, true
+}
+
+// samePoint compares two vertices with a tolerance that absorbs the floating
+// point round-off of the clipping arithmetic.
+func samePoint(a, b []float64) bool {
+	const eps = 1e-9
+	return math.Abs(a[0]-b[0]) <= eps && math.Abs(a[1]-b[1]) <= eps
 }
 
 // lineCoords converts points to the []any shape the GeoJSON structs use.
@@ -308,38 +363,6 @@ func lineCoords(points [][]float64) []any {
 // pointInBounds reports whether pt lies inside (or on) bounds.
 func pointInBounds(pt []float64, bounds [4]float64) bool {
 	return pt[0] >= bounds[0] && pt[0] <= bounds[2] && pt[1] >= bounds[1] && pt[1] <= bounds[3]
-}
-
-// segmentClip returns the point where segment a->b crosses the tile boundary
-// (the exit point when a is inside, the entry point when b is inside).
-//
-// clipLineString calls it only with exactly one endpoint inside, so the nearest
-// parametric intersection with the four edge lines is the answer; the candidate
-// is then range-checked against the tile rectangle.
-func segmentClip(a, b []float64, bounds [4]float64) ([]float64, bool) {
-	dx, dy := b[0]-a[0], b[1]-a[1]
-	best := math.Inf(1)
-	consider := func(t float64) {
-		if t >= 0 && t <= 1 && t < best {
-			best = t
-		}
-	}
-	if dx != 0 {
-		consider((bounds[0] - a[0]) / dx)
-		consider((bounds[2] - a[0]) / dx)
-	}
-	if dy != 0 {
-		consider((bounds[1] - a[1]) / dy)
-		consider((bounds[3] - a[1]) / dy)
-	}
-	if math.IsInf(best, 1) {
-		return nil, false
-	}
-	p := []float64{a[0] + best*dx, a[1] + best*dy}
-	if !pointInBounds(p, bounds) {
-		return nil, false
-	}
-	return p, true
 }
 
 func geomTypeCode(t string) int {
