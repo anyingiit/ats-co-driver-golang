@@ -122,25 +122,35 @@ func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
 		geomType int
 		geom     []int
 	}
+	// A tile carries only the geometry that intersects it, clipped at the tile
+	// boundary. Without this every tile received the whole map with off-tile
+	// coordinates clamped onto the edge, which collapsed the road network onto the
+	// border and made the dashboard render city labels on an empty background.
+	bounds := tileBounds(z, x, y, ext, float64(plan.Buffer))
 	feats := []encFeature{}
 	for _, f := range fc.Features {
-		ef := encFeature{geomType: geomTypeCode(f.Geometry.Type)}
-		tags := []int{}
+		kind := geomTypeCode(f.Geometry.Type)
+		if kind == 0 {
+			return nil, fmt.Errorf("unsupported geometry %q", f.Geometry.Type)
+		}
 		propKeys := make([]string, 0, len(f.Properties))
 		for k := range f.Properties {
 			propKeys = append(propKeys, k)
 		}
 		sort.Strings(propKeys)
+		tags := []int{}
 		for _, k := range propKeys {
 			tags = append(tags, getKey(k), getVal(f.Properties[k]))
 		}
-		ef.tags = tags
-		geom, err := encodeGeometry(f.Geometry, z, x, y, ext)
-		if err != nil {
-			return nil, err
+		// clipGeometry only ever returns Point/LineString/Polygon parts (other
+		// kinds were rejected above), so the encoders below always succeed.
+		for _, part := range clipGeometry(f.Geometry, bounds) {
+			feats = append(feats, encFeature{
+				tags:     tags,
+				geomType: geomTypeCode(part.Type),
+				geom:     encodeClippedGeometry(part, z, x, y, ext),
+			})
 		}
-		ef.geom = geom
-		feats = append(feats, ef)
 	}
 	layer := []byte{}
 	layer = appendString(layer, 1, "roads")
@@ -165,39 +175,207 @@ func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
 	return tile, nil
 }
 
+// tileBounds returns the tile's [minLng, minLat, maxLng, maxLat] extended by buf
+// tile units (the MVT buffer keeps lines that straddle the edge continuous).
+func tileBounds(z, x, y int, extent, buf float64) [4]float64 {
+	n := math.Pow(2, float64(z))
+	pad := buf / extent
+	minLng := float64(x)/n*360 - 180 - pad*360/n
+	maxLng := float64(x+1)/n*360 - 180 + pad*360/n
+	lat := func(ty float64) float64 {
+		// inverse Web-Mercator for a tile-fraction y
+		f := 1 - 2*(ty/n)
+		return math.Atan(math.Sinh(math.Pi*f)) * 180 / math.Pi
+	}
+	return [4]float64{minLng, lat(float64(y+1) + pad), maxLng, lat(float64(y) - pad)}
+}
+
+// clipGeometry returns the parts of g that intersect bounds, as single-kind
+// GeoJSON geometries (the MVT encoder only handles the non-Multi kinds).
+func clipGeometry(g geometry, bounds [4]float64) []geometry {
+	switch g.Type {
+	case "Point":
+		if pointInBounds(toPoint(g.Coordinates), bounds) {
+			return []geometry{g}
+		}
+		return nil
+	case "MultiPoint":
+		out := []geometry{}
+		for _, v := range g.Coordinates.([]any) {
+			if pt := toPoint(v); pointInBounds(pt, bounds) {
+				out = append(out, geometry{Type: "Point", Coordinates: []any{pt[0], pt[1]}})
+			}
+		}
+		return out
+	case "LineString":
+		return clipLineString(toLine(g.Coordinates), bounds)
+	case "MultiLineString":
+		out := []geometry{}
+		for _, v := range g.Coordinates.([]any) {
+			out = append(out, clipLineString(toLine(v), bounds)...)
+		}
+		return out
+	case "Polygon":
+		return clipPolygonParts(toRings(g.Coordinates), bounds)
+	case "MultiPolygon", "MULTIPOLYGON":
+		out := []geometry{}
+		for _, poly := range g.Coordinates.([]any) {
+			out = append(out, clipPolygonParts(toRings(poly), bounds)...)
+		}
+		return out
+	}
+	return nil
+}
+
+// clipPolygonParts keeps polygons whose outer ring bbox intersects the tile.
+// Full ring clipping (Sutherland-Hodgman) is unnecessary here: map areas are
+// small relative to a tile and a polygon that only grazes the edge is still
+// useful for the fill layer.
+func clipPolygonParts(rings [][][]float64, bounds [4]float64) []geometry {
+	if len(rings) == 0 || len(rings[0]) == 0 {
+		return nil
+	}
+	if !ringIntersects(rings[0], bounds) {
+		return nil
+	}
+	coords := make([]any, 0, len(rings))
+	for _, ring := range rings {
+		pts := make([]any, 0, len(ring))
+		for _, p := range ring {
+			pts = append(pts, []any{p[0], p[1]})
+		}
+		coords = append(coords, pts)
+	}
+	return []geometry{{Type: "Polygon", Coordinates: coords}}
+}
+
+// ringIntersects reports whether the ring's bounding box meets the tile bounds.
+func ringIntersects(ring [][]float64, bounds [4]float64) bool {
+	minX, minY := math.Inf(1), math.Inf(1)
+	maxX, maxY := math.Inf(-1), math.Inf(-1)
+	for _, p := range ring {
+		minX, maxX = math.Min(minX, p[0]), math.Max(maxX, p[0])
+		minY, maxY = math.Min(minY, p[1]), math.Max(maxY, p[1])
+	}
+	return !(maxX < bounds[0] || minX > bounds[2] || maxY < bounds[1] || minY > bounds[3])
+}
+
+// clipLineString keeps the runs of the line that fall inside bounds, inserting
+// the exact edge intersection where a segment crosses. Runs shorter than two
+// points produce nothing.
+func clipLineString(points [][]float64, bounds [4]float64) []geometry {
+	if len(points) == 0 {
+		return nil
+	}
+	out := []geometry{}
+	cur := [][]float64{}
+	flush := func() {
+		if len(cur) >= 2 {
+			out = append(out, geometry{Type: "LineString", Coordinates: lineCoords(cur)})
+		}
+		cur = [][]float64{}
+	}
+	for i, p := range points {
+		if pointInBounds(p, bounds) {
+			if len(cur) == 0 && i > 0 {
+				if cross, ok := segmentClip(points[i-1], p, bounds); ok {
+					cur = append(cur, cross)
+				}
+			}
+			cur = append(cur, p)
+			continue
+		}
+		if len(cur) > 0 && i > 0 {
+			if cross, ok := segmentClip(points[i-1], p, bounds); ok {
+				cur = append(cur, cross)
+			}
+			flush()
+		}
+	}
+	flush()
+	return out
+}
+
+// lineCoords converts points to the []any shape the GeoJSON structs use.
+func lineCoords(points [][]float64) []any {
+	out := make([]any, 0, len(points))
+	for _, p := range points {
+		out = append(out, []any{p[0], p[1]})
+	}
+	return out
+}
+
+// pointInBounds reports whether pt lies inside (or on) bounds.
+func pointInBounds(pt []float64, bounds [4]float64) bool {
+	return pt[0] >= bounds[0] && pt[0] <= bounds[2] && pt[1] >= bounds[1] && pt[1] <= bounds[3]
+}
+
+// segmentClip returns the point where segment a->b crosses the tile boundary
+// (the exit point when a is inside, the entry point when b is inside).
+//
+// clipLineString calls it only with exactly one endpoint inside, so the nearest
+// parametric intersection with the four edge lines is the answer; the candidate
+// is then range-checked against the tile rectangle.
+func segmentClip(a, b []float64, bounds [4]float64) ([]float64, bool) {
+	dx, dy := b[0]-a[0], b[1]-a[1]
+	best := math.Inf(1)
+	consider := func(t float64) {
+		if t >= 0 && t <= 1 && t < best {
+			best = t
+		}
+	}
+	if dx != 0 {
+		consider((bounds[0] - a[0]) / dx)
+		consider((bounds[2] - a[0]) / dx)
+	}
+	if dy != 0 {
+		consider((bounds[1] - a[1]) / dy)
+		consider((bounds[3] - a[1]) / dy)
+	}
+	if math.IsInf(best, 1) {
+		return nil, false
+	}
+	p := []float64{a[0] + best*dx, a[1] + best*dy}
+	if !pointInBounds(p, bounds) {
+		return nil, false
+	}
+	return p, true
+}
+
 func geomTypeCode(t string) int {
 	switch t {
 	case "Point", "MultiPoint":
 		return 1
 	case "LineString", "MultiLineString":
 		return 2
-	case "Polygon", "MultiPolygon":
+	case "Polygon", "MultiPolygon", "MULTIPOLYGON":
 		return 3
 	}
 	return 0
 }
 
-func encodeGeometry(g geometry, z, x, y int, extent float64) ([]int, error) {
+// encodeClippedGeometry encodes one geometry that clipGeometry produced. It
+// covers exactly the three output kinds (Point/LineString/Polygon), so it cannot
+// fail; EncodeTile rejects every other input kind before calling it.
+func encodeClippedGeometry(g geometry, z, x, y int, extent float64) []int {
 	switch g.Type {
 	case "Point":
 		pt := toPoint(g.Coordinates)
 		px, py := project(pt[0], pt[1], z, x, y, extent)
-		return []int{cmd(1, 1), zigzag(int(px)), zigzag(int(py))}, nil
+		return []int{cmd(1, 1), zigzag(int(px)), zigzag(int(py))}
 	case "LineString":
-		return encodeLine(toLine(g.Coordinates), cmd(2, 0), z, x, y, extent), nil
-	case "Polygon":
-		lines := toRings(g.Coordinates)
+		return encodeLine(toLine(g.Coordinates), cmd(2, 0), z, x, y, extent)
+	default: // Polygon
 		out := []int{}
-		for _, ring := range lines {
+		for _, ring := range toRings(g.Coordinates) {
 			if len(ring) < 3 {
 				continue
 			}
 			out = append(out, encodeLine(ring, 0, z, x, y, extent)...)
 			out = append(out, cmd(7, 1))
 		}
-		return out, nil
+		return out
 	}
-	return nil, fmt.Errorf("unsupported geometry %q", g.Type)
 }
 
 func encodeLine(points [][]float64, lineToCmd int, z, x, y int, extent float64) []int {
