@@ -223,7 +223,9 @@ func TestLocatePluginArtifactEveryShippedLayout(t *testing.T) {
 			// The macOS .app bundle: Contents/MacOS/binary -> Contents/Resources/plugin.
 			name:       "mac app bundle",
 			programDir: func(root string) string { return filepath.Join(root, "Contents", "MacOS") },
-			pluginPath: func(root string) string { return filepath.Join(root, "Contents", "Resources", "plugin", "ats_codriver.so") },
+			pluginPath: func(root string) string {
+				return filepath.Join(root, "Contents", "Resources", "plugin", "ats_codriver.so")
+			},
 		},
 	}
 	for _, tc := range cases {
