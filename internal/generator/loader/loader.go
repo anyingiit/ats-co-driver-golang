@@ -21,6 +21,13 @@ type MapArea struct {
 type Sign struct {
 	UID, NodeUID uint64
 	X, Y         float64
+	Token        string
+	TextItems    []string
+	DlcGuard     int
+}
+
+type SignDescription struct {
+	Token, Name, ModelDesc string
 }
 type Model struct {
 	UID, NodeUID uint64
@@ -49,6 +56,7 @@ type Data struct {
 	Signs             []Sign
 	Models            []Model
 	ModelDescriptions map[string]*ModelDescription
+	SignDescriptions  map[string]*SignDescription
 	Achievements      []Achievement
 	MileageTargets    []MileageTarget
 	CompanyDefs       []CompanyDef
@@ -75,7 +83,7 @@ func Load(dir, mapName string, opts Options) (*Data, error) {
 	if err != nil {
 		return nil, fmt.Errorf("mapdata: %w", err)
 	}
-	d := &Data{MappedData: md, ModelDescriptions: map[string]*ModelDescription{}}
+	d := &Data{MappedData: md, ModelDescriptions: map[string]*ModelDescription{}, SignDescriptions: map[string]*SignDescription{}}
 	d.liftRaw()
 	return d, nil
 }
@@ -121,7 +129,17 @@ func (d *Data) liftRaw() {
 	if raw, ok := d.Raw["signs"]; ok {
 		for _, v := range raw {
 			m := asMap(v)
-			d.Signs = append(d.Signs, Sign{UID: hexUID(m["uid"]), NodeUID: hexUID(m["nodeUid"]), X: num(m["x"]), Y: num(m["y"])})
+			s := Sign{UID: hexUID(m["uid"]), NodeUID: hexUID(m["nodeUid"]), X: num(m["x"]), Y: num(m["y"]), Token: str(m["token"]), DlcGuard: int(num(m["dlcGuard"]))}
+			for _, t := range asList(m["textItems"]) {
+				s.TextItems = append(s.TextItems, str(t))
+			}
+			d.Signs = append(d.Signs, s)
+		}
+	}
+	if raw, ok := d.Raw["signDescriptions"]; ok {
+		for _, v := range raw {
+			m := asMap(v)
+			d.SignDescriptions[str(m["token"])] = &SignDescription{Token: str(m["token"]), Name: str(m["name"]), ModelDesc: str(m["modelDesc"])}
 		}
 	}
 	if raw, ok := d.Raw["models"]; ok {

@@ -99,6 +99,48 @@ func PostProcess(in Input) (*Assembly, error) {
 			}
 		}
 	}
+	// ATS flags roads that have a terrain/building/curve divider running
+	// alongside them. The generator uses that flag (not laneOffset alone) to
+	// decide whether a road is a dual carriageway. The scan is per sector,
+	// matching the reference parser, so only nearby candidates are compared.
+	for _, s := range in.Sectors {
+		type seg struct{ a, b uint64 }
+		var dividers []seg
+		for _, it := range s.Items {
+			typ, _ := it["type"].(int)
+			if typ != 1 && typ != 2 && typ != 44 {
+				continue
+			}
+			a, _ := it["startNodeUid"].(uint64)
+			b, _ := it["endNodeUid"].(uint64)
+			if a != 0 && b != 0 {
+				dividers = append(dividers, seg{a, b})
+			}
+		}
+		if len(dividers) == 0 {
+			continue
+		}
+		const threshold = 2.0
+		near := func(u, v uint64) bool {
+			a, b := nodesByUID[u], nodesByUID[v]
+			dx, dy := a.X-b.X, a.Y-b.Y
+			return dx*dx+dy*dy < threshold*threshold
+		}
+		for _, it := range s.Items {
+			if typ, _ := it["type"].(int); typ != 3 {
+				continue
+			}
+			rs, _ := it["startNodeUid"].(uint64)
+			re, _ := it["endNodeUid"].(uint64)
+			for _, d := range dividers {
+				if (near(rs, d.a) && near(re, d.b)) || (near(rs, d.b) && near(re, d.a)) {
+					it["maybeDivided"] = true
+					break
+				}
+			}
+		}
+	}
+
 	referenced := map[uint64]bool{}
 	elevation := map[uint64]bool{}
 	add := func(key string, v any) {
@@ -564,8 +606,5 @@ func WriteAssembly(dir, mapName string, a *Assembly) error {
 	if err != nil {
 		return err
 	}
-	if err := output.WriteTypedFiles(dir, mapName, md); err != nil {
-		return err
-	}
-	return output.WriteIconsPlaceholder(dir, mapName)
+	return output.WriteTypedFiles(dir, mapName, md)
 }

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"ats-co-driver/internal/assets"
+	"ats-co-driver/assets"
 	b "ats-co-driver/internal/build"
 )
 

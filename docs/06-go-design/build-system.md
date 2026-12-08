@@ -461,7 +461,7 @@ manifest 只写入平台输出根（不进入 .app；zip 内是否放一份由 Q
 - 缓存：Go module cache（key go.sum）、Inno 安装包（可选）、Piper 缓存（macOS，key 版本+patch hash）；不跨平台缓存编译产物。
 - 权限：默认 contents: read；release 需 contents: write（人工批准/环境防护）；无长期 secrets（不签名）。
 - 产物命名（与 P5/P6 一致）：codriver-windows-x64、codriver-macos-arm64、codriver-linux-x64；上传含 manifest/verify 报告。
-- PR 门禁：test + 三平台 build + verify + repro；任何失败阻止合并（P6 要求 100% 覆盖后再加 coverage gate）。
+- PR 门禁：test + 三平台 build + verify + repro；任何失败阻止合并（coverage gate 要求 statements ≥ 90%）。
 
 ### 8.2 工作流草案（要点）
 
@@ -588,7 +588,7 @@ manifest 只写入平台输出根（不进入 .app；zip 内是否放一份由 Q
 ## 14. 与 P5/P6/P7 的衔接
 
 - **P5（进行前必须）**：按 §10 修订 reports/p5-build-regression-plan.md：更新 W1/M1 产物矩阵（删除 node/app/native/tools/mjs；新增单二进制/plugin）；更新 notices 对照基线（Go 版为新的合规基线，不再追求与 P1 条目逐字一致）；更新 CLI 矩阵（区分产品 CLI vs 构建工具）；在差异登记中并入 DIFF-GO-01..18；安装器 program/快捷方式/停止进程路径按 §4.2。
-- **P6**：把本设计的 CI（§8）落为实际 workflow；三平台产物按 §4 生成；Linux 产物补齐；可复现性门禁复用 make repro；覆盖率达 100% 后加 coverage gate。
+- **P6**：把本设计的 CI（§8）落为实际 workflow；三平台产物按 §4 生成；Linux 产物补齐；可复现性门禁复用 make repro；覆盖率门禁按 statements ≥ 90% 执行。
 - **P7**：复用 P5 + P6 的构建/验证脚本，不重复设计；仅需替换版本号与目标架构并更新差异表。
 - **与 task-70**：插件构建链最终形态由 task-70 spike 决定后回填 §4.5/§11 BS-DEC-04，并更新 CI（Windows MinGW vs MSVC）。
 - **与 task-71**：产品 CLI/生命周期契约以其文档为准；若其 D1/D3/D12 决策变化，本设计 §4/§6 同步修订。

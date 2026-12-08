@@ -116,3 +116,10 @@ func TestZipDirSkipsZipEntries(t *testing.T) {
 		t.Fatalf("zipDir: %v", err)
 	}
 }
+
+func withExecSeams(t *testing.T, lookPath func(string) (string, error), command func(string, ...string) *exec.Cmd) {
+	t.Helper()
+	oldLP, oldCmd := execLookPath, execCommand
+	execLookPath, execCommand = lookPath, command
+	t.Cleanup(func() { execLookPath, execCommand = oldLP, oldCmd })
+}

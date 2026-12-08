@@ -205,14 +205,15 @@ func TestGoTestLibs_Map_Prefabs_VJunctionAndParallel(t *testing.T) {
 		}
 	}
 	// Synthetic V-junction candidate: 3 nodes / 3 road points / exactly one
-	// non-zero offset -> detected as V-junction (full fusion geometry is P5).
+	// non-zero offset, with the two outer points flagged as nav starts close
+	// together so the fork is not chained into one road string.
 	vdesc := &mapdata.PrefabDescription{
 		Token: "v-synthetic",
 		Nodes: []mapdata.DescNode{{}, {}, {}},
 		MapPoints: []mapdata.MapPoint{
-			{X: 0, Y: 0, Type: "road", Neighbors: []int{1}, LanesLeft: "auto", LanesRight: "auto"},
+			{X: 0, Y: 0, Type: "road", Neighbors: []int{1}, LanesLeft: "auto", LanesRight: "auto", IsStart: true},
 			{X: 10, Y: 0, Type: "road", Neighbors: []int{0, 2}, LanesLeft: "auto", LanesRight: "auto", Offset: 5},
-			{X: 20, Y: 0, Type: "road", Neighbors: []int{1}, LanesLeft: "auto", LanesRight: "auto"},
+			{X: 1, Y: 0, Type: "road", Neighbors: []int{1}, LanesLeft: "auto", LanesRight: "auto", IsStart: true},
 		},
 	}
 	rs, _, isV := libsmap.ToRoadStringsAndPolygons(vdesc)

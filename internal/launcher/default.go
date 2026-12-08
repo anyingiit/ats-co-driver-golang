@@ -16,7 +16,7 @@ import (
 	"sync"
 	"time"
 
-	"ats-co-driver/internal/assets"
+	"ats-co-driver/assets"
 	"ats-co-driver/internal/platform"
 	"ats-co-driver/internal/sys"
 )

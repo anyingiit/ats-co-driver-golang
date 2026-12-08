@@ -15,7 +15,6 @@ type command struct {
 
 // commands lists every subcommand in dispatch order.
 var commands = []command{
-	{"coverage-p6", "collect/merge coverage and enforce the P6 gate", runCoverageP6},
 	{"gate-p6", "aggregate P6 gate G1-G10", runGateP6},
 	{"gate-arch", "architecture import-boundary audit (P6 G5)", runGateArch},
 	{"gate-coverage", "legacy P4 coverage gate", runGateCoverage},

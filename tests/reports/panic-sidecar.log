@@ -1,9 +1,0 @@
-plugin-sidecar listening unix:/tmp/ats-gate-panic.sock
-recovered sidecar panic: test panic injection
-recovered sidecar panic: test panic injection
-recovered sidecar panic: test panic injection
-recovered sidecar panic: test panic injection
-recovered sidecar panic: test panic injection
-recovered sidecar panic: test panic injection
-recovered sidecar panic: test panic injection
-recovered sidecar panic: test panic injection

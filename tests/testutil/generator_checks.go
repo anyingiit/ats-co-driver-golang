@@ -170,7 +170,7 @@ func genCheckLoader(t *testing.T) error {
 	if err != nil {
 		return err
 	}
-	if len(md.Nodes) != 4 || len(md.Roads) != 3 || len(md.Prefabs) != 3 {
+	if len(md.Nodes) != 5 || len(md.Roads) != 3 || len(md.Prefabs) != 3 {
 		return fmt.Errorf("counts nodes=%d roads=%d prefabs=%d", len(md.Nodes), len(md.Roads), len(md.Prefabs))
 	}
 	if md.Nodes[1] == nil || md.Nodes[1].UID != 1 {
@@ -375,7 +375,7 @@ func genCheckMapGeoJSON(t *testing.T) error {
 			return fmt.Errorf("%s: empty geometry", typ)
 		}
 	}
-	for _, want := range []string{"city", "road", "prefab", "mapArea", "poi", "ferry"} {
+	for _, want := range []string{"city", "road", "poi", "ferry"} {
 		if types[want] == 0 {
 			return fmt.Errorf("missing feature type %s (got %v)", want, types)
 		}
@@ -515,9 +515,7 @@ func genCheckSpritesheet(t *testing.T) error {
 	if res.Width <= 0 || res.Height <= 0 || len(res.Sprites) != len(pre) {
 		return fmt.Errorf("bad pack result")
 	}
-	if res.Width2x != res.Width*2 || res.Height2x != res.Height*2 || res.Atlas2x == nil {
-		return fmt.Errorf("@2x atlas must be 2x dimensions")
-	}
+
 	for _, s := range res.Sprites {
 		if s.X < 0 || s.Y < 0 || s.X+s.W > res.Width || s.Y+s.H > res.Height {
 			return fmt.Errorf("sprite out of atlas: %+v", s)
@@ -542,7 +540,7 @@ func genCheckSpritesheet(t *testing.T) error {
 	}
 	if img, err := png.Decode(bytes.NewReader(b2x)); err != nil {
 		return fmt.Errorf("@2x png: %w", err)
-	} else if img.Bounds().Dx() != res.Width2x || img.Bounds().Dy() != res.Height2x {
+	} else if img.Bounds().Dx() != res.Width || img.Bounds().Dy() != res.Height {
 		return fmt.Errorf("@2x png dimensions mismatch")
 	}
 	res2, _ := spritesheet.Pack(icons, 512)

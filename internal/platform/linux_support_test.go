@@ -135,3 +135,14 @@ func TestLinuxOpenPluginAndFinalize(t *testing.T) {
 		t.Fatal("piper path")
 	}
 }
+
+type covExec struct {
+	fn func(string, ...string) (string, int, error)
+}
+
+func (e *covExec) Run(name string, args ...string) (string, int, error) {
+	if e.fn != nil {
+		return e.fn(name, args...)
+	}
+	return "", 0, nil
+}

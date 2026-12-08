@@ -6,19 +6,8 @@ bin/
 coverage/
 .DS_Store
 
-# Test/coverage output: regenerated on every run. Keep the small JSON/MD summaries (the gates and
-# docs read them), ignore the bulky raw profiles, per-package .out files and built binaries.
-tests/reports/**/*.out
-tests/reports/**/*.profraw
-tests/reports/**/*.profdata
-tests/reports/**/*.dylib
-tests/reports/**/*.dSYM/
-tests/reports/**/*.so
-tests/reports/**/*.dll
-tests/reports/ats-co-driver
-tests/reports/plugin-sidecar
-tests/reports/codriver-build
-tests/reports/realdata/
+# Test/coverage output: regenerated on every run.
+tests/reports/
 
 # Built binaries in the repo root (go build without -o drops them here).
 /ats-co-driver

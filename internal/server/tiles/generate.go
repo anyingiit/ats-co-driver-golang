@@ -48,6 +48,8 @@ type Generator struct {
 	plan     Plan
 	epoch    int
 	rebuilds int
+	fc       *featureCollection
+	boxes    [][4]float64
 }
 
 // NewGenerator returns a generator for a GeoJSON path.
@@ -64,6 +66,8 @@ func (g *Generator) Rebuild() {
 	defer g.mu.Unlock()
 	g.epoch++
 	g.rebuilds++
+	g.fc = nil
+	g.boxes = nil
 }
 
 // Stats returns (epoch, rebuilds) for tests/DLC rebuild.
@@ -75,19 +79,32 @@ func (g *Generator) Stats() (int, int) {
 
 // Generate returns the MVT bytes for tile z/x/y.
 func (g *Generator) Generate(z, x, y int) ([]byte, error) {
-	b, err := os.ReadFile(g.path)
-	if err != nil {
-		return nil, err
+	g.mu.Lock()
+	if g.fc == nil {
+		b, err := os.ReadFile(g.path)
+		if err != nil {
+			g.mu.Unlock()
+			return nil, err
+		}
+		var fc featureCollection
+		if err := json.Unmarshal(b, &fc); err != nil {
+			g.mu.Unlock()
+			return nil, err
+		}
+		g.fc = &fc
+		g.boxes = featureBoxes(fc)
 	}
-	var fc featureCollection
-	if err := json.Unmarshal(b, &fc); err != nil {
-		return nil, err
-	}
-	return EncodeTile(fc, z, x, y, g.plan)
+	fc, boxes := *g.fc, g.boxes
+	g.mu.Unlock()
+	return encodeTile(fc, boxes, z, x, y, g.plan)
 }
 
 // EncodeTile encodes a FeatureCollection into a single-layer MVT tile.
 func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
+	return encodeTile(fc, featureBoxes(fc), z, x, y, plan)
+}
+
+func encodeTile(fc featureCollection, boxes [][4]float64, z, x, y int, plan Plan) ([]byte, error) {
 	if plan.Extent == 0 {
 		plan = DefaultPlan()
 	}
@@ -129,7 +146,13 @@ func EncodeTile(fc featureCollection, z, x, y int, plan Plan) ([]byte, error) {
 	// border and made the dashboard render city labels on an empty background.
 	bounds := tileBounds(z, x, y, ext, float64(plan.Buffer))
 	feats := []encFeature{}
-	for _, f := range fc.Features {
+	for fi, f := range fc.Features {
+		if fi < len(boxes) {
+			b := boxes[fi]
+			if b[2] < bounds[0] || b[0] > bounds[2] || b[3] < bounds[1] || b[1] > bounds[3] {
+				continue
+			}
+		}
 		kind := geomTypeCode(f.Geometry.Type)
 		if kind == 0 {
 			return nil, fmt.Errorf("unsupported geometry %q", f.Geometry.Type)
@@ -219,11 +242,11 @@ func tileLayerFor(props map[string]any) string {
 	}
 	kind, _ := props["type"].(string)
 	switch kind {
-	case "road", "ferry", "traffic":
+	case "road", "ferry":
 		return "roads"
 	case "mapArea", "prefab":
 		return "areas"
-	case "poi":
+	case "poi", "traffic", "exit", "country":
 		return "pois"
 	}
 	return ""
@@ -242,6 +265,43 @@ func tileBounds(z, x, y int, extent, buf float64) [4]float64 {
 		return math.Atan(math.Sinh(math.Pi*f)) * 180 / math.Pi
 	}
 	return [4]float64{minLng, lat(float64(y+1) + pad), maxLng, lat(float64(y) - pad)}
+}
+
+// featureBoxes precomputes each feature's [minX,minY,maxX,maxY] once so a
+// tile scan can reject off-tile features before clipping them.
+func featureBoxes(fc featureCollection) [][4]float64 {
+	out := make([][4]float64, len(fc.Features))
+	for i, f := range fc.Features {
+		out[i] = geometryBox(f.Geometry)
+	}
+	return out
+}
+
+func geometryBox(g geometry) [4]float64 {
+	b := [4]float64{math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)}
+	add := func(x, y float64) {
+		b[0], b[1] = math.Min(b[0], x), math.Min(b[1], y)
+		b[2], b[3] = math.Max(b[2], x), math.Max(b[3], y)
+	}
+	var walk func(any)
+	walk = func(v any) {
+		switch x := v.(type) {
+		case []any:
+			if len(x) == 2 {
+				if px, ok := x[0].(float64); ok {
+					if py, ok := x[1].(float64); ok {
+						add(px, py)
+						return
+					}
+				}
+			}
+			for _, e := range x {
+				walk(e)
+			}
+		}
+	}
+	walk(g.Coordinates)
+	return b
 }
 
 // clipGeometry returns the parts of g that intersect bounds, as single-kind

@@ -1,5 +1,0 @@
-[G0] vet red=20 fixture=21
-[G1] red baseline
-[G2] fixture precheck
-[G4] report
-[gate] FAIL

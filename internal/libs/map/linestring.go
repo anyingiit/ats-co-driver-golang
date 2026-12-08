@@ -61,6 +61,12 @@ func GetLineString(nodeUIDs []uint64, data *mapdata.MappedData, lookups CommonIt
 	return ferryLineString(a, b, item.(*mapdata.Ferry), lookups), nil
 }
 
+// RoadLineString returns the spline polyline for one road edge, including its
+// lane offset (REQ-MAP-006).
+func RoadLineString(a, b *mapdata.Node, road *mapdata.Road) []geom.Position {
+	return roadLineString(a, b, road)
+}
+
 func roadLineString(a, b *mapdata.Node, road *mapdata.Road) []geom.Position {
 	start, end := a, b
 	forward := road.StartNodeUID == 0 || road.EndNodeUID == 0 || (road.StartNodeUID == a.UID && road.EndNodeUID == b.UID)

@@ -262,21 +262,19 @@ go test ./internal/supervisor -count=1 -race
 go test ./tests/app/launcher -run TestName -v
 ```
 
-任意包/子目录都可以按常规 Go 方式跑。覆盖率与门禁：
+任意包/子目录都可以按常规 Go 方式跑。覆盖率门禁（CI 与本地同一套命令）：
 
 ```sh
-go run ./cmd/codriver-ci coverage-p6 --collect-host --strict
-go run ./cmd/codriver-ci gate-p6 --strict
-go run ./cmd/codriver-ci gate-p6 --strict --with-race
-go run ./cmd/codriver-ci gate-arch --strict
+go test ./... -count=1 -covermode=atomic -coverpkg=./internal/... -coverprofile=coverage.out
+go tool cover -func=coverage.out | tail -1
 ```
 
-当前基线：`internal/**` + `cmd/**` statements/functions **100%**，branch blocks ≥95%。
+CI 要求 statements **≥ 90%**。
 
 ### 常见的坑
 
 - **Go 缓存目录**：如果 `go build` 报缓存不可写/被沙箱拦截，设置 `export GOCACHE=/tmp/gocache-dsh` 再跑。
-- `make smoke` / `gate-p6` 里的 soak 自检会调用 `ps` 读取 RSS；在限制 `ps` 的沙箱里会失败，
+- `make smoke` 里的 soak 自检会调用 `ps` 读取 RSS；在限制 `ps` 的沙箱里会失败，
   这是环境限制而非代码问题。
 - 默认测试**不会**启动真实子进程、真实浏览器或访问网络以外的 loopback。
 

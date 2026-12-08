@@ -324,10 +324,10 @@ func checkOutput(t *testing.T, invalid bool) {
 		}
 		return
 	}
-	if got := len(output.FileNames("all", "usa")); got != 27 {
+	if got := len(output.FileNames("all", "usa")); got != 26 {
 		t.Fatalf("all file count %d", got)
 	}
-	if got := len(output.FileNames("defs", "usa")); got != 12 {
+	if got := len(output.FileNames("defs", "usa")); got != 11 {
 		t.Fatalf("defs file count %d", got)
 	}
 	if err := output.ValidateFileNames("all", output.FileNames("all", "usa")); err != nil {

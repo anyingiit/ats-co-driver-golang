@@ -1,7 +1,0 @@
-?   	ats-co-driver/internal/plugin	[no test files]
-ok  	ats-co-driver/internal/plugin/httpapi	0.631s	coverage: 100.0% of statements
-ok  	ats-co-driver/internal/plugin/ipc	0.116s	coverage: 100.0% of statements
-ok  	ats-co-driver/internal/plugin/loglines	0.113s	coverage: [no statements]
-ok  	ats-co-driver/internal/plugin/metrics	0.113s	coverage: [no statements]
-ok  	ats-co-driver/internal/plugin/panicbound	0.110s	coverage: 100.0% of statements
-ok  	ats-co-driver/internal/plugin/state	0.111s	coverage: 100.0% of statements

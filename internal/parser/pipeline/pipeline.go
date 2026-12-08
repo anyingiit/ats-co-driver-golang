@@ -17,6 +17,7 @@ import (
 
 	"ats-co-driver/internal/libs/jsonx"
 	"ats-co-driver/internal/parser/def"
+	"ats-co-driver/internal/parser/icons"
 	"ats-co-driver/internal/parser/mapfiles"
 	"ats-co-driver/internal/parser/output"
 	"ats-co-driver/internal/parser/scs"
@@ -154,17 +155,51 @@ func Run(opts Options) (*Result, error) {
 	res.Map = mapFromApplication(application)
 	progress("archives", len(files), len(files))
 
+	// Icons are needed by both icons mode and map assembly (company/road
+	// overlay POI filtering), so decode them before the expensive def/sector
+	// passes. Non-decodable textures are warnings; a completely missing icon
+	// set is fatal because every map needs its POI sprites.
+	var iconPNGs map[string][]byte
+	var iconSet map[string]bool
+	if mode == ModeIcons || mode == ModeAll {
+		sources, err := icons.Scan(entries, res.Map)
+		if err != nil {
+			return nil, err
+		}
+		if !opts.DryRun {
+			var warnings []string
+			iconPNGs, warnings, err = icons.Build(entries, sources)
+			if err != nil {
+				return nil, err
+			}
+			for _, w := range warnings {
+				logf("%s", w)
+			}
+			iconSet = make(map[string]bool, len(iconPNGs))
+			for key := range iconPNGs {
+				iconSet[key] = true
+			}
+		} else {
+			iconSet = make(map[string]bool, len(sources))
+			for key := range sources {
+				iconSet[key] = true
+			}
+		}
+	}
+
 	if mode == ModeIcons {
 		// icons mode needs neither def nor sectors (REQ-PARSER-CLI-004).
 		if opts.DryRun {
 			progress("write", 1, 1)
 			return res, nil
 		}
-		written, err := writeOutputs(opts.OutputDir, res.Map, mode, nil, version, progress)
-		if err != nil {
+		if _, err := writeOutputs(opts.OutputDir, res.Map, mode, nil, version, progress); err != nil {
 			return nil, err
 		}
-		res.Written = written
+		if err := icons.Write(filepath.Join(opts.OutputDir, "icons"), iconPNGs); err != nil {
+			return nil, err
+		}
+		res.Written = countFiles(opts.OutputDir)
 		return res, nil
 	}
 
@@ -193,7 +228,7 @@ func Run(opts Options) (*Result, error) {
 			return nil, fmt.Errorf("no map sectors found in %s", opts.InputDir)
 		}
 	}
-	assembly, err := assemble(mapfiles.Input{Def: snap, Sectors: sectors, FilterDefReferences: mode == ModeAll})
+	assembly, err := assemble(mapfiles.Input{Def: snap, Sectors: sectors, Icons: iconSet, FilterDefReferences: mode == ModeAll})
 	if err != nil {
 		return nil, fmt.Errorf("assemble map: %w", err)
 	}
@@ -203,11 +238,15 @@ func Run(opts Options) (*Result, error) {
 		progress("write", 1, 1)
 		return res, nil
 	}
-	written, err := writeOutputs(opts.OutputDir, res.Map, mode, assembly, version, progress)
-	if err != nil {
+	if _, err := writeOutputs(opts.OutputDir, res.Map, mode, assembly, version, progress); err != nil {
 		return nil, err
 	}
-	res.Written = written
+	if mode == ModeAll {
+		if err := icons.Write(filepath.Join(opts.OutputDir, "icons"), iconPNGs); err != nil {
+			return nil, err
+		}
+	}
+	res.Written = countFiles(opts.OutputDir)
 	return res, nil
 }
 
@@ -418,15 +457,6 @@ func writeOutputs(outDir, mapName, mode string, assembly *mapfiles.Assembly, ver
 				return 0, err
 			}
 		}
-	}
-	if mode == ModeAll || mode == ModeIcons {
-		iconsDir := filepath.Join(outDir, "icons")
-		if err := output.WriteIconsPlaceholder(iconsDir, mapName); err != nil {
-			return 0, err
-		}
-		// The placeholder writer also drops a version.txt into icons/; the
-		// canonical file lives at the output root (REQ-PARSER-CLI-009).
-		_ = os.Remove(filepath.Join(iconsDir, mapName+"-version.txt"))
 	}
 	if version != "" {
 		if err := os.WriteFile(filepath.Join(outDir, mapName+"-version.txt"), []byte(version), 0o644); err != nil {

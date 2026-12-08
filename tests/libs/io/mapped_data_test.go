@@ -28,8 +28,8 @@ func TestGoTestLibs_IO_MapData_AllKeysShape(t *testing.T) {
 	if len(data.Loaded) != len(allMapKeys) {
 		t.Fatalf("loaded keys = %d, want %d: %v", len(data.Loaded), len(allMapKeys), data.Loaded)
 	}
-	if len(data.Nodes) != 3 || len(data.Roads) != 2 || len(data.Prefabs) != 2 {
-		t.Fatalf("nodes/roads/prefabs = %d/%d/%d, want 3/2/2", len(data.Nodes), len(data.Roads), len(data.Prefabs))
+	if len(data.Nodes) != 4 || len(data.Roads) != 2 || len(data.Prefabs) != 2 {
+		t.Fatalf("nodes/roads/prefabs = %d/%d/%d, want 4/2/2", len(data.Nodes), len(data.Roads), len(data.Prefabs))
 	}
 	for _, uid := range []uint64{0x01, 0x04, 0x05} {
 		if data.Nodes[uid] == nil {

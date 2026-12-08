@@ -96,6 +96,15 @@ func New(cfg Config) *Runtime {
 			cfg.GeoJSONPath = candidate
 		}
 	}
+	// The launcher builds sprites under HOME/map/sprites. Deriving the default
+	// here keeps `server --home` self-contained: without it /sprites 404s and
+	// the map renders roads without any icons.
+	if cfg.SpriteDir == "" && cfg.Home != "" {
+		candidate := filepath.Join(cfg.Home, "map", "sprites")
+		if info, err := cfg.System.Ports().FS.Stat(candidate); err == nil && info.IsDir() {
+			cfg.SpriteDir = candidate
+		}
+	}
 	var rt *Runtime
 	var navGraph *routing.NavGraph
 	if cfg.ParserDir != "" {

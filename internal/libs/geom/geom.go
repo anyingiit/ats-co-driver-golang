@@ -17,6 +17,9 @@ func LineOffsetDegrees(line []Position, offset float64) []Position {
 	type segment [2]Position
 	processSegment := func(p1, p2 Position, off float64) segment {
 		l := math.Sqrt((p1[0]-p2[0])*(p1[0]-p2[0]) + (p1[1]-p2[1])*(p1[1]-p2[1]))
+		if l == 0 {
+			return segment{p1, p2}
+		}
 		return segment{
 			{p1[0] + off*(p2[1]-p1[1])/l, p1[1] + off*(p1[0]-p2[0])/l},
 			{p2[0] + off*(p2[1]-p1[1])/l, p2[1] + off*(p1[0]-p2[0])/l},

@@ -32,12 +32,16 @@ type Road struct {
 	RoadLookToken                 string
 	Offset                        float64
 	MaybeDivided                  bool
+	DlcGuard                      int
 }
 
 type RoadLook struct {
 	Token                 string
 	LanesLeft, LanesRight []string
 	Offset                float64
+	LaneOffset            float64
+	ShoulderSpaceLeft     float64
+	ShoulderSpaceRight    float64
 }
 
 type Prefab struct {
@@ -53,6 +57,7 @@ type Prefab struct {
 	// branches carry real traffic lights (REQ-NAV-022).
 	ShowSemaphores bool
 	FerryLinkUID   *uint64
+	DlcGuard       int
 }
 
 type Company struct {
@@ -84,6 +89,7 @@ type City struct {
 
 type Country struct {
 	Token, Code, Name string
+	X, Y              float64
 }
 
 type Poi struct {
@@ -94,6 +100,8 @@ type Poi struct {
 	ItemNodeUIDs []uint64
 	Label        string
 	PrefabPath   string
+	PrefabUID    uint64
+	DlcGuard     int
 }
 
 type DescNode struct {
@@ -110,6 +118,7 @@ type MapPoint struct {
 	Offset                float64
 	Color                 int
 	RoadOver              int
+	IsStart               bool
 }
 
 type NavCurve struct {
@@ -196,6 +205,8 @@ func num(v any) float64 {
 		return x
 	case int:
 		return float64(x)
+	case nil:
+		return 0
 	default:
 		return math.NaN()
 	}
@@ -279,6 +290,7 @@ func parseRoad(v any) *Road {
 		UID: uid(m["uid"]), StartNodeUID: uid(m["startNodeUid"]), EndNodeUID: uid(m["endNodeUid"]),
 		X: num(m["x"]), Y: num(m["y"]), Hidden: boolean(m["hidden"]), Secret: boolean(m["secret"]),
 		RoadLookToken: str(m["roadLookToken"]), Offset: num(m["offset"]), MaybeDivided: boolean(m["maybeDivided"]),
+		DlcGuard: int(num(m["dlcGuard"])),
 	}
 }
 
@@ -305,7 +317,7 @@ func parseCompany(v any) *Company {
 
 func parseRoadLook(v any) *RoadLook {
 	m := asMap(v)
-	return &RoadLook{Token: str(m["token"]), LanesLeft: strList(m["lanesLeft"]), LanesRight: strList(m["lanesRight"]), Offset: num(m["offset"])}
+	return &RoadLook{Token: str(m["token"]), LanesLeft: strList(m["lanesLeft"]), LanesRight: strList(m["lanesRight"]), Offset: num(m["offset"]), LaneOffset: num(m["laneOffset"]), ShoulderSpaceLeft: num(m["shoulderSpaceLeft"]), ShoulderSpaceRight: num(m["shoulderSpaceRight"])}
 }
 
 func strList(v any) []string {
@@ -337,12 +349,12 @@ func parseCity(v any) *City {
 
 func parseCountry(v any) *Country {
 	m := asMap(v)
-	return &Country{Token: str(m["token"]), Code: str(m["code"]), Name: str(m["name"])}
+	return &Country{Token: str(m["token"]), Code: str(m["code"]), Name: str(m["name"]), X: num(m["x"]), Y: num(m["y"])}
 }
 
 func parsePoi(v any) *Poi {
 	m := asMap(v)
-	p := &Poi{Type: str(m["type"]), Icon: str(m["icon"]), X: num(m["x"]), Y: num(m["y"]), NodeUID: uid(m["nodeUid"]), Label: str(m["label"]), PrefabPath: str(m["prefabPath"])}
+	p := &Poi{Type: str(m["type"]), Icon: str(m["icon"]), X: num(m["x"]), Y: num(m["y"]), NodeUID: uid(m["nodeUid"]), Label: str(m["label"]), PrefabPath: str(m["prefabPath"]), PrefabUID: uid(m["prefabUid"]), DlcGuard: int(num(m["dlcGuard"]))}
 	p.ItemNodeUIDs = uids(m["itemNodeUids"])
 	return p
 }
@@ -363,7 +375,7 @@ func parsePrefabDescription(token string, v any) *PrefabDescription {
 	}
 	for _, pRaw := range asList(m["mapPoints"]) {
 		p := asMap(pRaw)
-		mp := MapPoint{X: num(p["x"]), Y: num(p["y"]), Type: str(p["type"]), LanesLeft: p["lanesLeft"], LanesRight: p["lanesRight"], Offset: num(p["offset"]), Color: int(num(p["color"])), RoadOver: int(num(p["roadOver"]))}
+		mp := MapPoint{X: num(p["x"]), Y: num(p["y"]), Type: str(p["type"]), LanesLeft: p["lanesLeft"], LanesRight: p["lanesRight"], Offset: num(p["offset"]), Color: int(num(p["color"])), RoadOver: int(num(p["roadOver"])), IsStart: boolean(asMap(p["navFlags"])["isStart"])}
 		for _, nb := range asList(p["neighbors"]) {
 			mp.Neighbors = append(mp.Neighbors, int(num(nb)))
 		}
@@ -572,6 +584,9 @@ func ReadMapData(src ioutil.FileSource, mapKind string, opts Options) (*MappedDa
 					continue
 				}
 				m.Prefabs[p.UID] = p
+				for _, nu := range p.NodeUIDs {
+					addRef(nu)
+				}
 			}
 		case "ferries":
 			list, err := readList(key)
@@ -619,6 +634,17 @@ func ReadMapData(src ioutil.FileSource, mapKind string, opts Options) (*MappedDa
 					m.Countries[c.Token] = c
 				}
 			}
+		case "mapAreas":
+			list, err := readList(key)
+			if err != nil {
+				return nil, err
+			}
+			for _, raw := range list {
+				for _, nu := range uids(asMap(raw)["nodeUids"]) {
+					addRef(nu)
+				}
+			}
+			m.Raw[key] = list
 		case "pois":
 			list, err := readList(key)
 			if err != nil {
