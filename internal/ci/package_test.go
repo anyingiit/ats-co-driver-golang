@@ -5,6 +5,24 @@ import (
 	"testing"
 )
 
+// pkgRunnerFS is pkgRunner plus the side effect a real `go build -o` has: it
+// materializes the requested output file, so packaging assertions can inspect
+// the produced payload tree.
+func pkgRunnerFS(fs *memFS, over map[string]Result) func(string) Result {
+	base := pkgRunner(over)
+	return func(line string) Result {
+		res := base(line)
+		if res.ExitCode == 0 && strings.HasPrefix(line, "go build ") {
+			if _, rest, ok := strings.Cut(line, " -o "); ok {
+				if fields := strings.Fields(rest); len(fields) > 0 {
+					_ = fs.WriteFile(fields[0], []byte("bin"), 0o755)
+				}
+			}
+		}
+		return res
+	}
+}
+
 func pkgRunner(over map[string]Result) func(string) Result {
 	return func(line string) Result {
 		for prefix, res := range over {
@@ -32,7 +50,7 @@ func TestPackageLinux(t *testing.T) {
 	d, fs, runner := testDeps(t)
 	seedRepo(fs)
 	_ = fs.WriteFile("/repo/plugin-shim/out/libats_codriver_shim.so", []byte("so"), 0o644)
-	runner.respond = pkgRunner(nil)
+	runner.respond = pkgRunnerFS(fs, nil)
 	code, out, _ := runCmd(t, d, "package-linux", "--version", "1.0.0", "--out", "/repo/dist")
 	if code != ExitOK || !strings.Contains(out, "[linux-pkg] OK ->") {
 		t.Fatalf("package-linux: %d %s", code, out)
@@ -40,16 +58,71 @@ func TestPackageLinux(t *testing.T) {
 	if !runner.hasCall("go build -trimpath -buildvcs=false -ldflags -s -w -X main.version=1.0.0") {
 		t.Fatalf("missing builds: %v", runner.calls)
 	}
+	// Same-shape payload: bin/ + plugin/ + the top-level docs/licence/manifest set.
 	for _, p := range []string{
-		"/repo/dist/ats-co-driver-linux-amd64/ats_codriver.so",
-		"/repo/dist/ats-co-driver-linux-amd64/licenses/NOTICE",
+		"/repo/dist/ats-co-driver-linux-amd64/bin/ats-co-driver",
+		"/repo/dist/ats-co-driver-linux-amd64/bin/plugin-sidecar",
+		"/repo/dist/ats-co-driver-linux-amd64/plugin/ats_codriver.so",
+		"/repo/dist/ats-co-driver-linux-amd64/plugin/ats-codriver-sidecar",
+		"/repo/dist/ats-co-driver-linux-amd64/THIRD-PARTY-NOTICES.txt",
 		"/repo/dist/ats-co-driver-linux-amd64/ats-co-driver.desktop",
 		"/repo/dist/ats-co-driver-linux-amd64/install.sh",
-		"/repo/dist/ats-co-driver-linux-amd64/README.md",
+		"/repo/dist/ats-co-driver-linux-amd64/README-LINUX.txt",
+		"/repo/dist/ats-co-driver-linux-amd64/build-manifest.json",
 		"/repo/dist/ats-co-driver-linux-amd64/LICENSE",
 	} {
 		if _, err := fs.ReadFile(p); err != nil {
 			t.Fatalf("missing %s", p)
+		}
+	}
+	// The binaries must be executable and the payload must state the single-switch contract.
+	for _, exe := range []string{
+		"/repo/dist/ats-co-driver-linux-amd64/bin/ats-co-driver",
+		"/repo/dist/ats-co-driver-linux-amd64/bin/plugin-sidecar",
+	} {
+		if mode := fs.modes[exe]; mode&0o111 == 0 {
+			t.Fatalf("%s mode = %v", exe, mode)
+		}
+	}
+	readme, _ := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/README-LINUX.txt")
+	for _, want := range []string{
+		"Run bin/ats-co-driver",
+		"Keep the terminal open",
+		"Closing the terminal",
+		"stops",
+		"Start American Truck Simulator before or after Co-Driver — the order does not matter",
+		"No system service is installed",
+		"foreground-only by design",
+	} {
+		if !strings.Contains(string(readme), want) {
+			t.Fatalf("README-LINUX.txt missing %q:\n%s", want, readme)
+		}
+	}
+	// install.sh targets the user prefix and the wrapper exports CODRIVER_PROGRAM_DIR.
+	inst, _ := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/install.sh")
+	for _, want := range []string{
+		`$HOME/.local/opt/ats-co-driver`,
+		`$HOME/.local/bin/ats-co-driver`,
+		`export CODRIVER_PROGRAM_DIR=`,
+		`exec "$DEST/bin/ats-co-driver"`,
+		// desktop files do not expand $HOME, so the installer rewrites Exec to the
+		// absolute wrapper path.
+		`sed "s#^Exec=.*#Exec=$WRAPPER#"`,
+	} {
+		if !strings.Contains(string(inst), want) {
+			t.Fatalf("install.sh missing %q:\n%s", want, inst)
+		}
+	}
+	// The .desktop Exec must point at the installed wrapper.
+	desktop, _ := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/ats-co-driver.desktop")
+	if !strings.Contains(string(desktop), "Exec=$HOME/.local/bin/ats-co-driver") {
+		t.Fatalf("desktop Exec = %s", desktop)
+	}
+	// The build manifest records the console/portable contract.
+	manifest, _ := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/build-manifest.json")
+	for _, want := range []string{`"console": true`, `"installMode": "portable-user"`, `"version": "1.0.0"`} {
+		if !strings.Contains(string(manifest), want) {
+			t.Fatalf("manifest missing %q:\n%s", want, manifest)
 		}
 	}
 	if !runner.hasCall("tar -czf ats-co-driver-linux-amd64.tar.gz") {
@@ -107,8 +180,15 @@ func TestPackageLinuxNoReadmeLicense(t *testing.T) {
 	if code != ExitOK {
 		t.Fatalf("no readme/license: %d", code)
 	}
-	if b, err := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/README.md"); err != nil || !strings.Contains(string(b), "ATS Co-Driver (Linux)") {
-		t.Fatalf("readme = %s", b)
+	// The README-LINUX.txt contract is generated, never copied from README.md.
+	if _, err := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/README.md"); err == nil {
+		t.Fatal("README.md must not be part of the payload")
+	}
+	if b, err := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/LICENSE"); err != nil || !strings.Contains(string(b), "GPL-3.0-or-later") {
+		t.Fatalf("license fallback = %s %v", b, err)
+	}
+	if b, err := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/README-LINUX.txt"); err != nil || !strings.Contains(string(b), "ATS Co-Driver") || !strings.Contains(string(b), "Keep the terminal open") {
+		t.Fatalf("readme = %s %v", b, err)
 	}
 }
 

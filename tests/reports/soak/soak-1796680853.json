@@ -1,0 +1,57 @@
+{
+  "schema": "codriver/soak/v1",
+  "duration": "1m0s",
+  "interval": "10s",
+  "clients": 8,
+  "telemetry_hz": 10,
+  "samples": [
+    {
+      "at": 10000000000,
+      "rss_kb": 1000,
+      "goroutines": 30,
+      "fds": 20,
+      "frames_10s": 10
+    },
+    {
+      "at": 20000000000,
+      "rss_kb": 1000,
+      "goroutines": 30,
+      "fds": 20,
+      "frames_10s": 10
+    },
+    {
+      "at": 30000000000,
+      "rss_kb": 1000,
+      "goroutines": 30,
+      "fds": 20,
+      "frames_10s": 10
+    }
+  ],
+  "first": {
+    "at": 20000000000,
+    "rss_kb": 1000,
+    "goroutines": 30,
+    "fds": 20,
+    "frames_10s": 10
+  },
+  "last": {
+    "at": 40000000000,
+    "rss_kb": 1000,
+    "goroutines": 0,
+    "fds": 0,
+    "frames_10s": 0
+  },
+  "rss_growth_kb": 0,
+  "rss_growth_pct": 0,
+  "rss_slope_kb_per_min": 0,
+  "goroutine_growth": -30,
+  "fd_growth": -20,
+  "fps_start": 2,
+  "fps_end": 2,
+  "fps_ratio": 1,
+  "bridge_frames": 0,
+  "bridge_errors": 0,
+  "client_errors": 0,
+  "ok": true,
+  "failures": null
+}

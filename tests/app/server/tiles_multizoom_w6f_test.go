@@ -74,8 +74,19 @@ func TestTilesMultiZoomZ0ToZ6(t *testing.T) {
 		if err != nil || string(t1) != string(t2) {
 			t.Fatalf("z%d not deterministic: %v", z, err)
 		}
-		if len(t1) == 0 || tiles.LayerName(t1) != "roads" || tiles.LayerExtent(t1) != 4096 {
-			t.Fatalf("z%d invalid tile layer=%q extent=%d", z, tiles.LayerName(t1), tiles.LayerExtent(t1))
+		// Every tile must be a valid MVT with the roads layer present (it is
+		// emitted even when empty so the handler can tell "empty tile" from "no
+		// data"); slices above z0 also carry areas/pois.
+		names := tiles.LayerNames(t1)
+		hasRoads := false
+		for _, n := range names {
+			if n == "roads" {
+				hasRoads = true
+				break
+			}
+		}
+		if len(t1) == 0 || !hasRoads || tiles.LayerExtent(t1) != 4096 {
+			t.Fatalf("z%d invalid tile layers=%v extent=%d", z, names, tiles.LayerExtent(t1))
 		}
 		if got := tiles.CountFeatures(t1); got <= 0 {
 			t.Fatalf("z%d feature count=%d", z, got)

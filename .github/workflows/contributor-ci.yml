@@ -24,7 +24,27 @@ jobs:
           cache-dependency-path: go.sum
       - run: go build ./...
       - run: go vet ./...
-      - run: go test ./... -count=1 -short
-      - name: coverage gate (Linux only; full 100 % statement gate)
+      # The behavioural suite needs the plugin shim and the fake SDK hosts. `fakehost-build`
+      # refuses Windows by design (internal/ci/shim.go: "unsupported host windows"), so the
+      # suite only runs on Unix hosts. Windows is covered by build+vet here and by ci.yml's
+      # windows-package cross-build.
+      - name: build plugin shim + SDK hosts
         if: matrix.os == 'ubuntu-latest'
+        run: |
+          go run ./cmd/codriver-ci shim-build
+          go run ./cmd/codriver-ci fakehost-build
+      - name: build plugin shim + SDK hosts (macOS, matches host-baseline)
+        if: matrix.os == 'macos-latest'
+        run: |
+          go run ./cmd/codriver-ci shim-build
+          go run ./cmd/codriver-ci p7-host-build
+          go run ./cmd/codriver-ci fakehost-build
+      - name: go test
+        if: matrix.os != 'windows-latest'
+        run: go test ./... -count=1 -short
+      # The 100 % statement/function gate is host-specific: several platform branches are only
+      # reachable on macOS, so Linux tops out at 99.76 %. host-baseline proves the gate on hosted
+      # macOS (no game install needed), so run the strict gate there.
+      - name: coverage gate (macOS only; full 100 % statement gate)
+        if: matrix.os == 'macos-latest'
         run: go run ./cmd/codriver-ci coverage-p6 --collect-host --strict

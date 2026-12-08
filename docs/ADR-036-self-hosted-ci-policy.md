@@ -43,6 +43,13 @@
 | **B. 自己的 CI** | 本地跑 `go build ./... && go vet ./... && go test ./... -count=1`（与 CI 同一套命令），在 PR 描述里贴结果 | 贡献者自己 |
 | **C. 维护者自托管 macOS** | 仅 `@anyingiit` 自己的提交 / 已合并到 master 的代码 | 维护者自己的机器 |
 
+> **平台分工（2026-12-08 修正）**：`go build` / `go vet` 在三个托管平台都跑；行为测试与
+> 依赖 `fakehost` 的插件测试只在 Unix 主机跑（`fakehost-build` 明确拒绝 Windows：
+> `internal/ci/shim.go` 的 "unsupported host windows"），Windows 产品面由 `ci.yml` 的
+> `windows-package` 交叉构建覆盖。100 % 覆盖率门禁在托管 macOS 上执行：部分平台分支
+> 只在 macOS 可达，Linux 实测 99.76 %，而 `host-baseline` 已证明托管 macOS 无需安装
+> 游戏即可达到 100 %。
+
 ### 关键设计：门禁不依赖「谁跑的」
 所有门禁脚本都是**仓库内的 Go/脚本**，任何人（contributor-ci 的托管 runner、贡献者本机、维护者 Mac）跑都得到同样的判定。
 CI 只是「谁来执行」不同，**判定逻辑只有一份**，因此「贡献者用自己 CI 通过」不等于「降低了标准」。

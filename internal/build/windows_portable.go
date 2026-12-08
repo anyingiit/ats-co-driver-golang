@@ -15,6 +15,9 @@ import (
 
 var (
 	osCreate = os.Create
+	// validateCmdContent is a seam over ValidateCmdContent so the defensive
+	// guard below has a testable rejection path.
+	validateCmdContent = ValidateCmdContent
 )
 
 // zipSink abstracts archive/zip for fault-injection tests.
@@ -33,7 +36,7 @@ func (z realZipSink) Close() error { return z.Writer.Close() }
 var newZipSink = func(w io.Writer) zipSink { return realZipSink{zip.NewWriter(w)} }
 
 // WinPortableOptions
-// WinPortableOptions configures the user-level Windows portable ZIP (P7 default
+// WinPortableOptions configures the user-level Windows portable ZIP (the default
 // distribution; no administrator/installer required).
 type WinPortableOptions struct {
 	Version, Commit        string
@@ -48,18 +51,87 @@ type WinPortableResult struct {
 	ZipSHA256                         string
 }
 
-func windowsReadme(v string) string {
-	return "ATS Co-Driver " + v + " (Windows x64, portable)\n\n" +
-		"This is the portable, user-level build: unzip anywhere and run ats-co-driver.exe. No installation or administrator rights are required for the app itself.\n\n" +
-		"First run: choose the American Truck Simulator game folder. The launcher may install the game plugin; if the game is in Program Files Windows may ask for elevation (the app guides you).\n\n" +
-		"Dashboard: open the address shown in your browser; Windows may ask once to allow local-network access (private networks only).\n\n" +
-		"Files: ats-co-driver.exe, plugin-sidecar.exe, plugin/ats_codriver.dll, LICENSE.txt, THIRD-PARTY-NOTICES.txt, build-manifest.json.\n\n" +
-		"An optional Inno Setup installer (admin, Start-menu/firewall/shortcuts) is provided separately and is not required. Not affiliated with SCS Software.\n"
+// winPortableFile is one member of the portable ZIP.
+type winPortableFile struct {
+	name string
+	data []byte
+	mode os.FileMode
 }
 
-// BuildWindowsPortable creates a deterministic portable ZIP (exe + sidecar +
-// plugin shim + licence/notices/manifest). It never needs elevation and is the
-// primary P7 Windows artifact; the Inno installer remains optional.
+func windowsReadme(v string) string {
+	return "ATS Co-Driver " + v + " (Windows x64, portable)\n\n" +
+		"This is the portable, user-level build: unzip anywhere and double-click ats-co-driver.exe (or ats-co-driver.cmd). " +
+		"No installer and no administrator rights are needed.\n\n" +
+		"ats-co-driver.exe is a console program: a console window stays open while Co-Driver runs. " +
+		"Keep the window open while you play. Closing the console window stops everything: " +
+		"Co-Driver and all of its helper processes shut down.\n\n" +
+		"Start American Truck Simulator before or after Co-Driver — the order does not matter.\n\n" +
+		"The first run asks for the American Truck Simulator game folder and the browser opens the control page " +
+		"with the dashboard. Windows may ask once to allow local-network access (private networks only).\n\n" +
+		"Files: ats-co-driver.exe, ats-co-driver.cmd, plugin-sidecar.exe, plugin/ats_codriver.dll, " +
+		"plugin/ats-codriver-sidecar.exe (compatibility copy), LICENSE.txt, THIRD-PARTY-NOTICES.txt, build-manifest.json.\n\n" +
+		"An optional Inno Setup installer (admin, Start-menu/firewall/shortcuts) is provided separately and is not required. " +
+		"Not affiliated with SCS Software.\n"
+}
+
+// readOptionalFile reads path, reporting false when the option is empty or the
+// file cannot be read (an absent optional shim must not fail the portable ZIP).
+func readOptionalFile(path string) ([]byte, bool) {
+	if path == "" {
+		return nil, false
+	}
+	b, err := osReadFile(path)
+	if err != nil {
+		return nil, false
+	}
+	return b, true
+}
+
+// winPortableManifest builds the portable build-manifest.json value. It records
+// the console subsystem explicitly: that is the single switch by design.
+func winPortableManifest(o WinPortableOptions, hasShim bool) map[string]any {
+	artifacts := []map[string]any{
+		{"id": "windows-binary", "path": "ats-co-driver.exe"},
+		{"id": "cmd-wrapper", "path": "ats-co-driver.cmd"},
+		{"id": "plugin-sidecar", "path": "plugin-sidecar.exe"},
+		{"id": "plugin-sidecar-compat", "path": "plugin/ats-codriver-sidecar.exe"},
+	}
+	if hasShim {
+		artifacts = append(artifacts, map[string]any{"id": "plugin-shim", "path": "plugin/ats_codriver.dll"})
+	}
+	return map[string]any{
+		"schemaVersion": 1, "version": o.Version, "commit": o.Commit,
+		"installMode": "portable-user", "requiresAdmin": false, "console": true,
+		"builtAt":   time.Now().UTC().Format(time.RFC3339),
+		"artifacts": artifacts,
+	}
+}
+
+// winPortableMembers assembles the deterministic portable ZIP members.
+func winPortableMembers(o WinPortableOptions, licData, notices, manifest []byte, shimData []byte, hasShim bool) ([]winPortableFile, error) {
+	if err := validateCmdContent(CmdContent); err != nil {
+		return nil, err
+	}
+	files := []winPortableFile{
+		{"ats-co-driver.exe", mustRead(o.Binary), 0o755},
+		{"ats-co-driver.cmd", []byte(CmdContent), 0o644},
+		{"plugin-sidecar.exe", mustRead(o.Sidecar), 0o755},
+		{"plugin/ats-codriver-sidecar.exe", mustRead(o.Sidecar), 0o755},
+		{"LICENSE.txt", licData, 0o644},
+		{"THIRD-PARTY-NOTICES.txt", notices, 0o644},
+		{"README-PORTABLE.txt", []byte(windowsReadme(o.Version)), 0o644},
+		{"build-manifest.json", manifest, 0o644},
+	}
+	if hasShim {
+		files = append(files, winPortableFile{"plugin/ats_codriver.dll", shimData, 0o644})
+	}
+	return files, nil
+}
+
+// BuildWindowsPortable creates a deterministic portable ZIP (console exe + cmd
+// wrapper + sidecar + plugin shim + licence/notices/manifest). It never needs
+// elevation and is the primary Windows artifact; the Inno installer remains
+// optional.
 func BuildWindowsPortable(o WinPortableOptions) (WinPortableResult, error) {
 	var res WinPortableResult
 	if _, err := ParseVersion(o.Version); err != nil {
@@ -67,6 +139,9 @@ func BuildWindowsPortable(o WinPortableOptions) (WinPortableResult, error) {
 	}
 	if o.Binary == "" {
 		return res, fmt.Errorf("%w: --binary required", ErrUsage)
+	}
+	if o.Sidecar == "" {
+		return res, fmt.Errorf("%w: --sidecar required", ErrUsage)
 	}
 	if o.Out == "" {
 		o.Out = "dist/windows-portable"
@@ -87,33 +162,13 @@ func BuildWindowsPortable(o WinPortableOptions) (WinPortableResult, error) {
 		maplibreLic = string(b)
 	}
 	notices := noticesMAC(runtime.Version(), maplibreLic)
-	manifest := map[string]any{
-		"schemaVersion": 1, "version": o.Version, "commit": o.Commit,
-		"installMode": "portable-user", "requiresAdmin": false,
-		"builtAt":   time.Now().UTC().Format(time.RFC3339),
-		"artifacts": []map[string]any{{"id": "windows-binary", "path": "ats-co-driver.exe"}, {"id": "plugin-sidecar", "path": "plugin-sidecar.exe"}},
-	}
+	shimData, hasShim := readOptionalFile(o.Shim)
+	manifest := winPortableManifest(o, hasShim)
 	mb, _ := json.MarshalIndent(manifest, "", "  ")
-	files := []struct {
-		name string
-		data []byte
-		mode os.FileMode
-	}{
-		{"ats-co-driver.exe", mustRead(o.Binary), 0o755},
-		{"plugin-sidecar.exe", mustRead(o.Sidecar), 0o755},
-		{"LICENSE.txt", licData, 0o644},
-		{"THIRD-PARTY-NOTICES.txt", notices, 0o644},
-		{"README-PORTABLE.txt", []byte(windowsReadme(o.Version)), 0o644},
-		{"build-manifest.json", append(mb, '\n'), 0o644},
-	}
-	if o.Shim != "" {
-		if b, err := osReadFile(o.Shim); err == nil {
-			files = append(files, struct {
-				name string
-				data []byte
-				mode os.FileMode
-			}{"plugin/ats_codriver.dll", b, 0o644})
-		}
+	mb = append(mb, '\n')
+	files, err := winPortableMembers(o, licData, notices, mb, shimData, hasShim)
+	if err != nil {
+		return res, err
 	}
 	res.ZipPath = filepath.Join(o.Out, fmt.Sprintf("ATS-Co-Driver-%s-win-x64.zip", o.Version))
 	if err := writePortableZip(res.ZipPath, files); err != nil {
@@ -123,7 +178,7 @@ func BuildWindowsPortable(o WinPortableOptions) (WinPortableResult, error) {
 	res.ZipSHA256 = hex.EncodeToString(h[:])
 	osWriteFile(res.ZipPath+".sha256", []byte(res.ZipSHA256+"  "+filepath.Base(res.ZipPath)+"\n"), 0o644)
 	res.ManifestPath = filepath.Join(o.Out, "build-manifest.json")
-	_ = osWriteFile(res.ManifestPath, append(mb, '\n'), 0o644)
+	_ = osWriteFile(res.ManifestPath, mb, 0o644)
 	res.ReadmePath = filepath.Join(o.Out, "README-PORTABLE.txt")
 	_ = osWriteFile(res.ReadmePath, []byte(windowsReadme(o.Version)), 0o644)
 	return res, nil
@@ -134,11 +189,7 @@ func mustRead(p string) []byte {
 	return b
 }
 
-func writePortableZip(path string, files []struct {
-	name string
-	data []byte
-	mode os.FileMode
-}) error {
+func writePortableZip(path string, files []winPortableFile) error {
 	osRemoveAll(path)
 	f, err := osCreate(path)
 	if err != nil {

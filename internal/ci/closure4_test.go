@@ -126,17 +126,30 @@ func TestPackageLinuxDebDpkgBuildFailure(t *testing.T) {
 	}
 }
 
-// TestPackageLinuxAssetsMissingReadme covers the asset copy skip and readme fallback.
-func TestPackageLinuxAssetDirs(t *testing.T) {
+// TestPackageLinuxAssetsEmbedded pins that the Linux payload carries no
+// filesystem assets/ tree: web/maplibre/generator resources are go:embed'ed into
+// the product binary (ADR-013, REQ-BUILD 0.5 item 2). The repository asset
+// manifest is still read to render THIRD-PARTY-NOTICES.txt.
+func TestPackageLinuxAssetsEmbedded(t *testing.T) {
 	d, fs, runner := testDeps(t)
 	seedRepo(fs)
 	_ = fs.WriteFile("/repo/assets/web/index.html", []byte("x"), 0o644)
+	_ = fs.WriteFile("/repo/assets/asset-manifest.json", []byte(`{"files":[{"path":"web/index.html","license":"MIT"}]}`), 0o644)
 	runner.respond = pkgRunner(nil)
 	if code, _, _ := runCmd(t, d, "package-linux", "--out", "/repo/dist", "--allow-missing-shim"); code != ExitOK {
 		t.Fatal("asset dirs")
 	}
-	if _, err := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/assets/web/index.html"); err != nil {
-		t.Fatal("web asset not copied")
+	for _, p := range []string{
+		"/repo/dist/ats-co-driver-linux-amd64/assets",
+		"/repo/dist/ats-co-driver-linux-amd64/assets/web/index.html",
+	} {
+		if _, err := fs.ReadFile(p); err == nil {
+			t.Fatalf("%s must not be in the payload (assets are embedded)", p)
+		}
+	}
+	notices, err := fs.ReadFile("/repo/dist/ats-co-driver-linux-amd64/THIRD-PARTY-NOTICES.txt")
+	if err != nil || !strings.Contains(string(notices), "web/index.html") {
+		t.Fatalf("notices must list the embedded asset manifest: %s %v", notices, err)
 	}
 }
 

@@ -2,14 +2,31 @@ package tiles
 
 import "encoding/binary"
 
-// CountFeatures decodes enough of the MVT protobuf to count layer features
-// (test/debug helper; mirrors REQ-UIAPI tile contract checks).
+// CountFeatures decodes enough of the MVT protobuf to count features across all
+// layers (test/debug helper; mirrors REQ-UIAPI tile contract checks).
+//
+// Tiles carry up to three layers (areas/roads/pois), so counting only the first
+// layer under-reported the geometry.
 func CountFeatures(tile []byte) int {
-	layers := decodeFields(tile, 3)
-	if len(layers) == 0 {
-		return 0
+	total := 0
+	for _, layer := range decodeFields(tile, 3) {
+		total += len(decodeFields(layer, 2))
 	}
-	return len(decodeFields(layers[0], 2))
+	return total
+}
+
+// LayerNames returns every layer name in the tile (test helper).
+func LayerNames(tile []byte) []string {
+	layers := decodeFields(tile, 3)
+	out := make([]string, 0, len(layers))
+	for _, layer := range layers {
+		for _, f := range decodeFieldsWithKey(layer) {
+			if f.key == 1 {
+				out = append(out, string(f.val))
+			}
+		}
+	}
+	return out
 }
 
 // LayerName returns the first layer name (test helper).

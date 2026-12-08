@@ -11,11 +11,13 @@ import (
 	"time"
 )
 
-func setSysProcAttr(cmd *exec.Cmd) {
+func setSysProcAttr(cmd *exec.Cmd, hideWindow bool) {
+	_ = hideWindow // POSIX has no console window to hide
 	if cmd.SysProcAttr == nil {
 		cmd.SysProcAttr = &syscall.SysProcAttr{}
 	}
 	cmd.SysProcAttr.Setpgid = true
+	setPdeathsig(cmd.SysProcAttr)
 }
 
 type unixSupervisor struct{ runner CommandRunner }

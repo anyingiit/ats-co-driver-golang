@@ -11,6 +11,7 @@ import (
 
 	"ats-co-driver/internal/generator/loader"
 	"ats-co-driver/internal/libs/proj"
+	"ats-co-driver/internal/mapdata"
 )
 
 func ll(x, y float64) []float64 {
@@ -58,25 +59,35 @@ func MapFeatureCollection(d *loader.Data) ([]map[string]any, error) {
 		c := d.Cities[t]
 		features = append(features, feature(map[string]any{"type": "city", "name": c.Name, "scaleRank": 3, "capital": 0}, point(c.X, c.Y)))
 	}
-	for _, uid := range sortedUIDs(d.Roads) {
-		r := d.Roads[uid]
-		a, b := d.Nodes[r.StartNodeUID], d.Nodes[r.EndNodeUID]
-		c1, c2 := ll(r.X, r.Y), ll(r.X, r.Y)
-		if a != nil {
-			c1 = ll(a.X, a.Y)
+	// Roads are emitted as polylines, not per-segment two-point lines.
+	//
+	// The map data models a road as one edge between two nodes, so a highway is
+	// thousands of two-node edges. Writing one LineString per edge made the
+	// dashboard draw thousands of disconnected 2-point stubs: the roads looked
+	// broken and fuzzy, and at high zoom a tile held only a few stray stubs
+	// because neighbouring edges landed in different tiles. Chaining edges that
+	// share a node produces continuous geometry that clips and renders correctly.
+	for _, chain := range roadChains(d) {
+		points := dedupeConsecutive(chain.Points)
+		if len(points) < 2 {
+			continue
 		}
-		if b != nil {
-			c2 = ll(b.X, b.Y)
+		coords := make([]any, 0, len(points))
+		for _, p := range points {
+			coords = append(coords, p)
 		}
 		roadType := "local"
-		if r.RoadLookToken != "" {
+		if chain.Freeway {
 			roadType = "freeway"
 		}
-		props := map[string]any{"type": "road", "roadType": roadType, "secret": r.Secret, "w": 2}
-		if r.Hidden {
+		props := map[string]any{"type": "road", "roadType": roadType, "secret": chain.Secret}
+		if chain.HasW {
+			props["w"] = chain.WidthM
+		}
+		if chain.Hidden {
 			props["hidden"] = true
 		}
-		features = append(features, feature(props, line(c1, c2)))
+		features = append(features, feature(props, map[string]any{"type": "LineString", "coordinates": coords}))
 	}
 	for _, uid := range sortedUIDs(d.Prefabs) {
 		p := d.Prefabs[uid]
@@ -108,9 +119,21 @@ func MapFeatureCollection(d *loader.Data) ([]map[string]any, error) {
 		if poiType == "" {
 			poiType = p.Type
 		}
-		props := map[string]any{"type": "poi", "poiType": poiType}
+		// The dashboard style addresses icons through the "sprite" property and
+		// groups them into company/facility/road symbol layers. Emitting only
+		// "icon" meant icon-image resolved to null for every POI, so no
+		// service-point marker ever rendered.
+		props := map[string]any{
+			"type": "poi", "poiType": poiType, "sprite": poiType,
+			// The dashboard style groups symbols into company/facility/road
+			// layers keyed on this category. Real poiType values are hundreds of
+			// concrete names (gas, parking, service, ...), so filtering the
+			// layers on poiType itself matched nothing and no icon was drawn.
+			"poiCategory": poiCategory(poiType),
+		}
 		if p.Icon != "" {
 			props["icon"] = p.Icon
+			props["sprite"] = p.Icon
 		}
 		if p.Label != "" {
 			props["label"] = p.Label
@@ -355,4 +378,210 @@ func Ets2Villages(r *csv.Reader) ([]map[string]any, error) {
 		features = append(features, feature(map[string]any{"type": "village", "name": row[0], "country": row[1]}, map[string]any{"type": "Point", "coordinates": []float64{round10(llv[0]), round10(llv[1])}}))
 	}
 	return features, nil
+}
+
+// roadChain is one continuous polyline assembled from road edges that share
+// nodes.
+type roadChain struct {
+	Points  [][]float64
+	Freeway bool
+	Secret  bool
+	Hidden  bool
+	WidthM  float64
+	HasW    bool
+}
+
+// roadEdge is one map road as an edge between two nodes plus its endpoints.
+type roadEdge struct {
+	start, end uint64
+	a, b       []float64
+	freeway    bool
+	secret     bool
+	hidden     bool
+	// widthM is the carriageway width in map metres, derived from the road's
+	// lane configuration. The dashboard renders true widths at high zoom, so a
+	// placeholder value made the main line thinner than its casing and the roads
+	// looked fuzzy and broken.
+	widthM float64
+	hasW   bool
+}
+
+// roadChains chains road edges into continuous polylines.
+//
+// ATS stores a highway as many edges between nodes. Emitting one LineString per
+// edge produced tens of thousands of disconnected two-point stubs: the map looked
+// broken and fuzzy, and at high zoom a tile held only a few stray stubs because
+// neighbouring edges fell into different tiles. Edges are chained through shared
+// node UIDs in a deterministic order so the generated GeoJSON is reproducible.
+func roadChains(d *loader.Data) []roadChain {
+	edges := make([]roadEdge, 0, len(d.Roads))
+	for _, uid := range sortedUIDs(d.Roads) {
+		r := d.Roads[uid]
+		c1, c2 := ll(r.X, r.Y), ll(r.X, r.Y)
+		if a := d.Nodes[r.StartNodeUID]; a != nil {
+			c1 = ll(a.X, a.Y)
+		}
+		if b := d.Nodes[r.EndNodeUID]; b != nil {
+			c2 = ll(b.X, b.Y)
+		}
+		w, hasW := roadWidthM(d, r)
+		edges = append(edges, roadEdge{
+			start: r.StartNodeUID, end: r.EndNodeUID, a: c1, b: c2,
+			freeway: r.RoadLookToken != "", secret: r.Secret, hidden: r.Hidden,
+			widthM: w, hasW: hasW,
+		})
+	}
+	// Index unused edges by node so each step is O(1) amortised instead of a
+	// full scan over 79k edges per extension.
+	byNode := map[uint64][]int{}
+	for i, e := range edges {
+		byNode[e.start] = append(byNode[e.start], i)
+		byNode[e.end] = append(byNode[e.end], i)
+	}
+	used := make([]bool, len(edges))
+	take := func(node uint64) int {
+		for _, idx := range byNode[node] {
+			if !used[idx] {
+				return idx
+			}
+		}
+		return -1
+	}
+	chains := make([]roadChain, 0, len(edges)/4)
+	for i := range edges {
+		if used[i] {
+			continue
+		}
+		used[i] = true
+		e := edges[i]
+		chain := roadChain{
+			Points:  [][]float64{e.a, e.b},
+			Freeway: e.freeway, Secret: e.secret, Hidden: e.hidden,
+			WidthM: e.widthM, HasW: e.hasW,
+		}
+		// Follow forward from the tail, then backward from the head.
+		for {
+			idx := take(e.end)
+			if idx < 0 {
+				break
+			}
+			used[idx] = true
+			n := edges[idx]
+			chain.Freeway = chain.Freeway || n.freeway
+			chain.Secret = chain.Secret || n.secret
+			chain.Hidden = chain.Hidden || n.hidden
+			if !chain.HasW && n.hasW {
+				chain.WidthM, chain.HasW = n.widthM, true
+			}
+			far, farNode := n.b, n.end
+			if n.start != e.end {
+				far, farNode = n.a, n.start
+			}
+			chain.Points = append(chain.Points, far)
+			e = roadEdge{start: e.end, end: farNode}
+		}
+		e = edges[i]
+		for {
+			idx := take(e.start)
+			if idx < 0 {
+				break
+			}
+			used[idx] = true
+			n := edges[idx]
+			chain.Freeway = chain.Freeway || n.freeway
+			chain.Secret = chain.Secret || n.secret
+			chain.Hidden = chain.Hidden || n.hidden
+			if !chain.HasW && n.hasW {
+				chain.WidthM, chain.HasW = n.widthM, true
+			}
+			far, farNode := n.b, n.end
+			if n.end != e.start {
+				far, farNode = n.a, n.start
+			}
+			chain.Points = append([][]float64{far}, chain.Points...)
+			e = roadEdge{start: farNode, end: e.start}
+		}
+		chains = append(chains, chain)
+	}
+	return chains
+}
+
+// dedupeConsecutive drops consecutive duplicate vertices.
+//
+// Chained roads repeat a node coordinate at every join, and edges whose two
+// nodes coincide collapse to a zero-length segment. Emitting those makes the
+// renderer draw degenerate stubs, which showed up as fuzzy/broken edges.
+func dedupeConsecutive(points [][]float64) [][]float64 {
+	if len(points) == 0 {
+		return points
+	}
+	out := make([][]float64, 0, len(points))
+	out = append(out, points[0])
+	for _, p := range points[1:] {
+		prev := out[len(out)-1]
+		if p[0] == prev[0] && p[1] == prev[1] {
+			continue
+		}
+		out = append(out, p)
+	}
+	return out
+}
+
+// roadWidthM derives a road's carriageway width in map metres from its lane
+// configuration.
+//
+// The dashboard draws true widths above zoom 10, so a hardcoded placeholder made
+// the main line thinner than its casing; the roads then render as fuzzy,
+// broken-looking strokes. A lane is ~3.5 m; a divided road adds a median.
+func roadWidthM(d *loader.Data, r *mapdata.Road) (float64, bool) {
+	if r == nil {
+		return 0, false
+	}
+	look := d.RoadLooks[r.RoadLookToken]
+	if look == nil {
+		// No road look: fall back to a sane single carriageway so the caller can
+		// still draw at a plausible width.
+		if r.MaybeDivided {
+			return 8.0, true
+		}
+		return 7.0, true
+	}
+	lanes := len(look.LanesLeft) + len(look.LanesRight)
+	if lanes == 0 {
+		lanes = 2
+	}
+	const laneM = 3.5
+	width := float64(lanes) * laneM
+	if len(look.LanesLeft) > 0 && len(look.LanesRight) > 0 {
+		width += 2.0 // median between the two carriageways
+	}
+	if width < 4 {
+		width = 4
+	}
+	return width, true
+}
+
+// poiCategory maps a concrete ATS poiType to the dashboard's symbol-layer
+// category: company (business logos), facility (fuel/parking/service/rest) or
+// road (route shields). Unknown types fall back to "facility" so they still get
+// a marker instead of vanishing.
+func poiCategory(poiType string) string {
+	t := strings.ToLower(poiType)
+	switch {
+	case strings.HasPrefix(t, "is"), strings.HasPrefix(t, "us"), strings.HasPrefix(t, "az"),
+		strings.HasPrefix(t, "ca"), strings.HasPrefix(t, "nv"), strings.HasPrefix(t, "or"),
+		strings.HasPrefix(t, "wa"), strings.HasPrefix(t, "tx"), strings.HasPrefix(t, "nm"),
+		strings.HasPrefix(t, "ut"), strings.HasPrefix(t, "co"), strings.HasPrefix(t, "id"),
+		strings.HasPrefix(t, "mt"), strings.HasPrefix(t, "wy"), strings.HasPrefix(t, "ok"):
+		// Interstate/US/state route shield.
+		return "road"
+	case strings.Contains(t, "gas"), strings.Contains(t, "fuel"),
+		strings.Contains(t, "parking"), strings.Contains(t, "service"),
+		strings.Contains(t, "garage"), strings.Contains(t, "dealer"),
+		strings.Contains(t, "recruit"), strings.Contains(t, "weigh"),
+		strings.Contains(t, "viewpoint"), strings.Contains(t, "rest"),
+		strings.Contains(t, "photo"), strings.Contains(t, "repair"):
+		return "facility"
+	}
+	return "company"
 }

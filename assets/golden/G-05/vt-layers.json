@@ -1,6 +1,6 @@
 {
   "$schema": "golden/vector-tile/v1",
-  "description": "geojson-vt tile layers for the mini synthetic GeoJSON (z0 and z4); MVT bytes produced by vt-pbf for the \"roads\" layer.",
+  "description": "geojson-vt tile layers for the mini synthetic GeoJSON (z0 and z4); MVT bytes produced by vt-pbf. The tile carries the areas/roads/pois layers; the city feature is rendered from /api/cities as an HTML marker and is therefore not tile geometry (8 fixture features -> 7 tile features).",
   "tilePlan": {
     "maxZoom": 15,
     "indexMaxZoom": 4,
@@ -54,7 +54,7 @@
       ],
       "numPoints": 19,
       "numSimplified": 3,
-      "numFeatures": 8,
+      "numFeatures": 7,
       "source": null,
       "x": 0,
       "y": 0,
@@ -150,7 +150,7 @@
       ],
       "numPoints": 19,
       "numSimplified": 7,
-      "numFeatures": 8,
+      "numFeatures": 7,
       "source": [
         {
           "id": null,

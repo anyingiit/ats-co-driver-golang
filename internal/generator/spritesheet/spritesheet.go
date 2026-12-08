@@ -137,11 +137,16 @@ func Write(dir string, res *Result) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	b, _ := json.MarshalIndent(map[string]any{"textureWidth": res.Width, "textureHeight": res.Height, "sprites": res.Sprites}, "", "  ")
+	// MapLibre sprite format: a flat map keyed by sprite name, each entry carrying
+	// its pixel rect plus content/stretch/sdf metadata. The previous
+	// {textureWidth, textureHeight, sprites: [...]} shape is not a valid sprite
+	// document, so MapLibre rejected the atlas and every symbol layer resolved
+	// icon-image to null.
+	b := marshalSpriteDocument(res, 1)
 	if err := os.WriteFile(filepath.Join(dir, "sprites.json"), b, 0o644); err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(dir, "sprites@2x.json"), b, 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "sprites@2x.json"), marshalSpriteDocument(res, 2), 0o644); err != nil {
 		return err
 	}
 	var pngBuf bytes.Buffer
@@ -159,4 +164,41 @@ func Write(dir string, res *Result) error {
 		return err
 	}
 	return nil
+}
+
+// marshalSpriteDocument renders the MapLibre sprite index.
+//
+// Format (per MapLibre/Mapbox sprite spec): an object whose keys are sprite
+// names, each with x/y/width/height in atlas pixels, pixelRatio, and the
+// content/stretch/sdf metadata. Emitting the internal packing struct instead
+// makes the whole document invalid, which silently disables every icon.
+func marshalSpriteDocument(res *Result, pixelRatio int) []byte {
+	atlasW, atlasH := res.Width, res.Height
+	if pixelRatio == 2 {
+		atlasW, atlasH = res.Width2x, res.Height2x
+		if atlasW == 0 {
+			atlasW, atlasH = res.Width*2, res.Height*2
+		}
+	}
+	doc := make(map[string]any, len(res.Sprites))
+	for _, sp := range res.Sprites {
+		x, y, w, h := sp.X, sp.Y, sp.W, sp.H
+		if pixelRatio == 2 {
+			x, y, w, h = x*2, y*2, w*2, h*2
+		}
+		// Guard against a degenerate atlas: a sprite outside the texture cannot be
+		// sampled and would render as a blank box.
+		if w <= 0 || h <= 0 || x < 0 || y < 0 || x+w > atlasW || y+h > atlasH {
+			continue
+		}
+		doc[sp.Name] = map[string]any{
+			"x": x, "y": y, "width": w, "height": h,
+			"pixelRatio": pixelRatio,
+			"content":    []int{x, y, w, h},
+			"stretch":    []int{0, 0, 0, 0},
+			"sdf":        false,
+		}
+	}
+	b, _ := json.MarshalIndent(doc, "", "  ")
+	return b
 }

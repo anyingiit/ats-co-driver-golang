@@ -67,6 +67,10 @@ func main() {
 	fmt.Fprintln(os.Stderr, "plugin-sidecar listening", *ipcAddr)
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	// L2 parent-death protection (ADR-037 §6): the supervisor passes a stdin
+	// pipe + CODRIVER_LIFELINE=1; EOF means the supervisor is gone, so cancel
+	// the run context and exit gracefully (code 0) instead of lingering.
+	watchLifeline(stop)
 	go func() {
 		for {
 			conn, err := srv.Accept()

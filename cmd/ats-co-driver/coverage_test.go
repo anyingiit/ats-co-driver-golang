@@ -59,13 +59,15 @@ func TestRunServerCoverage(t *testing.T) {
 func TestRunLauncherSetupCoverage(t *testing.T) {
 	// Isolate the platform home (Steam lookup) and skip browser/plugin side
 	// effects: the launcher flow must wait for a game dir and stop cleanly.
+	// Since ADR-037 the no-arg entry point is the supervisor, so this legacy
+	// flow test opts in explicitly with --legacy-launcher.
 	t.Setenv("HOME", t.TempDir())
 	t.Setenv("CODRIVER_NO_BROWSER", "1")
 	t.Setenv("CODRIVER_NO_PLUGIN", "1")
 	ctx, cancel := context.WithCancel(context.Background())
 	code := make(chan int, 1)
 	go func() {
-		c, _ := runLauncher(ctx, cli.Parsed{Flags: map[string]string{"port": "0", "home": t.TempDir()}})
+		c, _ := runLauncher(ctx, cli.Parsed{Flags: map[string]string{"port": "0", "home": t.TempDir(), "legacy-launcher": "1"}})
 		code <- c
 	}()
 	cancel()
