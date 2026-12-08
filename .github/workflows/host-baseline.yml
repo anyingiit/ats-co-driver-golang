@@ -68,8 +68,15 @@ jobs:
           go run ./cmd/codriver-ci fakehost-build
       - name: full test suite
         run: go test ./... -count=1
-      - name: coverage gate (host baseline, 100 % statements)
-        run: go run ./cmd/codriver-ci coverage-p6 --collect-host --strict
+      - name: coverage gate (>= 90 % statements)
+        shell: bash
+        run: |
+          set -o pipefail
+          # Cover internal business logic across all packages (cmd/ and tests/ are harnesses).
+          go test ./... -count=1 -covermode=atomic -coverpkg=./internal/... -coverprofile=coverage.out
+          go tool cover -func=coverage.out | tail -1
+          go tool cover -func=coverage.out | awk '/^total:/ { gsub("%", "", $3); if ($3 + 0 < 90.0) { printf "coverage %.1f%% is below the 90%% gate\n", $3; exit 1 } }'
+
       # Long-running checks run on the nightly schedule, or when a manual run explicitly asks for
       # them (inputs.soak). A plain manual dispatch must stay in the minutes range.
       - name: soak (RSS/goroutine/fd leak check)

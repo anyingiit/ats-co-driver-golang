@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"ats-co-driver/internal/assets"
+	"ats-co-driver/assets"
 	"ats-co-driver/internal/build"
 )
 

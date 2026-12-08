@@ -38,14 +38,14 @@ func loadFixture(t *testing.T) *loader.Data {
 
 func TestDerivedGoldenLoader(t *testing.T) {
 	d := loadFixture(t)
-	if got := len(d.Nodes); got != 4 {
+	if got := len(d.Nodes); got != 5 {
 		t.Fatalf("nodes=%d", got)
 	}
 	if d.Nodes[1] == nil || d.Nodes[1].X != 110 || d.Nodes[1].Y != 110 {
 		t.Fatalf("node1=%+v", d.Nodes[1])
 	}
-	if d.Nodes[2] != nil {
-		t.Fatalf("node2 must be trimmed by mapdata reference pruning")
+	if d.Nodes[2] == nil {
+		t.Fatalf("node2 must be retained for its prefab")
 	}
 	if len(d.Roads) != 3 || len(d.Prefabs) != 3 || len(d.Cities) != 2 || len(d.Ferries) != 1 {
 		t.Fatalf("counts roads=%d prefabs=%d cities=%d ferries=%d", len(d.Roads), len(d.Prefabs), len(d.Cities), len(d.Ferries))
@@ -75,11 +75,10 @@ func TestDerivedGoldenMap(t *testing.T) {
 		p := f["properties"].(map[string]any)
 		counts[p["type"].(string)]++
 	}
-	// Roads are chained into continuous polylines, so the fixture's three road
-	// edges collapse to ONE feature: edge 10 connects two distinct nodes, while
-	// the other two are self-loops (start == end) whose geometry degenerates to a
-	// single point and is dropped.
-	want := map[string]int{"city": 2, "road": 1, "prefab": 3, "mapArea": 2, "poi": 14, "ferry": 1}
+	// Each road edge becomes its own spline, matching the original generator.
+	// The fixture's prefab description has no nodes/mapPoints and both map areas
+	// reference a single node, so neither can form a polygon.
+	want := map[string]int{"city": 2, "road": 3, "poi": 14, "ferry": 1}
 	if !reflect.DeepEqual(counts, want) {
 		t.Fatalf("feature counts=%v want=%v", counts, want)
 	}
@@ -103,7 +102,7 @@ func TestDerivedGoldenGraph(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(res.Graph) != 4 {
+	if len(res.Graph) != 5 {
 		t.Fatalf("graph nodes=%d", len(res.Graph))
 	}
 	sa := res.ServiceAreas[1]
@@ -127,7 +126,7 @@ func TestDerivedGoldenGraph(t *testing.T) {
 	if math.Abs(ferry.Distance-wantDist) > 1e-9 || math.Abs(ferry.Duration-wantDur) > 1e-9 || ferry.NodeUID != 5 || ferry.Direction != "forward" {
 		t.Fatalf("ferry=%+v want dist=%v dur=%v", *ferry, wantDist, wantDur)
 	}
-	if res.Warnings.InconsistentRoadLinks != 8 {
+	if res.Warnings.InconsistentRoadLinks != 10 {
 		t.Fatalf("warnings=%+v", res.Warnings)
 	}
 	b1, _ := json.Marshal(graph.Demo(d, res))
@@ -175,7 +174,7 @@ func TestDerivedGoldenSpritesheet(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	wantNames := []string{"dot.png", "dotdot.png", "railcrossing.png", "roadwork.png", "stopsign.png", "trafficlight.png", "triangle.png"}
+	wantNames := []string{"dot", "dotdot", "railcrossing", "roadwork", "stopsign", "trafficlight", "triangle"}
 	got := []string{}
 	for _, s := range res.Sprites {
 		got = append(got, s.Name)
@@ -183,13 +182,13 @@ func TestDerivedGoldenSpritesheet(t *testing.T) {
 	if !reflect.DeepEqual(got, wantNames) {
 		t.Fatalf("sprites=%v want=%v", got, wantNames)
 	}
-	wantPos := [][2]int{{0, 0}, {20, 0}, {40, 0}, {104, 0}, {168, 0}, {232, 0}, {280, 0}}
+	wantPos := [][2]int{{0, 0}, {20, 0}, {40, 0}, {100, 0}, {160, 0}, {224, 0}, {253, 0}}
 	for i, s := range res.Sprites {
 		if s.X != wantPos[i][0] || s.Y != wantPos[i][1] {
 			t.Fatalf("sprite %s pos=(%d,%d) want=%v", s.Name, s.X, s.Y, wantPos[i])
 		}
 	}
-	if res.Width != 344 || res.Height != 64 || res.Width2x != 688 || res.Height2x != 128 {
+	if res.Width != 317 || res.Height != 64 {
 		t.Fatalf("atlas=%dx%d @2x=%dx%d", res.Width, res.Height, res.Width2x, res.Height2x)
 	}
 	dir := t.TempDir()

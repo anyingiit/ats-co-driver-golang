@@ -10,7 +10,7 @@ import (
 	"runtime"
 	"syscall"
 
-	"ats-co-driver/internal/assets"
+	"ats-co-driver/assets"
 	"ats-co-driver/internal/cli"
 )
 

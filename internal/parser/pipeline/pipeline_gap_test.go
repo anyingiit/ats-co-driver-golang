@@ -74,6 +74,32 @@ func sectorBytes() []byte {
 	return b.Bytes()
 }
 
+// addTestIconMaterials gives synthetic archives the three material
+// directories and a plain DDS payload so the real icon pipeline can run
+// without a full game archive.
+func addTestIconMaterials(t *testing.T, s *synthArchive) {
+	t.Helper()
+	dds, err := os.ReadFile(filepath.Join("..", "..", "..", "assets", "golden", "G-08", "dds", "dxt5.dds"))
+	if err != nil {
+		t.Fatalf("read icon fixture: %v", err)
+	}
+	base := func(name, source string) []byte {
+		return []byte("material : \"mat\" {\n texture : \"texture\" {\n  source : \"" + source + "\"\n }\n}\n")
+	}
+	s.addDir(t, "material", []string{"ui"}, nil)
+	s.addDir(t, "material/ui", []string{"map", "company"}, nil)
+	s.addDir(t, "material/ui/map", []string{"road"}, []string{"viewpoint.mat", "viewpoint.tobj"})
+	s.addDir(t, "material/ui/map/road", nil, []string{"road_ico.mat", "road_ico.tobj"})
+	s.addDir(t, "material/ui/company", []string{"small"}, nil)
+	s.addDir(t, "material/ui/company/small", nil, []string{"company_ico.mat", "company_ico.tobj"})
+	s.addFile(t, "material/ui/map/viewpoint.mat", base("viewpoint", "viewpoint.tobj"))
+	s.addFile(t, "material/ui/map/viewpoint.tobj", dds)
+	s.addFile(t, "material/ui/map/road/road_ico.mat", base("road_ico", "road_ico.tobj"))
+	s.addFile(t, "material/ui/map/road/road_ico.tobj", dds)
+	s.addFile(t, "material/ui/company/small/company_ico.mat", base("company_ico", "company_ico.tobj"))
+	s.addFile(t, "material/ui/company/small/company_ico.tobj", dds)
+}
+
 func mapArchive(t *testing.T, archivePath, mbd string, sectorData []byte) *scs.Archive {
 	t.Helper()
 	s := newSynthArchive(t, archivePath)
@@ -295,14 +321,6 @@ func TestWriteOutputsBranches(t *testing.T) {
 	if _, err := writeOutputs(badDefs, "usa", ModeDefs, defsAssembly, "", func(string, int, int) {}); err == nil {
 		t.Fatal("defs typed write error expected")
 	}
-	// Icons placeholder error: icons path is a file.
-	badIcons := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(badIcons, "icons", "usa-icons.png"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := writeOutputs(badIcons, "usa", ModeIcons, nil, "", func(string, int, int) {}); err == nil {
-		t.Fatal("icons error expected")
-	}
 	// Version write error: version path is a directory.
 	badVer := t.TempDir()
 	if err := os.Mkdir(filepath.Join(badVer, "usa-version.txt"), 0o755); err != nil {
@@ -331,6 +349,7 @@ func testDefArchives(t *testing.T, withSector bool) ([]string, map[string]*scs.A
 	base.addFile(t, "def/photo_album/.keep", nil)
 	base.addDir(t, "def/sign", nil, []string{"mileage_targets.sii"})
 	base.addFile(t, "def/sign/mileage_targets.sii", []byte("SiiNunit {\n}\n"))
+	addTestIconMaterials(t, base)
 	m := mapArchive(t, "base_map.scs", "usa.mbd", sectorWithNode())
 	if !withSector {
 		m = mapArchive(t, "base_map.scs", "usa.mbd", sectorWithNode())

@@ -471,6 +471,7 @@ func DecompressTileStream(stream []byte, uncompressedSize int) ([]byte, error) {
 	}
 	data := stream[12+offsetsLen:]
 	out := make([]byte, 0, numTiles*65536)
+	remaining := uncompressedSize
 	for i := 0; i < numTiles; i++ {
 		start := 0
 		if i > 0 {
@@ -485,11 +486,21 @@ func DecompressTileStream(stream []byte, uncompressedSize int) ([]byte, error) {
 		}
 		pageData := make([]byte, end-start+4)
 		copy(pageData, data[start:end])
-		page, code := DecompressPage(pageData, 65536)
+		// Small resources (e.g. 128x32 TOBJ icons) have a single page smaller
+		// than the 64 KiB GDEFLATE page size; decompress it to the exact size.
+		pageSize := 65536
+		if remaining < pageSize {
+			pageSize = remaining
+		}
+		page, code := DecompressPage(pageData, pageSize)
 		if code != 0 {
 			return nil, fmt.Errorf("gdeflate error: %d", code)
 		}
 		out = append(out, page...)
+		remaining -= len(page)
+		if remaining <= 0 {
+			break
+		}
 	}
 	if len(out) < uncompressedSize {
 		return nil, fmt.Errorf("gdeflate short output: %d < %d", len(out), uncompressedSize)

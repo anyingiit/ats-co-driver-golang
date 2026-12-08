@@ -122,26 +122,27 @@ func TestRunErrors(t *testing.T) {
 	}
 }
 
-func TestRunIconsGoldenFixture(t *testing.T) {
-	in := t.TempDir()
-	copyFile(t, goldenArchive(t), filepath.Join(in, "base.scs"))
+func TestRunIconsPipeline(t *testing.T) {
+	withInjectedArchives(t, true)
 	out := filepath.Join(t.TempDir(), "out")
 	var stages []string
 	res, err := Run(Options{
-		InputDir: in, OutputDir: out, Mode: ModeIcons,
+		InputDir: "virtual", OutputDir: out, Mode: ModeIcons,
 		Progress: func(stage string, done, total int) { stages = append(stages, stage) },
 	})
 	if err != nil {
 		t.Fatalf("Run icons: %v", err)
 	}
-	if res.Map != "usa" || res.Archives != 1 || res.Written == 0 {
+	if res.Map != "usa" || res.Archives != 2 || res.Written == 0 {
 		t.Fatalf("result: %+v", res)
 	}
-	if _, err := os.Stat(filepath.Join(out, "icons", "usa-icons.png")); err != nil {
-		t.Fatalf("placeholder icon: %v", err)
+	for _, name := range []string{"viewpoint.png", "ico.png", "company_ico.png"} {
+		if _, err := os.Stat(filepath.Join(out, "icons", name)); err != nil {
+			t.Fatalf("icon %s: %v", name, err)
+		}
 	}
-	if _, err := os.Stat(filepath.Join(out, "usa-version.txt")); !os.IsNotExist(err) {
-		t.Fatalf("version.txt must be omitted without version.sii: %v", err)
+	if _, err := os.Stat(filepath.Join(out, "usa-version.txt")); err != nil {
+		t.Fatalf("version.txt: %v", err)
 	}
 	joined := strings.Join(stages, ",")
 	if !strings.Contains(joined, "archives") || !strings.Contains(joined, "write") {
@@ -150,10 +151,9 @@ func TestRunIconsGoldenFixture(t *testing.T) {
 }
 
 func TestRunIconsDryRunWritesNothing(t *testing.T) {
-	in := t.TempDir()
-	copyFile(t, goldenArchive(t), filepath.Join(in, "base.scs"))
+	withInjectedArchives(t, true)
 	out := filepath.Join(t.TempDir(), "out")
-	if _, err := Run(Options{InputDir: in, OutputDir: out, Mode: ModeIcons, DryRun: true}); err != nil {
+	if _, err := Run(Options{InputDir: "virtual", OutputDir: out, Mode: ModeIcons, DryRun: true}); err != nil {
 		t.Fatalf("dryRun: %v", err)
 	}
 	if _, err := os.Stat(out); !os.IsNotExist(err) {

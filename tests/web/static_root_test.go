@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"ats-co-driver/internal/assets"
+	"ats-co-driver/assets"
 )
 
 // REQ: REQ-WEB-004,REQ-WEB-001,REQ-WEB-002

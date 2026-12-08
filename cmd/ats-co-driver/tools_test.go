@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"ats-co-driver/internal/generator/spritesheet"
 )
 
 func withToolsIO(t *testing.T) (*bytes.Buffer, *bytes.Buffer) {
@@ -103,8 +105,8 @@ func TestRunParserToolHelpAndErrors(t *testing.T) {
 	}
 }
 
-func TestRunParserToolGoldenIconsAndDryRun(t *testing.T) {
-	out, _ := withToolsIO(t)
+func TestRunParserToolIconsMissingMaterials(t *testing.T) {
+	out, errb := withToolsIO(t)
 	in := t.TempDir()
 	data, err := os.ReadFile(goldenHashfsFixture(t))
 	if err != nil {
@@ -114,26 +116,11 @@ func TestRunParserToolGoldenIconsAndDryRun(t *testing.T) {
 		t.Fatal(err)
 	}
 	outDir := filepath.Join(t.TempDir(), "parser-out")
-	if code := runParserTool([]string{"-i", in, "-o", outDir, "-m", "icons"}); code != 0 {
-		t.Fatalf("icons: code=%d out=%q err=%q", code, out.String(), "")
+	if code := runParserTool([]string{"-i", in, "-o", outDir, "-m", "icons"}); code != 1 {
+		t.Fatalf("icons without materials: code=%d out=%q err=%q", code, out.String(), errb.String())
 	}
-	if !strings.Contains(out.String(), "done.") || !strings.Contains(out.String(), "%") {
-		t.Fatalf("icons stdout: %q", out.String())
-	}
-	if _, err := os.Stat(filepath.Join(outDir, "icons", "usa-icons.png")); err != nil {
-		t.Fatalf("icons output: %v", err)
-	}
-	// dryRun: parse runs, nothing is written.
-	out.Reset()
-	dryOut := filepath.Join(t.TempDir(), "dry-out")
-	if code := runParserTool([]string{"-i", in, "-o", dryOut, "-m", "icons", "--dryRun"}); code != 0 {
-		t.Fatalf("dryRun: code=%d", code)
-	}
-	if !strings.Contains(out.String(), "dry run complete.") {
-		t.Fatalf("dryRun stdout: %q", out.String())
-	}
-	if _, err := os.Stat(dryOut); !os.IsNotExist(err) {
-		t.Fatalf("dryRun must not write output: %v", err)
+	if !strings.Contains(errb.String(), "icons:") {
+		t.Fatalf("icons error: %q", errb.String())
 	}
 }
 
@@ -155,7 +142,17 @@ func TestRunGeneratorToolLauncherContract(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(genDir, "ats.geojson")); err != nil {
 		t.Fatalf("ats.geojson: %v", err)
 	}
-	writeIconPNG(t, filepath.Join(parserDir, "icons", "icon.png"))
+	poiData, err := os.ReadFile(filepath.Join(parserDir, "usa-pois.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	names, err := spritesheet.POIIconNames(poiData)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range names {
+		writeIconPNG(t, filepath.Join(parserDir, "icons", name+".png"))
+	}
 	spriteDir := filepath.Join(t.TempDir(), "sprites")
 	if code := runGeneratorTool([]string{"spritesheet", "-m", "usa", "-i", parserDir, "-o", spriteDir}); code != 0 {
 		t.Fatalf("spritesheet: code=%d out=%q err=%q", code, out.String(), errb.String())

@@ -32,7 +32,7 @@ func FileNames(mode, mapName string) []string {
 	for _, k := range keys {
 		out = append(out, mapName+"-"+k+".json")
 	}
-	out = append(out, mapName+"-icons.png", mapName+"-version.txt")
+	out = append(out, mapName+"-version.txt")
 	return out
 }
 

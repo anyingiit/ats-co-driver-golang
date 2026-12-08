@@ -180,122 +180,82 @@ func toNumberOrAuto(v any) int {
 		return int(f)
 	case float64:
 		return int(x)
+	case int:
+		return x
 	default:
 		return -1
 	}
 }
 
 func ToRoadStringsAndPolygons(desc *mapdata.PrefabDescription) ([]RoadString, []Polygon, bool) {
-	type rp struct {
-		idx        int
-		x, y       float64
-		neighbors  []int
-		lanesLeft  int
-		lanesRight int
-		offset     float64
-	}
-	var roadPoints []rp
+	var roadPoints []prefabRoadPoint
+	polyIndex := map[int]int{}
 	var polyPoints []mapdata.MapPoint
 	for i, p := range desc.MapPoints {
 		if p.Type == "road" {
-			roadPoints = append(roadPoints, rp{idx: i, x: p.X, y: p.Y, neighbors: p.Neighbors, lanesLeft: toNumberOrAuto(p.LanesLeft), lanesRight: toNumberOrAuto(p.LanesRight), offset: p.Offset})
+			roadPoints = append(roadPoints, prefabRoadPoint{origin: i, x: p.X, y: p.Y, neighbors: p.Neighbors, lanesLeft: toNumberOrAuto(p.LanesLeft), lanesRight: toNumberOrAuto(p.LanesRight), offset: p.Offset, isStart: p.IsStart})
 		} else {
+			polyIndex[i] = len(polyPoints)
 			polyPoints = append(polyPoints, p)
 		}
 	}
 
-	var roadStrings []RoadString
-	if len(roadPoints) > 0 {
-		// Build segments for neighbour pairs (i<j), then greedily join chains.
-		type seg struct{ i, j int }
-		var segs []seg
-		for a := range roadPoints {
-			for _, nb := range roadPoints[a].neighbors {
-				if nb > a && nb < len(roadPoints) {
-					segs = append(segs, seg{a, nb})
-				}
-			}
-		}
-		if len(segs) == 0 {
-			for a := 0; a+1 < len(roadPoints); a++ {
-				segs = append(segs, seg{a, a + 1})
-			}
-		}
-		used := make([]bool, len(segs))
-		for si, sg := range segs {
-			if used[si] {
-				continue
-			}
-			used[si] = true
-			chain := []int{sg.i, sg.j}
-			p0 := roadPoints[sg.i]
-			for {
-				last := chain[len(chain)-1]
-				lastPoint := roadPoints[last]
-				if lastPoint.lanesLeft != p0.lanesLeft || lastPoint.lanesRight != p0.lanesRight || lastPoint.offset != p0.offset {
-					break
-				}
-				extended := false
-				for k, cand := range segs {
-					if used[k] {
-						continue
-					}
-					next := -1
-					switch {
-					case cand.i == last:
-						next = cand.j
-					case cand.j == last:
-						next = cand.i
-					default:
-						continue
-					}
-					candPoint := roadPoints[next]
-					if candPoint.lanesLeft != p0.lanesLeft || candPoint.lanesRight != p0.lanesRight || candPoint.offset != p0.offset {
-						continue
-					}
-					chain = append(chain, next)
-					used[k] = true
-					extended = true
-					break
-				}
-				if !extended {
-					break
-				}
-			}
-			points := make([][2]float64, len(chain))
-			for k, ci := range chain {
-				points[k] = [2]float64{roadPoints[ci].x, roadPoints[ci].y}
-			}
-			rs := RoadString{
-				Points:      points,
-				Coordinates: points,
-				Offset:      p0.offset,
-				LanesLeft:   p0.lanesLeft,
-				LanesRight:  p0.lanesRight,
-				SNC:         len(roadPoints[chain[0]].neighbors),
-				ENC:         len(roadPoints[chain[len(chain)-1]].neighbors),
-				Parallel:    false,
-			}
-			roadStrings = append(roadStrings, rs)
-		}
-	}
+	roadStrings := buildPrefabRoadStrings(desc, roadPoints)
 
-	// Polygons: group non-road points by color preserving first-seen order.
+	// Polygons are connected components of non-road map points. Grouping only
+	// by colour merged disjoint prefab parts into one self-intersecting ring;
+	// the original generator emits one feature per component.
 	var polygons []Polygon
 	if len(polyPoints) > 0 {
-		seen := map[int]int{}
-		for _, p := range polyPoints {
+		adj := make([][]int, len(polyPoints))
+		for i, p := range polyPoints {
+			for _, nb := range p.Neighbors {
+				if j, ok := polyIndex[nb]; ok {
+					adj[i] = append(adj[i], j)
+				}
+			}
+		}
+		visited := make([]bool, len(polyPoints))
+		for start := range polyPoints {
+			if visited[start] || len(adj[start]) == 0 {
+				continue
+			}
+			component := []int{}
+			prev := -1
+			cur := start
+			for cur >= 0 && !visited[cur] {
+				visited[cur] = true
+				component = append(component, cur)
+				next := -1
+				for _, nb := range adj[cur] {
+					if nb != prev && !visited[nb] {
+						next = nb
+						break
+					}
+				}
+				if next < 0 {
+					for _, nb := range adj[cur] {
+						if !visited[nb] {
+							next = nb
+							break
+						}
+					}
+				}
+				prev, cur = cur, next
+			}
+			if len(component) < 3 {
+				continue
+			}
+			p := polyPoints[start]
 			z := colorZIndexes[p.Color]
 			if p.RoadOver != 0 {
 				z += 10
 			}
-			key := z
-			if idx, ok := seen[key]; ok {
-				polygons[idx].Points = append(polygons[idx].Points, [2]float64{p.X, p.Y})
-			} else {
-				seen[key] = len(polygons)
-				polygons = append(polygons, Polygon{Points: [][2]float64{{p.X, p.Y}}, ZIndex: z, Color: p.Color})
+			poly := Polygon{ZIndex: z, Color: p.Color}
+			for _, idx := range component {
+				poly.Points = append(poly.Points, [2]float64{polyPoints[idx].X, polyPoints[idx].Y})
 			}
+			polygons = append(polygons, poly)
 		}
 	}
 
@@ -310,6 +270,289 @@ func ToRoadStringsAndPolygons(desc *mapdata.PrefabDescription) ([]RoadString, []
 		isVJunction = nonZero == 1
 	}
 	return roadStrings, polygons, isVJunction
+}
+
+// prefabRoadPoint is one non-polygon map point in a prefab description.
+type prefabRoadPoint struct {
+	origin     int
+	x, y       float64
+	neighbors  []int
+	lanesLeft  int
+	lanesRight int
+	offset     float64
+	isStart    bool
+}
+
+// prefabSegment is one edge between two road map points. Attribute selection
+// mirrors the reference implementation: the endpoint with fewer neighbours
+// wins, otherwise the minimum lane/offset value is used.
+type prefabSegment struct {
+	a, b       int
+	offset     float64
+	lanesLeft  int
+	lanesRight int
+	snc, enc   int
+	used       bool
+}
+
+type prefabRoadString struct {
+	points     []int
+	offset     float64
+	lanesLeft  int
+	lanesRight int
+	snc, enc   int
+}
+
+func distanceXY(x1, y1, x2, y2 float64) float64 {
+	return math.Hypot(x1-x2, y1-y2)
+}
+
+func minInt(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
+
+func buildPrefabRoadStrings(desc *mapdata.PrefabDescription, points []prefabRoadPoint) []RoadString {
+	byOrigin := make(map[int]int, len(points))
+	for i := range points {
+		byOrigin[points[i].origin] = i
+	}
+	segments := make([]prefabSegment, 0, len(points))
+	visited := make([]bool, len(points))
+	for ai := range points {
+		visited[ai] = true
+		a := points[ai]
+		for _, nbOrigin := range a.neighbors {
+			bi, ok := byOrigin[nbOrigin]
+			if !ok || visited[bi] {
+				continue
+			}
+			b := points[bi]
+			seg := prefabSegment{a: ai, b: bi, snc: len(a.neighbors), enc: len(b.neighbors)}
+			if len(a.neighbors) < len(b.neighbors) {
+				seg.offset, seg.lanesLeft, seg.lanesRight = a.offset, a.lanesLeft, a.lanesRight
+			} else {
+				seg.offset = math.Min(a.offset, b.offset)
+				seg.lanesLeft = minInt(a.lanesLeft, b.lanesLeft)
+				seg.lanesRight = minInt(a.lanesRight, b.lanesRight)
+			}
+			segments = append(segments, seg)
+		}
+	}
+
+	shares := func(i int, p prefabRoadPoint) bool {
+		return distanceXY(points[i].x, points[i].y, p.x, p.y) < 1
+	}
+	nearAnyNode := func(p prefabRoadPoint) bool {
+		for _, n := range desc.Nodes {
+			if distanceXY(p.x, p.y, n.X, n.Y) < 1 {
+				return true
+			}
+		}
+		return false
+	}
+	angleBetween := func(a, b prefabSegment) float64 {
+		pa0, pa1 := points[a.a], points[a.b]
+		pb0, pb1 := points[b.a], points[b.b]
+		var ax, ay, bx, by float64
+		switch {
+		case distanceXY(pa0.x, pa0.y, pb0.x, pb0.y) < 1:
+			ax, ay, bx, by = pa1.x-pa0.x, pa1.y-pa0.y, pb1.x-pb0.x, pb1.y-pb0.y
+		case distanceXY(pa0.x, pa0.y, pb1.x, pb1.y) < 1:
+			ax, ay, bx, by = pa1.x-pa0.x, pa1.y-pa0.y, pb0.x-pb1.x, pb0.y-pb1.y
+		case distanceXY(pa1.x, pa1.y, pb0.x, pb0.y) < 1:
+			ax, ay, bx, by = pa0.x-pa1.x, pa0.y-pa1.y, pb1.x-pb0.x, pb1.y-pb0.y
+		default:
+			ax, ay, bx, by = pa0.x-pa1.x, pa0.y-pa1.y, pb0.x-pb1.x, pb0.y-pb1.y
+		}
+		return math.Atan2(ax*by-ay*bx, ax*bx+ay*by)
+	}
+	canJoin := func(a, b prefabSegment) bool {
+		if a.offset != b.offset {
+			return false
+		}
+		sameLanes := a.lanesLeft == b.lanesLeft && a.lanesRight == b.lanesRight
+		swapped := a.lanesLeft == b.lanesRight && a.lanesRight == b.lanesLeft
+		if !sameLanes && !swapped {
+			return false
+		}
+		for _, pa := range []prefabRoadPoint{points[a.a], points[a.b]} {
+			if !pa.isStart {
+				continue
+			}
+			for _, pb := range []prefabRoadPoint{points[b.a], points[b.b]} {
+				if pb.isStart && distanceXY(pa.x, pa.y, pb.x, pb.y) < 2 {
+					return false
+				}
+			}
+		}
+		noChoice := false
+		switch {
+		case distanceXY(points[a.a].x, points[a.a].y, points[b.a].x, points[b.a].y) < 1:
+			noChoice = a.snc <= 2 && b.snc <= 2
+		case distanceXY(points[a.a].x, points[a.a].y, points[b.b].x, points[b.b].y) < 1:
+			noChoice = a.snc <= 2 && b.enc <= 2
+		case distanceXY(points[a.b].x, points[a.b].y, points[b.a].x, points[b.a].y) < 1:
+			noChoice = a.enc <= 2 && b.snc <= 2
+		default:
+			noChoice = a.enc <= 2 && b.enc <= 2
+		}
+		if noChoice {
+			return true
+		}
+		const tolerance = 25 * math.Pi / 180
+		return math.Abs(angleBetween(a, b)) > math.Pi-tolerance
+	}
+
+	build := func(segIndex int, start prefabRoadPoint) prefabRoadString {
+		seg := &segments[segIndex]
+		seg.used = true
+		first, second := seg.a, seg.b
+		if distanceXY(points[first].x, points[first].y, start.x, start.y) >= 2 {
+			first, second = second, first
+		}
+		rs := prefabRoadString{points: []int{first, second}, offset: seg.offset, lanesLeft: seg.lanesLeft, lanesRight: seg.lanesRight, snc: seg.snc, enc: seg.enc}
+		prevSeg := segIndex
+		for {
+			last := rs.points[len(rs.points)-1]
+			best := -1
+			bestAngle := math.Inf(1)
+			for i := range segments {
+				if segments[i].used || !(segments[i].a == last || segments[i].b == last) {
+					continue
+				}
+				if !canJoin(segments[prevSeg], segments[i]) {
+					continue
+				}
+				theta := angleBetween(segments[prevSeg], segments[i])
+				if theta < bestAngle {
+					bestAngle, best = theta, i
+				}
+			}
+			if best < 0 {
+				break
+			}
+			segments[best].used = true
+			next := segments[best].a
+			if next == last {
+				next = segments[best].b
+			}
+			rs.points = append(rs.points, next)
+			prevSeg = best
+			if nearAnyNode(points[next]) {
+				break
+			}
+		}
+		return rs
+	}
+
+	var strings []prefabRoadString
+	for _, node := range desc.Nodes {
+		start := prefabRoadPoint{x: node.X, y: node.Y}
+		for i := range segments {
+			if segments[i].used {
+				continue
+			}
+			if !shares(segments[i].a, start) && !shares(segments[i].b, start) {
+				continue
+			}
+			strings = append(strings, build(i, start))
+		}
+	}
+	// Segments that don't touch a prefab node still need to be drawn.
+	for {
+		unused := -1
+		for i := range segments {
+			if !segments[i].used {
+				unused = i
+				break
+			}
+		}
+		if unused < 0 {
+			break
+		}
+		start := points[segments[unused].a]
+		strings = append(strings, build(unused, start))
+	}
+
+	// Split strings whose lane/offset attributes change mid-way, so the two
+	// halves can be offset independently.
+	var split []prefabRoadString
+	for _, rs := range strings {
+		if rs.offset <= 0 || rs.lanesLeft <= 0 || rs.lanesLeft != rs.lanesRight || len(rs.points) <= 2 {
+			split = append(split, rs)
+			continue
+		}
+		if len(rs.points) == 3 {
+			first, last := points[rs.points[0]], points[rs.points[len(rs.points)-1]]
+			if first.offset == last.offset && first.lanesLeft == last.lanesLeft && first.lanesRight == last.lanesRight {
+				split = append(split, rs)
+				continue
+			}
+		}
+		diff := -1
+		first := points[rs.points[0]]
+		for i, pi := range rs.points {
+			p := points[pi]
+			if p.offset != first.offset || p.lanesLeft != first.lanesLeft || p.lanesRight != first.lanesRight {
+				diff = i
+				break
+			}
+		}
+		if diff <= 0 || diff == len(rs.points)-1 {
+			split = append(split, rs)
+			continue
+		}
+		a := rs
+		a.points = rs.points[:diff+1]
+		a.offset, a.lanesLeft, a.lanesRight = first.offset, first.lanesLeft, first.lanesRight
+		b := rs
+		b.points = rs.points[diff:]
+		p := points[rs.points[diff]]
+		b.offset, b.lanesLeft, b.lanesRight = p.offset, p.lanesLeft, p.lanesRight
+		split = append(split, a, b)
+	}
+
+	out := make([]RoadString, 0, len(split))
+	for _, rs := range split {
+		coords := make([][2]float64, len(rs.points))
+		for i, pi := range rs.points {
+			coords[i] = [2]float64{points[pi].x, points[pi].y}
+		}
+		base := RoadString{Points: coords, Coordinates: coords, Offset: rs.offset, LanesLeft: rs.lanesLeft, LanesRight: rs.lanesRight, SNC: rs.snc, ENC: rs.enc}
+		if rs.offset <= 0 || rs.lanesLeft <= 0 || rs.lanesLeft != rs.lanesRight {
+			out = append(out, base)
+			continue
+		}
+		half := rs.offset/2 + float64(rs.lanesLeft)/2*4.5
+		line := make([]geom.Position, len(coords))
+		for i, c := range coords {
+			line[i] = geom.Position{c[0], c[1]}
+		}
+		for _, side := range []struct {
+			off  float64
+			zero string
+		}{{+half, "left"}, {-half, "right"}} {
+			shifted := LineOffset(line, side.off)
+			coords := make([][2]float64, len(shifted))
+			for i, p := range shifted {
+				coords[i] = [2]float64{p[0], p[1]}
+			}
+			rsOut := base
+			rsOut.Offset = 0
+			rsOut.Parallel = true
+			rsOut.Points = coords
+			if side.zero == "left" {
+				rsOut.LanesLeft = 0
+			} else {
+				rsOut.LanesRight = 0
+			}
+			out = append(out, rsOut)
+		}
+	}
+	return out
 }
 
 // ---- lane info ----

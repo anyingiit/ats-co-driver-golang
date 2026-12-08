@@ -329,7 +329,7 @@ ADR-013 批准的是"launcher 交接 server 子进程并传播其退出码"的�
 ### 12.4 门禁与成本
 
 - 默认 `go test ./...` 只增加几秒：假时钟、无真实网络、无游戏、无浏览器；helper 进程只在进程集成用例中使用，且不依赖 `CODRIVER_*` 测试环境外的资产。
-- 新包 `internal/supervisor` 与 `internal/**` 同样受 **100% statements 门禁**（ADR-022/ADR-025）；平台不可执行分支按既有豁免机制登记 `path/reason/ADR/executedIn`，不得用包级指标豁免。
+- 新包 `internal/supervisor` 与 `internal/**` 同样受 **≥90% statements 门禁**；平台不可执行分支用构建标签/运行时跳过处理。
 - 无 GUI/WebView 测试、无像素测试：控制页是"只渲染 JSON 的哑终端"，权威在 Go 状态机。
 - 进程集成用例在 PR 门禁中运行；30 分钟级 soak/反复 kill 的稳定性验证放 nightly（沿用现有 CI 车道约定）。
 

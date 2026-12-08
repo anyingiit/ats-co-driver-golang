@@ -68,14 +68,14 @@ func gamePrefix(mapName string) string {
 	return "ats"
 }
 
-var extraKeys = []string{"mapAreas", "signs", "models", "modelDescriptions", "achievements", "mileageTargets", "companyDefs", "cargoes"}
+var extraKeys = []string{"mapAreas", "signs", "signDescriptions", "models", "modelDescriptions", "achievements", "mileageTargets", "companyDefs", "cargoes"}
 
 func loadInput(a Args) (*loader.Data, error) {
 	in := a.input()
 	if in == "" {
 		return nil, fmt.Errorf("-i/--inputDir is required")
 	}
-	return loader.Load(in, a.mapName(), loader.Options{Keys: extraKeys, IncludeHidden: true})
+	return loader.Load(in, a.mapName(), loader.Options{Keys: extraKeys})
 }
 
 func writeFeatures(a Args, file string, features []map[string]any) error {
@@ -120,13 +120,36 @@ func runSpritesheet(a Args) error {
 	if dir == "" {
 		return fmt.Errorf("-i/--inputDir is required")
 	}
+	root := dir
 	if st, err := os.Stat(filepath.Join(dir, "icons")); err == nil && st.IsDir() {
 		dir = filepath.Join(dir, "icons")
 	}
-	icons, err := spritesheet.LoadDir(dir)
+	var icons []spritesheet.Icon
+	poiPath := filepath.Join(root, a.mapName()+"-pois.json")
+	if data, err := os.ReadFile(poiPath); err == nil {
+		names, err := spritesheet.POIIconNames(data)
+		if err != nil {
+			return err
+		}
+		icons, err = spritesheet.LoadSelected(dir, names)
+		if err != nil {
+			return err
+		}
+	} else if !os.IsNotExist(err) {
+		return err
+	} else {
+		// Standalone resources directory (old CLI contract): pack every PNG.
+		var err error
+		icons, err = spritesheet.LoadDir(dir)
+		if err != nil {
+			return err
+		}
+	}
+	builtins, err := spritesheet.Builtins()
 	if err != nil {
 		return err
 	}
+	icons = append(builtins, icons...)
 	res, err := spritesheet.Pack(icons, 512)
 	if err != nil {
 		return err

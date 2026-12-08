@@ -258,20 +258,11 @@ function mapStyle(night) {
   }[mode];
   const areaColor = ['match', ['get', 'color'], ...areaColors.flatMap((c, i) => [i, c]), areaColors[0]];
   const roadColor = i => ['match', ['get', 'roadType'], 'freeway', roadColors.freeway[i], 'divided', roadColors.divided[i], roadColors.local[i]];
-  // Zoomed out, roads need a minimum on-screen width or they vanish; freeways are drawn thickest.
-  // Up close, roads are drawn at their true width: the server puts each road's real width (from its
-  // lanes, median and shoulders, in map metres) in `w`; px = metres × 2^zoom / ~62 500 at ATS
-  // latitudes. A divided highway used to be one thin centre line, so the car and the route (which run
-  // on the real carriageway, metres beside that line) looked off the road. Zoomed out, a minimum
-  // width keeps every road visible.
+  // Match the original game style: width is a zoom curve, not per-road data.
+  // A 300m fallback width made surface streets fill the screen at z16.
   const M2PX = z => Math.pow(2, z) / 62500;
-  const trueW = z => ['*', ['coalesce', ['get', 'w'], 300], M2PX(z)];
-  const roadWidth = ['interpolate', ['exponential', 2], ['zoom'],
-    3, ['match', ['get', 'roadType'], 'freeway', 1.6, 'divided', 1.2, 0.9],
-    7, ['match', ['get', 'roadType'], 'freeway', 2.4, 'divided', 1.8, 1.3],
-    10, ['max', ['match', ['get', 'roadType'], 'freeway', 3.2, 'divided', 2.6, 2], trueW(10)],
-    20, trueW(20)];
-  const caseWidth = ['interpolate', ['exponential', 1.5], ['zoom'], 3, 0.5, 8, 1, 14, 2, 16, 3];
+  const roadWidth = ['interpolate', ['exponential', 1.5], ['zoom'], 3, 0.8, 14, 30, 16, 150];
+  const caseWidth = ['interpolate', ['exponential', 1.5], ['zoom'], 10, 1, 14, 2, 16, 3];
   const notSecret = ['!=', ['get', 'secret'], true];   // secret roads stay hidden until discovered, like in game
   // Zoom interpolations must be top-level expressions, so the casing gets its own (wider) curve.
   // the route covers about one and a half lanes of the carriageway (4.5 m lanes × ~19.8 map m per game m)
@@ -303,25 +294,17 @@ function mapStyle(night) {
       // Fuel, service/mechanics, rest areas etc. are the biggest icons; companies next.
       { id: 'company-icons', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 5, filter: poiFilter('company'), layout: { 'icon-image': ['get', 'sprite'], 'icon-size': iconSize('company'), 'icon-padding': 0, 'icon-allow-overlap': ['step', ['zoom'], false, 10, true] } },
       { id: 'facility-icons', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 4, filter: poiFilter('facility'), layout: { 'icon-image': ['get', 'sprite'], 'icon-size': iconSize('facility'), 'icon-padding': 0, 'icon-allow-overlap': ['step', ['zoom'], false, 9, true] } },
-      // Vector fallback: when the sprite atlas has no art for a POI (the shipped
-      // icon atlas is still a placeholder), show a categorised dot + label so
-      // fuel/parking/service stay findable on the map.
-      { id: 'poi-dots', type: 'circle', source: 'game', 'source-layer': 'pois', minzoom: 6,
-        filter: ['all', ['has', 'poiCategory'], ['!', ['has', 'spriteOk']]],
-        paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2.2, 10, 4, 14, 6],
-          'circle-color': ['match', ['get', 'poiCategory'],
-            'road', '#5b8def', 'company', '#c4792a', '#25a86b'],
-          'circle-stroke-color': '#00000088', 'circle-stroke-width': 1,
-        } },
-      { id: 'poi-labels', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 11,
-        filter: ['all', ['has', 'poiCategory'], ['!', ['has', 'spriteOk']]],
-        layout: {
-          'text-field': ['coalesce', ['get', 'label'], ['get', 'poiType']],
-          'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top',
-          'text-max-width': 8,
-        },
-        paint: { 'text-color': '#e8e8e8', 'text-halo-color': '#000000cc', 'text-halo-width': 1 } },
+      { id: 'traffic-icons', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 5,
+        filter: ['==', ['get', 'type'], 'traffic'],
+        layout: { 'icon-image': ['get', 'sprite'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.25, 12, 0.6, 16, 0.9] } },
+      { id: 'exit-points', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 8,
+        filter: ['==', ['get', 'type'], 'exit'],
+        layout: { 'text-field': ['get', 'name'], 'text-size': ['interpolate', ['linear'], ['zoom'], 8, 9, 14, 13], 'text-font': ['Noto Sans Regular'] },
+        paint: { 'text-color': '#ffffff', 'text-halo-color': '#1b5e20', 'text-halo-width': 2 } },
+      { id: 'country-labels', type: 'symbol', source: 'game', 'source-layer': 'pois', minzoom: 3,
+        filter: ['==', ['get', 'type'], 'country'],
+        layout: { 'text-field': ['get', 'name'], 'text-size': ['interpolate', ['linear'], ['zoom'], 3, 10, 8, 14], 'text-transform': 'uppercase', 'text-letter-spacing': 0.1, 'text-font': ['Noto Sans Regular'] },
+        paint: { 'text-color': '#b0b0b0', 'text-halo-color': '#000000', 'text-halo-width': 1 } },
     ],
   };
 }

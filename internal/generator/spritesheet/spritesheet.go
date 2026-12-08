@@ -3,15 +3,18 @@ package spritesheet
 
 import (
 	"bytes"
-	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"image"
+	"image/color"
 	"image/draw"
 	"image/png"
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
+
+	"ats-co-driver/assets"
 )
 
 // Sprite is one packed icon.
@@ -41,21 +44,221 @@ type Icon struct {
 	PNG  []byte
 }
 
-// Preprocess decodes and de-duplicates icons deterministically (REQ-GEN-097).
+// Preprocess decodes, resizes oversized road shields, outlines white-filled
+// shields and auto-crops transparent padding, matching the original
+// spritesheet command (REQ-GEN-097).
 func Preprocess(icons []Icon) ([]Icon, error) {
-	seen := map[[32]byte]bool{}
 	out := []Icon{}
 	sort.Slice(icons, func(i, j int) bool { return icons[i].Name < icons[j].Name })
 	for _, ic := range icons {
-		if _, err := png.Decode(bytes.NewReader(ic.PNG)); err != nil {
+		img, err := png.Decode(bytes.NewReader(ic.PNG))
+		if err != nil {
 			return nil, fmt.Errorf("icon %s: %w", ic.Name, err)
 		}
-		h := sha256.Sum256(ic.PNG)
-		if seen[h] {
-			continue
+		b := img.Bounds()
+		nrgba := image.NewNRGBA(image.Rect(0, 0, b.Dx(), b.Dy()))
+		draw.Draw(nrgba, nrgba.Bounds(), img, b.Min, draw.Src)
+		modified := preprocessImage(nrgba, strings.TrimSuffix(ic.Name, ".png"))
+		if modified {
+			var buf bytes.Buffer
+			if err := png.Encode(&buf, nrgba); err != nil {
+				return nil, fmt.Errorf("icon %s: %w", ic.Name, err)
+			}
+			ic.PNG = buf.Bytes()
 		}
-		seen[h] = true
 		out = append(out, ic)
+	}
+	return out, nil
+}
+
+// preprocessImage mutates img in place using the original Jimp rules and
+// reports whether any pixel or dimension changed.
+func preprocessImage(img *image.NRGBA, basename string) bool {
+	modified := false
+	w, h := img.Bounds().Dx(), img.Bounds().Dy()
+	probablyRoadShield := w == h && w >= 64
+	if basename != "triangle" && probablyRoadShield && w > 64 {
+		*img = *resizeNearest(img, 64, 64)
+		modified = true
+	}
+	if probablyRoadShield && isProbablyWhiteFill(img) {
+		*img = *addBorder(img)
+		modified = true
+	}
+	if !modified {
+		if cropped := autocrop(img); cropped != nil {
+			*img = *cropped
+			modified = true
+		}
+	}
+	return modified
+}
+
+func isProbablyWhiteFill(img *image.NRGBA) bool {
+	w, h := img.Bounds().Dx(), img.Bounds().Dy()
+	midX := (w + 1) / 2
+	var line []uint8
+	for y := 0; y < h; y++ {
+		c := img.NRGBAAt(midX, y)
+		if c.A == 0xff {
+			line = append(line, uint8(c.R), uint8(c.G), uint8(c.B))
+		}
+	}
+	allWhite := func(px []uint8) bool {
+		if len(px) < 12 {
+			return false
+		}
+		for i := 0; i < 12; i++ {
+			if px[i] != 0xff {
+				return false
+			}
+		}
+		return true
+	}
+	if allWhite(line[:minInt(12, len(line))]) {
+		return true
+	}
+	if len(line) >= 12 && allWhite(line[len(line)-12:]) {
+		return true
+	}
+	return false
+}
+
+// addBorder draws a one-pixel black outline by compositing a black silhouette
+// around the image, then shrinking the original by two pixels on top.
+func addBorder(img *image.NRGBA) *image.NRGBA {
+	w, h := img.Bounds().Dx(), img.Bounds().Dy()
+	out := cloneNRGBA(img)
+	mask := image.NewNRGBA(out.Bounds())
+	for y := 0; y < h; y++ {
+		for x := 0; x < w; x++ {
+			c := out.NRGBAAt(x, y)
+			mask.SetNRGBA(x, y, color.NRGBA{A: c.A})
+		}
+	}
+	for dy := -1; dy <= 1; dy++ {
+		for dx := -1; dx <= 1; dx++ {
+			draw.Draw(out, out.Bounds().Add(image.Pt(dx, dy)), mask, image.Point{}, draw.Over)
+		}
+	}
+	inner := resizeNearest(img, maxInt(1, w-2), maxInt(1, h-2))
+	draw.Draw(out, image.Rect(1, 1, 1+inner.Bounds().Dx(), 1+inner.Bounds().Dy()), inner, image.Point{}, draw.Over)
+	return out
+}
+
+func autocrop(img *image.NRGBA) *image.NRGBA {
+	b := img.Bounds()
+	minX, minY, maxX, maxY := b.Max.X, b.Max.Y, b.Min.X, b.Min.Y
+	for y := b.Min.Y; y < b.Max.Y; y++ {
+		for x := b.Min.X; x < b.Max.X; x++ {
+			if img.NRGBAAt(x, y).A != 0 {
+				if x < minX {
+					minX = x
+				}
+				if y < minY {
+					minY = y
+				}
+				if x+1 > maxX {
+					maxX = x + 1
+				}
+				if y+1 > maxY {
+					maxY = y + 1
+				}
+			}
+		}
+	}
+	if minX >= maxX || minY >= maxY {
+		return nil
+	}
+	if minX == b.Min.X && minY == b.Min.Y && maxX == b.Max.X && maxY == b.Max.Y {
+		return nil
+	}
+	out := image.NewNRGBA(image.Rect(0, 0, maxX-minX, maxY-minY))
+	draw.Draw(out, out.Bounds(), img, image.Pt(minX, minY), draw.Src)
+	return out
+}
+
+func resizeNearest(src *image.NRGBA, w, h int) *image.NRGBA {
+	out := image.NewNRGBA(image.Rect(0, 0, w, h))
+	sw, sh := src.Bounds().Dx(), src.Bounds().Dy()
+	for y := 0; y < h; y++ {
+		sy := y * sh / h
+		for x := 0; x < w; x++ {
+			out.SetNRGBA(x, y, src.NRGBAAt(x*sw/w, sy))
+		}
+	}
+	return out
+}
+
+func cloneNRGBA(src *image.NRGBA) *image.NRGBA {
+	out := image.NewNRGBA(src.Bounds())
+	copy(out.Pix, src.Pix)
+	return out
+}
+
+func minInt(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
+
+func maxInt(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+// BuiltinNames are the manually-authored sprites always included in the atlas
+// (REQ-GEN-097).
+var BuiltinNames = []string{"dot", "dotdot", "roadwork", "railcrossing", "triangle", "stopsign", "trafficlight"}
+
+// Builtins loads the embedded built-in sprites.
+func Builtins() ([]Icon, error) {
+	out := make([]Icon, 0, len(BuiltinNames))
+	for _, name := range BuiltinNames {
+		data, err := assets.Resource(name + ".png")
+		if err != nil {
+			return nil, fmt.Errorf("builtin sprite %s: %w", name, err)
+		}
+		out = append(out, Icon{Name: name, PNG: data})
+	}
+	return out, nil
+}
+
+// POIIconNames returns the unique, sorted icon names referenced by a
+// <map>-pois.json array.
+func POIIconNames(data []byte) ([]string, error) {
+	var rows []struct {
+		Icon string `json:"icon"`
+	}
+	if err := json.Unmarshal(data, &rows); err != nil {
+		return nil, fmt.Errorf("spritesheet: parse pois: %w", err)
+	}
+	seen := map[string]bool{}
+	for _, row := range rows {
+		if row.Icon != "" {
+			seen[row.Icon] = true
+		}
+	}
+	out := make([]string, 0, len(seen))
+	for name := range seen {
+		out = append(out, name)
+	}
+	sort.Strings(out)
+	return out, nil
+}
+
+// LoadSelected loads <name>.png from dir for every name.
+func LoadSelected(dir string, names []string) ([]Icon, error) {
+	out := make([]Icon, 0, len(names))
+	for _, name := range names {
+		data, err := os.ReadFile(filepath.Join(dir, name+".png"))
+		if err != nil {
+			return nil, fmt.Errorf("spritesheet: missing icon %s: %w", name, err)
+		}
+		out = append(out, Icon{Name: name, PNG: data})
 	}
 	return out, nil
 }
@@ -127,7 +330,7 @@ func LoadDir(dir string) ([]Icon, error) {
 		if err != nil {
 			return nil, err
 		}
-		icons = append(icons, Icon{Name: e.Name(), PNG: b})
+		icons = append(icons, Icon{Name: strings.TrimSuffix(e.Name(), ".png"), PNG: b})
 	}
 	return icons, nil
 }
@@ -142,11 +345,13 @@ func Write(dir string, res *Result) error {
 	// {textureWidth, textureHeight, sprites: [...]} shape is not a valid sprite
 	// document, so MapLibre rejected the atlas and every symbol layer resolved
 	// icon-image to null.
-	b := marshalSpriteDocument(res, 1)
+	// The original command writes the same @2x atlas to both files and a
+	// single sprite index with pixelRatio 2 (REQ-GEN-098).
+	b := marshalSpriteDocument(res)
 	if err := os.WriteFile(filepath.Join(dir, "sprites.json"), b, 0o644); err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(dir, "sprites@2x.json"), marshalSpriteDocument(res, 2), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "sprites@2x.json"), b, 0o644); err != nil {
 		return err
 	}
 	var pngBuf bytes.Buffer
@@ -156,11 +361,7 @@ func Write(dir string, res *Result) error {
 	if err := os.WriteFile(filepath.Join(dir, "sprites.png"), pngBuf.Bytes(), 0o644); err != nil {
 		return err
 	}
-	var png2 bytes.Buffer
-	if err := png.Encode(&png2, res.Atlas2x); err != nil {
-		return err
-	}
-	if err := os.WriteFile(filepath.Join(dir, "sprites@2x.png"), png2.Bytes(), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "sprites@2x.png"), pngBuf.Bytes(), 0o644); err != nil {
 		return err
 	}
 	return nil
@@ -172,31 +373,15 @@ func Write(dir string, res *Result) error {
 // names, each with x/y/width/height in atlas pixels, pixelRatio, and the
 // content/stretch/sdf metadata. Emitting the internal packing struct instead
 // makes the whole document invalid, which silently disables every icon.
-func marshalSpriteDocument(res *Result, pixelRatio int) []byte {
-	atlasW, atlasH := res.Width, res.Height
-	if pixelRatio == 2 {
-		atlasW, atlasH = res.Width2x, res.Height2x
-		if atlasW == 0 {
-			atlasW, atlasH = res.Width*2, res.Height*2
-		}
-	}
+func marshalSpriteDocument(res *Result) []byte {
 	doc := make(map[string]any, len(res.Sprites))
 	for _, sp := range res.Sprites {
-		x, y, w, h := sp.X, sp.Y, sp.W, sp.H
-		if pixelRatio == 2 {
-			x, y, w, h = x*2, y*2, w*2, h*2
-		}
-		// Guard against a degenerate atlas: a sprite outside the texture cannot be
-		// sampled and would render as a blank box.
-		if w <= 0 || h <= 0 || x < 0 || y < 0 || x+w > atlasW || y+h > atlasH {
+		if sp.W <= 0 || sp.H <= 0 || sp.X < 0 || sp.Y < 0 || sp.X+sp.W > res.Width || sp.Y+sp.H > res.Height {
 			continue
 		}
 		doc[sp.Name] = map[string]any{
-			"x": x, "y": y, "width": w, "height": h,
-			"pixelRatio": pixelRatio,
-			"content":    []int{x, y, w, h},
-			"stretch":    []int{0, 0, 0, 0},
-			"sdf":        false,
+			"x": sp.X, "y": sp.Y, "width": sp.W, "height": sp.H,
+			"pixelRatio": 2,
 		}
 	}
 	b, _ := json.MarshalIndent(doc, "", "  ")

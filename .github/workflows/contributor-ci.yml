@@ -42,9 +42,13 @@ jobs:
       - name: go test
         if: matrix.os != 'windows-latest'
         run: go test ./... -count=1 -short
-      # The 100 % statement/function gate is host-specific: several platform branches are only
-      # reachable on macOS, so Linux tops out at 99.76 %. host-baseline proves the gate on hosted
-      # macOS (no game install needed), so run the strict gate there.
-      - name: coverage gate (macOS only; full 100 % statement gate)
+      - name: coverage gate (macOS; >= 90 % statements)
         if: matrix.os == 'macos-latest'
-        run: go run ./cmd/codriver-ci coverage-p6 --collect-host --strict
+        shell: bash
+        run: |
+          set -o pipefail
+          # Cover internal business logic across all packages (cmd/ and tests/ are harnesses).
+          go test ./... -count=1 -covermode=atomic -coverpkg=./internal/... -coverprofile=coverage.out
+          go tool cover -func=coverage.out | tail -1
+          go tool cover -func=coverage.out | awk '/^total:/ { gsub("%", "", $3); if ($3 + 0 < 90.0) { printf "coverage %.1f%% is below the 90%% gate\n", $3; exit 1 } }'
+

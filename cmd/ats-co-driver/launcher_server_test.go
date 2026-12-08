@@ -57,7 +57,7 @@ func TestLauncherServerSpawnTeeAndExit(t *testing.T) {
 		t.Fatal("no exit")
 	}
 	args := strings.Join(gotArgs, " ")
-	for _, want := range []string{"server", "--home", home, "--data-dir", filepath.Join(home, "data"), "--port", "9123", "--map-dir", filepath.Join(home, "map", "parser"), "--game-docs", "/games/ATS", "--plugin-ws"} {
+	for _, want := range []string{"server", "--home", home, "--data-dir", filepath.Join(home, "data"), "--port", "9123", "--map-dir", filepath.Join(home, "map", "parser"), "--sprite-dir", filepath.Join(home, "map", "sprites"), "--tile-dir", filepath.Join(home, "map", "gen"), "--game-docs", "/games/ATS", "--plugin-ws"} {
 		if !strings.Contains(args, want) {
 			t.Fatalf("argv %q missing %q", args, want)
 		}

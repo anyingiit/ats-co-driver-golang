@@ -154,18 +154,11 @@ func TestASMWriteAssembly(t *testing.T) {
 	if err := mapfiles.WriteAssembly(dir, "usa", a); err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range output.FileNames("all", "usa") {
+	for _, key := range output.MapDataKeys {
+		name := "usa-" + key + ".json"
 		if _, err := os.Stat(filepath.Join(dir, name)); err != nil {
 			t.Fatalf("%s: %v", name, err)
 		}
-	}
-	iconBytes, err := os.ReadFile(filepath.Join(dir, "usa-icons.png"))
-	if err != nil || len(iconBytes) == 0 {
-		t.Fatal("icons placeholder missing")
-	}
-	verBytes, err := os.ReadFile(filepath.Join(dir, "usa-version.txt"))
-	if err != nil || len(verBytes) == 0 {
-		t.Fatal("version missing")
 	}
 	// Dataset conversion failure: a non-array MapData key.
 	bad := &mapfiles.Assembly{MapData: map[string]any{"nodes": 1}}

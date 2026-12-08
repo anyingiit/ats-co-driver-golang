@@ -9,7 +9,7 @@ import (
 	"path"
 	"strings"
 
-	"ats-co-driver/internal/assets"
+	"ats-co-driver/assets"
 )
 
 // StaticConfig configures the dashboard static/page handler.

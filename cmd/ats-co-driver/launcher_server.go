@@ -64,6 +64,14 @@ func (s *launcherServer) spawn(ctx context.Context, gameDocs string) (<-chan str
 		// derived that itself, the Go server takes it as a flag.
 		args = append(args, "--map-dir", filepath.Join(s.home, "map", "parser"))
 	}
+	if !containsArg(s.extraArgs, "--sprite-dir") {
+		// Without the sprite directory the dashboard 404s /sprites and the map
+		// renders roads with no company/facility icons.
+		args = append(args, "--sprite-dir", filepath.Join(s.home, "map", "sprites"))
+	}
+	if !containsArg(s.extraArgs, "--tile-dir") {
+		args = append(args, "--tile-dir", filepath.Join(s.home, "map", "gen"))
+	}
 	if gameDocs != "" {
 		args = append(args, "--game-docs", gameDocs)
 	}
